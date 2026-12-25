@@ -1,0 +1,29 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "io.github.fearandesire/previewcord",
+	"title": "previewcord",
+	"description": "Preview and check Discord bot messages: embeds, buttons, menus, Components V2 and modals.",
+	"repository": {
+		"url": "https://github.com/fearandesire/previewcord",
+		"source": "github",
+		"subfolder": "packages/cli"
+	},
+	"version": "0.1.0",
+	"packages": [
+		{
+			"registryType": "npm",
+			"identifier": "previewcord",
+			"version": "0.1.0",
+			"runtimeHint": "npx",
+			"transport": {
+				"type": "stdio"
+			},
+			"packageArguments": [
+				{
+					"type": "positional",
+					"value": "mcp"
+				}
+			]
+		}
+	]
+}

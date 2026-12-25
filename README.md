@@ -30,6 +30,14 @@ then show me a preview of one of my bot's messages.
 npx -y skills add fearandesire/previewcord -y
 ```
 
+**Claude Code plugin** (the skill and the MCP tools, Claude Code 2.1.292 or newer):
+
+```bash
+claude plugin install previewcord --marketplace fearandesire/previewcord
+```
+
+The MCP tools need previewcord newer than 0.1.0. With 0.1.0 the skill works and `/mcp` shows the server as failed.
+
 **Just the command** (no agent). This draws an example to `preview.png`:
 
 ```bash

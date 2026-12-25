@@ -97,7 +97,15 @@ Only `data:` URLs and images on `cdn.discordapp.com` and `media.discordapp.net` 
 
 ## MCP server
 
-`previewcord mcp` serves the same work as tools over the [Model Context Protocol](https://modelcontextprotocol.io), for clients that prefer tools to a shell. It runs on stdin and stdout, opens no port and adds no dependency. In Claude Code:
+`previewcord mcp` serves the same work as tools over the [Model Context Protocol](https://modelcontextprotocol.io), for clients that prefer tools to a shell. It runs on stdin and stdout, opens no port and adds no dependency. It needs previewcord newer than 0.1.0.
+
+In Claude Code, the plugin installs this server and the [skill](https://github.com/fearandesire/previewcord/blob/main/skills/previewcord/SKILL.md) together (Claude Code 2.1.292 or newer):
+
+```bash
+claude plugin install previewcord --marketplace fearandesire/previewcord
+```
+
+For the server alone:
 
 ```bash
 claude mcp add -s user previewcord -- npx -y previewcord mcp
