@@ -1,7 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from "bun:test";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import {
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readdirSync,
+	readFileSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { crc32, deflateSync } from "node:zlib";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -182,6 +189,73 @@ describe("previewcord mcp with the official SDK client", () => {
 			expect(writes.details.ok).toBe(true);
 		}
 	}, 30_000);
+
+	it("reads only its own reply from a module and reports an error thrown later", async () => {
+		const input = file(
+			"sends.mjs",
+			'process.send?.("ready"); process.send?.({ json: "1" }); export default { content: "x" };',
+		);
+		expect((await call("validate_payload", { input })).details.ok).toBe(true);
+		const late = await call("validate_payload", {
+			input: file(
+				"late.mjs",
+				'setTimeout(() => { throw new Error("late reason"); }, 10);\nexport default () => new Promise(() => {});',
+			),
+		});
+		expect([late.isError, late.summary]).toEqual([true, expect.stringContaining("late reason")]);
+	}, 30_000);
+
+	it("tells JSON text from a path", async () => {
+		const text = JSON.stringify({ content: "word ".repeat(80) });
+		const same = await call("compare_payloads", { before: text, after: text, scale: 1 });
+		expect(basename(same.details.output.path)).toStartWith("preview-");
+		mkdirSync(join(dir, "[g]"));
+		file("[g]/panel.json", text);
+		const input = "[g]/panel.json";
+		expect((await call("validate_payload", { input })).details.ok).toBe(true);
+		const paths = await call("compare_payloads", { before: input, after: input, scale: 1 });
+		expect(paths.details.summary.unchanged).toBe(1);
+		for (const payload of ["exits.mjs", '"exits.mjs"'])
+			expect((await call("validate_payload", { payload })).isError).toBe(true);
+	}, 30_000);
+
+	it.skipIf(process.platform === "win32")(
+		"leaves no child or checkout behind when stopped while a module loads",
+		async () => {
+			const temporary = mkdtempSync(join(tmpdir(), "previewcord-stop-"));
+			const pidFile = join(temporary, "pid");
+			file(
+				"spins.mjs",
+				`import { writeFileSync } from "node:fs";\nwriteFileSync(${JSON.stringify(pidFile)}, String(process.pid));\nfor (;;) {}`,
+			);
+			const git = (...args: string[]) => Bun.spawnSync(["git", ...args], { cwd: dir });
+			git("init", "-q");
+			git("add", "spins.mjs");
+			git(
+				...["-c", "core.hooksPath=/dev/null", "-c", "user.name=Test"],
+				...["-c", "user.email=test@example.com", "-c", "commit.gpgsign=false"],
+				...["commit", "-qm", "spins"],
+			);
+			const server = Bun.spawn(["bun", ...COMMAND, "mcp"], {
+				cwd: dir,
+				env: { ...env, TMPDIR: temporary },
+				stdin: "pipe",
+				stdout: "ignore",
+			});
+			const params = { name: "validate_payload", arguments: { input: "git:HEAD:spins.mjs" } };
+			server.stdin.write(
+				`${JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params })}\n`,
+			);
+			await server.stdin.flush();
+			while (!existsSync(pidFile) || readFileSync(pidFile, "utf8") === "") await Bun.sleep(20);
+			server.kill("SIGTERM");
+			expect(await server.exited).toBe(143);
+			await Bun.sleep(100);
+			expect(() => process.kill(Number(readFileSync(pidFile, "utf8")), 0)).toThrow();
+			expect(readdirSync(temporary)).toEqual(["pid"]);
+		},
+		30_000,
+	);
 
 	it("replaces only its own manifest.json in an isolated export", async () => {
 		const output_path = join(dir, "parts");

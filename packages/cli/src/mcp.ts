@@ -155,15 +155,28 @@ function argumentProblem({ inputSchema }: Tool, args: Args): string | undefined 
 const MODULE_TIMEOUT_MS = 30_000;
 const LOAD_MODULE = "--load-module";
 
+/** What the child sends back. A module may send messages of its own, so replies carry a mark. */
+interface ModuleReply {
+	previewcord: true;
+	json?: string;
+	error?: { code: string; message: string };
+}
+
+/** Aborts when the server is told to stop, so no child or git checkout outlives it. */
+const shutdown = new AbortController();
+const loading = new Set<Promise<unknown>>();
+
 /**
  * Run a payload module in a child process. This process outlives many edits, and an import here
  * would return the first version of the module, and of everything it imports, every time. A child
  * can also exit, hang or write to stdout without breaking the server.
  */
 const importInChild =
-	(signal: AbortSignal): ModuleImporter =>
+	(request: AbortSignal): ModuleImporter =>
 	(path, label, exportName = "default") =>
 		new Promise((done, fail) => {
+			const signal = AbortSignal.any([request, shutdown.signal]);
+			if (signal.aborted) return fail(new InputError("MODULE_FAILED", `${label} was cancelled.`));
 			const child = fork(fileURLToPath(import.meta.url), [LOAD_MODULE, path, label, exportName], {
 				stdio: ["ignore", 2, 2, "ipc"],
 			});
@@ -182,35 +195,49 @@ const importInChild =
 				MODULE_TIMEOUT_MS,
 			);
 			signal.addEventListener("abort", cancel);
-			child.once(
-				"message",
-				(reply: { json?: string; error?: { code: string; message: string } }) => {
-					if (reply.error) return failed(reply.error.message, reply.error.code);
-					end();
-					done(reply.json === undefined ? undefined : JSON.parse(reply.json));
-				},
-			);
+			child.on("message", (reply: ModuleReply) => {
+				if (!isObject(reply) || reply.previewcord !== true) return;
+				if (reply.error) return failed(reply.error.message, reply.error.code);
+				end();
+				done(reply.json === undefined ? undefined : JSON.parse(reply.json));
+			});
 			child.once("error", (error) => failed(`Could not run ${label}: ${error.message}`));
 			child.once("exit", () => failed(`${label} exited before giving a payload.`));
 		});
 
 async function load(source: unknown, args: Args, signal: AbortSignal): Promise<LoadedPayload> {
-	let loaded: LoadedPayload;
-	if (typeof source !== "string") loaded = { payload: source, attachments: {} };
-	// Some clients send nested objects as JSON text.
-	else if (/^\s*[{[]/.test(source))
-		loaded = { payload: parseJson(source, "The payload text"), attachments: {} };
-	else if (source === "-")
+	let loaded: LoadedPayload = { payload: source, attachments: {} };
+	if (source === "-")
 		throw new InputError("BAD_OPTION", "stdin carries the MCP protocol; pass the JSON instead.");
-	else loaded = await loadPayload(source, args.export as string | undefined, importInChild(signal));
+	if (typeof source === "string") {
+		const task = loadPayload(source, args.export as string | undefined, importInChild(signal));
+		loading.add(task);
+		loaded = await task.finally(() => loading.delete(task));
+	}
 	const files = args.files as string[] | undefined;
 	return { ...loaded, attachments: { ...loaded.attachments, ...(files && { files }) } };
 }
 
-function loadOne(args: Args, signal: AbortSignal): Promise<LoadedPayload> {
+async function loadOne(args: Args, signal: AbortSignal): Promise<LoadedPayload> {
 	if ((args.input === undefined) === (args.payload === undefined))
 		throw new InputError("BAD_OPTION", "Pass either input or payload.");
+	if (typeof args.payload === "string")
+		throw new InputError("BAD_OPTION", "payload is the JSON itself; pass a path as input.");
 	return load(args.input ?? args.payload, args, signal);
+}
+
+/** Some clients send nested objects as JSON text. */
+function parseNested(args: Args): void {
+	if (typeof args.payload === "string") args.payload = parseJson(args.payload, "payload");
+	for (const side of ["before", "after"]) {
+		const value = args[side];
+		if (typeof value !== "string" || !/^\s*[{[]/.test(value)) continue;
+		try {
+			args[side] = JSON.parse(value);
+		} catch {
+			// A path can start with a bracket too.
+		}
+	}
 }
 
 const drawOptions = ({ theme, width, mobile, scale, appearance, open, allow_remote }: Args) =>
@@ -544,6 +571,7 @@ function createHandler(version: string) {
 		if (signal.aborted) return { content: [] };
 		clearTimeout(idle);
 		try {
+			parseNested(args);
 			const problem = argumentProblem(tool, args);
 			if (problem) throw new InputError("BAD_OPTION", problem);
 			return await tool.run(args, signal);
@@ -614,15 +642,24 @@ function claimStdout(): (line: string) => void {
 	return (line) => void send(`${line}\n`);
 }
 
+/** The official client kills a server that is still running 2 seconds after SIGTERM. */
+const SHUTDOWN_MS = 1500;
+
+async function stop(exitCode: number): Promise<void> {
+	shutdown.abort();
+	await Promise.race([
+		Promise.allSettled([closeBrowser(), ...loading]),
+		new Promise((done) => setTimeout(done, SHUTDOWN_MS)),
+	]);
+	process.exit(exitCode);
+}
+
 /** Serve MCP on stdin and stdout until the client closes stdin. */
 export async function serveMcp(version: string): Promise<void> {
 	const send = claimStdout();
 	// Playwright's own handler closes Chromium on these signals but leaves this process running.
-	for (const [name, number] of [
-		["SIGTERM", 15],
-		["SIGHUP", 1],
-	] as const)
-		process.once(name, () => void closeBrowser().finally(() => process.exit(128 + number)));
+	process.once("SIGTERM", () => void stop(143));
+	process.once("SIGHUP", () => void stop(129));
 	if (process.stdin.isTTY)
 		console.error("previewcord MCP server on stdio. An MCP client starts this; Ctrl+C stops it.");
 	await serveRpc(process.stdin, send, createHandler(version));
@@ -630,11 +667,16 @@ export async function serveMcp(version: string): Promise<void> {
 
 if (process.argv[2] === LOAD_MODULE && process.send) {
 	const [path, label, exportName] = process.argv.slice(3) as [string, string, string];
+	const reply = (body: Omit<ModuleReply, "previewcord">) =>
+		process.send!({ previewcord: true, ...body } satisfies ModuleReply);
 	process.once("disconnect", () => process.exit());
+	process.once("uncaughtException", (error) =>
+		reply({ error: { code: "MODULE_FAILED", message: `${label} failed: ${error.message}` } }),
+	);
 	try {
-		process.send({ json: JSON.stringify(await importPayload(path, label, exportName)) });
+		reply({ json: JSON.stringify(await importPayload(path, label, exportName)) });
 	} catch (error) {
 		const { code = "MODULE_FAILED", message = String(error) } = error as Error & { code?: string };
-		process.send({ error: { code, message } });
+		reply({ error: { code, message } });
 	}
 }
