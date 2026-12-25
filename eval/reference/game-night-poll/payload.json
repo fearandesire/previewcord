@@ -1,0 +1,14 @@
+{
+	"content": "Vote now!",
+	"poll": {
+		"question": { "text": "Which game should we play Friday?" },
+		"answers": [
+			{ "poll_media": { "text": "Valorant", "emoji": { "name": "🎯" } } },
+			{ "poll_media": { "text": "Minecraft", "emoji": { "name": "⛏️" } } },
+			{ "poll_media": { "text": "Stardew Valley", "emoji": { "name": "🌾" } } },
+			{ "poll_media": { "text": "Rocket League", "emoji": { "name": "🚗" } } }
+		],
+		"duration": 48,
+		"allow_multiselect": true
+	}
+}

@@ -9,7 +9,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { normalize, validate } from "previewcord";
-import { TASKS } from "./tasks.ts";
+import { ALL_TASKS } from "./briefs.ts";
 
 export interface Score {
 	task: string;
@@ -26,7 +26,7 @@ export async function scoreTask(
 	directory: string,
 	requirePng = true,
 ): Promise<Score> {
-	const task = TASKS.find((t) => t.id === taskId);
+	const task = ALL_TASKS.find((t) => t.id === taskId);
 	if (!task) throw new Error(`Unknown task ${taskId}`);
 	const path = join(directory, task.file);
 	const png = readdirSync(directory).some((name) => name.endsWith(".png"));
@@ -68,7 +68,7 @@ if (import.meta.main) {
 	const runDir = resolve(process.argv[2] ?? "");
 	const requirePng = !process.argv.includes("--no-png");
 	const scores: Score[] = [];
-	for (const task of TASKS) {
+	for (const task of ALL_TASKS) {
 		const directory = join(runDir, task.id);
 		if (!existsSync(directory)) continue;
 		scores.push(await scoreTask(task.id, directory, requirePng));

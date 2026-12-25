@@ -1,10 +1,10 @@
 /** Create one empty work directory per task (plus seed files) for an eval run: bun eval/seed.ts <runDir> */
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { TASKS } from "./tasks.ts";
+import { ALL_TASKS } from "./briefs.ts";
 
 const runDir = resolve(process.argv[2] ?? "eval-run");
-for (const task of TASKS) {
+for (const task of ALL_TASKS) {
 	const directory = join(runDir, task.id);
 	mkdirSync(directory, { recursive: true });
 	for (const [name, content] of Object.entries(task.seed ?? {}))

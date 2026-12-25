@@ -1,6 +1,27 @@
 # Eval results
 
-Each folder holds what the agents delivered for the briefs in [tasks.ts](../tasks.ts), and a `run.json` that says how they were run. CI scores every folder again on each change.
+Each folder holds what the agents delivered for the briefs in [tasks.ts](../tasks.ts) and [heldout.ts](../heldout.ts), and a `run.json` that says how they were run. CI scores every folder again on each change.
+
+## 2026-12-25: held-out benchmark, previewcord vs no-tool
+
+8 held-out briefs (never used to build the tool or skill), two arms, two models, one fresh Capy subagent per brief. Both arms had the same file and shell tools; the previewcord arm also had the `previewcord` CLI on PATH and the skill. Agents were told to stay in their task directory and not read the previewcord repository, but were not sandboxed (the 2026-12-24 runs were run the same way). The no-tool arm was told not to use or read previewcord; one GLM run looked up public discord-api-types docs for the Collapsible shape.
+
+**Judge:** the local previewcord validator (141 rules) reports zero errors, plus the brief's checks. Payloads were **not posted to Discord**; the validator agrees with 213 of 218 payloads that were posted to Discord's API on 2026-12-23. A task passes when the payload is valid and its checks pass. PNG rendering is recorded but not part of the pass condition.
+
+| Model                                                                           | Arm         | Brief checks met | Validator clean | Passed | PNG rendered | Cost                                                |
+| ------------------------------------------------------------------------------- | ----------- | ---------------- | --------------- | ------ | ------------ | --------------------------------------------------- |
+| [zai/glm-5.3-flash, no-tool](2026-12-25-glm-5.3-flash-no-tool/run.json)         | no-tool     | 7/8              | 8/8             | 7/8    | 0/8          | $0.08 notional ($0 charged, BYOK; 1,063,282 tokens) |
+| [zai/glm-5.3-flash, previewcord](2026-12-25-glm-5.3-flash-previewcord/run.json) | previewcord | 7/8              | 8/8             | 7/8    | 8/8          | $0.08 notional ($0 charged, BYOK; 1,867,899 tokens) |
+| [particle/particle-1, no-tool](2026-12-25-particle-1-no-tool/run.json)          | no-tool     | 7/8              | 7/8             | 7/8    | 0/8          | $0 (free, no_charge; 1,204,365 tokens)              |
+| [particle/particle-1, previewcord](2026-12-25-particle-1-previewcord/run.json)  | previewcord | 8/8              | 8/8             | 8/8    | 8/8          | $0 (free, no_charge; 2,186,082 tokens)              |
+
+**The gap is small.** Pooled over both models, the previewcord arm passed 15 of 16 brief-runs and the no-tool arm 14 of 16 (one brief out of 16, or +6.25 points). Validator clean was 16 of 16 vs 15 of 16.
+
+- The one task-level difference was `faq-collapsible-v2` on particle-1: the no-tool arm wrote the new Collapsible component as type 18 (Label), which the validator rejected (`COMPONENT_NOT_ALLOWED_HERE`); the previewcord arm took type 24 from the skill and passed. GLM's no-tool arm looked up the public API type and passed the same brief.
+- Validator clean on GLM was 8/8 for both arms; each arm missed a different brief detail (no-tool used a plain code fence instead of an `ansi` block for the deploy embed; previewcord set the giveaway color to 16707420 instead of 0xFEE75C).
+- On particle-1, no-tool payloads were valid and correct on 7 of 8; the previewcord arm was valid on 8 of 8 and rendered a PNG for 8 of 8 (no-tool rendered none, as it had no previewcord).
+
+Total recorded cost for the 32 brief-runs was $0.16 notional ($0 charged; the free model cost $0). Rerun with the commands in [eval/README.md](../README.md#held-out-benchmark-no-tool-vs-previewcord) and `bun --conditions=@previewcord/source eval/benchmark.ts table eval/results`.
 
 ## 2026-12-24
 

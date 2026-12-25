@@ -1,0 +1,19 @@
+{
+	"date": "2026-12-25",
+	"model": "zai/glm-5.3-flash",
+	"arm": "no-tool",
+	"benchmark": true,
+	"briefs": "held-out (eval/heldout.ts)",
+	"harness": "Fresh Capy subagent per brief, one task directory from `eval/benchmark.ts seed --arm no-tool`, no previewcord CLI or skill available; same model and briefs as the previewcord arm.",
+	"judge": "Local previewcord validator (141 rules) plus the brief checks; payloads were not posted to Discord. The validator agrees with 213 of 218 payloads posted to Discord's API on 2026-12-23.",
+	"firstTrySuccess": "7/8",
+	"validatorClean": "8/8",
+	"checksMet": "7/8",
+	"pngRendered": "0/8",
+	"failed": ["deploy-status-embed"],
+	"failureDetail": {
+		"deploy-status-embed": "Used a plain fenced code block with ANSI escape bytes instead of an ```ansi block, so the brief check missed the ANSI code block; the payload is valid."
+	},
+	"cost": "$0.08 notional ($0 charged, BYOK route; 1,063,282 tokens)",
+	"setup": "One fresh agent per brief in its own directory; agents were told to stay in the directory and not read the previewcord repository or use previewcord, but were not sandboxed. The previewcord arm had the CLI on PATH and the skill; the no-tool arm did not."
+}
