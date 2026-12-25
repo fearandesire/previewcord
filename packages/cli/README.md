@@ -29,7 +29,7 @@ npx -y skills add fearandesire/previewcord -y
 npx -y previewcord demo
 ```
 
-To keep the `previewcord` command, run `npm install -g previewcord`. Run `npx -y previewcord doctor` to check Node, the browser and Discord's font cache; it prints the exact fix command for anything missing.
+To keep the `previewcord` command, run `npm install -g previewcord`. With previewcord newer than 0.1.0, run `npx -y previewcord doctor` to check Node, the browser and Discord's font cache; it prints the exact fix command for anything missing.
 
 The look is matched to Discord by eye, with no measured match score. The picture above was drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font. Run `previewcord fonts` once to download Discord's current faces into your user cache. See [known limitations](https://github.com/fearandesire/previewcord/blob/main/KNOWN-LIMITATIONS.md) and [every preview](https://github.com/fearandesire/previewcord/blob/main/docs/previews/README.md).
 
@@ -97,7 +97,15 @@ Only `data:` URLs and images on `cdn.discordapp.com` and `media.discordapp.net` 
 
 ## MCP server
 
-`previewcord mcp` serves the same work as tools over the [Model Context Protocol](https://modelcontextprotocol.io), for clients that prefer tools to a shell. It runs on stdin and stdout, opens no port and adds no dependency. In Claude Code:
+`previewcord mcp` serves the same work as tools over the [Model Context Protocol](https://modelcontextprotocol.io), for clients that prefer tools to a shell. It runs on stdin and stdout, opens no port and adds no dependency. It needs previewcord newer than 0.1.0.
+
+In Claude Code, the plugin installs this server and the [skill](https://github.com/fearandesire/previewcord/blob/main/skills/previewcord/SKILL.md) together (Claude Code 2.1.292 or newer):
+
+```bash
+claude plugin install previewcord --marketplace fearandesire/previewcord
+```
+
+For the server alone:
 
 ```bash
 claude mcp add -s user previewcord -- npx -y previewcord mcp

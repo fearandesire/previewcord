@@ -73,5 +73,6 @@
 	},
 	"engines": {
 		"node": ">=20.19"
-	}
+	},
+	"mcpName": "io.github.fearandesire/previewcord"
 }
