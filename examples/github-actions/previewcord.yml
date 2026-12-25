@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 22
       - name: Install previewcord
-        run: npm install -g previewcord@0.1.0
+        run: npm install -g previewcord@0.1.0 # x-release-please-version
       # Validation needs no browser. Fails the job if Discord would reject a payload.
       - name: Validate payloads
         run: |

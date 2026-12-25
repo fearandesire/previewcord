@@ -1,0 +1,83 @@
+name: Release Please
+
+# Keeps one "chore(main): release X.Y.Z" pull request open on main. Merging it writes
+# CHANGELOG.md, tags vX.Y.Z and publishes the GitHub release; that tag starts release.yml,
+# which publishes to npm.
+#
+# Uses a GitHub App token: a tag or pull request made with the built-in GITHUB_TOKEN
+# would not start release.yml or CI.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Look for the App credentials
+        id: config
+        env:
+          APP_ID: ${{ secrets.CASCADE_APP_ID }}
+          APP_KEY: ${{ secrets.CASCADE_APP_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$APP_ID" || -z "$APP_KEY" ]]; then
+            echo "::warning::Releases are off. Add the CASCADE_APP_ID and CASCADE_APP_PRIVATE_KEY secrets."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mint App token
+        id: app
+        if: steps.config.outputs.ready == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.CASCADE_APP_ID }}
+          private-key: ${{ secrets.CASCADE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+
+      - name: Release Please
+        id: release
+        if: steps.config.outputs.ready == 'true'
+        uses: googleapis/release-please-action@v5
+        with:
+          token: ${{ steps.app.outputs.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      # release-please cannot edit bun.lock, and `bun pm pack` takes the versions of
+      # workspace dependencies from it, so scripts/publish.sh rejects a stale one.
+      - name: Check out the release pull request
+        if: steps.release.outputs.pr
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
+          token: ${{ steps.app.outputs.token }}
+
+      - uses: oven-sh/setup-bun@v2
+        if: steps.release.outputs.pr
+        with:
+          bun-version: 1.4.3
+
+      - name: Record the new version in bun.lock
+        if: steps.release.outputs.pr
+        env:
+          BOT: ${{ steps.app.outputs.app-slug }}[bot]
+        run: |
+          bun install --lockfile-only
+          if git diff --quiet -- bun.lock; then
+            exit 0
+          fi
+          git config user.name "$BOT"
+          git config user.email "$BOT@users.noreply.github.com"
+          git commit -m "chore: record the release version in bun.lock" bun.lock
+          git push

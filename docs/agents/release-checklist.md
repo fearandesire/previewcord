@@ -33,8 +33,11 @@ The docs install from npm, so **the repository must not go public before the pac
 
 ## Later releases
 
-`.github/workflows/release.yml` publishes when a `v<version>` tag is pushed (a GitHub release creates one). It uses npm trusted publishing, which attaches provenance once the repository is public.
+`.github/workflows/release-please.yml` keeps a release pull request open. Merging it bumps all five versions and `bun.lock`, writes `CHANGELOG.md`, tags `v<version>` and publishes the GitHub release. The tag starts `.github/workflows/release.yml`, which publishes to npm. It uses npm trusted publishing, which attaches provenance once the repository is public.
 
-1. On npmjs.com, for each of the five packages: Settings, Trusted Publisher, GitHub Actions. Organization or user `fearandesire`, repository `previewcord`, workflow filename `release.yml`, environment name empty, and allow `npm publish`. A new entry expires unless it publishes within 2 days, so add it just before the release.
-2. Bump the version in all five `package.json` files, run `bun install` so `bun.lock` records it, and merge.
-3. Publish a GitHub release tagged `v<version>` on `main`.
+Once, before the first automated release:
+
+1. On npmjs.com, for each of the five packages: Settings, Trusted Publisher, GitHub Actions. Organization or user `fearandesire`, repository `previewcord`, workflow filename `release.yml`, environment name empty, and allow `npm publish`. A new entry expires unless it publishes within 2 days, so add it just before merging the release pull request.
+2. Install the `fnx-cascade-bot` GitHub App on this repository, and add its `CASCADE_APP_ID` and `CASCADE_APP_PRIVATE_KEY` as Actions secrets. Without them the release workflow only warns.
+
+For each release, read the release pull request and merge it. Don't create tags or releases by hand. To choose the version yourself, add `Release-As: x.y.z` to a `BEGIN_COMMIT_OVERRIDE` block ([CONTRIBUTING.md](../../CONTRIBUTING.md#write-a-title-the-changelog-can-use)) in a merged pull request's description.
