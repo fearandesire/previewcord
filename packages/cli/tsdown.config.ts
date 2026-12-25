@@ -12,7 +12,17 @@ export default defineConfig({
 	minify: true,
 	// The bundled png code reads its Twemoji file from `../assets`, relative to dist.
 	copy: [{ from: "../png/assets", to: "assets" }],
-	define: { "process.env.NODE_ENV": JSON.stringify("production") },
+	// React and react-dom pick their development or production build from
+	// `process.env.NODE_ENV` when required. Rolldown 1.x reads `define` from
+	// `transform`, so this replacement reaches CJS-wrapped modules before the
+	// development branches are bundled.
+	inputOptions: (options) => ({
+		...options,
+		transform: {
+			...options.transform,
+			define: { "process.env.NODE_ENV": JSON.stringify("production") },
+		},
+	}),
 	external: ["playwright-core"],
 	noExternal: [/^@previewcord\//, "react", "react-dom", /^react-dom\//, "tailwind-merge"],
 });

@@ -20,6 +20,7 @@ const reportPath = process.argv
 	.find((arg) => arg.startsWith("--report="))
 	?.slice("--report=".length);
 const budgets = JSON.parse(await readFile(join(root, "budgets.json"), "utf8")) as {
+	cliBundleKB: number;
 	packedKB: Record<string, number>;
 	cliInstallMB: number;
 	coldValidateMs: number;
@@ -130,6 +131,13 @@ try {
 			"KB",
 		);
 	}
+
+	check(
+		"cliBundleKB",
+		Math.round((await stat(join(root, "packages/cli/dist/src.js"))).size / 1024),
+		budgets.cliBundleKB,
+		"KB",
+	);
 
 	// A validate-only dependency user pulls nothing heavy.
 	const light = await consumer("validate-only", {
