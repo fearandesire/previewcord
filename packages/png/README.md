@@ -1,5 +1,7 @@
 # @previewcord/png
 
+Part of [previewcord](https://www.npmjs.com/package/previewcord), the CLI and agent skill that lets your AI agent see the Discord messages it builds. Use this package to make PNG or HTML from your own code.
+
 Renders messages and modals to PNG with Chromium through `playwright-core`, or to a standalone HTML document without a browser.
 
 ```bash
@@ -36,4 +38,4 @@ await closeBrowser();
 
 Chromium runs without its sandbox by default, as Playwright does, because Ubuntu 23.10 and later and most root containers cannot start it. On a host that can, set `PREVIEWCORD_SANDBOX=1` to turn it on. Do this when you render untrusted input.
 
-Browser order ([ADR 0010](../../docs/decisions/0010-render-backend-measured.md)): `PREVIEWCORD_CHROME` or `PLAYWRIGHT_EXECUTABLE_PATH`, a Playwright-installed Chromium, then a system Chrome, Chromium or Edge. With none, rendering throws `BrowserNotFoundError` unless `installBrowser: true` downloads Playwright's headless shell once (about 270 MB). On a Linux machine without Chromium's system libraries it throws `BrowserDepsMissingError` (`code: "BROWSER_DEPS_MISSING"`), whose message names the command to run. Unicode emoji are drawn from a bundled copy of Twemoji, in PNG and HTML, and need no network. Remote images load only from Discord's CDN unless `allowRemoteHosts` or `allowAllRemote` is set.
+Browser order ([ADR 0010](https://github.com/fearandesire/previewcord/blob/main/docs/decisions/0010-render-backend-measured.md)): `PREVIEWCORD_CHROME` or `PLAYWRIGHT_EXECUTABLE_PATH`, a Playwright-installed Chromium, then a system Chrome, Chromium or Edge. With none, rendering throws `BrowserNotFoundError` unless `installBrowser: true` downloads Playwright's headless shell once (about 270 MB). On a Linux machine without Chromium's system libraries it throws `BrowserDepsMissingError` (`code: "BROWSER_DEPS_MISSING"`), whose message names the command to run. Unicode emoji are drawn from a bundled copy of Twemoji, in PNG and HTML, and need no network. Remote images load only from Discord's CDN unless `allowRemoteHosts` or `allowAllRemote` is set.

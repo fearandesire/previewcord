@@ -1,5 +1,7 @@
 # @previewcord/validate
 
+Part of [previewcord](https://www.npmjs.com/package/previewcord), the CLI and agent skill that lets your AI agent see the Discord messages it builds. Use this package when you only need the checks.
+
 Validates Discord message and modal payloads (raw API JSON, e.g. the `toJSON()` output of discord.js builders) against the limits in Discord's API docs, and returns issues an agent can fix in one pass: each issue names the exact JSONPath, the limit, a one-line fix and the docs line that states the rule.
 
 Pure TypeScript, zero runtime dependencies.

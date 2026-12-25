@@ -2,11 +2,23 @@
 	"name": "@previewcord/core",
 	"version": "0.1.0",
 	"description": "React components that render Discord message, embed, component and modal payloads.",
+	"keywords": [
+		"components-v2",
+		"discord",
+		"discord-bot",
+		"discord-components",
+		"discord-embed",
+		"embed",
+		"modal",
+		"preview",
+		"react"
+	],
 	"homepage": "https://github.com/fearandesire/previewcord/tree/main/packages/core#readme",
 	"bugs": {
 		"url": "https://github.com/fearandesire/previewcord/issues"
 	},
 	"license": "MIT",
+	"author": "fearandesire",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/fearandesire/previewcord.git",
@@ -27,6 +39,9 @@
 			"default": "./dist/index.js"
 		},
 		"./styles": "./dist/previewcord.css"
+	},
+	"publishConfig": {
+		"access": "public"
 	},
 	"scripts": {
 		"build": "tsdown && bun run build:css",

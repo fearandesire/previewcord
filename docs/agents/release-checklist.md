@@ -21,12 +21,20 @@ A maintainer gate, not permission to publish. Passing CI does not authorize a re
 - [ ] `bun install --frozen-lockfile`, `bun run lint`, `bun run format:check`, `bun run build`, `bun run typecheck`, `bun run test`, `bun run test:visual`.
 - [ ] `bun scripts/smoke-package.ts`: publint, attw, packed consumers on Node and Bun, CLI, real PNG, and `budgets.json`.
 - [ ] Inspect each tarball (`bun pm pack`): compiled JS and declarations only, `workspace:` ranges rewritten, correct `bin`.
-- [ ] Publish with `bun publish --access public` (rewrites `workspace:` ranges), never `npm publish` from the workspace, and only from a separately authorized release workflow.
+- [ ] Publish only with `scripts/publish.sh`. It packs with `bun pm pack` (rewrites `workspace:` ranges) and publishes the tarballs; never run `npm publish` in a package folder.
 
 ## Order of the first release
 
 The docs install from npm, so **the repository must not go public before the packages are live**.
 
-1. Publish to npm with `bun publish --access public` (scoped packages default to restricted): `validate`, `core`, `builders`, `png`, then `cli`.
+1. Run `bash scripts/publish.sh` on a clean checkout of `origin/main`. It publishes `validate`, `core`, `builders`, `png`, then `cli`, and skips versions already on npm, so run it again after a partial failure.
 2. Make the repository public straight after.
 3. Run the README's commands logged out.
+
+## Later releases
+
+`.github/workflows/release.yml` publishes when a `v<version>` tag is pushed (a GitHub release creates one). It uses npm trusted publishing, which attaches provenance once the repository is public.
+
+1. On npmjs.com, for each of the five packages: Settings, Trusted Publisher, GitHub Actions. Organization or user `fearandesire`, repository `previewcord`, workflow filename `release.yml`, environment name empty, and allow `npm publish`. A new entry expires unless it publishes within 2 days, so add it just before the release.
+2. Bump the version in all five `package.json` files, run `bun install` so `bun.lock` records it, and merge.
+3. Publish a GitHub release tagged `v<version>` on `main`.
