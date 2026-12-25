@@ -100,7 +100,10 @@ try {
 		for (const file of (await readdir(join(out, "inputs"))).sort()) {
 			const name = file.slice(0, -5);
 			try {
+				const started = performance.now();
 				const result = await draw(name);
+				// render() gives up on images after 5 s and screenshots anyway.
+				const gaveUp = performance.now() - started >= 5000;
 				await writeFile(join(out, "ours", `${name}.png`), result.data);
 				const all = [
 					...result.notes,
@@ -108,6 +111,7 @@ try {
 				];
 				if (all.length) notes[name] = all;
 				const failed = await failedImages(page, (await draw(name, "html")).data);
+				if (gaveUp) failed.push("render() took over 5 s, so an image may be missing");
 				if (failed.length) broken[name] = failed;
 			} catch (error) {
 				console.error(`ours ${name}: ${error.message}`);
