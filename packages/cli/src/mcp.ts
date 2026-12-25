@@ -1,10 +1,11 @@
 /* eslint-disable no-console -- stdout carries the protocol, so messages for people go to stderr */
-import { mkdtemp } from "node:fs/promises";
+import { fork } from "node:child_process";
+import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, extname, join, resolve } from "node:path";
-import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
+import { fileURLToPath } from "node:url";
 import { screenshotHtml } from "@previewcord/png";
-import { isModulePath, parseJson } from "./input.js";
+import { importPayload, parseJson, type ModuleImporter } from "./input.js";
 import {
 	closeBrowser,
 	compare,
@@ -152,46 +153,56 @@ function argumentProblem({ inputSchema }: Tool, args: Args): string | undefined 
 }
 
 const MODULE_TIMEOUT_MS = 30_000;
+const LOAD_MODULE = "--load-module";
 
 /**
- * Load a module payload in a new thread. This process outlives many edits, and an import here
- * would return the first version of the module, and of everything it imports, every time.
+ * Run a payload module in a child process. This process outlives many edits, and an import here
+ * would return the first version of the module, and of everything it imports, every time. A child
+ * can also exit, hang or write to stdout without breaking the server.
  */
-function loadModule(path: string, exportName: string | undefined, signal: AbortSignal) {
-	return new Promise<LoadedPayload>((done, fail) => {
-		const worker = new Worker(new URL(import.meta.url), {
-			workerData: { previewcordModule: path, exportName },
+const importInChild =
+	(signal: AbortSignal): ModuleImporter =>
+	(path, label, exportName = "default") =>
+		new Promise((done, fail) => {
+			const child = fork(fileURLToPath(import.meta.url), [LOAD_MODULE, path, label, exportName], {
+				stdio: ["ignore", 2, 2, "ipc"],
+			});
+			const end = () => {
+				clearTimeout(timer);
+				signal.removeEventListener("abort", cancel);
+				child.kill("SIGKILL");
+			};
+			const failed = (message: string, code = "MODULE_FAILED") => {
+				end();
+				fail(new InputError(code, message));
+			};
+			const cancel = () => failed(`${label} was cancelled.`);
+			const timer = setTimeout(
+				() => failed(`${label} gave no payload within ${MODULE_TIMEOUT_MS / 1000} seconds.`),
+				MODULE_TIMEOUT_MS,
+			);
+			signal.addEventListener("abort", cancel);
+			child.once(
+				"message",
+				(reply: { json?: string; error?: { code: string; message: string } }) => {
+					if (reply.error) return failed(reply.error.message, reply.error.code);
+					end();
+					done(reply.json === undefined ? undefined : JSON.parse(reply.json));
+				},
+			);
+			child.once("error", (error) => failed(`Could not run ${label}: ${error.message}`));
+			child.once("exit", () => failed(`${label} exited before giving a payload.`));
 		});
-		const end = (error?: Error) => {
-			clearTimeout(timer);
-			signal.removeEventListener("abort", cancel);
-			void worker.terminate();
-			if (error) fail(error);
-		};
-		const failed = (message: string) => end(new InputError("MODULE_FAILED", `${path} ${message}`));
-		const cancel = () => failed("was cancelled.");
-		const timer = setTimeout(
-			() => failed(`gave no payload within ${MODULE_TIMEOUT_MS / 1000} seconds.`),
-			MODULE_TIMEOUT_MS,
-		);
-		signal.addEventListener("abort", cancel);
-		worker.once("message", ({ error, json, attachments }) => {
-			end(error && new InputError(error.code, error.message));
-			done({ payload: json === undefined ? undefined : JSON.parse(json), attachments });
-		});
-		worker.once("error", (error) => failed(`failed: ${(error as Error).message}`));
-		worker.once("exit", () => failed("exited before giving a payload."));
-	});
-}
 
 async function load(source: unknown, args: Args, signal: AbortSignal): Promise<LoadedPayload> {
-	const exportName = args.export as string | undefined;
 	let loaded: LoadedPayload;
 	if (typeof source !== "string") loaded = { payload: source, attachments: {} };
+	// Some clients send nested objects as JSON text.
+	else if (/^\s*[{[]/.test(source))
+		loaded = { payload: parseJson(source, "The payload text"), attachments: {} };
 	else if (source === "-")
 		throw new InputError("BAD_OPTION", "stdin carries the MCP protocol; pass the JSON instead.");
-	else if (isModulePath(source)) loaded = await loadModule(source, exportName, signal);
-	else loaded = await loadPayload(source, exportName);
+	else loaded = await loadPayload(source, args.export as string | undefined, importInChild(signal));
 	const files = args.files as string[] | undefined;
 	return { ...loaded, attachments: { ...loaded.attachments, ...(files && { files }) } };
 }
@@ -218,6 +229,21 @@ const drawOptions = ({ theme, width, mobile, scale, appearance, open, allow_remo
 let ownDirectory: Promise<string> | undefined;
 let saved = 0;
 
+/** An isolated export writes manifest.json, a name other tools use too. */
+async function refuseForeignManifest(path: string): Promise<void> {
+	const existing = await readFile(path, "utf8").catch(() => undefined);
+	if (existing === undefined) return;
+	let ours = false;
+	try {
+		const manifest = JSON.parse(existing);
+		ours = manifest.layout === "isolated" && Array.isArray(manifest.parts);
+	} catch {
+		// Not JSON, so not ours.
+	}
+	if (!ours)
+		throw new InputError("BAD_OPTION", `${path} is not from previewcord; pick another folder.`);
+}
+
 /** Where to save: output_path, or a new name in PREVIEWCORD_PREVIEW_DIR or this process's temp folder. */
 async function outputPath(args: Args, source: unknown, extension: "" | ".png" | ".html") {
 	const given = args.output_path as string | undefined;
@@ -225,6 +251,7 @@ async function outputPath(args: Args, source: unknown, extension: "" | ".png" | 
 		// A client may run this tool unasked, so it must not replace a script or a settings file.
 		if (extname(given).toLowerCase() !== extension && extension !== "")
 			throw new InputError("BAD_OPTION", `output_path must end in ${extension}.`);
+		if (extension === "") await refuseForeignManifest(resolve(given, "manifest.json"));
 		return resolve(given);
 	}
 	const dir =
@@ -517,8 +544,6 @@ function createHandler(version: string) {
 		if (signal.aborted) return { content: [] };
 		clearTimeout(idle);
 		try {
-			// Some clients send nested objects as JSON text.
-			if (typeof args.payload === "string") args.payload = parseJson(args.payload, "payload");
 			const problem = argumentProblem(tool, args);
 			if (problem) throw new InputError("BAD_OPTION", problem);
 			return await tool.run(args, signal);
@@ -581,7 +606,7 @@ function createHandler(version: string) {
 	};
 }
 
-/** Send everything a payload module prints to stderr, and return the real stdout writer. */
+/** Send anything this process prints to stderr, and return the real stdout writer. */
 function claimStdout(): (line: string) => void {
 	const send = process.stdout.write.bind(process.stdout);
 	process.stdout.write = process.stderr.write.bind(process.stderr);
@@ -592,21 +617,24 @@ function claimStdout(): (line: string) => void {
 /** Serve MCP on stdin and stdout until the client closes stdin. */
 export async function serveMcp(version: string): Promise<void> {
 	const send = claimStdout();
+	// Playwright's own handler closes Chromium on these signals but leaves this process running.
+	for (const [name, number] of [
+		["SIGTERM", 15],
+		["SIGHUP", 1],
+	] as const)
+		process.once(name, () => void closeBrowser().finally(() => process.exit(128 + number)));
 	if (process.stdin.isTTY)
 		console.error("previewcord MCP server on stdio. An MCP client starts this; Ctrl+C stops it.");
 	await serveRpc(process.stdin, send, createHandler(version));
 }
 
-if (!isMainThread && workerData?.previewcordModule) {
-	claimStdout();
+if (process.argv[2] === LOAD_MODULE && process.send) {
+	const [path, label, exportName] = process.argv.slice(3) as [string, string, string];
+	process.once("disconnect", () => process.exit());
 	try {
-		const { payload, attachments } = await loadPayload(
-			workerData.previewcordModule,
-			workerData.exportName,
-		);
-		parentPort!.postMessage({ json: JSON.stringify(payload), attachments });
+		process.send({ json: JSON.stringify(await importPayload(path, label, exportName)) });
 	} catch (error) {
-		const { code = "MODULE_FAILED", message } = error as Error & { code?: string };
-		parentPort!.postMessage({ error: { code, message } });
+		const { code = "MODULE_FAILED", message = String(error) } = error as Error & { code?: string };
+		process.send({ error: { code, message } });
 	}
 }

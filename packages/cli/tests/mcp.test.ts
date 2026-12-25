@@ -125,7 +125,11 @@ describe("previewcord mcp with the official SDK client", () => {
 			"after.json",
 			JSON.stringify({ content: "Same", embeds: [{ title: "New" }, { title: "Extra" }] }),
 		);
-		const { details, image } = await call("compare_payloads", { before, after, scale: 1 });
+		const { details, image } = await call("compare_payloads", {
+			before: JSON.stringify(before),
+			after,
+			scale: 1,
+		});
 		expect(details.summary).toEqual({ added: 1, removed: 0, changed: 1, unchanged: 1 });
 		expect(details.parts.map(({ path, status }: Record<string, string>) => [path, status])).toEqual(
 			[
@@ -152,13 +156,63 @@ describe("previewcord mcp with the official SDK client", () => {
 		expect(await html()).toContain("First");
 		file("title.mjs", 'export const title = "Second";');
 		expect(await html()).toContain("Second");
-		const exits = await call("validate_payload", {
-			input: file("exits.mjs", "process.exit(0);"),
-		});
-		expect(exits.isError).toBe(true);
-		expect(exits.summary).toContain("MODULE_FAILED");
-		await client.ping();
 	}, 30_000);
+
+	it("survives modules that exit or write to file descriptor 1, on disk and from git", async () => {
+		file("exits.mjs", "process.exit(0);");
+		file(
+			"writes.mjs",
+			'import { writeSync } from "node:fs";\nwriteSync(1, "partial");\nsetInterval(() => {}, 1000);\nexport default { content: "ok" };',
+		);
+		const git = (...args: string[]) => Bun.spawnSync(["git", ...args], { cwd: dir });
+		git("init", "-q");
+		git("add", "exits.mjs", "writes.mjs");
+		git(
+			...["-c", "core.hooksPath=/dev/null", "-c", "user.name=Test"],
+			...["-c", "user.email=test@example.com", "-c", "commit.gpgsign=false"],
+			...["commit", "-qm", "one"],
+		);
+		for (const prefix of ["", "git:HEAD:"]) {
+			const exits = await call("validate_payload", { input: `${prefix}exits.mjs` });
+			expect([exits.isError, exits.summary]).toEqual([
+				true,
+				expect.stringContaining("exited before giving a payload"),
+			]);
+			const writes = await call("validate_payload", { input: `${prefix}writes.mjs` });
+			expect(writes.details.ok).toBe(true);
+		}
+	}, 30_000);
+
+	it("replaces only its own manifest.json in an isolated export", async () => {
+		const output_path = join(dir, "parts");
+		const args = { payload: { content: "x" }, layout: "isolated", format: "html", output_path };
+		expect((await call("render_preview", args)).isError).toBe(false);
+		expect((await call("render_preview", args)).isError).toBe(false);
+		const foreign = JSON.stringify({ name: "Web app", manifest_version: 3 });
+		file("parts/manifest.json", foreign);
+		const refused = await call("render_preview", args);
+		expect([refused.isError, refused.summary]).toEqual([
+			true,
+			expect.stringContaining("not from previewcord"),
+		]);
+		expect(readFileSync(join(output_path, "manifest.json"), "utf8")).toBe(foreign);
+	});
+
+	it.skipIf(process.platform === "win32")(
+		"stops on SIGTERM after a render",
+		async () => {
+			const server = Bun.spawn(["bun", ...COMMAND, "mcp"], { env, stdin: "pipe", stdout: "pipe" });
+			const params = { name: "render_preview", arguments: { payload: { content: "x" } } };
+			server.stdin.write(
+				`${JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params })}\n`,
+			);
+			await server.stdin.flush();
+			await server.stdout.getReader().read();
+			server.kill("SIGTERM");
+			expect(await server.exited).toBe(143);
+		},
+		30_000,
+	);
 
 	it("reports bad arguments and bad input as tool errors the agent can fix", async () => {
 		const payload = { content: "x" };

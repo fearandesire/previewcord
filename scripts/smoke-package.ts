@@ -293,7 +293,7 @@ void result; void preview;
 async function checkMcp(cli: string, cwd: string): Promise<void> {
 	await writeFile(
 		join(cwd, "panel.mjs"),
-		'console.log("not protocol"); export default { embeds: [{ title: "x".repeat(257) }] };',
+		'import { writeSync } from "node:fs"; writeSync(1, "not protocol"); export default { embeds: [{ title: "x".repeat(257) }] };',
 	);
 	const client = new Client({ name: "smoke", version: "1.0.0" });
 	const env = process.env as Record<string, string>;
