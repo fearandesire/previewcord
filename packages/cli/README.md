@@ -1,10 +1,39 @@
 # previewcord
 
-Preview and validate Discord bot messages and modals: PNG, HTML or JSON out, from the shell or from code.
+**Let your AI agent see the Discord messages it builds.**
+
+A CLI and agent skill that previews and validates Discord bot messages: embeds, buttons, menus, Components V2 and modals. PNG, HTML or JSON out, from the shell or from code. No bot token.
+
+![Eight Discord previews drawn by previewcord, one after another: an event card with buttons, a shop with three items, an order update with its menu open, release notes with sections that open and close, a bug report form, a poll, a music player and a support ticket.](https://raw.githubusercontent.com/fearandesire/previewcord/main/docs/gallery/hero.gif)
+
+## Setup
+
+Pick one. The agent and skill options need [Node.js](https://nodejs.org) 22.20 or newer; the command alone runs on 20.19 or newer.
+
+**Tell your agent** (Claude Code, Codex, Cursor or any agent that runs commands):
+
+```text
+Set up previewcord from https://github.com/fearandesire/previewcord,
+then show me a preview of one of my bot's messages.
+```
+
+**Add the skill yourself** (run it in your bot's folder):
 
 ```bash
-npm install -g previewcord   # or run it once with: npx -y previewcord
+npx -y skills add fearandesire/previewcord -y
 ```
+
+**Just the command** (no agent). This draws an example to `preview.png`:
+
+```bash
+npx -y previewcord demo
+```
+
+To keep the `previewcord` command, run `npm install -g previewcord`.
+
+The look is matched to Discord by eye, with no measured match score. The picture above was drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font. See [known limitations](https://github.com/fearandesire/previewcord/blob/main/KNOWN-LIMITATIONS.md) and [every preview](https://github.com/fearandesire/previewcord/blob/main/docs/previews/README.md).
+
+## Commands
 
 ```bash
 previewcord demo                             # draw a built-in example to preview.png
@@ -92,4 +121,6 @@ The same pieces ship separately for dependency users who want less: `@previewcor
 
 ## CI
 
-[`examples/github-actions/previewcord.yml`](../../examples/github-actions/previewcord.yml) is a workflow for a bot repository. On each pull request it validates the payload files and uploads before and after images as a build artifact.
+[`examples/github-actions/previewcord.yml`](https://github.com/fearandesire/previewcord/blob/main/examples/github-actions/previewcord.yml) is a workflow for a bot repository. On each pull request it validates the payload files and uploads before and after images as a build artifact.
+
+previewcord is an independent project. It isn't affiliated with or endorsed by Discord Inc., and "Discord" is their trademark. [Source and license](https://github.com/fearandesire/previewcord).

@@ -2,11 +2,22 @@
 	"name": "@previewcord/builders",
 	"version": "0.1.0",
 	"description": "Turn discord.js builders or raw API JSON into previewcord input.",
+	"keywords": [
+		"components-v2",
+		"discord",
+		"discord-bot",
+		"discord-embed",
+		"discord.js",
+		"discordjs",
+		"embed",
+		"modal"
+	],
 	"homepage": "https://github.com/fearandesire/previewcord/tree/main/packages/builders#readme",
 	"bugs": {
 		"url": "https://github.com/fearandesire/previewcord/issues"
 	},
 	"license": "MIT",
+	"author": "fearandesire",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/fearandesire/previewcord.git",
@@ -25,6 +36,9 @@
 			"types": "./dist/index.d.ts",
 			"default": "./dist/index.js"
 		}
+	},
+	"publishConfig": {
+		"access": "public"
 	},
 	"scripts": {
 		"typecheck": "tsgo --noEmit",

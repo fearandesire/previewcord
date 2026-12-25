@@ -60,7 +60,7 @@ A before and after comes back as one picture:
 
 **1,026 of 1,026** message parts are drawn, across 222 examples, checked on every change. [The check](docs/fidelity.md#nothing-dropped)
 
-The look is matched by eye and there is no measured match score yet. The font differs too, so a long line may wrap in a different place. [Known limitations](KNOWN-LIMITATIONS.md)
+The look is matched by eye and there is no measured match score yet. The pictures on this page were drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font and a long line may wrap in a different place. [Known limitations](KNOWN-LIMITATIONS.md)
 
 ## Why I made this
 
