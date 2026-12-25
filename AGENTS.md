@@ -25,8 +25,9 @@ Before you open a pull request, run the checks your change can affect. CI runs a
 | Visual baselines | `bun run test:visual`                          |
 | PNG output       | `bun run -F @previewcord/png test`             |
 | Coverage matrix  | `bun run coverage --check`                     |
+| First picture    | `bun run first-picture`                        |
 
-The visual and PNG tests need Chromium: `bunx playwright install chromium`. Use `bun run test`, not `bun test`, which reads `dist/` instead of your source.
+The visual and PNG tests need Chromium: `bunx playwright install chromium`. The first-picture benchmark downloads Chromium for its without-browser runs; [docs/first-picture.md](docs/first-picture.md) explains it. Use `bun run test`, not `bun test`, which reads `dist/` instead of your source.
 
 ## Where things live
 
