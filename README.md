@@ -17,6 +17,8 @@ A CLI and agent skill that turns embeds, buttons, menus and modals into pictures
 
 Pick one. You need [Node.js](https://nodejs.org) 22.20 or newer.
 
+> **On npm 0.1.0:** `doctor`, `fonts`, `mcp` and the `ash` and `onyx` themes need the next version. Until then the plugin's skill works and its MCP server shows as failed.
+
 **Tell your agent** (Claude Code, Codex, Cursor or any agent that runs commands):
 
 ```text
@@ -35,8 +37,6 @@ npx -y skills add fearandesire/previewcord -y
 ```bash
 claude plugin install previewcord --marketplace fearandesire/previewcord
 ```
-
-The MCP tools need previewcord newer than 0.1.0. With 0.1.0 the skill works and `/mcp` shows the server as failed.
 
 **Just the command** (no agent). This draws an example to `preview.png`:
 

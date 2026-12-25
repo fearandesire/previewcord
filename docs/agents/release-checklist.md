@@ -40,6 +40,8 @@ Once, before the first automated release:
 1. On npmjs.com, for each of the five packages: Settings, Trusted Publisher, GitHub Actions. Organization or user `fearandesire`, repository `previewcord`, workflow filename `release.yml`, environment name empty, and allow `npm publish`. A new entry expires unless it publishes within 2 days, so add it just before merging the release pull request.
 2. Install the `fnx-cascade-bot` GitHub App on this repository, and add its `CASCADE_APP_ID` and `CASCADE_APP_PRIVATE_KEY` as Actions secrets. Without them the release workflow only warns.
 
+Before merging the first release after 0.1.0, remove the "0.1.0" wording in its own pull request: `README.md`, `packages/cli/README.md`, `skills/README.md` and `skills/previewcord/SKILL.md`.
+
 For each release, read the release pull request and merge it. Don't create tags or releases by hand. To choose the version yourself, put this block in a merged pull request's description. All three lines inside it are needed:
 
 ```text
