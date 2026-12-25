@@ -31,7 +31,7 @@ npx -y previewcord demo
 
 To keep the `previewcord` command, run `npm install -g previewcord`.
 
-The look is matched to Discord by eye, with no measured match score. See [known limitations](https://github.com/fearandesire/previewcord/blob/main/KNOWN-LIMITATIONS.md) and [every preview](https://github.com/fearandesire/previewcord/blob/main/docs/previews/README.md).
+The look is matched to Discord by eye, with no measured match score. The picture above was drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font. See [known limitations](https://github.com/fearandesire/previewcord/blob/main/KNOWN-LIMITATIONS.md) and [every preview](https://github.com/fearandesire/previewcord/blob/main/docs/previews/README.md).
 
 ## Commands
 

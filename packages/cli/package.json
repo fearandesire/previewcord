@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"description": "CLI and agent skill that previews Discord bot messages: embeds, buttons, menus, Components V2 and modals.",
 	"keywords": [
-		"agent-skill",
+		"agent-skills",
 		"ai-agents",
 		"cli",
 		"components-v2",
