@@ -662,7 +662,9 @@ function mapMessage(data: RenderMessage, selector: string, index: number): Mappi
 	}
 	if (selector === ".v2-separator") {
 		const rows = ofType(data, ComponentType.Separator);
-		return rows[index] ? mapped(at(rows[index].path)) : excluded("separator does not exist");
+		return rows[index]
+			? mapped(at(rows[index].path, "> div", 0), "the line inside the separator payload node")
+			: excluded("separator does not exist");
 	}
 	if (selector === ".v2-thumbnail") {
 		const rows = ofType(data, ComponentType.Thumbnail);
