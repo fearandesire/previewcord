@@ -12,6 +12,16 @@ Without the cache, the renderer requests installed gg sans, then Noto Sans, Helv
 
 Timestamps are formatted in `en-US` and UTC by default, so two machines draw the same time from one payload; relative timestamps use the process clock unless the payload sets `now`. Set the payload's `timeZone` (an IANA zone such as `America/New_York`) to match a user's client. The process `TZ` environment variable is no longer used. Mentions display `@unknown-user`, `@unknown-role` and `unknown` unless the payload supplies names through the top-level `mentions` key, such as `"mentions": { "users": { "<id>": "Nova" } }`. These differences must be disclosed for affected previews.
 
+## Mention highlight and timestamps
+
+A message that mentions the viewer gets Discord's mention background and left bar. The payload does not name the viewer, so previewcord draws it from `mentioned: true` (or `--mentioned`) and derives it only where the payload makes it certain: an ephemeral reply that mentions the interaction user, or `@everyone`/`@here` that `allowed_mentions` does not suppress. A public message that mentions the viewer by id needs `mentioned: true`. The highlight wins over the ephemeral look; the ephemeral notice still shows.
+
+Message header times follow the client: the time alone for today, "Yesterday at …" for yesterday, and a comma-joined date otherwise. Embed footer times keep "Today at …" and use the same comma. Markdown timestamps join the date and time with " at " in `en-US`.
+
+## Images that time out
+
+Rendering waits up to 5 seconds (`--asset-timeout <ms>`) for fonts and images, then screenshots anyway. The result carries an `ASSET_TIMEOUT` warning (stderr and `--json` too), so a missing image is reported rather than silent. Images from blocked hosts still fail silently unless `--allow-remote` is passed.
+
 ## Modals are mockups
 
 Discord modals only appear on interaction. `Modal` draws a static copy of the client's current modal: app icon, title, close button, the "This form will be submitted to" notice, Cancel and Submit. It renders every component the API allows in a modal: Label with description, short and paragraph text inputs, all five select types, file upload, radio group, checkbox group, checkbox, color picker, text display and legacy action-row text inputs. `state` picks one focused input, one open select or color picker, and validation errors. An open select or color picker takes up space in the modal, where the client floats it over what follows. Hover, typing, drag-over and uploaded files are not shown. The file upload hint assumes the 10 MB limit of a server without boosts.

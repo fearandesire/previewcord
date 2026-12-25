@@ -1,4 +1,5 @@
 import type {
+	APIAllowedMentions,
 	APIEmbed,
 	APIActionRowComponent,
 	APIAttachment,
@@ -17,6 +18,8 @@ export interface DraftFile {
 /** The message author as shown in the header. Not `APIEmbed.author`. */
 export interface RenderAuthor {
 	name: string;
+	/** User id, when known; lets an ephemeral reply tell that it mentions the viewer. */
+	id?: string;
 	avatar?: string;
 	bot?: boolean;
 	/** Verified app: shows the checkmark in the APP tag. */
@@ -85,16 +88,22 @@ export interface RenderMessage {
 	attachments?: RenderAttachment[];
 	reactions?: APIReaction[];
 	poll?: RenderPoll;
-	/** ISO 8601 send time shown in the header ("Today at 9:41 PM"). */
+	/** ISO 8601 send time shown in the header ("9:41 PM" today, "Yesterday at 9:41 PM", or "12/19/2026, 9:41 PM"). */
 	timestamp?: string;
 	/** ISO 8601 edit time; adds the "(edited)" marker. */
 	edited_timestamp?: string | null;
 	/** The message this one replies to, drawn as the reply preview above the header. */
 	referenced_message?: RenderMessage;
-	/** Slash command that produced this message ("mira used /play"). */
+	/** Slash command that produced this message ("mira used play", with the command in a chip). */
 	interaction?: { name: string; user: RenderAuthor };
 	/** Names for mentioned users, roles and channels (otherwise "@unknown-user", "@unknown-role" and "unknown"). */
 	mentions?: MentionNames;
+	/** The viewer is mentioned: draws the mention highlight, which wins over the ephemeral look. Derived when the payload makes it certain: an ephemeral reply that mentions the interaction user, or @everyone/@here that allowed_mentions does not suppress. */
+	mentioned?: boolean;
+	/** Mention pings the message allows; used to tell whether @everyone/@here highlights the message. */
+	allowed_mentions?: APIAllowedMentions;
+	/** API message field: whether the message mentions everyone. */
+	mention_everyone?: boolean;
 	preview?: PreviewOptions;
 	/** ISO 8601 "current time" for Today/Yesterday and relative timestamps. Defaults to the real clock. */
 	now?: string;

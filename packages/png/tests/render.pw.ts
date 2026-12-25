@@ -1,7 +1,7 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { test, expect } from "@playwright/test";
-import { closeBrowser, renderMessageToPng } from "../src/index.js";
+import { closeBrowser, renderMessageToPng, type RenderWarning } from "../src/index.js";
 
 const hits: string[] = [];
 let server: Server;
@@ -41,13 +41,22 @@ test("blocks remote fetches from message JSON unless the caller opts in", async 
 	expect(hits).toEqual(["/avatar.png"]);
 });
 
-test("a never-finishing image does not hang the render", async () => {
+test("a never-finishing image does not hang the render and reports ASSET_TIMEOUT", async () => {
+	const warnings: RenderWarning[] = [];
 	const buf = await renderMessageToPng(
 		{ author: { name: "a", avatar: `${origin}/drip.png` }, content: "hi" },
-		{ allowAllRemote: true, assetTimeoutMs: 300 },
+		{ allowAllRemote: true, assetTimeoutMs: 300, onWarning: (warning) => warnings.push(warning) },
 	);
 	expect(hits).toEqual(["/drip.png"]);
 	expect(buf.subarray(1, 4).toString()).toBe("PNG");
+	expect(warnings.map((warning) => warning.code)).toEqual(["ASSET_TIMEOUT"]);
+	expect(warnings[0]!.message).toContain("300 ms");
+});
+
+test("reports no warning when assets settle in time", async () => {
+	const warnings: RenderWarning[] = [];
+	await renderMessageToPng({ content: "hi" }, { onWarning: (warning) => warnings.push(warning) });
+	expect(warnings).toEqual([]);
 });
 
 test("fontCss cannot close the style element in any letter case", async () => {

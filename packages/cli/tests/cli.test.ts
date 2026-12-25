@@ -1,4 +1,7 @@
 import { describe, expect, it } from "bun:test";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
+import { render } from "../src/index.js";
 import {
 	chmodSync,
 	existsSync,
@@ -19,6 +22,21 @@ function run(args: string[], stdin?: string) {
 		env: { ...process.env, PREVIEWCORD_NO_DOWNLOAD: "1" },
 	});
 	return { code: proc.exitCode, stdout: proc.stdout.toString(), stderr: proc.stderr.toString() };
+}
+
+async function runAsync(args: string[]) {
+	const proc = Bun.spawn(["bun", "--conditions=@previewcord/source", CLI, ...args], {
+		stdin: "ignore",
+		stdout: "pipe",
+		stderr: "pipe",
+		env: { ...process.env, PREVIEWCORD_NO_DOWNLOAD: "1" },
+	});
+	const [stdout, stderr, code] = await Promise.all([
+		new Response(proc.stdout).text(),
+		new Response(proc.stderr).text(),
+		proc.exited,
+	]);
+	return { code, stdout, stderr };
 }
 
 function file(name: string, value: unknown): string {
@@ -559,5 +577,57 @@ export default () => ({ embeds: [new EmbedBuilder({ title: "From builder" })] })
 		expect(JSON.parse(unknownOpen.stdout).notes.join(" ")).toContain(
 			"no component has that custom_id",
 		);
+	});
+
+	it("reports an ASSET_TIMEOUT warning in the result, stderr and --json", async () => {
+		const server = createServer(() => undefined);
+		await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+		const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+		try {
+			const payload = file("slow-image.json", {
+				author: { name: "Echo", avatar: `${origin}/avatar.png` },
+				content: "hi",
+			});
+			const result = await render(
+				{ author: { name: "Echo", avatar: `${origin}/avatar.png` }, content: "hi" },
+				{ allowRemote: true, assetTimeoutMs: 150 },
+			);
+			expect(result.warnings.map((warning) => warning.code)).toEqual(["ASSET_TIMEOUT"]);
+			const json = await runAsync([
+				"render",
+				payload,
+				"--allow-remote",
+				"--asset-timeout",
+				"150",
+				"--json",
+				"-o",
+				join(dir, "slow.png"),
+			]);
+			expect(json.code).toBe(0);
+			expect(JSON.parse(json.stdout).warnings.map((w: { code: string }) => w.code)).toEqual([
+				"ASSET_TIMEOUT",
+			]);
+			const text = await runAsync([
+				"render",
+				payload,
+				"--allow-remote",
+				"--asset-timeout",
+				"150",
+				"-o",
+				join(dir, "slow-text.png"),
+			]);
+			expect(text.code).toBe(0);
+			expect(text.stderr).toContain("warning: ASSET_TIMEOUT:");
+		} finally {
+			server.closeAllConnections();
+			server.close();
+		}
+	});
+
+	it("draws the mention highlight with --mentioned", () => {
+		const payload = file("mention.json", { author: { name: "Echo" }, content: "hi" });
+		const result = run(["render", payload, "--mentioned", "--format", "html"]);
+		expect(result.code).toBe(0);
+		expect(result.stdout).toContain("background-color:rgb(248 163 0 / 0.078)");
 	});
 });
