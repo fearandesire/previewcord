@@ -55,17 +55,19 @@ From payload to PNG on `classic-embed`, which also loads React and the fonts, Bl
 
 Every message fixture, Noto Sans, against Chromium with hinting and subpixel colour off. A fixture passes when both pictures have content, are the same size, differ in under 1% of pixels, and no 16 by 16 device-pixel square differs by 30 or more out of 255 on average. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them. Host-default Chromium was not remeasured for this run.
 
-| Fixtures                            | Pass          | Refused | Wrong picture |
-| ----------------------------------- | ------------- | ------- | ------------- |
-| Coverage: embeds                    | 27 of 27      | 0       | 0             |
-| Coverage: markdown                  | 39 of 39      | 0       | 0             |
-| Coverage: message header, replies   | 9 of 10       | 1       | 0             |
-| Coverage: buttons and selects       | 24 of 30      | 6       | 0             |
-| Coverage: Components V2             | 18 of 37      | 19      | 0             |
-| Coverage: polls and attachments     | 2 of 14       | 12      | 0             |
-| Corpus: whole bot messages          | 26 of 40      | 14      | 0             |
-| `classic`, `components-v2`, `smoke` | 36 of 73      | 37      | 0             |
-| **All**                             | **181 of 270** | **89** | **0**         |
+| Fixtures                            | Pass           | Refused | Wrong picture |
+| ----------------------------------- | -------------- | ------- | ------------- |
+| Coverage: embeds                    | 27 of 27       | 0       | 0             |
+| Coverage: markdown                  | 39 of 39       | 0       | 0             |
+| Coverage: message header, replies   | 9 of 10        | 1       | 0             |
+| Coverage: buttons and selects       | 30 of 30       | 0       | 0             |
+| Coverage: Components V2             | 19 of 37       | 18      | 0             |
+| Coverage: polls and attachments     | 2 of 14        | 11      | 0             |
+| Corpus: whole bot messages          | 27 of 40       | 13      | 0             |
+| `classic`, `components-v2`, `smoke` | 40 of 73       | 33      | 0             |
+| **All**                             | **193 of 270** | **76**  | **0**         |
+
+One further attachment fixture fails with `image: only base64 data URLs are drawn`, which is not one of the named refusals.
 
 Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture without saying so. After the refusal, 81 passed. The layout added since then (column flex, wrapping, `var()`, `calc()`, `min()`, and the square check above) is what the table counts.
 
@@ -76,7 +78,8 @@ Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture
 
 ## Known gaps
 
-- The most common CSS still refused: `container-type` (26 fixtures), `box-shadow` (22), `aspect-ratio` (20), `filter: blur` (12), `transform` (rotate and translate), `grid-auto-rows: 1fr` (8), `vertical-align: text-bottom` (6) and `float: right` (5).
+- The most common CSS still refused: `container-type` (26 fixtures), `aspect-ratio` (20), `filter: blur` (12), `height: min(...cqw...)` (11), `transform: translate` (11), `grid-auto-rows: 1fr` (8), `vertical-align: text-bottom` (6), `-webkit-line-clamp` (5) and `float: right` (5).
+- One drop shadow form is drawn: `0 <y> <blur> 0 <color>`, blurred as three box blurs. Other shadows still refuse.
 - `z-index` orders siblings only.
 - Modals were not tried. Neither were scripts that need complex shaping, such as Arabic or Devanagari, or characters the supplied fonts lack.
 - Text contrast was fitted to Chromium's Linux output. Other platforms were not compared.

@@ -179,6 +179,7 @@ fn parse_color(s: str, current: Color) -> Color fails { Error } {
             a
         }
     }
+    if s.starts_with("hsl(") { return parse_hsl(s)? }
     if s.starts_with("rgb(") || s.starts_with("rgba(") {
         let v = split_top(s.replace(",", " ").replace("/", " ").replace("(", " ").replace(")", " "), ' ')
         if v.len() < 4 || v.len() > 5 { fail .Unsupported(s.clone()) }
@@ -195,6 +196,50 @@ fn parse_color(s: str, current: Color) -> Color fails { Error } {
         }
     }
     fail .Unsupported(s.clone())
+}
+
+fn channel(p: f32, q: f32, t: f32) -> f32 {
+    let x = t
+    if x < 0.0 { x += 1.0 }
+    if x > 1.0 { x -= 1.0 }
+    if x < 1.0 / 6.0 { return p + (q - p) * 6.0 * x }
+    if x < 0.5 { return q }
+    if x < 2.0 / 3.0 { return p + (q - p) * (2.0 / 3.0 - x) * 6.0 }
+    p
+}
+
+/// `hsl(none 0% 0%/0.24)` and the same form with a hue. `none` is achromatic.
+fn parse_hsl(s: str) -> Color fails { Error } {
+    if !s.ends_with(")") { fail .Unsupported(s.clone()) }
+    let body = s[4..s.len() - 1].clone()
+    let slash = body.find("/") ?? body.len()
+    let alpha: f32 = 1.0
+    if slash < body.len() {
+        let last = body[slash + 1..body.len()].trim()
+        alpha = if last.ends_with("%") { number(last[0..last.len() - 1].clone())? / 100.0 } else { number(last)? }
+    }
+    let comps = split_top(body[0..slash].clone(), ' ')
+    if comps.len() != 3 { fail .Unsupported(s.clone()) }
+    let hue = if comps[0] == "none" { 0.0 } else { number(comps[0].replace("deg", ""))? }
+    let sat = percent(comps[1])?
+    let light = percent(comps[2])?
+    let r = light
+    let g = light
+    let b = light
+    if sat > 0.0 {
+        let q = if light < 0.5 { light * (1.0 + sat) } else { light + sat - light * sat }
+        let p = 2.0 * light - q
+        let h = hue / 360.0
+        r = channel(p, q, h + 1.0 / 3.0)
+        g = channel(p, q, h)
+        b = channel(p, q, h - 1.0 / 3.0)
+    }
+    Color { r: (r * 255.0 + 0.5).to_u32(), g: (g * 255.0 + 0.5).to_u32(), b: (b * 255.0 + 0.5).to_u32(), a: (alpha * 255.0 + 0.5).to_u32() }
+}
+
+fn percent(s: str) -> f32 fails { Error } {
+    if !s.ends_with("%") { fail .Unsupported(s.clone()) }
+    number(s[0..s.len() - 1].clone())? / 100.0
 }
 
 fn parse_align(s: str) -> Align fails { Error } {
@@ -607,8 +652,24 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         }
         // Right-to-left text, the only text this changes, is refused where text is read.
         "unicode-bidi" => only(value, ["normal", "plaintext"])?
-        "box-shadow" => only(value, ["none"])?
-        "transform" => only(value, ["none"])?
+        "box-shadow" => {
+            if value != "none" {
+                let v = split_top(value, ' ')
+                // Every shadow `core` emits is `0 <y> <blur> 0 <color>`. Anything else stays refused.
+                if v.len() != 5 || v[0] != "0" || v[3] != "0" { fail .Unsupported(value.clone()) }
+                s.shadow = true
+                s.shadow_y = px_of(v[1], em)?
+                s.shadow_blur = px_of(v[2], em)?
+                s.shadow_color = parse_color(v[4], s.color)?
+            }
+        }
+        "transform" => {
+            if value == "rotate(180deg)" {
+                s.turned = true
+            } else {
+                only(value, ["none"])?
+            }
+        }
         "filter" => only(value, ["none"])?
         "outline" => if !value.ends_with(" transparent") { only(value, ["none", "0"])? }
         // No effect on a still image. Text is always drawn with ligatures and kerning.

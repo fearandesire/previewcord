@@ -335,6 +335,84 @@ fn Round.inner(r: Round, e: Edges) -> Round {
 }
 
 /// Draws a solid border ring. Sides meet on the line from the outer to the inner corner.
+fn blur_horizontal(src: [u8], w: i32, h: i32, radius: i32) -> Vec<u8> {
+    let out: Vec<u8> = Vec.filled<u8>(src.len(), 0)
+    let span = radius * 2 + 1
+    for y in 0..h {
+        for x in 0..w {
+            let sum: u32 = 0
+            for k in -radius..=radius {
+                let j = std.num.clamp(x + k, 0, w - 1)
+                sum += src[y.to_u64() * w.to_u64() + j.to_u64()].to_u32()
+            }
+            out[y.to_u64() * w.to_u64() + x.to_u64()] = (sum / span.to_u32()).to_u8()
+        }
+    }
+    out
+}
+
+fn blur_vertical(src: [u8], w: i32, h: i32, radius: i32) -> Vec<u8> {
+    let out: Vec<u8> = Vec.filled<u8>(src.len(), 0)
+    let span = radius * 2 + 1
+    for x in 0..w {
+        for y in 0..h {
+            let sum: u32 = 0
+            for k in -radius..=radius {
+                let j = std.num.clamp(y + k, 0, h - 1)
+                sum += src[j.to_u64() * w.to_u64() + x.to_u64()].to_u32()
+            }
+            out[y.to_u64() * w.to_u64() + x.to_u64()] = (sum / span.to_u32()).to_u8()
+        }
+    }
+    out
+}
+
+/// A drop shadow: the box's shape, shifted down and blurred. `blur` is the CSS blur in device pixels.
+fn Canvas.drop_shadow(mut canvas: Canvas, r: Round, c: Color, dy: i32, blur: i32, clip: Rect) {
+    if c.a == 0 || blur <= 0 { return }
+    let pad = blur
+    let shape = r.at
+    let at = Rect { x0: shape.x0 - pad, y0: shape.y0 - pad + dy, x1: shape.x1 + pad, y1: shape.y1 + pad + dy }
+    let w = at.x1 - at.x0
+    let h = at.y1 - at.y0
+    if w <= 0 || h <= 0 || w > 4096 || h > 4096 { return }
+    let mask: Vec<u8> = Vec.filled<u8>(w.to_u64() * h.to_u64(), 0)
+    let cover = if r.plain() { Vec.filled<u8>((shape.x1 - shape.x0).to_u64() * (shape.y1 - shape.y0).to_u64(), 255) } else { round_cover(shape, r) }
+    let sw = shape.x1 - shape.x0
+    let sh = shape.y1 - shape.y0
+    for y in 0..sh {
+        for x in 0..sw {
+            mask[(y + pad).to_u64() * w.to_u64() + (x + pad).to_u64()] = cover[y.to_u64() * sw.to_u64() + x.to_u64()]
+        }
+    }
+    // Three box blurs approximate the gaussian Chromium uses, whose spread is about half the CSS blur.
+    let soft = std.num.max(blur / 6, 1)
+    mask = blur_vertical(blur_horizontal(mask, w, h, soft), w, h, soft)
+    mask = blur_vertical(blur_horizontal(mask, w, h, soft), w, h, soft)
+    mask = blur_vertical(blur_horizontal(mask, w, h, soft), w, h, soft)
+    let seen = at.meet(clip)
+    for y in seen.y0..seen.y1 {
+        for x in seen.x0..seen.x1 {
+            let k = mask[(y - at.y0).to_u64() * w.to_u64() + (x - at.x0).to_u64()].to_u32()
+            if k > 0 { canvas.blend(x, y, c, k) }
+        }
+    }
+}
+
+fn turn_180(src: image.Image) -> image.Image {
+    let w = src.w.to_u64()
+    let h = src.h.to_u64()
+    let out: Vec<u8> = Vec.filled<u8>(src.pixels.len(), 0)
+    for y in 0..h {
+        for x in 0..w {
+            let from = (y * w + x) * 4
+            let to = ((h - 1 - y) * w + (w - 1 - x)) * 4
+            for k in 0..4u64 { out[to + k] = src.pixels[from + k] }
+        }
+    }
+    image.Image { w: src.w, h: src.h, pixels: out }
+}
+
 fn Canvas.border(mut canvas: Canvas, r: Round, e: Edges, colors: [Color; 4], clip: Rect) {
     let m = Mask.new(r.at)
     m.round(r, false)

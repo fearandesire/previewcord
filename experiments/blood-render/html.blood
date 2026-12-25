@@ -119,6 +119,13 @@ pub struct Style {
     anywhere: bool = false
     /// Extra space after each character, in CSS pixels.
     spacing: f32 = 0.0
+    /// A drop shadow. Offsets are layout units; the color is already parsed.
+    shadow: bool = false
+    shadow_y: i32 = 0
+    shadow_blur: i32 = 0
+    shadow_color: Color = Color { r: 0, g: 0, b: 0, a: 0 }
+    /// `transform: rotate(180deg)` on an icon.
+    turned: bool = false
     /// `box-decoration-break: clone`.
     clone: bool = false
     marker: Marker = Marker.None

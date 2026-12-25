@@ -40,3 +40,10 @@ test "an unknown element is named" {
 test "every problem is listed once" {
     assert error_of("div", "a: 1;b: 2;a: 1") == "unsupported: a: 1; b: 2"
 }
+
+test "a drop shadow and a turned chevron get past the parser" {
+    assert error_of("div", "box-shadow: 0 1px 4px 0 hsl(none 0% 0%/0.14)").starts_with("font: ")
+    assert error_of("div", "transform: rotate(180deg)").starts_with("font: ")
+    assert refused("transform: rotate(90deg)")
+    assert refused("box-shadow: 2px 2px 4px 0 red")
+}
