@@ -1,0 +1,51 @@
+{
+	"title": "Report a bug",
+	"custom_id": "bug:submit",
+	"components": [
+		{
+			"type": 18,
+			"label": "Summary",
+			"component": {
+				"type": 4,
+				"custom_id": "summary",
+				"style": 1,
+				"placeholder": "One-line summary of the bug",
+				"max_length": 100,
+				"required": true
+			}
+		},
+		{
+			"type": 18,
+			"label": "Steps to reproduce",
+			"component": {
+				"type": 4,
+				"custom_id": "steps",
+				"style": 2,
+				"placeholder": "What did you do, what happened, what did you expect?",
+				"required": true
+			}
+		},
+		{
+			"type": 18,
+			"label": "Severity",
+			"component": {
+				"type": 3,
+				"custom_id": "severity",
+				"placeholder": "Pick a severity",
+				"options": [
+					{ "label": "Low", "value": "low", "description": "Minor annoyance, no work blocked" },
+					{
+						"label": "Medium",
+						"value": "medium",
+						"description": "Noticeable impact, workaround exists"
+					},
+					{
+						"label": "High",
+						"value": "high",
+						"description": "Breaks core functionality, no workaround"
+					}
+				]
+			}
+		}
+	]
+}

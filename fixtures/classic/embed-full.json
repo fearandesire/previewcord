@@ -1,0 +1,56 @@
+{
+	"author": {
+		"name": "Echo",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"embeds": [
+		{
+			"author": {
+				"name": "Echo Events",
+				"url": "https://example.com",
+				"icon_url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"title": "Friday Game Night",
+			"url": "https://example.com/game-night",
+			"description": "Doors open at <t:1798318800:t>. Seats fill fast, so grab your spot.\n> Bring your own **headset**",
+			"color": 15844367,
+			"fields": [
+				{
+					"name": "Room",
+					"value": "Lounge 2",
+					"inline": true
+				},
+				{
+					"name": "Seats",
+					"value": "12 of 16",
+					"inline": true
+				},
+				{
+					"name": "Games",
+					"value": "Trivia\nDrawing",
+					"inline": true
+				},
+				{
+					"name": "Notes",
+					"value": "Non-inline field takes the whole row and supports `inline code` and [links](https://example.com)."
+				}
+			],
+			"thumbnail": {
+				"url": "https://cdn.discordapp.com/embed/avatars/4.png"
+			},
+			"image": {
+				"url": "https://picsum.photos/seed/arcade/1200/630"
+			},
+			"footer": {
+				"text": "Echo • events via Example",
+				"icon_url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"timestamp": "2026-12-21T19:41:00.000Z"
+		}
+	]
+}

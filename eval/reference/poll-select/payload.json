@@ -1,0 +1,49 @@
+{
+	"content": "What should we play on Friday?",
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 3,
+					"custom_id": "poll:friday",
+					"placeholder": "Cast your vote",
+					"options": [
+						{
+							"label": "Valorant",
+							"value": "val",
+							"emoji": {
+								"name": "🎯"
+							},
+							"description": "5v5 tactical shooter"
+						},
+						{
+							"label": "Minecraft",
+							"value": "mc",
+							"emoji": {
+								"name": "⛏️"
+							},
+							"description": "Build night"
+						},
+						{
+							"label": "Among Us",
+							"value": "au",
+							"emoji": {
+								"name": "🚀"
+							},
+							"description": "Find the impostor"
+						},
+						{
+							"label": "Jackbox",
+							"value": "jb",
+							"emoji": {
+								"name": "🎉"
+							},
+							"description": "Party games"
+						}
+					]
+				}
+			]
+		}
+	]
+}

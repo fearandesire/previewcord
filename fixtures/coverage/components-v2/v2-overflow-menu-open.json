@@ -1,0 +1,81 @@
+{
+	"id": "v2-overflow-menu-open",
+	"title": "Overflow menu open: groups, item styles, emoji, description, disabled",
+	"area": "components-v2",
+	"covers": [
+		"component:MenuActionItem",
+		"menu-action-item-style:Default",
+		"menu-action-item-style:Danger",
+		"menu-action-item-style:Link",
+		"state:menu-item-disabled",
+		"state:menu-item-description"
+	],
+	"docs": "https://discord.com/developers/docs/components/reference#menu-action-item",
+	"delivery": "message",
+	"client": {
+		"action": "open-overflow"
+	},
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 10,
+				"content": "Choose an action."
+			},
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 1,
+						"label": "Mute",
+						"custom_id": "mute"
+					},
+					{
+						"type": 25,
+						"groups": [
+							{
+								"label": "Additional actions",
+								"components": [
+									{
+										"type": 26,
+										"custom_id": "kick",
+										"label": "Kick",
+										"style": 1,
+										"emoji": {
+											"name": "👢"
+										}
+									},
+									{
+										"type": 26,
+										"custom_id": "ban",
+										"label": "Ban",
+										"style": 2,
+										"description": "Cannot be undone"
+									},
+									{
+										"type": 26,
+										"custom_id": "mute-menu",
+										"label": "Mute",
+										"style": 1,
+										"disabled": true
+									}
+								]
+							},
+							{
+								"components": [
+									{
+										"type": 26,
+										"label": "View history",
+										"style": 3,
+										"url": "https://discord.com/developers/docs"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

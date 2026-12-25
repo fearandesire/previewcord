@@ -1,0 +1,10 @@
+{
+	"id": "attachment-file",
+	"title": "Non-media file attachment",
+	"area": "attachments",
+	"covers": ["attachment:file"],
+	"docs": "https://discord.com/developers/docs/resources/message#attachment-object",
+	"delivery": "message",
+	"files": ["notes.txt"],
+	"payload": {}
+}

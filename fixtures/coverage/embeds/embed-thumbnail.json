@@ -1,0 +1,20 @@
+{
+	"id": "embed-thumbnail",
+	"title": "Thumbnail",
+	"area": "embeds",
+	"covers": ["embed:thumbnail"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"files": ["square.png"],
+	"payload": {
+		"embeds": [
+			{
+				"title": "Thumbnail",
+				"description": "Thumbnail sits top right.",
+				"thumbnail": {
+					"url": "attachment://square.png"
+				}
+			}
+		]
+	}
+}

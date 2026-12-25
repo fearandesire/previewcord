@@ -1,0 +1,12 @@
+{
+	"id": "attachment-with-content",
+	"title": "Text content above an image",
+	"area": "attachments",
+	"covers": ["attachment:with-content"],
+	"docs": "https://discord.com/developers/docs/resources/message#attachment-object",
+	"delivery": "message",
+	"files": ["square.png"],
+	"payload": {
+		"content": "Here is the screenshot:"
+	}
+}

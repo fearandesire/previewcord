@@ -1,0 +1,51 @@
+{
+	"id": "embed-full",
+	"title": "Every embed field together",
+	"area": "embeds",
+	"covers": ["embed:full"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"files": ["icon.png", "square.png", "wide.png"],
+	"payload": {
+		"embeds": [
+			{
+				"color": 5793266,
+				"author": {
+					"name": "Lantern Bay Council",
+					"icon_url": "attachment://icon.png",
+					"url": "https://example.com/lantern-bay"
+				},
+				"title": "Harbor market this Sunday",
+				"url": "https://example.com/lantern-bay/market",
+				"description": "Fresh bread, **live music** and pancakes on the pier.",
+				"fields": [
+					{
+						"name": "Opens",
+						"value": "9:00",
+						"inline": true
+					},
+					{
+						"name": "Closes",
+						"value": "14:00",
+						"inline": true
+					},
+					{
+						"name": "Stalls",
+						"value": "24 growers and makers, rain or shine"
+					}
+				],
+				"thumbnail": {
+					"url": "attachment://square.png"
+				},
+				"image": {
+					"url": "attachment://wide.png"
+				},
+				"footer": {
+					"text": "Free entry",
+					"icon_url": "attachment://icon.png"
+				},
+				"timestamp": "2026-01-01T00:00:00.000Z"
+			}
+		]
+	}
+}

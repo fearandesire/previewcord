@@ -1,0 +1,18 @@
+{
+	"id": "embed-footer",
+	"title": "Footer text",
+	"area": "embeds",
+	"covers": ["embed:footer"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"description": "With footer",
+				"footer": {
+					"text": "Footer text"
+				}
+			}
+		]
+	}
+}

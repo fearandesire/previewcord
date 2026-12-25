@@ -1,0 +1,24 @@
+{
+	"id": "v2-media-gallery-1",
+	"title": "Media gallery with 1 item",
+	"area": "components-v2",
+	"covers": ["component:MediaGallery", "state:media-gallery-1"],
+	"docs": "https://discord.com/developers/docs/components/reference#media-gallery",
+	"delivery": "message",
+	"files": ["landscape.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 12,
+				"items": [
+					{
+						"media": {
+							"url": "attachment://landscape.png"
+						}
+					}
+				]
+			}
+		]
+	}
+}

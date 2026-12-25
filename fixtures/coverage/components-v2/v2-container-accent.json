@@ -1,0 +1,23 @@
+{
+	"id": "v2-container-accent",
+	"title": "Container with accent color",
+	"area": "components-v2",
+	"covers": ["state:container-accent"],
+	"docs": "https://discord.com/developers/docs/components/reference#container",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"accent_color": 5793266,
+				"components": [
+					{
+						"type": 10,
+						"content": "Accent container"
+					}
+				]
+			}
+		]
+	}
+}

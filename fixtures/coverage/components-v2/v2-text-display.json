@@ -1,0 +1,17 @@
+{
+	"id": "v2-text-display",
+	"title": "Text display",
+	"area": "components-v2",
+	"covers": ["component:TextDisplay", "flag:IsComponentsV2"],
+	"docs": "https://discord.com/developers/docs/components/reference#text-display",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 10,
+				"content": "A plain text display component."
+			}
+		]
+	}
+}

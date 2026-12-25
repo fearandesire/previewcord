@@ -1,0 +1,13 @@
+{
+	"date": "2026-12-22",
+	"model": "anthropic/claude-sonnet-5-6",
+	"agents": 3,
+	"setup": "Each task ran in a fresh subagent with only the skill file and the CLI packed from 8ae6f75 on PATH; no repository access, no human help. Three tasks only.",
+	"firstTrySuccess": "3/3",
+	"firstValidateClean": "3/3",
+	"friction": [
+		"Display `author` and `timestamp` share their names with embed fields",
+		"With no author avatar the sender draws as a dark circle",
+		"Relative timestamps make the PNG differ from day to day"
+	]
+}

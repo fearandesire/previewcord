@@ -1,0 +1,11 @@
+{
+	"id": "markdown-subtext",
+	"title": "Subtext",
+	"area": "markdown",
+	"covers": ["markdown:subtext"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "-# small subtext line\nnormal line"
+	}
+}

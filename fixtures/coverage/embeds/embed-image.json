@@ -1,0 +1,19 @@
+{
+	"id": "embed-image",
+	"title": "Large image",
+	"area": "embeds",
+	"covers": ["embed:image"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"files": ["landscape.png"],
+	"payload": {
+		"embeds": [
+			{
+				"title": "Image",
+				"image": {
+					"url": "attachment://landscape.png"
+				}
+			}
+		]
+	}
+}

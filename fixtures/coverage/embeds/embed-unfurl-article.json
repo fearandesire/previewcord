@@ -1,0 +1,14 @@
+{
+	"id": "embed-unfurl-article",
+	"title": "Article link unfurl",
+	"area": "embeds",
+	"covers": ["embed-type:article"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object-embed-types",
+	"delivery": "message",
+	"capture": {
+		"waitForEmbeds": true
+	},
+	"payload": {
+		"content": "https://example.com/previewcord"
+	}
+}

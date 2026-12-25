@@ -1,0 +1,14 @@
+{
+	"id": "chrome-reactions",
+	"title": "Reactions: unicode and custom emoji with counts",
+	"area": "message-chrome",
+	"covers": ["chrome:reactions"],
+	"docs": "https://discord.com/developers/docs/resources/message#create-reaction",
+	"delivery": "message",
+	"setup": {
+		"reactions": ["👍", "🎉", "fidelity:{{EMOJI_ID}}"]
+	},
+	"payload": {
+		"content": "React to this message."
+	}
+}

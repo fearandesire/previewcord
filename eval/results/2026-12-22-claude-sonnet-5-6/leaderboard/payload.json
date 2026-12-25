@@ -1,0 +1,16 @@
+{
+	"author": { "name": "Ticket Bot", "bot": true },
+	"embeds": [
+		{
+			"color": 15844367,
+			"author": {
+				"name": "Season 3 Leaderboard",
+				"icon_url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"title": "Weekly XP Rankings",
+			"thumbnail": { "url": "https://cdn.discordapp.com/embed/avatars/0.png" },
+			"description": "1. **Nova** — 12,480 XP\n2. **Pixel** — 11,905 XP\n3. **Juniper** — 10,772 XP\n4. **Orbit** — 9,640 XP\n5. **Maple** — 8,915 XP\n6. **Quill** — 8,102 XP\n7. **Ember** — 7,466 XP\n8. **Harbor** — 6,830 XP\n9. **Sable** — 6,214 XP\n10. **Wren** — 5,587 XP",
+			"timestamp": "2026-12-21T12:00:00.000Z"
+		}
+	]
+}

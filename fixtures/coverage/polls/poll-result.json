@@ -1,0 +1,34 @@
+{
+	"id": "poll-result",
+	"title": "Poll result message after a poll ends",
+	"area": "polls",
+	"covers": ["embed-type:poll_result", "message-type:PollResult"],
+	"docs": "https://discord.com/developers/docs/resources/poll#poll-results",
+	"delivery": "message",
+	"setup": {
+		"expirePoll": true
+	},
+	"capture": {
+		"target": "poll-result"
+	},
+	"payload": {
+		"poll": {
+			"question": {
+				"text": "Which renderer wins?"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Chromium"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "satori"
+					}
+				}
+			],
+			"duration": 1
+		}
+	}
+}

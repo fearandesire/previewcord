@@ -1,0 +1,42 @@
+{
+	"id": "embed-fields-inline",
+	"title": "Three inline fields per row",
+	"area": "embeds",
+	"covers": ["embed:field-inline"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"title": "Inline",
+				"fields": [
+					{
+						"name": "A",
+						"value": "1",
+						"inline": true
+					},
+					{
+						"name": "B",
+						"value": "2",
+						"inline": true
+					},
+					{
+						"name": "C",
+						"value": "3",
+						"inline": true
+					},
+					{
+						"name": "D",
+						"value": "4",
+						"inline": true
+					},
+					{
+						"name": "E",
+						"value": "5",
+						"inline": true
+					}
+				]
+			}
+		]
+	}
+}

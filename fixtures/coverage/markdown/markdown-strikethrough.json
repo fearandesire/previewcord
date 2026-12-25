@@ -1,0 +1,11 @@
+{
+	"id": "markdown-strikethrough",
+	"title": "Strikethrough",
+	"area": "markdown",
+	"covers": ["markdown:strikethrough"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "~~struck through~~"
+	}
+}

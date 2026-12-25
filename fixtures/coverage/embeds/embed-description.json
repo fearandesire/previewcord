@@ -1,0 +1,15 @@
+{
+	"id": "embed-description",
+	"title": "Description with markdown",
+	"area": "embeds",
+	"covers": ["embed:description"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"description": "**Bold**, *italic*, `code`, [link](https://discord.com) and a\nsecond line.\n> quote"
+			}
+		]
+	}
+}

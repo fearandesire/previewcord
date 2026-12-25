@@ -1,0 +1,30 @@
+{
+	"id": "v2-thumbnail-size-large",
+	"title": "Thumbnail size Large",
+	"area": "components-v2",
+	"covers": ["thumbnail-size:Large"],
+	"docs": "https://discord.com/developers/docs/components/reference#thumbnail-thumbnail-sizes",
+	"delivery": "message",
+	"files": ["square.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 9,
+				"components": [
+					{
+						"type": 10,
+						"content": "Thumbnail size Large"
+					}
+				],
+				"accessory": {
+					"type": 11,
+					"media": {
+						"url": "attachment://square.png"
+					},
+					"size": 1
+				}
+			}
+		]
+	}
+}

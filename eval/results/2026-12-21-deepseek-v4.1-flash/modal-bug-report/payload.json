@@ -1,0 +1,45 @@
+{
+	"title": "Report a bug",
+	"custom_id": "bug:submit",
+	"components": [
+		{
+			"type": 18,
+			"label": "Summary",
+			"description": "A one-line summary of the bug.",
+			"component": {
+				"type": 4,
+				"custom_id": "summary",
+				"style": 1,
+				"placeholder": "One-line summary",
+				"max_length": 100,
+				"required": true
+			}
+		},
+		{
+			"type": 18,
+			"label": "Steps to reproduce",
+			"component": {
+				"type": 4,
+				"custom_id": "steps",
+				"style": 2,
+				"placeholder": "What did you do, what did you expect, and what happened instead?",
+				"required": true
+			}
+		},
+		{
+			"type": 18,
+			"label": "Severity",
+			"component": {
+				"type": 3,
+				"custom_id": "severity",
+				"placeholder": "Pick severity",
+				"options": [
+					{ "label": "Low", "value": "low" },
+					{ "label": "Medium", "value": "medium" },
+					{ "label": "High", "value": "high" }
+				],
+				"required": true
+			}
+		}
+	]
+}

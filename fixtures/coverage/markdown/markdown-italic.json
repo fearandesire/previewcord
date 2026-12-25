@@ -1,0 +1,11 @@
+{
+	"id": "markdown-italic",
+	"title": "Italic",
+	"area": "markdown",
+	"covers": ["markdown:italic"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "*italic* and _also italic_"
+	}
+}

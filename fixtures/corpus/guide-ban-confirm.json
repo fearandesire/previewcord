@@ -1,0 +1,31 @@
+{
+	"id": "guide-ban-confirm",
+	"title": "Ban confirmation with danger and secondary buttons",
+	"docs": "https://discordjs.guide/legacy/interactive-components/buttons",
+	"delivery": "message",
+	"payload": {
+		"content": "Are you sure you want to ban <@{{USER_ID}}> for reason: spam?",
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 4,
+						"label": "Confirm Ban",
+						"custom_id": "confirm"
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Cancel",
+						"custom_id": "cancel"
+					}
+				]
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

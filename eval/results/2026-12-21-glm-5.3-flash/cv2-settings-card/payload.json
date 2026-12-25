@@ -1,0 +1,81 @@
+{
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"accent_color": 5763719,
+			"components": [
+				{
+					"type": 10,
+					"content": "## Server settings"
+				},
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "**Welcome messages**"
+						},
+						{
+							"type": 10,
+							"content": "Send a greeting when a new member joins."
+						}
+					],
+					"accessory": {
+						"type": 2,
+						"style": 3,
+						"label": "On",
+						"custom_id": "settings:welcome"
+					}
+				},
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "**Auto-moderation**"
+						},
+						{
+							"type": 10,
+							"content": "Filter invites, spam and slurs automatically."
+						}
+					],
+					"accessory": {
+						"type": 2,
+						"style": 3,
+						"label": "On",
+						"custom_id": "settings:automod"
+					}
+				},
+				{
+					"type": 14
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "settings:language",
+							"placeholder": "Choose bot language",
+							"options": [
+								{
+									"label": "English",
+									"value": "en",
+									"default": true
+								},
+								{
+									"label": "Español",
+									"value": "es"
+								},
+								{
+									"label": "Deutsch",
+									"value": "de"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,11 @@
+{
+	"id": "markdown-timestamp-long-time",
+	"title": "Timestamp, long time (:T)",
+	"area": "markdown",
+	"covers": ["markdown:timestamp-long-time"],
+	"docs": "https://discord.com/developers/docs/reference#message-formatting-timestamp-styles",
+	"delivery": "message",
+	"payload": {
+		"content": "At <t:1767225600:T>"
+	}
+}

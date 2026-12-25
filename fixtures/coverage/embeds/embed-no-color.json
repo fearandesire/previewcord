@@ -1,0 +1,15 @@
+{
+	"id": "embed-no-color",
+	"title": "No color (default pill)",
+	"area": "embeds",
+	"covers": ["embed:no-color"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"description": "No color set"
+			}
+		]
+	}
+}

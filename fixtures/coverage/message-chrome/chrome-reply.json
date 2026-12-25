@@ -1,0 +1,16 @@
+{
+	"id": "chrome-reply",
+	"title": "Reply with referenced message preview",
+	"area": "message-chrome",
+	"covers": ["chrome:reply", "message-type:Reply"],
+	"docs": "https://discord.com/developers/docs/resources/message#message-reference-structure",
+	"delivery": "message",
+	"setup": {
+		"replyTo": {
+			"content": "The original message being replied to."
+		}
+	},
+	"payload": {
+		"content": "This message replies to the one above."
+	}
+}

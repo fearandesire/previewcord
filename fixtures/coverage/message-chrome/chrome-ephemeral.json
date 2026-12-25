@@ -1,0 +1,12 @@
+{
+	"id": "chrome-ephemeral",
+	"title": "Ephemeral response with \"Only you can see this\" notice",
+	"area": "message-chrome",
+	"covers": ["chrome:ephemeral", "flag:Ephemeral"],
+	"docs": "https://discord.com/developers/docs/interactions/receiving-and-responding#create-interaction-response",
+	"delivery": "interaction",
+	"payload": {
+		"content": "Only the invoking user sees this.",
+		"flags": 64
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"application": {
+		"name": "Ticket Bot",
+		"icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1ODY1ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMzI3MmEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIGZpbGw9InVybCgjZykiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOC40IDI2LjI0KXNjYWxlKDAuNzIpIj48cGF0aCBkPSJNMyA0IDYgMVYxNSIvPjwvZz48L3N2Zz4="
+	},
+	"modal": {
+		"custom_id": "m",
+		"title": "Before you continue",
+		"components": [
+			{
+				"type": 10,
+				"content": "## Server rules\nBy submitting you agree to the **server rules**.\n-# You can change this later in Settings."
+			},
+			{
+				"type": 18,
+				"label": "Nickname",
+				"component": {
+					"type": 4,
+					"custom_id": "nick",
+					"style": 1,
+					"placeholder": "How should we call you?"
+				}
+			}
+		]
+	}
+}

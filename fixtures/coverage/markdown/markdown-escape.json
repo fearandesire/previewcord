@@ -1,0 +1,11 @@
+{
+	"id": "markdown-escape",
+	"title": "Escaped markdown",
+	"area": "markdown",
+	"covers": ["markdown:escape"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "\\*not italic\\* and \\`not code\\`"
+	}
+}

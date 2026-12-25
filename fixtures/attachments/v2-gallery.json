@@ -1,0 +1,75 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"accent_color": 5793266,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "## Crystal Sword\nForged from local files."
+						}
+					],
+					"accessory": {
+						"type": 11,
+						"media": {
+							"url": "attachment://icon.png"
+						}
+					}
+				},
+				{
+					"type": 12,
+					"items": [
+						{
+							"media": {
+								"url": "attachment://banner.png"
+							},
+							"description": "Mountain banner"
+						},
+						{
+							"media": {
+								"url": "attachment://missing.png"
+							}
+						}
+					]
+				},
+				{
+					"type": 13,
+					"file": {
+						"url": "attachment://transcript.txt"
+					}
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 3,
+							"label": "Buy",
+							"emoji": {
+								"name": "💎"
+							},
+							"custom_id": "buy"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Wishlist",
+							"emoji": {
+								"name": "⭐"
+							},
+							"custom_id": "wish"
+						}
+					]
+				}
+			]
+		}
+	]
+}

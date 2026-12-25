@@ -1,0 +1,27 @@
+{
+	"id": "welcome-card",
+	"title": "Welcome message with an attached banner in the embed",
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"files": ["banner.png", "icon.png"],
+	"payload": {
+		"content": "Welcome <@{{USER_ID}}>!",
+		"embeds": [
+			{
+				"title": "Glad you are here",
+				"description": "1. Read the rules in <#{{CHANNEL_ID}}>\n2. Pick your roles\n3. Say hello",
+				"color": 5763719,
+				"image": {
+					"url": "attachment://banner.png"
+				},
+				"footer": {
+					"text": "You are member 2,481",
+					"icon_url": "attachment://icon.png"
+				}
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

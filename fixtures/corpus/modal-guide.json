@@ -1,0 +1,49 @@
+{
+	"id": "modal-guide",
+	"title": "The discord.js guide modal: hobbies and favorite starter",
+	"docs": "https://discordjs.guide/legacy/interactions/modals",
+	"delivery": "modal",
+	"payload": {
+		"title": "My Modal",
+		"custom_id": "myModal",
+		"components": [
+			{
+				"type": 18,
+				"label": "What's some of your favorite hobbies?",
+				"description": "Activities you like to participate in",
+				"component": {
+					"type": 4,
+					"custom_id": "hobbiesInput",
+					"style": 2,
+					"placeholder": "card games, films, books, etc."
+				}
+			},
+			{
+				"type": 18,
+				"label": "What's your favorite starter Pokémon?",
+				"component": {
+					"type": 3,
+					"custom_id": "starter",
+					"placeholder": "Make a selection!",
+					"options": [
+						{
+							"label": "Bulbasaur",
+							"value": "bulbasaur",
+							"description": "The dual-type Grass/Poison Seed Pokémon."
+						},
+						{
+							"label": "Charmander",
+							"value": "charmander",
+							"description": "The Fire-type Lizard Pokémon."
+						},
+						{
+							"label": "Squirtle",
+							"value": "squirtle",
+							"description": "The Water-type Tiny Turtle Pokémon."
+						}
+					]
+				}
+			}
+		]
+	}
+}

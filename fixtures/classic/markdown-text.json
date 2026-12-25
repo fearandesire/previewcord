@@ -1,0 +1,12 @@
+{
+	"author": {
+		"name": "Echo",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"content": "# Heading 1\n## Heading 2\n### Heading 3\nNormal text with **bold**, *italic*, __underline__, ~~strike~~, ***bold italic*** and ||a spoiler||.\n-# Subtext is small and muted\n- bullet one\n- bullet two\n  - nested bullet\n1. first\n2. second\n> single line quote\n[Masked link](https://discord.com) and https://example.com autolink.\n>>> multi line quote\nkeeps going\nuntil the end"
+}

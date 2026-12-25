@@ -1,0 +1,199 @@
+{
+	"content": "Server stats",
+	"embeds": [
+		{
+			"title": "Weekly stats for the Example Gaming Community server, including all channels and voice activity across the week",
+			"description": "Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. Activity summary. ",
+			"fields": [
+				{
+					"name": "Channel 1",
+					"value": "13 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 2",
+					"value": "26 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 3",
+					"value": "39 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 4",
+					"value": "52 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 5",
+					"value": "65 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 6",
+					"value": "78 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 7",
+					"value": "91 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 8",
+					"value": "104 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 9",
+					"value": "117 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 10",
+					"value": "130 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 11",
+					"value": "143 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 12",
+					"value": "156 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 13",
+					"value": "169 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 14",
+					"value": "182 messages",
+					"inline": true
+				}
+			]
+		},
+		{
+			"title": "Weekly stats for the Example Gaming Community server (continued)",
+			"fields": [
+				{
+					"name": "Channel 15",
+					"value": "195 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 16",
+					"value": "208 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 17",
+					"value": "221 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 18",
+					"value": "234 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 19",
+					"value": "247 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 20",
+					"value": "260 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 21",
+					"value": "273 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 22",
+					"value": "286 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 23",
+					"value": "299 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 24",
+					"value": "312 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 25",
+					"value": "325 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 26",
+					"value": "338 messages",
+					"inline": true
+				},
+				{
+					"name": "Channel 27",
+					"value": "351 messages",
+					"inline": true
+				}
+			]
+		}
+	],
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 2,
+					"style": 1,
+					"label": "Refresh",
+					"custom_id": "stats:refresh"
+				},
+				{
+					"type": 2,
+					"style": 2,
+					"label": "Export",
+					"custom_id": "stats:export"
+				},
+				{
+					"type": 2,
+					"style": 2,
+					"label": "Daily",
+					"custom_id": "stats:range"
+				},
+				{
+					"type": 2,
+					"style": 2,
+					"label": "Weekly",
+					"custom_id": "stats:range:weekly"
+				},
+				{
+					"type": 2,
+					"style": 2,
+					"label": "Monthly",
+					"custom_id": "stats:monthly"
+				}
+			]
+		},
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 2,
+					"style": 5,
+					"label": "Dashboard",
+					"url": "https://example.com/dash"
+				}
+			]
+		}
+	]
+}

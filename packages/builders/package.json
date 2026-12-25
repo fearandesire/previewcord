@@ -1,0 +1,52 @@
+{
+	"name": "@previewcord/builders",
+	"version": "0.0.1",
+	"description": "Turn discord.js builders or raw API JSON into previewcord input.",
+	"homepage": "https://github.com/fearandesire/previewcord/tree/main/packages/builders#readme",
+	"bugs": {
+		"url": "https://github.com/fearandesire/previewcord/issues"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fearandesire/previewcord.git",
+		"directory": "packages/builders"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"@previewcord/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"typecheck": "tsgo --noEmit",
+		"test": "bun test --conditions=@previewcord/source",
+		"build": "tsdown"
+	},
+	"dependencies": {
+		"@previewcord/core": "workspace:*",
+		"discord-api-types": "^0.38.64"
+	},
+	"devDependencies": {
+		"@typescript/native-preview": "^7.0.0-dev.20250524.1"
+	},
+	"peerDependencies": {
+		"discord.js": "^14.18.0"
+	},
+	"peerDependenciesMeta": {
+		"discord.js": {
+			"optional": true
+		}
+	},
+	"engines": {
+		"node": ">=20.19"
+	}
+}

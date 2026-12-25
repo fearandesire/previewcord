@@ -1,0 +1,12 @@
+{
+	"id": "chrome-silent",
+	"title": "Silent message (@silent) renders like a normal message",
+	"area": "message-chrome",
+	"covers": ["flag:SuppressNotifications"],
+	"docs": "https://discord.com/developers/docs/resources/message#message-object-message-flags",
+	"delivery": "message",
+	"payload": {
+		"content": "Sent without a notification.",
+		"flags": 4096
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"id": "attachment-image",
+	"title": "Single image attachment",
+	"area": "attachments",
+	"covers": ["attachment:image"],
+	"docs": "https://discord.com/developers/docs/resources/message#attachment-object",
+	"delivery": "message",
+	"files": ["landscape.png"],
+	"payload": {}
+}

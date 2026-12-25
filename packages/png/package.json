@@ -1,0 +1,53 @@
+{
+	"name": "@previewcord/png",
+	"version": "0.0.1",
+	"description": "Render Discord message and modal payloads to PNG or standalone HTML with Chromium.",
+	"homepage": "https://github.com/fearandesire/previewcord/tree/main/packages/png#readme",
+	"bugs": {
+		"url": "https://github.com/fearandesire/previewcord/issues"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fearandesire/previewcord.git",
+		"directory": "packages/png"
+	},
+	"files": [
+		"dist",
+		"assets",
+		"THIRD_PARTY_NOTICES.md"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"@previewcord/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"typecheck": "tsgo --noEmit",
+		"test": "playwright test",
+		"build": "tsdown"
+	},
+	"dependencies": {
+		"@previewcord/builders": "workspace:*",
+		"@previewcord/core": "workspace:*",
+		"discord-api-types": "^0.38.64",
+		"playwright-core": "^1.52.0",
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.52.0",
+		"@types/react": "^19.1.5",
+		"@types/react-dom": "^19.1.5",
+		"@typescript/native-preview": "^7.0.0-dev.20250524.1"
+	},
+	"engines": {
+		"node": ">=20.19"
+	}
+}

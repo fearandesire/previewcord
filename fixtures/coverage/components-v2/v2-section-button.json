@@ -1,0 +1,28 @@
+{
+	"id": "v2-section-button",
+	"title": "Section with button accessory",
+	"area": "components-v2",
+	"covers": ["state:section-button-accessory"],
+	"docs": "https://discord.com/developers/docs/components/reference#section",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 9,
+				"components": [
+					{
+						"type": 10,
+						"content": "Section with a button"
+					}
+				],
+				"accessory": {
+					"type": 2,
+					"style": 1,
+					"label": "Action",
+					"custom_id": "sec"
+				}
+			}
+		]
+	}
+}

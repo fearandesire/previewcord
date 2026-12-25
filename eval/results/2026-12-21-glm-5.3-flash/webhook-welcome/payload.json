@@ -1,0 +1,15 @@
+{
+	"username": "Welcome Bot",
+	"avatar_url": "https://cdn.discordapp.com/embed/avatars/4.png",
+	"embeds": [
+		{
+			"title": "Welcome to the server! 👋",
+			"description": "Glad to have you here. Take a moment to read the rules, grab some roles, and say hello in #general — we're happy you joined!",
+			"color": 5793266,
+			"image": { "url": "https://cdn.discordapp.com/embed/avatars/5.png" },
+			"footer": {
+				"text": "Welcome Bot • You are member #1287"
+			}
+		}
+	]
+}

@@ -1,0 +1,52 @@
+{
+	"flags": 32768,
+	"author": { "name": "Patch Bot", "bot": true },
+	"components": [
+		{
+			"type": 17,
+			"accent_color": 5793266,
+			"components": [
+				{
+					"type": 10,
+					"content": "# Patch 1.4"
+				},
+				{
+					"type": 10,
+					"content": "This update brings a smoother co-op experience, rebalanced encounters, and a fresh batch of quality-of-life fixes."
+				},
+				{
+					"type": 10,
+					"content": "Highlights include faster matchmaking, clearer ability tooltips, and reduced stutter on the hub map."
+				},
+				{
+					"type": 12,
+					"items": [
+						{
+							"media": { "url": "https://cdn.discordapp.com/embed/avatars/1.png" },
+							"description": "Screenshot 1"
+						},
+						{
+							"media": { "url": "https://cdn.discordapp.com/embed/avatars/2.png" },
+							"description": "Screenshot 2"
+						},
+						{
+							"media": { "url": "https://cdn.discordapp.com/embed/avatars/3.png" },
+							"description": "Screenshot 3"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Full notes",
+							"url": "https://example.com/patch-1-4"
+						}
+					]
+				}
+			]
+		}
+	]
+}

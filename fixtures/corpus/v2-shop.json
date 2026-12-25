@@ -1,0 +1,167 @@
+{
+	"id": "v2-shop",
+	"title": "Shop: product sections with attached thumbnails and buy buttons",
+	"docs": "https://discordjs.guide/legacy/popular-topics/display-components",
+	"delivery": "message",
+	"files": ["clay-pot.png", "greenhouse.png", "watering-can.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"accent_color": 15844367,
+				"components": [
+					{
+						"type": 10,
+						"content": "## 🛒 Garden shop\nBalance: **1,250** coins"
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 1
+					},
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "**Clay pot**"
+							},
+							{
+								"type": 10,
+								"content": "Room for one plant. Comes with soil."
+							},
+							{
+								"type": 10,
+								"content": "`150 coins`"
+							}
+						],
+						"accessory": {
+							"type": 11,
+							"media": {
+								"url": "attachment://clay-pot.png"
+							},
+							"description": "Clay pot"
+						}
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 2,
+								"style": 3,
+								"label": "Buy",
+								"emoji": {
+									"name": "🪙"
+								},
+								"custom_id": "shop:pot"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Details",
+								"custom_id": "shop:pot:info"
+							}
+						]
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 1
+					},
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "**Watering can**"
+							},
+							{
+								"type": 10,
+								"content": "Waters nine tiles at once."
+							},
+							{
+								"type": 10,
+								"content": "`900 coins`"
+							}
+						],
+						"accessory": {
+							"type": 11,
+							"media": {
+								"url": "attachment://watering-can.png"
+							},
+							"description": "Watering can"
+						}
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 2,
+								"style": 3,
+								"label": "Buy",
+								"emoji": {
+									"name": "🪙"
+								},
+								"custom_id": "shop:can"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Details",
+								"custom_id": "shop:can:info"
+							}
+						]
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 1
+					},
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "**Greenhouse**"
+							},
+							{
+								"type": 10,
+								"content": "Keeps your plants growing all winter."
+							},
+							{
+								"type": 10,
+								"content": "`4,000 coins`"
+							}
+						],
+						"accessory": {
+							"type": 11,
+							"media": {
+								"url": "attachment://greenhouse.png"
+							},
+							"description": "Greenhouse"
+						}
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 2,
+								"style": 3,
+								"label": "Not enough coins",
+								"custom_id": "shop:gh",
+								"disabled": true
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Details",
+								"custom_id": "shop:gh:info"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"id": "modal-label-description",
+	"title": "Label with description",
+	"area": "modals",
+	"covers": ["state:label-description"],
+	"docs": "https://discord.com/developers/docs/components/reference#label",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Reason",
+				"component": {
+					"type": 4,
+					"custom_id": "ti",
+					"style": 1
+				},
+				"description": "Tell us why, in one sentence."
+			}
+		]
+	}
+}

@@ -1,0 +1,37 @@
+{
+	"id": "v2-collapsible-in-container",
+	"title": "Collapsible inside a container",
+	"area": "components-v2",
+	"covers": ["state:collapsible-in-container"],
+	"docs": "https://discord.com/developers/docs/components/reference#collapsible",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"accent_color": 5793266,
+				"components": [
+					{
+						"type": 10,
+						"content": "Patch notes"
+					},
+					{
+						"type": 24,
+						"items": [
+							{
+								"label": "Details",
+								"components": [
+									{
+										"type": 10,
+										"content": "Hidden until expanded"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

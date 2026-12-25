@@ -1,0 +1,43 @@
+{
+	"content": "What should we play on Friday?",
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 3,
+					"custom_id": "poll:friday",
+					"placeholder": "Cast your vote",
+					"min_values": 1,
+					"max_values": 1,
+					"options": [
+						{
+							"label": "Valorant",
+							"value": "valorant",
+							"description": "Tactical 5v5 shooter, best with a full stack",
+							"emoji": { "name": "🎯" }
+						},
+						{
+							"label": "Rocket League",
+							"value": "rocket_league",
+							"description": "Car soccer, easy to drop in mid-session",
+							"emoji": { "name": "🚗" }
+						},
+						{
+							"label": "Overwatch 2",
+							"value": "overwatch_2",
+							"description": "Hero shooter, quick matches between queues",
+							"emoji": { "name": "🦸" }
+						},
+						{
+							"label": "Minecraft",
+							"value": "minecraft",
+							"description": "Chill build night on the community server",
+							"emoji": { "name": "⛏️" }
+						}
+					]
+				}
+			]
+		}
+	]
+}

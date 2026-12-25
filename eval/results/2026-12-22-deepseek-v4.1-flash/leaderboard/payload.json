@@ -1,0 +1,21 @@
+{
+	"author": { "name": "Ticket Bot", "bot": true },
+	"embeds": [
+		{
+			"title": "Weekly XP Leaderboard",
+			"description": "1. **Nova** — 12,450 XP\n2. **Orion** — 11,200 XP\n3. **Lyra** — 10,875 XP\n4. **Iris** — 9,640 XP\n5. **Vega** — 8,910 XP\n6. **Rune** — 8,305 XP\n7. **Echo** — 7,780 XP\n8. **Sable** — 7,120 XP\n9. **Juniper** — 6,540 XP\n10. **Kestrel** — 5,990 XP",
+			"color": 16766720,
+			"author": {
+				"name": "Season 3 Leaderboard",
+				"icon_url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"thumbnail": {
+				"url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"footer": {
+				"text": "Updated weekly"
+			},
+			"timestamp": "2026-12-21T12:00:00.000Z"
+		}
+	]
+}

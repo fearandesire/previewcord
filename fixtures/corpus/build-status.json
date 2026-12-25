@@ -1,0 +1,67 @@
+{
+	"id": "build-status",
+	"title": "Two embeds: failed build with a log excerpt, and a passing one",
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"title": "❌ Build #512 failed",
+				"url": "https://example.com/builds/512",
+				"color": 15548997,
+				"description": "```ansi\n\u001b[0;31mFAIL\u001b[0m src/queue.test.ts\n  \u001b[1;31m●\u001b[0m retries twice\n    expected \u001b[0;32m2\u001b[0m, got \u001b[0;31m1\u001b[0m\n```",
+				"fields": [
+					{
+						"name": "Branch",
+						"value": "`fix/queue`",
+						"inline": true
+					},
+					{
+						"name": "Duration",
+						"value": "2m 14s",
+						"inline": true
+					}
+				]
+			},
+			{
+				"title": "✅ Build #511 passed",
+				"url": "https://example.com/builds/511",
+				"color": 5763719,
+				"fields": [
+					{
+						"name": "Branch",
+						"value": "`main`",
+						"inline": true
+					},
+					{
+						"name": "Duration",
+						"value": "2m 02s",
+						"inline": true
+					}
+				]
+			}
+		],
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 1,
+						"label": "Retry",
+						"emoji": {
+							"name": "🔁"
+						},
+						"custom_id": "ci:retry:512"
+					},
+					{
+						"type": 2,
+						"style": 5,
+						"label": "View logs",
+						"url": "https://example.com/builds/512"
+					}
+				]
+			}
+		]
+	}
+}

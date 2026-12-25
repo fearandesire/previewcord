@@ -1,0 +1,80 @@
+{
+	"id": "modal-bug-report",
+	"title": "Bug report: emoji select, details and screenshot upload",
+	"docs": "https://discord.com/developers/docs/components/reference#file-upload",
+	"delivery": "modal",
+	"requires": ["EMOJI_ID"],
+	"payload": {
+		"title": "Report a bug",
+		"custom_id": "bug:new",
+		"components": [
+			{
+				"type": 18,
+				"label": "Area",
+				"component": {
+					"type": 3,
+					"custom_id": "bug:area",
+					"placeholder": "Where did it happen?",
+					"options": [
+						{
+							"label": "Music",
+							"value": "music",
+							"emoji": {
+								"name": "🎵"
+							}
+						},
+						{
+							"label": "Tickets",
+							"value": "tickets",
+							"emoji": {
+								"name": "🎫"
+							}
+						},
+						{
+							"label": "Something else",
+							"value": "other",
+							"emoji": {
+								"id": "{{EMOJI_ID}}",
+								"name": "fidelity"
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": 18,
+				"label": "Summary",
+				"component": {
+					"type": 4,
+					"custom_id": "bug:title",
+					"style": 1,
+					"placeholder": "Queue skips the first track",
+					"max_length": 100
+				}
+			},
+			{
+				"type": 18,
+				"label": "Steps to reproduce",
+				"component": {
+					"type": 4,
+					"custom_id": "bug:steps",
+					"style": 2,
+					"placeholder": "1. Run /play\n2. ...",
+					"required": false
+				}
+			},
+			{
+				"type": 18,
+				"label": "Screenshots",
+				"description": "Up to three images",
+				"component": {
+					"type": 19,
+					"custom_id": "bug:files",
+					"min_values": 0,
+					"max_values": 3,
+					"required": false
+				}
+			}
+		]
+	}
+}

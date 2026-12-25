@@ -1,0 +1,11 @@
+{
+	"id": "markdown-suppressed-link",
+	"title": "Link in angle brackets (no embed)",
+	"area": "markdown",
+	"covers": ["markdown:suppressed-link"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "<https://discord.com/developers/docs>"
+	}
+}

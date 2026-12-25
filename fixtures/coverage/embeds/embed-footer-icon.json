@@ -1,0 +1,21 @@
+{
+	"id": "embed-footer-icon",
+	"title": "Footer with icon and timestamp",
+	"area": "embeds",
+	"covers": ["embed:footer-icon", "embed:timestamp"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"files": ["icon.png"],
+	"payload": {
+		"embeds": [
+			{
+				"description": "With footer icon",
+				"footer": {
+					"text": "Footer text",
+					"icon_url": "attachment://icon.png"
+				},
+				"timestamp": "2026-01-01T00:00:00.000Z"
+			}
+		]
+	}
+}

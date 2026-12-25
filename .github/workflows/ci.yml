@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run format:check
+      - run: bun run build
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run coverage --check
+      - run: bunx playwright install --with-deps chromium
+      - name: Visual baselines (pinned Noto test fonts)
+        run: bun run test:visual
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-diffs
+          path: test-results/
+          retention-days: 7
+      - name: Presence gate (no payload node is lost beyond the recorded gaps)
+        run: bun run presence && bun test --conditions=@previewcord/source ./packages/fidelity/tests/presence.e2e.ts
+      - name: Render the coverage matrix and corpus
+        run: bun run fidelity --render-only
+      - name: Capture pipeline against a stub Discord
+        run: bun test --conditions=@previewcord/source ./packages/fidelity/tests/capture.e2e.ts
+      - name: PNG renderer smoke test
+        working-directory: packages/png
+        run: bunx playwright test
+      - name: Agent eval (reference solutions and recorded agent answers)
+        run: |
+          (cd eval && bun install --frozen-lockfile)
+          bun --conditions=@previewcord/source eval/score.ts eval/reference --no-png --all
+          for run in eval/results/*/; do bun --conditions=@previewcord/source eval/score.ts "$run" --no-png --all; done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Packed packages on Node and Bun, publint, attw, size and cold-start budgets
+        run: bun scripts/smoke-package.ts --report=budgets-report.json
+      - name: Publish dry run
+        run: |
+          for p in core builders png validate cli; do
+            (cd packages/$p && npm publish --dry-run --access public --tag dry-run > /dev/null) || exit 1
+            echo "publish dry run ok: packages/$p"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: budgets-report
+          path: budgets-report.json

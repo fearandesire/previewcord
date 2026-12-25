@@ -1,0 +1,11 @@
+{
+	"id": "markdown-combined",
+	"title": "Nested emphasis",
+	"area": "markdown",
+	"covers": ["markdown:combined"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "***bold italic***, __*underline italic*__, ~~**struck bold**~~"
+	}
+}

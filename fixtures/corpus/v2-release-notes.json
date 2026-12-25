@@ -1,0 +1,76 @@
+{
+	"id": "v2-release-notes",
+	"title": "Release notes: attached hero image, headings, lists and links",
+	"docs": "https://discordjs.guide/legacy/popular-topics/display-components",
+	"delivery": "message",
+	"files": ["banner.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"accent_color": 45300,
+				"components": [
+					{
+						"type": 12,
+						"items": [
+							{
+								"media": {
+									"url": "attachment://banner.png"
+								},
+								"description": "Release banner"
+							}
+						]
+					},
+					{
+						"type": 10,
+						"content": "# Version 2.4\nReleased <t:1768501800:D>"
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 1
+					},
+					{
+						"type": 10,
+						"content": "### New\n- Queue pages keep their place\n- Slash commands work in threads\n### Fixed\n- Retry loop on rate limits\n- Wrong time zone in reminders"
+					},
+					{
+						"type": 14,
+						"divider": false,
+						"spacing": 1
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 2,
+								"style": 5,
+								"label": "Changelog",
+								"emoji": {
+									"name": "📝"
+								},
+								"url": "https://example.com/changelog"
+							},
+							{
+								"type": 2,
+								"style": 3,
+								"label": "Update now",
+								"emoji": {
+									"name": "⬆️"
+								},
+								"custom_id": "rel:update"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Remind me",
+								"custom_id": "rel:later"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

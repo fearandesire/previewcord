@@ -1,0 +1,97 @@
+{
+	"id": "v2-status-page",
+	"title": "Status page: several containers with different accents",
+	"docs": "https://discordjs.guide/legacy/popular-topics/display-components",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 10,
+				"content": "# System status"
+			},
+			{
+				"type": 17,
+				"accent_color": 5763719,
+				"components": [
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "### 🟢 API"
+							},
+							{
+								"type": 10,
+								"content": "Operational, 42 ms"
+							}
+						],
+						"accessory": {
+							"type": 2,
+							"style": 2,
+							"label": "Details",
+							"custom_id": "st:api"
+						}
+					}
+				]
+			},
+			{
+				"type": 17,
+				"accent_color": 16705372,
+				"components": [
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "### 🟡 Media"
+							},
+							{
+								"type": 10,
+								"content": "Slow uploads since <t:1768501800:t>"
+							}
+						],
+						"accessory": {
+							"type": 2,
+							"style": 2,
+							"label": "Details",
+							"custom_id": "st:media"
+						}
+					}
+				]
+			},
+			{
+				"type": 17,
+				"accent_color": 15548997,
+				"components": [
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "### 🔴 Voice"
+							},
+							{
+								"type": 10,
+								"content": "Outage in one region"
+							}
+						],
+						"accessory": {
+							"type": 2,
+							"style": 4,
+							"label": "Details",
+							"emoji": {
+								"name": "🚨"
+							},
+							"custom_id": "st:voice"
+						}
+					}
+				]
+			},
+			{
+				"type": 10,
+				"content": "-# Updated <t:1768501800:R>"
+			}
+		]
+	}
+}

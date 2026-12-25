@@ -1,0 +1,67 @@
+{
+	"id": "v2-action-row",
+	"title": "Buttons and select in a top-level action row",
+	"area": "components-v2",
+	"covers": ["state:v2-action-row"],
+	"docs": "https://discord.com/developers/docs/components/reference#action-row",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 10,
+				"content": "Pick one"
+			},
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 1,
+						"label": "Yes",
+						"custom_id": "y"
+					},
+					{
+						"type": 2,
+						"style": 4,
+						"label": "No",
+						"custom_id": "n"
+					}
+				]
+			},
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 3,
+						"custom_id": "string-select",
+						"options": [
+							{
+								"label": "Option one",
+								"value": "one",
+								"description": "First option description",
+								"emoji": {
+									"name": "🍎"
+								}
+							},
+							{
+								"label": "Option two",
+								"value": "two",
+								"description": "Second option"
+							},
+							{
+								"label": "Option three",
+								"value": "three",
+								"emoji": {
+									"name": "fidelity",
+									"id": "{{EMOJI_ID}}"
+								}
+							}
+						],
+						"placeholder": "Choose an option"
+					}
+				]
+			}
+		]
+	}
+}

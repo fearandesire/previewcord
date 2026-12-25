@@ -1,0 +1,11 @@
+{
+	"id": "markdown-emoji-animated",
+	"title": "Animated custom emoji",
+	"area": "markdown",
+	"covers": ["markdown:emoji-animated"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "Animated <a:fidelity_animated:{{ANIMATED_EMOJI_ID}}> inline"
+	}
+}

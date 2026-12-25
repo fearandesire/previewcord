@@ -1,0 +1,49 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 9,
+			"components": [
+				{
+					"type": 10,
+					"content": "**Large responsive**\nShrinks on phones"
+				}
+			],
+			"accessory": {
+				"type": 11,
+				"media": {
+					"url": "attachment://bedroom.png"
+				},
+				"size": 0
+			}
+		},
+		{
+			"type": 9,
+			"components": [
+				{
+					"type": 10,
+					"content": "**Medium responsive**\nShrinks on phones"
+				}
+			],
+			"accessory": {
+				"type": 11,
+				"media": {
+					"url": "attachment://bedroom.png"
+				},
+				"size": 2
+			}
+		}
+	],
+	"files": [
+		{
+			"name": "bedroom.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIj48ZGVmcz48cGF0dGVybiBpZD0icCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNTAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxyZWN0IHdpZHRoPSIxNTAiIGhlaWdodD0iMTUwIiBmaWxsPSIjNTg2NWYyIi8+PHBhdGggZD0iTTAgMGg3NXY3NUgwek03NSA3NWg3NXY3NWgtNzV6IiBmaWxsPSIjNDc1MmM0Ii8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNwKSIvPjwvc3ZnPg=="
+		}
+	],
+	"width": 380
+}

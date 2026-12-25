@@ -1,0 +1,16 @@
+{
+	"username": "Welcome Bot",
+	"avatar_url": "https://cdn.discordapp.com/embed/avatars/4.png",
+	"embeds": [
+		{
+			"title": "Welcome, Sam!",
+			"description": "Say hi in #general.",
+			"image": {
+				"url": "https://cdn.discordapp.com/embed/avatars/5.png"
+			},
+			"footer": {
+				"text": "Member #1,024"
+			}
+		}
+	]
+}

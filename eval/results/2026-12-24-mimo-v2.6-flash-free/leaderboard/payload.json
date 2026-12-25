@@ -1,0 +1,16 @@
+{
+	"author": { "name": "XP Bot", "bot": true },
+	"embeds": [
+		{
+			"author": {
+				"name": "Season 3 Leaderboard",
+				"icon_url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"thumbnail": { "url": "https://cdn.discordapp.com/embed/avatars/0.png" },
+			"title": "Weekly XP Leaderboard",
+			"description": "1. **Nova** — 12,480 XP\n2. **Orion** — 11,905 XP\n3. **Luna** — 10,742 XP\n4. **Rex** — 9,610 XP\n5. **Mira** — 8,977 XP\n6. **Kai** — 8,301 XP\n7. **Zephyr** — 7,945 XP\n8. **Iris** — 7,120 XP\n9. **Dmitri** — 6,884 XP\n10. **Sasha** — 6,512 XP",
+			"color": 16766720,
+			"timestamp": "2026-12-24T12:00:00.000Z"
+		}
+	]
+}

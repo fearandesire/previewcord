@@ -1,0 +1,98 @@
+{
+	"id": "v2-support-hub",
+	"title": "Support hub: sections with button accessories",
+	"docs": "https://discordjs.guide/legacy/popular-topics/display-components",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"accent_color": 5793266,
+				"components": [
+					{
+						"type": 10,
+						"content": "# Support hub\nChoose what you need. We answer within a day."
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 1
+					},
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "### Billing"
+							},
+							{
+								"type": 10,
+								"content": "Payments, refunds and invoices"
+							}
+						],
+						"accessory": {
+							"type": 2,
+							"style": 1,
+							"label": "Open",
+							"emoji": {
+								"name": "💳"
+							},
+							"custom_id": "hub:billing"
+						}
+					},
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "### Bug report"
+							},
+							{
+								"type": 10,
+								"content": "Something is broken"
+							}
+						],
+						"accessory": {
+							"type": 2,
+							"style": 1,
+							"label": "Open",
+							"emoji": {
+								"name": "🐛"
+							},
+							"custom_id": "hub:bug"
+						}
+					},
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "### Documentation"
+							},
+							{
+								"type": 10,
+								"content": "Guides and references"
+							}
+						],
+						"accessory": {
+							"type": 2,
+							"style": 5,
+							"label": "Read",
+							"url": "https://discord.com/developers/docs"
+						}
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 2
+					},
+					{
+						"type": 10,
+						"content": "-# Average reply time today: 3 h"
+					}
+				]
+			}
+		]
+	}
+}

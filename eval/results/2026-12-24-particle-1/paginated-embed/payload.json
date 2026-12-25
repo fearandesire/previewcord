@@ -1,0 +1,24 @@
+{
+	"embeds": [
+		{
+			"title": "Inventory",
+			"color": 5793266,
+			"fields": [
+				{ "name": "Iron Sword", "value": "1", "inline": true },
+				{ "name": "Health Potion", "value": "3", "inline": true },
+				{ "name": "Gold", "value": "250", "inline": true }
+			],
+			"footer": { "text": "Page 2/5" }
+		}
+	],
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{ "type": 2, "style": 1, "label": "◀ Prev", "custom_id": "inv:page:1" },
+				{ "type": 2, "style": 2, "label": "2/5", "custom_id": "inv:page:2", "disabled": true },
+				{ "type": 2, "style": 1, "label": "Next ▶", "custom_id": "inv:page:3" }
+			]
+		}
+	]
+}

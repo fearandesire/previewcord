@@ -1,0 +1,11 @@
+{
+	"id": "chrome-interaction-header",
+	"title": "Slash-command response with \"used /fixture\" header",
+	"area": "message-chrome",
+	"covers": ["chrome:interaction-header", "message-type:ChatInputCommand"],
+	"docs": "https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-response-object",
+	"delivery": "interaction",
+	"payload": {
+		"content": "Response to a slash command."
+	}
+}

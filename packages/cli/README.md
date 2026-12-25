@@ -1,0 +1,94 @@
+# previewcord
+
+Preview and validate Discord bot messages and modals: PNG, HTML or JSON out, from the shell or from code.
+
+<!-- before-npm: replace this paragraph with the npm install once the package is published -->
+
+It is not on npm yet, so [install it from source](../../README.md#install). Don't run `npx previewcord` or install it from npm until it is published.
+
+<!-- /before-npm -->
+
+```bash
+previewcord validate payload.json --json
+previewcord render payload.json -o preview.png
+previewcord render panel.ts --format json   # discord.js builders -> raw API JSON
+```
+
+Installs one dependency, `playwright-core` (no browser download). PNG output launches an installed Chrome, Chromium or Edge, or downloads Playwright's headless Chromium once when none exists (CLI only; set `PREVIEWCORD_NO_DOWNLOAD=1` to fail instead). HTML and JSON output never start a browser. Node 20.19+ or Bun; `.ts` module inputs need Bun or Node 22.18+.
+
+## CLI
+
+`previewcord --help` prints the full reference. Commands: `render`, `compare`, `validate`, `rules`. Every command takes `--json` and then prints exactly one JSON object on stdout, errors included.
+
+| Exit | Meaning                                                                    |
+| ---- | -------------------------------------------------------------------------- |
+| 0    | success (validate: no errors)                                              |
+| 1    | validation errors (`validate`, or `render --strict`)                       |
+| 2    | bad command line                                                           |
+| 3    | input problem: missing file, bad JSON, module failed, unrecognized payload |
+| 4    | no browser could launch, or the page failed                                |
+| 5    | output could not be written                                                |
+
+### Joined or isolated
+
+`render --layout joined` (the default) writes one image of the whole message or modal. `render --layout isolated -o parts/` writes one cropped image per part (content, attachments, each embed, the poll, each top-level component, reactions, or the modal) plus `manifest.json`, which maps each file to its JSON path. `--open <custom_id>` draws a select menu with its option list open; in the isolated layout the list is also its own image. It works for any enabled select menu; otherwise the CLI prints a note.
+
+### Before and after
+
+`compare <before> <after>` shows what a change did. Either side is a file, a module, `-` for stdin, or `git:<rev>:<path>` for a file or module at a commit; modules from git run with that commit's own imports.
+
+```bash
+previewcord compare git:HEAD:panels/ticket.json panels/ticket.json          # one side-by-side image
+previewcord compare old.json new.json --layout isolated -o diff/ --json     # one image per part, with status
+```
+
+Parts are matched by JSON path and reported as `added`, `removed`, `changed` or `unchanged`. A part counts as changed when its JSON or its pixels differ; `changedPixels` is 0 when only something invisible changed, such as a `custom_id`. Isolated images outline the changed regions (`--no-highlight` turns that off, `--highlight` turns it on for the joined image). There is no heading unless you pass `--title "Ticket panel"`, and `--labels "Old,New"` or `--no-labels` changes the side names.
+
+### Images from other sites
+
+Only `data:` URLs and images on `cdn.discordapp.com` and `media.discordapp.net` load. Pass `--allow-remote` to load images from any host, for payloads you trust.
+
+### Attached files
+
+`attachment://name` resolves to a file the bot uploads with the message: `--file path` (repeatable) or, without it, a file of that name beside the payload file. Classic messages also show uploads that no embed uses, as Discord does; Components V2 shows only referenced files. A reference with no file is drawn as missing and reported as `ATTACHMENT_NOT_PROVIDED` (a warning). Modules may also use discord.js `files: [new AttachmentBuilder(...)]`; local paths inside a JSON payload's `files` are never read.
+
+## API
+
+```ts
+import { compare, render, renderParts, validate, normalize, closeBrowser } from "previewcord";
+
+validate(payload); // { ok, kind: "message" | "modal", issues: [{ severity, code, path, message, hint, docs }] }
+
+const result = await render(payload, {
+	format: "png", // "png" | "html" | "json"
+	theme: "dark",
+	mobile: false,
+	scale: 2,
+	installBrowser: false, // true: download headless Chromium when none is installed
+});
+result.data; // Uint8Array for png, string for html and json
+result.size; // { width, height } in CSS pixels, png only
+result.validation; // same as validate(payload)
+
+await render(payload, { files: ["art/banner.png", { name: "log.txt", data: bytes }] });
+await render(payload, { attachmentsFrom: "fixtures/" }); // look up attachment:// names here
+
+const diff = await compare(oldPayload, newPayload, {
+	title: "Ticket panel",
+	labels: ["Old", "New"],
+});
+diff.data; // the sheet; with layout: "isolated", diff.parts[i].data instead
+diff.parts; // [{ path: "$.embeds[0]", label: "embed", status: "changed", changedPixels: 0.02 }]
+
+const { parts } = await renderParts(payload, { open: "severity" }); // isolated layout
+parts[0]; // { path: "$.embeds[0]", label: "embed", data, size }
+await closeBrowser(); // the browser is reused across render() calls until closed
+```
+
+`payload` can be a message body, a modal, an interaction response `{ type, data }`, a bare embed, an array of embeds or components, or discord.js builders anywhere inside. `normalize(payload)` returns what was understood: `{ kind, payload, notes }`.
+
+The same pieces ship separately for dependency users who want less: `@previewcord/validate` (no dependencies), `@previewcord/core` (React components), `@previewcord/builders` (input normalization), `@previewcord/png` (Chromium rendering).
+
+## CI
+
+[`examples/github-actions/previewcord.yml`](../../examples/github-actions/previewcord.yml) is a workflow for a bot repository. On each pull request it validates the payload files and uploads before and after images as a build artifact.

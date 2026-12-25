@@ -1,0 +1,17 @@
+{
+	"embeds": [
+		{
+			"title": "Weekly XP Leaderboard",
+			"color": 16766720,
+			"author": {
+				"name": "Season 3 Leaderboard",
+				"icon_url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"thumbnail": {
+				"url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"description": "1. **Nova** — 14,820 XP\n2. **Kestrel** — 13,460 XP\n3. **Orin** — 12,910 XP\n4. **Sable** — 11,275 XP\n5. **Marlowe** — 10,640 XP\n6. **Juniper** — 9,885 XP\n7. **Talon** — 9,120 XP\n8. **Wren** — 8,430 XP\n9. **Caspian** — 7,715 XP\n10. **Zephyr** — 6,940 XP",
+			"timestamp": "2026-12-21T22:21:27Z"
+		}
+	]
+}

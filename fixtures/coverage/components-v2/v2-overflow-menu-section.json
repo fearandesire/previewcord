@@ -1,0 +1,65 @@
+{
+	"id": "v2-overflow-menu-section",
+	"title": "Overflow menu as a section accessory",
+	"area": "components-v2",
+	"covers": ["state:overflow-menu-accessory"],
+	"docs": "https://discord.com/developers/docs/components/reference#overflow-menu",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 9,
+				"components": [
+					{
+						"type": 10,
+						"content": "Row with a menu"
+					}
+				],
+				"accessory": {
+					"type": 25,
+					"groups": [
+						{
+							"label": "Additional actions",
+							"components": [
+								{
+									"type": 26,
+									"custom_id": "kick",
+									"label": "Kick",
+									"style": 1,
+									"emoji": {
+										"name": "👢"
+									}
+								},
+								{
+									"type": 26,
+									"custom_id": "ban",
+									"label": "Ban",
+									"style": 2,
+									"description": "Cannot be undone"
+								},
+								{
+									"type": 26,
+									"custom_id": "mute",
+									"label": "Mute",
+									"style": 1,
+									"disabled": true
+								}
+							]
+						},
+						{
+							"components": [
+								{
+									"type": 26,
+									"label": "View history",
+									"style": 3,
+									"url": "https://discord.com/developers/docs"
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

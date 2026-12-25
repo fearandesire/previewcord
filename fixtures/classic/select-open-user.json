@@ -1,0 +1,57 @@
+{
+	"author": {
+		"name": "Echo",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"mentions": {
+		"users": {
+			"123456789012345678": "nova",
+			"123": "lumen",
+			"777": "orbit"
+		},
+		"roles": {
+			"987654321098765432": {
+				"name": "Moderators",
+				"color": 15277667
+			},
+			"456": {
+				"name": "Moderators",
+				"color": 15277667
+			},
+			"888": {
+				"name": "Supporters",
+				"color": 3447003
+			}
+		},
+		"channels": {
+			"112233445566778899": "general",
+			"999": "announcements"
+		}
+	},
+	"preview": {
+		"openSelect": "who"
+	},
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 5,
+					"custom_id": "who",
+					"placeholder": "Pick a member",
+					"default_values": [
+						{
+							"id": "777",
+							"type": "user"
+						}
+					]
+				}
+			]
+		}
+	]
+}

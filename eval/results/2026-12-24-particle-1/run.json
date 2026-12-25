@@ -1,0 +1,7 @@
+{
+	"date": "2026-12-24",
+	"setup": "One fresh agent per task, given only the skill file, the CLI packed from 3a314ca on PATH and the brief; no human help. Agents were told to stay in their task folder; the folder was not a sandbox. builders-ticket-panel had discord.js installed.",
+	"model": "particle/particle-1",
+	"firstTrySuccess": "16/16",
+	"harness": "coding-agent subagents"
+}

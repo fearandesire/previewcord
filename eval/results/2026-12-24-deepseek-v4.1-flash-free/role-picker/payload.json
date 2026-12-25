@@ -1,0 +1,37 @@
+{
+	"author": {
+		"name": "Community Bot",
+		"bot": true
+	},
+	"embeds": [
+		{
+			"title": "Pick your roles",
+			"description": "Choose the roles you want from the menu below. You can pick between 1 and 3 roles, and your selection takes effect right away.\n\nSelect again at any time to change your roles.",
+			"color": 5793266,
+			"fields": [
+				{
+					"name": "How it works",
+					"value": "1. Open the role menu below.\n2. Select 1–3 roles.\n3. Submit your pick — you're all set.",
+					"inline": false
+				}
+			],
+			"footer": {
+				"text": "You can update your roles whenever you like"
+			}
+		}
+	],
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 6,
+					"custom_id": "roles:pick",
+					"placeholder": "Choose 1–3 roles",
+					"min_values": 1,
+					"max_values": 3
+				}
+			]
+		}
+	]
+}

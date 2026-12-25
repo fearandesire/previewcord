@@ -1,0 +1,68 @@
+{
+	"id": "poll-ten-answers",
+	"title": "Poll with ten answers (maximum)",
+	"area": "polls",
+	"covers": ["limit:poll-answers-10"],
+	"docs": "https://discord.com/developers/docs/resources/poll#poll-create-request-object",
+	"delivery": "message",
+	"payload": {
+		"poll": {
+			"question": {
+				"text": "Pick a number"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "1"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "2"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "3"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "4"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "5"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "6"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "7"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "8"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "9"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "10"
+					}
+				}
+			],
+			"duration": 1
+		}
+	}
+}

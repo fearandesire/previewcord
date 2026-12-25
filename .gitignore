@@ -1,0 +1,9 @@
+node_modules/
+dist/
+packages/cli/assets/
+.DS_Store
+*.local
+playwright-report/
+test-results/
+.fidelity/
+.discord-css/

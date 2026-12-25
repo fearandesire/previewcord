@@ -1,0 +1,82 @@
+{
+	"author": {
+		"name": "Echo",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"embeds": [
+		{
+			"title": "Inline field layout",
+			"color": 5763719,
+			"fields": [
+				{
+					"name": "One",
+					"value": "1",
+					"inline": true
+				},
+				{
+					"name": "Two",
+					"value": "2",
+					"inline": true
+				},
+				{
+					"name": "Full width",
+					"value": "breaks the row"
+				},
+				{
+					"name": "A",
+					"value": "a",
+					"inline": true
+				},
+				{
+					"name": "B",
+					"value": "b",
+					"inline": true
+				},
+				{
+					"name": "C",
+					"value": "c",
+					"inline": true
+				},
+				{
+					"name": "D",
+					"value": "fourth inline wraps",
+					"inline": true
+				},
+				{
+					"name": "E",
+					"value": "e",
+					"inline": true
+				}
+			]
+		},
+		{
+			"title": "Inline fields beside a thumbnail",
+			"color": 15418782,
+			"thumbnail": {
+				"url": "https://cdn.discordapp.com/embed/avatars/5.png"
+			},
+			"fields": [
+				{
+					"name": "Left",
+					"value": "x",
+					"inline": true
+				},
+				{
+					"name": "Mid",
+					"value": "y",
+					"inline": true
+				},
+				{
+					"name": "Right",
+					"value": "z",
+					"inline": true
+				}
+			]
+		}
+	]
+}

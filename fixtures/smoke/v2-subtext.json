@@ -1,0 +1,20 @@
+{
+	"author": {
+		"name": "Echo",
+		"bot": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"accent_color": 5793266,
+			"components": [
+				{ "type": 10, "content": "## Your Signups" },
+				{
+					"type": 10,
+					"content": "**Trivia night** · 2 seats · <t:1758650400:R>\n**Drawing club** · 1 seat\n-# Echo · Page 1/3"
+				}
+			]
+		}
+	]
+}

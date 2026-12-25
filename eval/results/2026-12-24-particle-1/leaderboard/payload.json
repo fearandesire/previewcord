@@ -1,0 +1,17 @@
+{
+	"embeds": [
+		{
+			"title": "Weekly XP Leaderboard",
+			"color": 16766720,
+			"author": {
+				"name": "Season 3 Leaderboard",
+				"icon_url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"thumbnail": {
+				"url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"description": "1. **Nova** — 12,480 XP\n2. **Orion** — 11,210 XP\n3. **Lyra** — 10,875 XP\n4. **Iris** — 9,640 XP\n5. **Vega** — 8,920 XP\n6. **Juno** — 8,115 XP\n7. **Rhea** — 7,430 XP\n8. **Titan** — 6,950 XP\n9. **Echo** — 6,210 XP\n10. **Sol** — 5,880 XP",
+			"timestamp": "2026-12-24T22:00:00.000Z"
+		}
+	]
+}

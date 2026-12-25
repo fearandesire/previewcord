@@ -1,0 +1,53 @@
+{
+	"embeds": [
+		{
+			"title": "Inventory",
+			"fields": [
+				{
+					"name": "Iron sword",
+					"value": "x1",
+					"inline": true
+				},
+				{
+					"name": "Potion",
+					"value": "x12",
+					"inline": true
+				},
+				{
+					"name": "Rope",
+					"value": "x3",
+					"inline": true
+				}
+			],
+			"footer": {
+				"text": "Page 2/5"
+			}
+		}
+	],
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 2,
+					"style": 2,
+					"label": "◀ Prev",
+					"custom_id": "inv:page:1"
+				},
+				{
+					"type": 2,
+					"style": 2,
+					"label": "2/5",
+					"custom_id": "inv:page:current",
+					"disabled": true
+				},
+				{
+					"type": 2,
+					"style": 2,
+					"label": "Next ▶",
+					"custom_id": "inv:page:3"
+				}
+			]
+		}
+	]
+}

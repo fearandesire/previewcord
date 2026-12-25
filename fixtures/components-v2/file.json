@@ -1,0 +1,44 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 10,
+					"content": "**Season report**"
+				},
+				{
+					"type": 13,
+					"file": {
+						"url": "attachment://season-report.pdf"
+					},
+					"name": "season-report.pdf",
+					"size": 248310
+				},
+				{
+					"type": 13,
+					"file": {
+						"url": "attachment://secret-notes.txt"
+					},
+					"spoiler": true,
+					"name": "secret-notes.txt",
+					"size": 1024
+				}
+			]
+		},
+		{
+			"type": 13,
+			"file": {
+				"url": "attachment://export.zip"
+			},
+			"name": "export.zip",
+			"size": 10485760
+		}
+	]
+}

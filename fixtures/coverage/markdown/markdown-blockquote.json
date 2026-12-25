@@ -1,0 +1,11 @@
+{
+	"id": "markdown-blockquote",
+	"title": "Blockquote",
+	"area": "markdown",
+	"covers": ["markdown:blockquote"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "> quoted line\nnot quoted"
+	}
+}

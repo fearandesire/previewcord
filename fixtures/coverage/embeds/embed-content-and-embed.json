@@ -1,0 +1,16 @@
+{
+	"id": "embed-content-and-embed",
+	"title": "Message content above an embed",
+	"area": "embeds",
+	"covers": ["embed:with-content"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"title": "Embed under content"
+			}
+		],
+		"content": "Message content above the embed"
+	}
+}

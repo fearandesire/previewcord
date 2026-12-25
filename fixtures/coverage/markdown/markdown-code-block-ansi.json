@@ -1,0 +1,11 @@
+{
+	"id": "markdown-code-block-ansi",
+	"title": "ANSI code block",
+	"area": "markdown",
+	"covers": ["markdown:code-block-ansi"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "```ansi\n\u001b[0;31mred\u001b[0m \u001b[1;32mbold green\u001b[0m \u001b[4;34munderlined blue\u001b[0m\n```"
+	}
+}

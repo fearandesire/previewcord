@@ -1,0 +1,80 @@
+{
+	"id": "modal-staff-application",
+	"title": "Staff application: radio group, checkboxes and a long answer",
+	"docs": "https://discord.com/developers/docs/components/reference#radio-group",
+	"delivery": "modal",
+	"payload": {
+		"title": "Staff application",
+		"custom_id": "staff:apply",
+		"components": [
+			{
+				"type": 10,
+				"content": "Applications are read every **Sunday**."
+			},
+			{
+				"type": 18,
+				"label": "Role",
+				"component": {
+					"type": 21,
+					"custom_id": "staff:role",
+					"options": [
+						{
+							"label": "Moderator",
+							"value": "mod",
+							"description": "Keeps chat friendly"
+						},
+						{
+							"label": "Event host",
+							"value": "host",
+							"description": "Runs game nights",
+							"default": true
+						}
+					]
+				}
+			},
+			{
+				"type": 18,
+				"label": "When are you around?",
+				"component": {
+					"type": 22,
+					"custom_id": "staff:when",
+					"max_values": 3,
+					"options": [
+						{
+							"label": "Mornings",
+							"value": "am"
+						},
+						{
+							"label": "Evenings",
+							"value": "pm",
+							"default": true
+						},
+						{
+							"label": "Weekends",
+							"value": "we"
+						}
+					]
+				}
+			},
+			{
+				"type": 18,
+				"label": "Why you?",
+				"component": {
+					"type": 4,
+					"custom_id": "staff:why",
+					"style": 2,
+					"min_length": 50,
+					"max_length": 1000
+				}
+			},
+			{
+				"type": 18,
+				"label": "I have read the staff rules",
+				"component": {
+					"type": 23,
+					"custom_id": "staff:rules"
+				}
+			}
+		]
+	}
+}

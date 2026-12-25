@@ -1,0 +1,48 @@
+{
+	"id": "v2-file-delivery",
+	"title": "Transcript delivery: attached file and a summary",
+	"docs": "https://discord.com/developers/docs/components/reference#file",
+	"delivery": "message",
+	"files": ["notes.txt"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"accent_color": 5763719,
+				"components": [
+					{
+						"type": 10,
+						"content": "## Transcript ready\nTicket **#0042** closed after 36 messages."
+					},
+					{
+						"type": 13,
+						"file": {
+							"url": "attachment://notes.txt"
+						}
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 2,
+								"style": 3,
+								"label": "Rate support",
+								"emoji": {
+									"name": "⭐"
+								},
+								"custom_id": "tr:rate"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Reopen",
+								"custom_id": "tr:reopen"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

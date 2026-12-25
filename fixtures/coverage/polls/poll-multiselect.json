@@ -1,0 +1,44 @@
+{
+	"id": "poll-multiselect",
+	"title": "Multi-select poll",
+	"area": "polls",
+	"covers": ["state:poll-multiselect"],
+	"docs": "https://discord.com/developers/docs/resources/poll#poll-create-request-object",
+	"delivery": "message",
+	"payload": {
+		"poll": {
+			"question": {
+				"text": "Which platforms?"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Windows"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "macOS"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Linux"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "iOS"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Android"
+					}
+				}
+			],
+			"allow_multiselect": true,
+			"duration": 168
+		}
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"id": "markdown-mention-channel",
+	"title": "Channel mention",
+	"area": "markdown",
+	"covers": ["markdown:mention-channel"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "Go to <#{{CHANNEL_ID}}>",
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

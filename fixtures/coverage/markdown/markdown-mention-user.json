@@ -1,0 +1,14 @@
+{
+	"id": "markdown-mention-user",
+	"title": "User mention",
+	"area": "markdown",
+	"covers": ["markdown:mention-user"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "Hey <@{{USER_ID}}>, check this",
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

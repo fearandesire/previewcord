@@ -1,0 +1,70 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "Notifications are **on**"
+						}
+					],
+					"accessory": {
+						"type": 2,
+						"style": 2,
+						"label": "Turn off",
+						"custom_id": "notif"
+					}
+				},
+				{
+					"type": 14
+				},
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "**Daily digest**"
+						},
+						{
+							"type": 10,
+							"content": "A summary of the most active channels, sent every morning at 9:00 in your local time zone."
+						}
+					],
+					"accessory": {
+						"type": 2,
+						"style": 1,
+						"label": "Subscribe",
+						"custom_id": "digest"
+					}
+				},
+				{
+					"type": 14
+				},
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "Docs"
+						}
+					],
+					"accessory": {
+						"type": 2,
+						"style": 5,
+						"label": "Open",
+						"url": "https://discord.com/developers/docs"
+					}
+				}
+			]
+		}
+	]
+}

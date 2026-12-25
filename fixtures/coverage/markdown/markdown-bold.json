@@ -1,0 +1,11 @@
+{
+	"id": "markdown-bold",
+	"title": "Bold",
+	"area": "markdown",
+	"covers": ["markdown:bold"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "**bold text** and normal"
+	}
+}

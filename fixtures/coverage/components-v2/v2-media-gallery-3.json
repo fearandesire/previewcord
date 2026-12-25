@@ -1,0 +1,34 @@
+{
+	"id": "v2-media-gallery-3",
+	"title": "Media gallery with 3 items",
+	"area": "components-v2",
+	"covers": ["state:media-gallery-3"],
+	"docs": "https://discord.com/developers/docs/components/reference#media-gallery",
+	"delivery": "message",
+	"files": ["landscape.png", "portrait.png", "square.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 12,
+				"items": [
+					{
+						"media": {
+							"url": "attachment://landscape.png"
+						}
+					},
+					{
+						"media": {
+							"url": "attachment://portrait.png"
+						}
+					},
+					{
+						"media": {
+							"url": "attachment://square.png"
+						}
+					}
+				]
+			}
+		]
+	}
+}

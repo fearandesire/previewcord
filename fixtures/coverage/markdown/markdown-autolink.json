@@ -1,0 +1,11 @@
+{
+	"id": "markdown-autolink",
+	"title": "Bare URL autolink",
+	"area": "markdown",
+	"covers": ["markdown:autolink"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "See https://discord.com/developers/docs for details"
+	}
+}

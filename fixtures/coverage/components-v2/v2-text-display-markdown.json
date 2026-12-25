@@ -1,0 +1,17 @@
+{
+	"id": "v2-text-display-markdown",
+	"title": "Text display with markdown",
+	"area": "components-v2",
+	"covers": ["state:text-display-markdown"],
+	"docs": "https://discord.com/developers/docs/components/reference#text-display",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 10,
+				"content": "# Heading\n**bold** *italic* `code` [link](https://discord.com)\n- list item\n-# subtext"
+			}
+		]
+	}
+}

@@ -1,0 +1,105 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"accent_color": 2336090,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "## Room upgrade\nPick the look for your suite."
+						}
+					],
+					"accessory": {
+						"type": 11,
+						"media": {
+							"url": "attachment://bathroom.png"
+						},
+						"description": "Bathroom"
+					}
+				},
+				{
+					"type": 12,
+					"items": [
+						{
+							"media": {
+								"url": "attachment://bedroom.png"
+							},
+							"description": "Bedroom"
+						},
+						{
+							"media": {
+								"url": "attachment://bathroom.png"
+							},
+							"spoiler": true
+						}
+					]
+				},
+				{
+					"type": 13,
+					"file": {
+						"url": "attachment://floor-plan.pdf"
+					}
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 3,
+							"label": "Book",
+							"custom_id": "book"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Compare",
+							"custom_id": "compare"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Save",
+							"custom_id": "save"
+						},
+						{
+							"type": 2,
+							"style": 4,
+							"label": "Cancel",
+							"custom_id": "cancel"
+						},
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Site",
+							"url": "https://example.com"
+						}
+					]
+				}
+			]
+		}
+	],
+	"files": [
+		{
+			"name": "bedroom.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIj48ZGVmcz48cGF0dGVybiBpZD0icCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNTAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxyZWN0IHdpZHRoPSIxNTAiIGhlaWdodD0iMTUwIiBmaWxsPSIjNTg2NWYyIi8+PHBhdGggZD0iTTAgMGg3NXY3NUgwek03NSA3NWg3NXY3NWgtNzV6IiBmaWxsPSIjNDc1MmM0Ii8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNwKSIvPjwvc3ZnPg=="
+		},
+		{
+			"name": "bathroom.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIj48ZGVmcz48cGF0dGVybiBpZD0icCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNTAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxyZWN0IHdpZHRoPSIxNTAiIGhlaWdodD0iMTUwIiBmaWxsPSIjMjNhNTVhIi8+PHBhdGggZD0iTTAgMGg3NXY3NUgwek03NSA3NWg3NXY3NWgtNzV6IiBmaWxsPSIjMWE3ZjQ1Ii8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNwKSIvPjwvc3ZnPg=="
+		},
+		{
+			"name": "floor-plan.pdf",
+			"url": "https://example.com/floor-plan.pdf"
+		}
+	],
+	"width": 690
+}

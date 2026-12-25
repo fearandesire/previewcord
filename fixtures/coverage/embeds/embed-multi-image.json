@@ -1,0 +1,38 @@
+{
+	"id": "embed-multi-image",
+	"title": "Multi-image embed (4 embeds sharing a url)",
+	"area": "embeds",
+	"covers": ["embed:multi-image"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"files": ["landscape.png", "portrait.png", "square.png", "wide.png"],
+	"payload": {
+		"embeds": [
+			{
+				"url": "https://example.com/previewcord",
+				"title": "Gallery",
+				"image": {
+					"url": "attachment://landscape.png"
+				}
+			},
+			{
+				"url": "https://example.com/previewcord",
+				"image": {
+					"url": "attachment://portrait.png"
+				}
+			},
+			{
+				"url": "https://example.com/previewcord",
+				"image": {
+					"url": "attachment://square.png"
+				}
+			},
+			{
+				"url": "https://example.com/previewcord",
+				"image": {
+					"url": "attachment://wide.png"
+				}
+			}
+		]
+	}
+}

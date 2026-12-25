@@ -1,0 +1,11 @@
+{
+	"date": "2026-12-21",
+	"model": "zai/glm-5.3-flash",
+	"agents": 3,
+	"setup": "The three tasks for isolated export, uploaded images and compare, each in a fresh subagent with only the skill file and the packed CLI on PATH; no repository access, no human help.",
+	"firstTrySuccess": "3/3",
+	"firstValidateClean": "3/3",
+	"friction": [
+		"Left the default Before and After labels on the isolated images, because the brief named the sides only for the joined one"
+	]
+}

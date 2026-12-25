@@ -1,0 +1,4481 @@
+[
+	{
+		"name": "whole message: build-status",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "❌ Build #512 failed",
+					"url": "https://example.com/builds/512",
+					"color": 15548997,
+					"description": "```ansi\n\u001b[0;31mFAIL\u001b[0m src/queue.test.ts\n  \u001b[1;31m●\u001b[0m retries twice\n    expected \u001b[0;32m2\u001b[0m, got \u001b[0;31m1\u001b[0m\n```",
+					"fields": [
+						{ "name": "Branch", "value": "`fix/queue`", "inline": true },
+						{ "name": "Duration", "value": "2m 14s", "inline": true }
+					]
+				},
+				{
+					"title": "✅ Build #511 passed",
+					"url": "https://example.com/builds/511",
+					"color": 5763719,
+					"fields": [
+						{ "name": "Branch", "value": "`main`", "inline": true },
+						{ "name": "Duration", "value": "2m 02s", "inline": true }
+					]
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Retry",
+							"emoji": { "name": "🔁" },
+							"custom_id": "ci:retry:512"
+						},
+						{ "type": 2, "style": 5, "label": "View logs", "url": "https://example.com/builds/512" }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: calculator",
+		"discord": "accept",
+		"payload": {
+			"content": "```\n        128 × 4 = 512\n```",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 4, "label": "C", "custom_id": "calc:0" },
+						{ "type": 2, "style": 1, "label": "(", "custom_id": "calc:1" },
+						{ "type": 2, "style": 1, "label": ")", "custom_id": "calc:2" },
+						{ "type": 2, "style": 1, "label": "%", "custom_id": "calc:3" },
+						{ "type": 2, "style": 1, "label": "÷", "custom_id": "calc:4" }
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "7", "custom_id": "calc:5" },
+						{ "type": 2, "style": 2, "label": "8", "custom_id": "calc:6" },
+						{ "type": 2, "style": 2, "label": "9", "custom_id": "calc:7" },
+						{ "type": 2, "style": 1, "label": "√", "custom_id": "calc:8" },
+						{ "type": 2, "style": 1, "label": "×", "custom_id": "calc:9" }
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "4", "custom_id": "calc:10" },
+						{ "type": 2, "style": 2, "label": "5", "custom_id": "calc:11" },
+						{ "type": 2, "style": 2, "label": "6", "custom_id": "calc:12" },
+						{ "type": 2, "style": 1, "label": "^", "custom_id": "calc:13" },
+						{ "type": 2, "style": 1, "label": "-", "custom_id": "calc:14" }
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "1", "custom_id": "calc:15" },
+						{ "type": 2, "style": 2, "label": "2", "custom_id": "calc:16" },
+						{ "type": 2, "style": 2, "label": "3", "custom_id": "calc:17" },
+						{ "type": 2, "style": 1, "label": "π", "custom_id": "calc:18" },
+						{ "type": 2, "style": 1, "label": "+", "custom_id": "calc:19" }
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": ".", "custom_id": "calc:20" },
+						{ "type": 2, "style": 2, "label": "0", "custom_id": "calc:21" },
+						{ "type": 2, "style": 2, "label": "⌫", "custom_id": "calc:22" },
+						{ "type": 2, "style": 2, "label": "±", "custom_id": "calc:23" },
+						{ "type": 2, "style": 3, "label": "=", "custom_id": "calc:24" }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: event-signup",
+		"discord": "accept",
+		"payload": {
+			"content": "<@&100000000000000001>",
+			"embeds": [
+				{
+					"title": "Friday raid: The Sunken Keep",
+					"description": "🕒 <t:1768501800:F> (<t:1768501800:R>)\n📍 <#100000000000000001>",
+					"color": 3447003,
+					"fields": [
+						{
+							"name": "✅ Going (3)",
+							"value": "> <@100000000000000001>\n> <@100000000000000001>\n> <@100000000000000001>",
+							"inline": true
+						},
+						{ "name": "❔ Maybe (1)", "value": "> <@100000000000000001>", "inline": true },
+						{ "name": "❌ Can't (0)", "value": "-", "inline": true }
+					],
+					"image": { "url": "attachment://landscape.png" },
+					"footer": { "text": "Created by mira" }
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 3,
+							"label": "Going",
+							"emoji": { "name": "✅" },
+							"custom_id": "ev:yes"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Maybe",
+							"emoji": { "name": "❔" },
+							"custom_id": "ev:maybe"
+						},
+						{
+							"type": 2,
+							"style": 4,
+							"label": "Can't",
+							"emoji": { "name": "❌" },
+							"custom_id": "ev:no"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Edit",
+							"emoji": { "name": "✏️" },
+							"custom_id": "ev:edit"
+						},
+						{ "type": 2, "style": 2, "emoji": { "name": "⚙️" }, "custom_id": "ev:more" }
+					]
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: git-push",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"author": {
+						"name": "octo-dev",
+						"url": "https://github.com/octocat",
+						"icon_url": "attachment://avatar.png"
+					},
+					"title": "[demo/app:main] 3 new commits",
+					"url": "https://github.com/octocat/Hello-World",
+					"description": "[`a1b2c3d`](https://github.com/octocat/Hello-World) Fix retry loop on 429 - octo-dev\n[`e4f5a6b`](https://github.com/octocat/Hello-World) Add queue tests - octo-dev\n[`c7d8e9f`](https://github.com/octocat/Hello-World) Bump version to 2.4.1 - octo-dev",
+					"color": 7506394
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: giveaway",
+		"discord": "accept",
+		"payload": {
+			"content": "🎉 **GIVEAWAY** 🎉",
+			"embeds": [
+				{
+					"title": "One month of Nitro",
+					"description": "Click 🎉 to enter.\n\n**Ends:** <t:1768501800:R> (<t:1768501800:f>)\n**Hosted by:** <@100000000000000001>\n**Entries:** 128\n**Winners:** 2",
+					"color": 5793266,
+					"timestamp": "2026-01-15T18:30:00.000Z"
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "128",
+							"emoji": { "name": "🎉" },
+							"custom_id": "g:enter"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Participants",
+							"emoji": { "name": "👥" },
+							"custom_id": "g:list"
+						}
+					]
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: guide-ban-confirm",
+		"discord": "accept",
+		"payload": {
+			"content": "Are you sure you want to ban <@100000000000000001> for reason: spam?",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 4, "label": "Confirm Ban", "custom_id": "confirm" },
+						{ "type": 2, "style": 2, "label": "Cancel", "custom_id": "cancel" }
+					]
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: guide-embed",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"color": 39423,
+					"title": "Some title",
+					"url": "https://discord.js.org/",
+					"author": {
+						"name": "Some name",
+						"icon_url": "attachment://icon.png",
+						"url": "https://discord.js.org"
+					},
+					"description": "Some description here",
+					"thumbnail": { "url": "attachment://icon.png" },
+					"fields": [
+						{ "name": "Regular field title", "value": "Some value here" },
+						{ "name": "​", "value": "​" },
+						{ "name": "Inline field title", "value": "Some value here", "inline": true },
+						{ "name": "Inline field title", "value": "Some value here", "inline": true },
+						{ "name": "Inline field title", "value": "Some value here", "inline": true }
+					],
+					"image": { "url": "attachment://landscape.png" },
+					"timestamp": "2026-01-15T18:30:00.000Z",
+					"footer": { "text": "Some footer text here", "icon_url": "attachment://icon.png" }
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: help-menu",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "Help",
+					"description": "Pick a category below, or run `/help <command>` for one command.",
+					"color": 5793266,
+					"fields": [
+						{ "name": "🛡️ Moderation", "value": "`/ban` `/kick` `/timeout`", "inline": true },
+						{ "name": "🎵 Music", "value": "`/play` `/skip` `/queue`", "inline": true },
+						{ "name": "🎲 Fun", "value": "`/roll` `/8ball`", "inline": true }
+					]
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "help:category",
+							"placeholder": "Choose a category",
+							"options": [
+								{
+									"label": "Moderation",
+									"value": "mod",
+									"description": "Keep the server tidy",
+									"emoji": { "name": "🛡️" }
+								},
+								{
+									"label": "Music",
+									"value": "music",
+									"description": "Play tracks in voice",
+									"emoji": { "name": "🎵" }
+								},
+								{
+									"label": "Fun",
+									"value": "fun",
+									"description": "Games and dice",
+									"emoji": { "name": "🎲" }
+								},
+								{
+									"label": "Server perks",
+									"value": "perks",
+									"description": "Custom emoji and boosts",
+									"emoji": { "id": "100000000000000001", "name": "fidelity" }
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: leaderboard",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "🏆 Weekly leaderboard",
+					"color": 15844367,
+					"description": "🥇 **mira** `12,480 XP`\n🥈 **jun** `11,905 XP`\n🥉 **sol** `9,730 XP`\n`#4` **ada** `8,112 XP`\n`#5` **theo** `7,640 XP`\n\n-# You are `#27` with `1,204 XP`",
+					"thumbnail": { "url": "attachment://icon.png" },
+					"footer": { "text": "Resets every Monday" }
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Weekly", "custom_id": "lb:week", "disabled": true },
+						{ "type": 2, "style": 2, "label": "Monthly", "custom_id": "lb:month" },
+						{ "type": 2, "style": 2, "label": "All time", "custom_id": "lb:all" }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: level-up",
+		"discord": "accept",
+		"payload": {
+			"content": "GG <@100000000000000001>, you reached **level 12**!",
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: moderation-case",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"author": { "name": "Case 118 | Timeout", "icon_url": "attachment://avatar.png" },
+					"color": 16705372,
+					"thumbnail": { "url": "attachment://avatar.png" },
+					"fields": [
+						{
+							"name": "Member",
+							"value": "<@100000000000000001>\n`100000000000000001`",
+							"inline": true
+						},
+						{ "name": "Moderator", "value": "<@100000000000000001>", "inline": true },
+						{ "name": "Duration", "value": "1 hour", "inline": true },
+						{
+							"name": "Reason",
+							"value": "Posting the same invite link in five channels after a warning."
+						},
+						{ "name": "Channel", "value": "<#100000000000000001>", "inline": true },
+						{ "name": "Ends", "value": "<t:1768501800:t>", "inline": true }
+					],
+					"footer": { "text": "Mod Bot", "icon_url": "attachment://icon.png" },
+					"timestamp": "2026-01-15T18:30:00.000Z"
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: music-now-playing",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"author": { "name": "Now playing" },
+					"title": "Paper Lanterns",
+					"url": "https://example.com/track/paper-lanterns",
+					"description": "by **The Quiet Hours**\n\n`1:24` ▬▬▬▬▬🔘▬▬▬▬▬▬▬ `3:52`",
+					"color": 14711391,
+					"thumbnail": { "url": "attachment://cover-art.png" },
+					"fields": [
+						{ "name": "Requested by", "value": "<@100000000000000001>", "inline": true },
+						{ "name": "Volume", "value": "80%", "inline": true },
+						{ "name": "Loop", "value": "Off", "inline": true }
+					]
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "emoji": { "name": "⏮️" }, "custom_id": "m:prev" },
+						{ "type": 2, "style": 1, "emoji": { "name": "⏸️" }, "custom_id": "m:pause" },
+						{ "type": 2, "style": 2, "emoji": { "name": "⏭️" }, "custom_id": "m:next" },
+						{
+							"type": 2,
+							"style": 2,
+							"emoji": { "id": "100000000000000001", "name": "fidelity" },
+							"custom_id": "m:like"
+						},
+						{
+							"type": 2,
+							"style": 4,
+							"emoji": {
+								"id": "100000000000000001",
+								"name": "fidelity_animated",
+								"animated": true
+							},
+							"custom_id": "m:stop"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Queue",
+							"emoji": { "name": "📜" },
+							"custom_id": "m:queue"
+						},
+						{ "type": 2, "style": 2, "label": "Lyrics", "custom_id": "m:lyrics" },
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Open track",
+							"url": "https://example.com/track/paper-lanterns"
+						}
+					]
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: music-queue",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "Queue",
+					"color": 14711391,
+					"description": "**Now playing**\n[Paper Lanterns](https://example.com/1) `3:52`\n\n**Up next**\n1. [Low Tide](https://example.com/2) `4:10`\n2. [Glass Harbor](https://example.com/3) `2:58`\n3. [Every Second Street](https://example.com/4) `5:21`\n4. [Northbound](https://example.com/5) `3:07`\n5. [Slow Machines](https://example.com/6) `6:44`",
+					"footer": { "text": "Page 1 of 4 | 18 tracks | 1 h 12 min" }
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"emoji": { "name": "⏪" },
+							"custom_id": "q:first",
+							"disabled": true
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"emoji": { "name": "◀️" },
+							"custom_id": "q:prev",
+							"disabled": true
+						},
+						{ "type": 2, "style": 2, "label": "1 / 4", "custom_id": "q:page", "disabled": true },
+						{ "type": 2, "style": 2, "emoji": { "name": "▶️" }, "custom_id": "q:next" },
+						{ "type": 2, "style": 2, "emoji": { "name": "⏩" }, "custom_id": "q:last" }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: native-poll",
+		"discord": "accept",
+		"payload": {
+			"poll": {
+				"question": { "text": "Which day works for game night?" },
+				"answers": [
+					{ "poll_media": { "text": "Friday", "emoji": { "name": "🌙" } } },
+					{ "poll_media": { "text": "Saturday", "emoji": { "name": "☀️" } } },
+					{ "poll_media": { "text": "Sunday" } }
+				],
+				"duration": 24,
+				"allow_multiselect": true
+			}
+		}
+	},
+	{
+		"name": "whole message: role-buttons",
+		"discord": "accept",
+		"payload": {
+			"content": "**Pick a color**\nPress again to remove it.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Red",
+							"emoji": { "name": "🔴" },
+							"custom_id": "color:Red"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Orange",
+							"emoji": { "name": "🟠" },
+							"custom_id": "color:Orange"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Yellow",
+							"emoji": { "name": "🟡" },
+							"custom_id": "color:Yellow"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Green",
+							"emoji": { "name": "🟢" },
+							"custom_id": "color:Green"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Blue",
+							"emoji": { "name": "🔵" },
+							"custom_id": "color:Blue"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Member",
+							"emoji": { "id": "100000000000000001", "name": "fidelity" },
+							"custom_id": "color:member"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Booster",
+							"emoji": {
+								"id": "100000000000000001",
+								"name": "fidelity_animated",
+								"animated": true
+							},
+							"custom_id": "color:booster"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"emoji": { "id": "100000000000000001", "name": "fidelity" },
+							"custom_id": "color:x"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"emoji": {
+								"id": "100000000000000001",
+								"name": "fidelity_animated",
+								"animated": true
+							},
+							"custom_id": "color:y"
+						},
+						{
+							"type": 2,
+							"style": 4,
+							"label": "Remove",
+							"emoji": { "name": "🗑️" },
+							"custom_id": "color:none"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: role-picker",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "Pick your roles",
+					"description": "Choose up to three. You can change them any time.",
+					"color": 15418782
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "roles:pick",
+							"placeholder": "Select roles",
+							"options": [
+								{
+									"label": "Announcements",
+									"value": "news",
+									"description": "Release news",
+									"emoji": { "name": "📣" },
+									"default": true
+								},
+								{
+									"label": "Events",
+									"value": "events",
+									"description": "Weekly game night",
+									"emoji": { "name": "📅" },
+									"default": true
+								},
+								{
+									"label": "Beta tester",
+									"value": "beta",
+									"description": "Early builds",
+									"emoji": { "id": "100000000000000001", "name": "fidelity" }
+								},
+								{ "label": "Artist", "value": "art", "emoji": { "name": "🎨" } }
+							],
+							"min_values": 0,
+							"max_values": 3
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Clear my roles", "custom_id": "roles:clear" }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: server-info",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "Pixel Garden",
+					"thumbnail": { "url": "attachment://icon.png" },
+					"color": 5793266,
+					"fields": [
+						{ "name": "Owner", "value": "<@100000000000000001>", "inline": true },
+						{ "name": "Members", "value": "2,481", "inline": true },
+						{ "name": "Online", "value": "🟢 612", "inline": true },
+						{ "name": "Text channels", "value": "34", "inline": true },
+						{ "name": "Voice channels", "value": "8", "inline": true },
+						{ "name": "Threads", "value": "19", "inline": true },
+						{ "name": "Roles", "value": "27", "inline": true },
+						{ "name": "Boosts", "value": "14 (Level 3)", "inline": true },
+						{ "name": "Created", "value": "<t:1609459200:D>", "inline": true }
+					],
+					"footer": { "text": "ID: 100000000000000008" }
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: settings-selects",
+		"discord": "accept",
+		"payload": {
+			"flags": 64,
+			"embeds": [
+				{
+					"title": "Server settings",
+					"description": "Changes save as soon as you pick a value.",
+					"color": 10070709
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 8,
+							"custom_id": "set:log",
+							"placeholder": "Log channel",
+							"channel_types": [0]
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{ "type": 6, "custom_id": "set:mod", "placeholder": "Moderator roles", "max_values": 5 }
+					]
+				},
+				{
+					"type": 1,
+					"components": [{ "type": 5, "custom_id": "set:owner", "placeholder": "Bot managers" }]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 7,
+							"custom_id": "set:ignore",
+							"placeholder": "Ignored members and roles",
+							"disabled": true
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 3, "label": "Done", "custom_id": "set:done" },
+						{ "type": 2, "style": 4, "label": "Reset", "custom_id": "set:reset" }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: starboard",
+		"discord": "accept",
+		"payload": {
+			"content": "⭐ **14** | <#100000000000000001>",
+			"embeds": [
+				{
+					"author": { "name": "jun", "icon_url": "attachment://avatar.png" },
+					"description": "Shots from the weekend trip",
+					"url": "https://example.com/posts/77",
+					"color": 16755763,
+					"image": { "url": "attachment://landscape.png" },
+					"timestamp": "2026-01-15T18:30:00.000Z"
+				},
+				{ "url": "https://example.com/posts/77", "image": { "url": "attachment://portrait.png" } },
+				{ "url": "https://example.com/posts/77", "image": { "url": "attachment://square.png" } },
+				{ "url": "https://example.com/posts/77", "image": { "url": "attachment://wide.png" } }
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Jump to message",
+							"url": "https://example.com/posts/77"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: tic-tac-toe",
+		"discord": "accept",
+		"payload": {
+			"content": "**Tic-tac-toe**\n<@100000000000000001> (X) vs <@100000000000000001> (O). It is X to move.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 1, "label": "X", "custom_id": "ttt:0", "disabled": true },
+						{ "type": 2, "style": 4, "label": "O", "custom_id": "ttt:1", "disabled": true },
+						{ "type": 2, "style": 2, "label": "​", "custom_id": "ttt:2", "disabled": false }
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "​", "custom_id": "ttt:3", "disabled": false },
+						{ "type": 2, "style": 1, "label": "X", "custom_id": "ttt:4", "disabled": true },
+						{ "type": 2, "style": 2, "label": "​", "custom_id": "ttt:5", "disabled": false }
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 4, "label": "O", "custom_id": "ttt:6", "disabled": true },
+						{ "type": 2, "style": 2, "label": "​", "custom_id": "ttt:7", "disabled": false },
+						{ "type": 2, "style": 2, "label": "​", "custom_id": "ttt:8", "disabled": false }
+					]
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: ticket-opened",
+		"discord": "accept",
+		"payload": {
+			"content": "<@100000000000000001> your ticket is open. <@&100000000000000001> will be with you shortly.",
+			"embeds": [
+				{
+					"author": { "name": "Ticket #0042", "icon_url": "attachment://icon.png" },
+					"title": "Refund not received",
+					"description": "> I cancelled my order last week and the refund has not arrived yet.",
+					"color": 5763719,
+					"fields": [
+						{ "name": "Category", "value": "Billing", "inline": true },
+						{ "name": "Priority", "value": "🟠 High", "inline": true },
+						{ "name": "Opened", "value": "<t:1768501800:f>", "inline": true }
+					],
+					"footer": { "text": "Reply here to add details" },
+					"timestamp": "2026-01-15T18:30:00.000Z"
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 4,
+							"label": "Close",
+							"emoji": { "name": "🔒" },
+							"custom_id": "ticket:close"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Claim",
+							"emoji": { "name": "🙋" },
+							"custom_id": "ticket:claim"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Transcript",
+							"emoji": { "name": "📄" },
+							"custom_id": "ticket:transcript",
+							"disabled": true
+						}
+					]
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: ticket-panel",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "Need help?",
+					"description": "Open a ticket and the support team will reply in a private channel.\n\n**Before you open one**\n- Check the pinned messages\n- Have your order number ready",
+					"color": 5793266,
+					"footer": { "text": "Ticket Bot" }
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Open a ticket",
+							"emoji": { "name": "🎫" },
+							"custom_id": "ticket:open"
+						},
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Help center",
+							"emoji": { "name": "📖" },
+							"url": "https://discord.com/developers/docs"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: trivia",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"author": { "name": "Trivia | Science" },
+					"title": "Which planet has the shortest day?",
+					"description": "✅ Correct, the answer was **Jupiter**. It turns once in about 10 hours.",
+					"color": 5763719,
+					"footer": { "text": "Round 4 of 10 | Streak: 3" }
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Mercury", "custom_id": "t:a", "disabled": true },
+						{
+							"type": 2,
+							"style": 3,
+							"label": "Jupiter",
+							"emoji": { "name": "✅" },
+							"custom_id": "t:b",
+							"disabled": true
+						},
+						{
+							"type": 2,
+							"style": 4,
+							"label": "Mars",
+							"emoji": { "name": "❌" },
+							"custom_id": "t:c",
+							"disabled": true
+						},
+						{ "type": 2, "style": 2, "label": "Neptune", "custom_id": "t:d", "disabled": true }
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Next question",
+							"emoji": { "name": "➡️" },
+							"custom_id": "t:next"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: user-info",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"author": { "name": "mira", "icon_url": "attachment://avatar.png" },
+					"description": "<@100000000000000001>",
+					"thumbnail": { "url": "attachment://avatar.png" },
+					"color": 10181046,
+					"fields": [
+						{ "name": "Joined", "value": "<t:1672531200:f>", "inline": true },
+						{ "name": "Registered", "value": "<t:1546300800:f>", "inline": true },
+						{
+							"name": "Roles [3]",
+							"value": "<@&100000000000000001> <@&100000000000000001> <@&100000000000000001>"
+						},
+						{
+							"name": "Key permissions",
+							"value": "`Manage Messages` `Kick Members` `Mention Everyone`"
+						}
+					],
+					"timestamp": "2026-01-15T18:30:00.000Z"
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: v2-assistant-answer",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{ "type": 10, "content": "> How do I retry a request in TypeScript?" },
+				{
+					"type": 17,
+					"components": [
+						{
+							"type": 10,
+							"content": "Wrap the call and back off between tries:\n```ts\nasync function retry<T>(run: () => Promise<T>, times = 3): Promise<T> {\n  try {\n    return await run();\n  } catch (error) {\n    if (times <= 1) throw error;\n    return retry(run, times - 1);\n  }\n}\n```\n1. **Limit the tries** so a dead service fails fast.\n2. *Only* retry calls that are safe to repeat."
+						},
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{
+							"type": 1,
+							"components": [
+								{ "type": 2, "style": 2, "emoji": { "name": "👍" }, "custom_id": "ai:up" },
+								{ "type": 2, "style": 2, "emoji": { "name": "👎" }, "custom_id": "ai:down" },
+								{
+									"type": 2,
+									"style": 2,
+									"label": "Regenerate",
+									"emoji": { "name": "🔄" },
+									"custom_id": "ai:again"
+								},
+								{
+									"type": 2,
+									"style": 2,
+									"label": "Sources",
+									"emoji": { "name": "🔗" },
+									"custom_id": "ai:src"
+								}
+							]
+						},
+						{ "type": 10, "content": "-# Answers can be wrong. Check important facts." }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-ephemeral-receipt",
+		"discord": "accept",
+		"payload": {
+			"flags": 32832,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 5763719,
+					"components": [
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "### Purchase complete" },
+								{ "type": 10, "content": "**Clay pot** x1" }
+							],
+							"accessory": {
+								"type": 11,
+								"media": { "url": "attachment://square.png" },
+								"description": "Clay pot"
+							}
+						},
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{ "type": 10, "content": "Paid `150 coins`, `1,100` left." },
+						{
+							"type": 1,
+							"components": [
+								{ "type": 2, "style": 2, "label": "Undo", "custom_id": "buy:undo" },
+								{ "type": 2, "style": 1, "label": "Keep shopping", "custom_id": "buy:more" }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-file-delivery",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 5763719,
+					"components": [
+						{
+							"type": 10,
+							"content": "## Transcript ready\nTicket **#0042** closed after 36 messages."
+						},
+						{ "type": 13, "file": { "url": "attachment://notes.txt" } },
+						{
+							"type": 1,
+							"components": [
+								{
+									"type": 2,
+									"style": 3,
+									"label": "Rate support",
+									"emoji": { "name": "⭐" },
+									"custom_id": "tr:rate"
+								},
+								{ "type": 2, "style": 2, "label": "Reopen", "custom_id": "tr:reopen" }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-guide-container",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 39423,
+					"components": [
+						{
+							"type": 10,
+							"content": "This text is inside a Text Display component! You can use **any __markdown__** available inside this component too."
+						},
+						{
+							"type": 1,
+							"components": [
+								{ "type": 5, "custom_id": "exampleSelect", "placeholder": "Select users" }
+							]
+						},
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{
+							"type": 9,
+							"components": [
+								{
+									"type": 10,
+									"content": "This text is inside a Text Display component! You can use **any __markdown__** available inside this component too."
+								},
+								{
+									"type": 10,
+									"content": "And you can place one button or one thumbnail component next to it!"
+								}
+							],
+							"accessory": {
+								"type": 2,
+								"style": 1,
+								"label": "Do a thing",
+								"custom_id": "exampleButton"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-music-player",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 14711391,
+					"components": [
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "-# NOW PLAYING" },
+								{ "type": 10, "content": "## Paper Lanterns" },
+								{ "type": 10, "content": "The Quiet Hours" }
+							],
+							"accessory": {
+								"type": 11,
+								"media": { "url": "attachment://cover-art.png" },
+								"description": "Album cover"
+							}
+						},
+						{ "type": 10, "content": "`1:24` ▬▬▬▬▬🔘▬▬▬▬▬▬▬ `3:52`" },
+						{
+							"type": 1,
+							"components": [
+								{ "type": 2, "style": 2, "emoji": { "name": "⏮️" }, "custom_id": "p:prev" },
+								{ "type": 2, "style": 1, "emoji": { "name": "⏸️" }, "custom_id": "p:pause" },
+								{ "type": 2, "style": 2, "emoji": { "name": "⏭️" }, "custom_id": "p:next" },
+								{
+									"type": 2,
+									"style": 2,
+									"emoji": { "id": "100000000000000001", "name": "fidelity" },
+									"custom_id": "p:like"
+								},
+								{
+									"type": 2,
+									"style": 2,
+									"emoji": {
+										"id": "100000000000000001",
+										"name": "fidelity_animated",
+										"animated": true
+									},
+									"custom_id": "p:fx"
+								}
+							]
+						},
+						{
+							"type": 1,
+							"components": [
+								{
+									"type": 3,
+									"custom_id": "p:filter",
+									"placeholder": "Audio filter",
+									"options": [
+										{
+											"label": "None",
+											"value": "none",
+											"description": "Original sound",
+											"emoji": { "name": "🎧" },
+											"default": true
+										},
+										{
+											"label": "Bass boost",
+											"value": "bass",
+											"description": "More low end",
+											"emoji": { "name": "🔊" }
+										},
+										{
+											"label": "Nightcore",
+											"value": "nc",
+											"description": "Faster and higher",
+											"emoji": {
+												"id": "100000000000000001",
+												"name": "fidelity_animated",
+												"animated": true
+											}
+										},
+										{
+											"label": "Server mix",
+											"value": "mix",
+											"description": "Tuned for this server",
+											"emoji": { "id": "100000000000000001", "name": "fidelity" }
+										}
+									]
+								}
+							]
+						},
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{ "type": 10, "content": "**Up next:** Low Tide, Glass Harbor, Northbound" }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-photo-album",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{ "type": 10, "content": "## Weekend trip\nShared by <@100000000000000001>" },
+				{
+					"type": 12,
+					"items": [
+						{ "media": { "url": "attachment://landscape.png" }, "description": "Hills at sunrise" },
+						{ "media": { "url": "attachment://portrait.png" }, "description": "A tall tower" },
+						{ "media": { "url": "attachment://square.png" }, "description": "Picnic table" },
+						{ "media": { "url": "attachment://wide.png" }, "description": "The whole bay" },
+						{
+							"media": { "url": "attachment://banner.png" },
+							"description": "The surprise",
+							"spoiler": true
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Previous",
+							"emoji": { "name": "◀️" },
+							"custom_id": "album:prev"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Next",
+							"emoji": { "name": "▶️" },
+							"custom_id": "album:next"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Download all",
+							"emoji": { "name": "📦" },
+							"custom_id": "album:zip"
+						}
+					]
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: v2-profile",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 10181046,
+					"components": [
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "## mira" },
+								{ "type": 10, "content": "<@100000000000000001>\nJoined <t:1672531200:R>" }
+							],
+							"accessory": {
+								"type": 11,
+								"media": { "url": "attachment://avatar.png" },
+								"description": "Avatar"
+							}
+						},
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{ "type": 10, "content": "**Level** 12\n**Messages** 8,204\n**Voice** 61 h" },
+						{
+							"type": 12,
+							"items": [
+								{ "media": { "url": "attachment://rank-card.png" }, "description": "Rank card" }
+							]
+						},
+						{
+							"type": 1,
+							"components": [
+								{
+									"type": 2,
+									"style": 2,
+									"label": "Badges",
+									"emoji": { "name": "🏅" },
+									"custom_id": "pf:badges"
+								},
+								{
+									"type": 2,
+									"style": 2,
+									"label": "Edit bio",
+									"emoji": { "name": "✏️" },
+									"custom_id": "pf:bio"
+								}
+							]
+						}
+					]
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: v2-release-notes",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 45300,
+					"components": [
+						{
+							"type": 12,
+							"items": [
+								{ "media": { "url": "attachment://banner.png" }, "description": "Release banner" }
+							]
+						},
+						{ "type": 10, "content": "# Version 2.4\nReleased <t:1768501800:D>" },
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{
+							"type": 10,
+							"content": "### New\n- Queue pages keep their place\n- Slash commands work in threads\n### Fixed\n- Retry loop on rate limits\n- Wrong time zone in reminders"
+						},
+						{ "type": 14, "divider": false, "spacing": 1 },
+						{
+							"type": 1,
+							"components": [
+								{
+									"type": 2,
+									"style": 5,
+									"label": "Changelog",
+									"emoji": { "name": "📝" },
+									"url": "https://example.com/changelog"
+								},
+								{
+									"type": 2,
+									"style": 3,
+									"label": "Update now",
+									"emoji": { "name": "⬆️" },
+									"custom_id": "rel:update"
+								},
+								{ "type": 2, "style": 2, "label": "Remind me", "custom_id": "rel:later" }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-settings-toggles",
+		"discord": "accept",
+		"payload": {
+			"flags": 32832,
+			"components": [
+				{
+					"type": 17,
+					"components": [
+						{ "type": 10, "content": "## ⚙️ Auto-moderation\nOnly admins can change these." },
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "**Spam filter**" },
+								{ "type": 10, "content": "Deletes repeated messages" }
+							],
+							"accessory": { "type": 2, "style": 3, "label": "On", "custom_id": "am:spam" }
+						},
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "**Link filter**" },
+								{ "type": 10, "content": "Blocks unknown domains" }
+							],
+							"accessory": { "type": 2, "style": 4, "label": "Off", "custom_id": "am:links" }
+						},
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "**Caps filter**" },
+								{ "type": 10, "content": "Warns above 70% capitals" }
+							],
+							"accessory": { "type": 2, "style": 3, "label": "On", "custom_id": "am:caps" }
+						},
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{
+							"type": 1,
+							"components": [{ "type": 8, "custom_id": "am:log", "placeholder": "Log channel" }]
+						},
+						{
+							"type": 1,
+							"components": [
+								{
+									"type": 2,
+									"style": 2,
+									"label": "Back",
+									"emoji": { "name": "↩️" },
+									"custom_id": "am:back"
+								},
+								{ "type": 2, "style": 4, "label": "Reset all", "custom_id": "am:reset" }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-shop",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 15844367,
+					"components": [
+						{ "type": 10, "content": "## 🛒 Garden shop\nBalance: **1,250** coins" },
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "**Clay pot**" },
+								{ "type": 10, "content": "Holds one plant." },
+								{ "type": 10, "content": "`150 coins`" }
+							],
+							"accessory": {
+								"type": 11,
+								"media": { "url": "attachment://square.png" },
+								"description": "Clay pot"
+							}
+						},
+						{
+							"type": 1,
+							"components": [
+								{
+									"type": 2,
+									"style": 3,
+									"label": "Buy",
+									"emoji": { "name": "🪙" },
+									"custom_id": "shop:pot"
+								},
+								{ "type": 2, "style": 2, "label": "Details", "custom_id": "shop:pot:info" }
+							]
+						},
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "**Watering can**" },
+								{ "type": 10, "content": "Waters nine tiles at once." },
+								{ "type": 10, "content": "`900 coins`" }
+							],
+							"accessory": {
+								"type": 11,
+								"media": { "url": "attachment://icon.png" },
+								"description": "Watering can"
+							}
+						},
+						{
+							"type": 1,
+							"components": [
+								{
+									"type": 2,
+									"style": 3,
+									"label": "Buy",
+									"emoji": { "name": "🪙" },
+									"custom_id": "shop:can"
+								},
+								{ "type": 2, "style": 2, "label": "Details", "custom_id": "shop:can:info" }
+							]
+						},
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "**Greenhouse**" },
+								{ "type": 10, "content": "Plants grow in winter." },
+								{ "type": 10, "content": "`4,000 coins`" }
+							],
+							"accessory": {
+								"type": 11,
+								"media": { "url": "attachment://portrait.png" },
+								"description": "Greenhouse"
+							}
+						},
+						{
+							"type": 1,
+							"components": [
+								{
+									"type": 2,
+									"style": 3,
+									"label": "Not enough coins",
+									"custom_id": "shop:gh",
+									"disabled": true
+								},
+								{ "type": 2, "style": 2, "label": "Details", "custom_id": "shop:gh:info" }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-spoiler-reveal",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{ "type": 10, "content": "## Episode 9 discussion\nOpen only if you have watched it." },
+				{
+					"type": 17,
+					"accent_color": 10038562,
+					"components": [
+						{
+							"type": 9,
+							"components": [{ "type": 10, "content": "The lighthouse was empty all along." }],
+							"accessory": {
+								"type": 11,
+								"media": { "url": "attachment://landscape.png" },
+								"description": "Final scene",
+								"spoiler": true
+							}
+						}
+					],
+					"spoiler": true
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "I watched it",
+							"emoji": { "name": "👀" },
+							"custom_id": "sp:seen"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-status-page",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{ "type": 10, "content": "# System status" },
+				{
+					"type": 17,
+					"accent_color": 5763719,
+					"components": [
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "### 🟢 API" },
+								{ "type": 10, "content": "Operational, 42 ms" }
+							],
+							"accessory": { "type": 2, "style": 2, "label": "Details", "custom_id": "st:api" }
+						}
+					]
+				},
+				{
+					"type": 17,
+					"accent_color": 16705372,
+					"components": [
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "### 🟡 Media" },
+								{ "type": 10, "content": "Slow uploads since <t:1768501800:t>" }
+							],
+							"accessory": { "type": 2, "style": 2, "label": "Details", "custom_id": "st:media" }
+						}
+					]
+				},
+				{
+					"type": 17,
+					"accent_color": 15548997,
+					"components": [
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "### 🔴 Voice" },
+								{ "type": 10, "content": "Outage in one region" }
+							],
+							"accessory": {
+								"type": 2,
+								"style": 4,
+								"label": "Details",
+								"emoji": { "name": "🚨" },
+								"custom_id": "st:voice"
+							}
+						}
+					]
+				},
+				{ "type": 10, "content": "-# Updated <t:1768501800:R>" }
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-support-hub",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 5793266,
+					"components": [
+						{
+							"type": 10,
+							"content": "# Support hub\nChoose what you need. We answer within a day."
+						},
+						{ "type": 14, "divider": true, "spacing": 1 },
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "### Billing" },
+								{ "type": 10, "content": "Payments, refunds and invoices" }
+							],
+							"accessory": {
+								"type": 2,
+								"style": 1,
+								"label": "Open",
+								"emoji": { "name": "💳" },
+								"custom_id": "hub:billing"
+							}
+						},
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "### Bug report" },
+								{ "type": 10, "content": "Something is broken" }
+							],
+							"accessory": {
+								"type": 2,
+								"style": 1,
+								"label": "Open",
+								"emoji": { "name": "🐛" },
+								"custom_id": "hub:bug"
+							}
+						},
+						{
+							"type": 9,
+							"components": [
+								{ "type": 10, "content": "### Documentation" },
+								{ "type": 10, "content": "Guides and references" }
+							],
+							"accessory": {
+								"type": 2,
+								"style": 5,
+								"label": "Read",
+								"url": "https://discord.com/developers/docs"
+							}
+						},
+						{ "type": 14, "divider": true, "spacing": 2 },
+						{ "type": 10, "content": "-# Average reply time today: 3 h" }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: v2-weekly-report",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 3447003,
+					"components": [
+						{
+							"type": 10,
+							"content": "## 📈 Weekly report\nMembers grew by **4.2%** to **2,481**."
+						},
+						{
+							"type": 12,
+							"items": [
+								{ "media": { "url": "attachment://chart.png" }, "description": "Members per day" }
+							]
+						},
+						{
+							"type": 10,
+							"content": "```\nDay   Joined  Left\nMon       18     4\nTue       22     6\nWed       31     5\n```"
+						},
+						{
+							"type": 1,
+							"components": [
+								{
+									"type": 3,
+									"custom_id": "rp:range",
+									"placeholder": "Period",
+									"options": [
+										{
+											"label": "Last 7 days",
+											"value": "7",
+											"emoji": { "name": "📅" },
+											"default": true
+										},
+										{ "label": "Last 30 days", "value": "30", "emoji": { "name": "🗓️" } }
+									]
+								}
+							]
+						},
+						{
+							"type": 1,
+							"components": [
+								{
+									"type": 2,
+									"style": 2,
+									"label": "Export CSV",
+									"emoji": { "name": "📤" },
+									"custom_id": "rp:csv"
+								},
+								{
+									"type": 2,
+									"style": 5,
+									"label": "Dashboard",
+									"url": "https://example.com/dashboard"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "whole message: warn-ephemeral",
+		"discord": "accept",
+		"payload": {
+			"flags": 64,
+			"embeds": [
+				{
+					"title": "Warn this member?",
+					"description": "<@100000000000000001> already has **2** warnings. A third one mutes them for a day.",
+					"color": 15548997
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 4, "label": "Warn", "custom_id": "warn:yes" },
+						{ "type": 2, "style": 2, "label": "Cancel", "custom_id": "warn:no" }
+					]
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "whole message: welcome-card",
+		"discord": "accept",
+		"payload": {
+			"content": "Welcome <@100000000000000001>!",
+			"embeds": [
+				{
+					"title": "Glad you are here",
+					"description": "1. Read the rules in <#100000000000000001>\n2. Pick your roles\n3. Say hello",
+					"color": 5763719,
+					"image": { "url": "attachment://banner.png" },
+					"footer": { "text": "You are member 1,024", "icon_url": "attachment://icon.png" }
+				}
+			],
+			"allowed_mentions": { "parse": [] }
+		}
+	},
+	{
+		"name": "item label 80",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+											"custom_id": "d0"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item label 81",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+											"custom_id": "d1"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item label empty",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "style": 1, "label": "", "custom_id": "d2" }] }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item label spaces",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "style": 1, "label": "  ", "custom_id": "d3" }] }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item label missing",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [{ "components": [{ "type": 26, "style": 1, "custom_id": "d4" }] }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item emoji no label",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 1, "custom_id": "d5", "emoji": { "name": "🔥" } }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item label 80 padded",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+											"custom_id": "d6"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item desc 100",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "Act",
+											"custom_id": "d7",
+											"description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item desc 101",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "Act",
+											"custom_id": "d8",
+											"description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item desc empty",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d9", "description": "" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item desc spaces",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "Act",
+											"custom_id": "d10",
+											"description": "  "
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "style omitted",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [{ "components": [{ "type": 26, "label": "Act", "custom_id": "d11" }] }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "style 0",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "style": 0, "label": "Act", "custom_id": "d12" }] }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "style 4",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "style": 4, "label": "Act", "custom_id": "d13" }] }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "style null",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [{ "type": 26, "style": null, "label": "Act", "custom_id": "d14" }]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "danger",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "style": 2, "label": "Act", "custom_id": "d15" }] }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "id 100",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "Act",
+											"custom_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "id 101",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "Act",
+											"custom_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "id empty",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "style": 1, "label": "Act", "custom_id": "" }] }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "id spaces",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "style": 1, "label": "Act", "custom_id": "  " }] }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "id missing",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [{ "components": [{ "type": 26, "style": 1, "label": "Act" }] }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "default + url",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "Act",
+											"custom_id": "d21",
+											"url": "https://example.com"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "default no id + url",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 1, "label": "Act", "url": "https://example.com" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 3, "label": "Act", "url": "https://example.com" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link + id",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 3,
+											"label": "Act",
+											"custom_id": "x",
+											"url": "https://example.com"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link no url",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [{ "components": [{ "type": 26, "style": 3, "label": "Act" }] }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link url empty",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [{ "components": [{ "type": 26, "style": 3, "label": "Act", "url": "" }] }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link 512",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 3,
+											"label": "Act",
+											"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link 513",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 3,
+											"label": "Act",
+											"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link discord://",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 3, "label": "Act", "url": "discord://-/channels/1" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link ftp",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 3, "label": "Act", "url": "ftp://example.com/a" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link junk",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "style": 3, "label": "Act", "url": "not a url" }] }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link no dot",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "style": 3, "label": "Act", "url": "https://foo" }] }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link localhost",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 3, "label": "Act", "url": "http://localhost:3000" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link mailto",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 3, "label": "Act", "url": "mailto:a@example.com" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "link space",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 3, "label": "Act", "url": "https://example.com/a b" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "emoji unicode",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "Act",
+											"custom_id": "d36",
+											"emoji": { "name": "🔥" }
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "emoji junk",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "Act",
+											"custom_id": "d37",
+											"emoji": { "name": "zz" }
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "emoji bad id",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 1,
+											"label": "Act",
+											"custom_id": "d38",
+											"emoji": { "id": "1", "name": "x" }
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "emoji empty obj",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d39", "emoji": {} }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "disabled",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d40", "disabled": true }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "disabled str",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d41", "disabled": "no" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "disabled link",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{
+											"type": 26,
+											"style": 3,
+											"label": "Act",
+											"url": "https://example.com",
+											"disabled": true
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "dup id item+button",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Go", "custom_id": "k" },
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "style": 1, "label": "Act", "custom_id": "k" }] }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "dup url links",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 3, "label": "Act", "url": "https://example.com" },
+										{ "type": 26, "style": 3, "label": "Act", "url": "https://example.com" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "count 40: row+menu+8 +30",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d47" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d48" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d49" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d50" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d51" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d52" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d53" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d54" }
+									]
+								}
+							]
+						}
+					]
+				},
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" }
+			]
+		}
+	},
+	{
+		"name": "count 41",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d55" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d56" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d57" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d58" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d59" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d60" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d61" },
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d62" }
+									]
+								}
+							]
+						}
+					]
+				},
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" },
+				{ "type": 10, "content": "Hi" }
+			]
+		}
+	},
+	{
+		"name": "unknown sku_id",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d63", "sku_id": "1" }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "dup component id",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{ "type": 10, "content": "Hi", "id": 5 },
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [
+										{ "type": 26, "style": 1, "label": "Act", "custom_id": "d64", "id": 5 }
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "item outside",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [{ "type": 26, "style": 1, "label": "Act", "custom_id": "d65" }]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn link no dot",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [{ "type": 2, "style": 5, "label": "Go", "url": "https://foo" }]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn link junk",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{ "type": 1, "components": [{ "type": 2, "style": 5, "label": "Go", "url": "not a url" }] }
+			]
+		}
+	},
+	{
+		"name": "btn link discord",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [{ "type": 2, "style": 5, "label": "Go", "url": "discord://-/channels/1" }]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn label spaces",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{ "type": 1, "components": [{ "type": 2, "style": 2, "label": "  ", "custom_id": "d69" }] }
+			]
+		}
+	},
+	{
+		"name": "text display spaces",
+		"discord": "reject",
+		"payload": { "flags": 32768, "components": [{ "type": 10, "content": "   " }] }
+	},
+	{
+		"name": "url https://foo",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo" }] }
+	},
+	{
+		"name": "url https://foo.bar",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.bar" }] }
+	},
+	{
+		"name": "url https://a.b",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://a.b" }] }
+	},
+	{
+		"name": "url https://foo.",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo." }] }
+	},
+	{
+		"name": "url https://.foo",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://.foo" }] }
+	},
+	{
+		"name": "url https://foo..bar",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo..bar" }] }
+	},
+	{
+		"name": "url https://foo:80/x",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo:80/x" }] }
+	},
+	{
+		"name": "url https://user@foo.com",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://user@foo.com" }] }
+	},
+	{
+		"name": "url https://user:pw@foo.com",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://user:pw@foo.com" }] }
+	},
+	{
+		"name": "url https://[::1]/",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://[::1]/" }] }
+	},
+	{
+		"name": "url https://127.0.0.1",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://127.0.0.1" }] }
+	},
+	{
+		"name": "url https://999.1.1.1",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://999.1.1.1" }] }
+	},
+	{
+		"name": "url https://1.2.3",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://1.2.3" }] }
+	},
+	{
+		"name": "url https://foo.c",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.c" }] }
+	},
+	{
+		"name": "url https://foo.123",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.123" }] }
+	},
+	{
+		"name": "url https://foo_bar.com",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo_bar.com" }] }
+	},
+	{
+		"name": "url https://-foo.com",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://-foo.com" }] }
+	},
+	{
+		"name": "url https://münchen.de",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://münchen.de" }] }
+	},
+	{
+		"name": "url https://localhost",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://localhost" }] }
+	},
+	{
+		"name": "url https://foo?x=a.b",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo?x=a.b" }] }
+	},
+	{
+		"name": "url https://foo/a.b",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo/a.b" }] }
+	},
+	{
+		"name": "url https://foo.com:99999",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.com:99999" }] }
+	},
+	{
+		"name": "url https://foo.com?x",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.com?x" }] }
+	},
+	{
+		"name": "url https://foo.com#x",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.com#x" }] }
+	},
+	{
+		"name": "url https://LOCALHOST/x",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://LOCALHOST/x" }] }
+	},
+	{
+		"name": "url https://a.localhost",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://a.localhost" }] }
+	},
+	{
+		"name": "url https://xn--mnchen-3ya.de",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://xn--mnchen-3ya.de" }] }
+	},
+	{
+		"name": "url 2048",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "t",
+					"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+				}
+			]
+		}
+	},
+	{
+		"name": "url 2049",
+		"discord": "reject",
+		"payload": {
+			"embeds": [
+				{
+					"title": "t",
+					"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+				}
+			]
+		}
+	},
+	{
+		"name": "url 2048 padded",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "t",
+					"url": " https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+				}
+			]
+		}
+	},
+	{
+		"name": "author url 2049",
+		"discord": "reject",
+		"payload": {
+			"embeds": [
+				{
+					"title": "t",
+					"author": {
+						"name": "a",
+						"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+					}
+				}
+			]
+		}
+	},
+	{
+		"name": "image url 2049",
+		"discord": "reject",
+		"payload": {
+			"embeds": [
+				{
+					"title": "t",
+					"image": {
+						"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+					}
+				}
+			]
+		}
+	},
+	{
+		"name": "icon 2049",
+		"discord": "reject",
+		"payload": {
+			"embeds": [
+				{
+					"title": "t",
+					"footer": {
+						"text": "a",
+						"icon_url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+					}
+				}
+			]
+		}
+	},
+	{
+		"name": "thumb no dot",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "thumbnail": { "url": "https://foo/a.png" } }] }
+	},
+	{
+		"name": "icon no dot",
+		"discord": "reject",
+		"payload": {
+			"embeds": [{ "title": "t", "author": { "name": "a", "icon_url": "https://foo/a.png" } }]
+		}
+	},
+	{
+		"name": "image 2048",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "t",
+					"image": {
+						"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+					}
+				}
+			]
+		}
+	},
+	{
+		"name": "media no dot",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [{ "type": 12, "items": [{ "media": { "url": "https://foo/a.png" } }] }]
+		}
+	},
+	{
+		"name": "media junk",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [{ "type": 12, "items": [{ "media": { "url": "junk" } }] }]
+		}
+	},
+	{
+		"name": "media 2049",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 12,
+					"items": [
+						{
+							"media": {
+								"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "media 2048",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 12,
+					"items": [
+						{
+							"media": {
+								"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "group label spaces",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{ "components": [{ "type": 26, "label": "A", "custom_id": "e0" }], "label": "  " }
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "group label padded 80",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"components": [{ "type": 26, "label": "A", "custom_id": "e1" }],
+									"label": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "col label padded 100",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+							"components": [{ "type": 10, "content": "Hi" }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "col desc spaces",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "Item",
+							"components": [{ "type": 10, "content": "Hi" }],
+							"description": "  "
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "col desc padded 100",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "Item",
+							"components": [{ "type": 10, "content": "Hi" }],
+							"description": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn label padded 80",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+							"custom_id": "e2"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn label empty",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{ "type": 1, "components": [{ "type": 2, "style": 2, "label": "", "custom_id": "e3" }] }
+			]
+		}
+	},
+	{
+		"name": "btn label spaces + emoji",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "  ", "custom_id": "e4", "emoji": { "name": "🔥" } }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn link empty url",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{ "type": 1, "components": [{ "type": 2, "style": 5, "label": "Go", "url": "" }] }
+			]
+		}
+	},
+	{
+		"name": "btn link padded",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [{ "type": 2, "style": 5, "label": "Go", "url": " https://example.com " }]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn link 512 padded",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Go",
+							"url": " https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn link ftp",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [{ "type": 2, "style": 5, "label": "Go", "url": "ftp://example.com" }]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn link localhost",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [{ "type": 2, "style": 5, "label": "Go", "url": "http://localhost:1" }]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn link discord junk",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [{ "type": 2, "style": 5, "label": "Go", "url": "discord://x y" }]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn link discord empty",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{ "type": 1, "components": [{ "type": 2, "style": 5, "label": "Go", "url": "discord://" }] }
+			]
+		}
+	},
+	{
+		"name": "btn link DISCORD",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [{ "type": 2, "style": 5, "label": "Go", "url": "DISCORD://-/x" }]
+				}
+			]
+		}
+	},
+	{
+		"name": "td padded 4000",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 10,
+					"content": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+				}
+			]
+		}
+	},
+	{
+		"name": "td newline only",
+		"discord": "reject",
+		"payload": { "flags": 32768, "components": [{ "type": 10, "content": "\n\n" }] }
+	},
+	{
+		"name": "td zwsp",
+		"discord": "accept",
+		"payload": { "flags": 32768, "components": [{ "type": 10, "content": "​" }] }
+	},
+	{ "name": "content spaces", "discord": "reject", "payload": { "content": "   " } },
+	{
+		"name": "content padded 2000",
+		"discord": "accept",
+		"payload": {
+			"content": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+		}
+	},
+	{
+		"name": "opt label spaces",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 3, "custom_id": "e13", "options": [{ "label": "  ", "value": "a" }] }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "opt value spaces",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 3, "custom_id": "e14", "options": [{ "label": "A", "value": "  " }] }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "opt label empty",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 3, "custom_id": "e15", "options": [{ "label": "", "value": "a" }] }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "opt label padded",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "e16",
+							"options": [
+								{
+									"label": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+									"value": "a"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "opt value padded",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "e17",
+							"options": [
+								{
+									"label": "A",
+									"value": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "opt desc empty",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "e18",
+							"options": [{ "label": "A", "value": "a", "description": "" }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "opt desc spaces",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "e19",
+							"options": [{ "label": "A", "value": "a", "description": "  " }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "opt desc padded",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "e20",
+							"options": [
+								{
+									"label": "A",
+									"value": "a",
+									"description": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "placeholder padded",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "e21",
+							"options": [{ "label": "A", "value": "a" }],
+							"placeholder": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "placeholder spaces",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "e22",
+							"options": [{ "label": "A", "value": "a" }],
+							"placeholder": "  "
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"zz\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Go", "custom_id": "e23", "emoji": { "name": "zz" } }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [{ "type": 2, "style": 2, "label": "Go", "custom_id": "e24", "emoji": {} }]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Go", "custom_id": "e25", "emoji": { "name": "" } }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"id\":\"1\",\"name\":\"x\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Go",
+							"custom_id": "e26",
+							"emoji": { "id": "1", "name": "x" }
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"id\":\"100000000000000009\",\"name\":\"fidelity\"}",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Go",
+							"custom_id": "e27",
+							"emoji": { "id": "100000000000000009", "name": "fidelity" }
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"id\":\"100000000000000009\"}",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Go",
+							"custom_id": "e28",
+							"emoji": { "id": "100000000000000009" }
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"id\":1000000000,\"name\":\"x\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Go",
+							"custom_id": "e29",
+							"emoji": { "id": 1585403908, "name": "x" }
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"id\":\"abc\",\"name\":\"x\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Go",
+							"custom_id": "e30",
+							"emoji": { "id": "abc", "name": "x" }
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"id\":null,\"name\":\"🔥\"}",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Go",
+							"custom_id": "e31",
+							"emoji": { "id": null, "name": "🔥" }
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"id\":\"1000000000000000000\",\"name\":\"nope\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Go",
+							"custom_id": "e32",
+							"emoji": { "id": "1000000000000000000", "name": "nope" }
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\":fire:\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Go",
+							"custom_id": "e33",
+							"emoji": { "name": ":fire:" }
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"1️⃣\"}",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Go", "custom_id": "e34", "emoji": { "name": "1️⃣" } }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"1\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Go", "custom_id": "e35", "emoji": { "name": "1" } }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"🔥🔥\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Go",
+							"custom_id": "e36",
+							"emoji": { "name": "🔥🔥" }
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"é\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Go", "custom_id": "e37", "emoji": { "name": "é" } }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"✔\"}",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Go", "custom_id": "e38", "emoji": { "name": "✔" } }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"▶️\"}",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Go", "custom_id": "e39", "emoji": { "name": "▶️" } }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"▶\"}",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Go", "custom_id": "e40", "emoji": { "name": "▶" } }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"🇺🇸\"}",
+		"discord": "accept",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{ "type": 2, "style": 2, "label": "Go", "custom_id": "e41", "emoji": { "name": "🇺🇸" } }
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "btn emoji {\"name\":\"<:x:100000000000000009>\"}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Go",
+							"custom_id": "e42",
+							"emoji": { "name": "<:x:100000000000000009>" }
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "opt emoji zz",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "e43",
+							"options": [{ "label": "A", "value": "a", "emoji": { "name": "zz" } }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "opt emoji bad id",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "e44",
+							"options": [
+								{
+									"label": "A",
+									"value": "a",
+									"emoji": { "id": "1000000000000000000", "name": "nope" }
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "opt emoji {}",
+		"discord": "reject",
+		"payload": {
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "e45",
+							"options": [{ "label": "A", "value": "a", "emoji": {} }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"name": "url foo.com.",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.com." }] }
+	},
+	{
+		"name": "url a-b.com",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://a-b.com" }] }
+	},
+	{
+		"name": "url a-.com",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://a-.com" }] }
+	},
+	{
+		"name": "url a.xn--p1ai",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://a.xn--p1ai" }] }
+	},
+	{
+		"name": "url foo.co-m",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.co-m" }] }
+	},
+	{
+		"name": "url foo.c1",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.c1" }] }
+	},
+	{
+		"name": "url foo.рф",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.рф" }] }
+	},
+	{
+		"name": "url sub_x.foo.com",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://sub_x.foo.com" }] }
+	},
+	{
+		"name": "url foo.com\\x",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.com\\x" }] }
+	},
+	{
+		"name": "url pct",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo%20.com" }] }
+	},
+	{
+		"name": "url placeholder",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://{host}.com" }] }
+	},
+	{
+		"name": "url port x",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.com:abc" }] }
+	},
+	{
+		"name": "url label64",
+		"discord": "reject",
+		"payload": {
+			"embeds": [
+				{
+					"title": "t",
+					"url": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+				}
+			]
+		}
+	},
+	{
+		"name": "url label63",
+		"discord": "accept",
+		"payload": {
+			"embeds": [
+				{
+					"title": "t",
+					"url": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+				}
+			]
+		}
+	},
+	{
+		"name": "url [zz]",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://[zz]/" }] }
+	},
+	{
+		"name": "url 256.1.1.1",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://256.1.1.1" }] }
+	},
+	{
+		"name": "url 0.0.0.0",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://0.0.0.0" }] }
+	},
+	{
+		"name": "url user@foo",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://user@foo" }] }
+	},
+	{
+		"name": "url localhost.",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "https://localhost." }] }
+	},
+	{
+		"name": "url foo.localhost:3",
+		"discord": "reject",
+		"payload": { "embeds": [{ "title": "t", "url": "http://foo.localhost:3/x" }] }
+	},
+	{
+		"name": "url emoji host",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://💩.la" }] }
+	},
+	{
+		"name": "url quotes",
+		"discord": "accept",
+		"payload": { "embeds": [{ "title": "t", "url": "https://foo.com/\"x\"<y>" }] }
+	},
+	{
+		"name": "media localhost",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [{ "type": 12, "items": [{ "media": { "url": "http://localhost:1/a.png" } }] }]
+		}
+	},
+	{
+		"name": "media ftp",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [{ "type": 12, "items": [{ "media": { "url": "ftp://example.com/a.png" } }] }]
+		}
+	},
+	{
+		"name": "media empty",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [{ "type": 12, "items": [{ "media": { "url": "" } }] }]
+		}
+	},
+	{
+		"name": "media data",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [{ "type": 12, "items": [{ "media": { "url": "data:image/png;base64,AA" } }] }]
+		}
+	},
+	{
+		"name": "thumb junk",
+		"discord": "reject",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 9,
+					"components": [{ "type": 10, "content": "Hi" }],
+					"accessory": { "type": 11, "media": { "url": "junk" } }
+				}
+			]
+		}
+	},
+	{
+		"name": "media padded",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{ "type": 12, "items": [{ "media": { "url": " https://example.com/a.png " } }] }
+			]
+		}
+	},
+	{
+		"name": "thumb size 1",
+		"discord": "accept",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 9,
+					"components": [{ "type": 10, "content": "Hi" }],
+					"accessory": { "type": 11, "size": 1, "media": { "url": "https://example.com/a.png" } }
+				}
+			]
+		}
+	}
+]

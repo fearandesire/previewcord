@@ -1,0 +1,94 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"accent_color": 5763719,
+			"components": [
+				{
+					"type": 10,
+					"content": "### Pick your roles"
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "roles",
+							"placeholder": "Choose up to three roles",
+							"min_values": 0,
+							"max_values": 3,
+							"options": [
+								{
+									"label": "Gamer",
+									"value": "gamer",
+									"emoji": {
+										"name": "🎮"
+									}
+								},
+								{
+									"label": "Artist",
+									"value": "artist"
+								},
+								{
+									"label": "Musician",
+									"value": "music"
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Primary",
+							"custom_id": "a"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Secondary",
+							"custom_id": "b"
+						},
+						{
+							"type": 2,
+							"style": 3,
+							"label": "Success",
+							"custom_id": "c"
+						},
+						{
+							"type": 2,
+							"style": 4,
+							"label": "Danger",
+							"custom_id": "d"
+						},
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Link",
+							"url": "https://discord.com"
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 5,
+					"custom_id": "user",
+					"placeholder": "Select a user"
+				}
+			]
+		}
+	]
+}

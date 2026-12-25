@@ -1,0 +1,22 @@
+{
+	"id": "v2-container",
+	"title": "Container",
+	"area": "components-v2",
+	"covers": ["component:Container"],
+	"docs": "https://discord.com/developers/docs/components/reference#container",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"components": [
+					{
+						"type": 10,
+						"content": "Inside a container"
+					}
+				]
+			}
+		]
+	}
+}

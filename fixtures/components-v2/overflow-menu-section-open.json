@@ -1,0 +1,120 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "**Mina** joined Support HQ"
+						}
+					],
+					"accessory": {
+						"type": 25,
+						"groups": [
+							{
+								"label": "Additional Actions",
+								"components": [
+									{
+										"type": 26,
+										"custom_id": "kick",
+										"label": "Kick",
+										"style": 1
+									},
+									{
+										"type": 26,
+										"custom_id": "ban",
+										"label": "Ban",
+										"style": 2,
+										"description": "Cannot be undone"
+									},
+									{
+										"type": 26,
+										"custom_id": "timeout",
+										"label": "Time out",
+										"style": 1,
+										"disabled": true
+									}
+								]
+							},
+							{
+								"components": [
+									{
+										"type": 26,
+										"label": "View History",
+										"style": 3,
+										"url": "https://example.com/history"
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"type": 14
+				},
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "**Theo** joined Support HQ"
+						}
+					],
+					"accessory": {
+						"type": 25,
+						"groups": [
+							{
+								"label": "Additional Actions",
+								"components": [
+									{
+										"type": 26,
+										"custom_id": "kick-2",
+										"label": "Kick",
+										"style": 1
+									},
+									{
+										"type": 26,
+										"custom_id": "ban-2",
+										"label": "Ban",
+										"style": 2,
+										"description": "Cannot be undone"
+									},
+									{
+										"type": 26,
+										"custom_id": "timeout-2",
+										"label": "Time out",
+										"style": 1,
+										"disabled": true
+									}
+								]
+							},
+							{
+								"components": [
+									{
+										"type": 26,
+										"label": "View History",
+										"style": 3,
+										"url": "https://example.com/history"
+									}
+								]
+							}
+						]
+					}
+				}
+			]
+		}
+	],
+	"width": 690,
+	"preview": {
+		"openOverflow": "$.components[0].components[0].accessory"
+	}
+}

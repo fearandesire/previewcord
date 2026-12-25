@@ -1,0 +1,41 @@
+{
+	"content": "What should we play on Friday?",
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 3,
+					"custom_id": "poll:friday",
+					"placeholder": "Cast your vote",
+					"options": [
+						{
+							"label": "Deep Rock Galactic",
+							"value": "drg",
+							"description": "Dwarf miners and co-op cave chaos",
+							"emoji": { "name": "⛏️" }
+						},
+						{
+							"label": "Helldivers 2",
+							"value": "hd2",
+							"description": "Drop in and spread democracy",
+							"emoji": { "name": "🪖" }
+						},
+						{
+							"label": "Stardew Valley",
+							"value": "stardew",
+							"description": "Relaxed farming with friends",
+							"emoji": { "name": "🌱" }
+						},
+						{
+							"label": "Jackbox Party Pack",
+							"value": "jackbox",
+							"description": "Quick party games for a big group",
+							"emoji": { "name": "🎉" }
+						}
+					]
+				}
+			]
+		}
+	]
+}

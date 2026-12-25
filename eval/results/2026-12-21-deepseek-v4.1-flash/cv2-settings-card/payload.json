@@ -1,0 +1,65 @@
+{
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"accent_color": 5763719,
+			"components": [
+				{
+					"type": 10,
+					"content": "## Server settings"
+				},
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "### Welcome messages\nGreet new members with a friendly message when they join."
+						}
+					],
+					"accessory": {
+						"type": 2,
+						"style": 1,
+						"label": "On",
+						"custom_id": "settings:welcome:toggle"
+					}
+				},
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "### Auto-moderation\nAutomatically filter spam, invites and banned words."
+						}
+					],
+					"accessory": {
+						"type": 2,
+						"style": 2,
+						"label": "Off",
+						"custom_id": "settings:automod:toggle"
+					}
+				},
+				{
+					"type": 14,
+					"divider": true,
+					"spacing": 1
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "settings:language",
+							"placeholder": "Select a language",
+							"options": [
+								{ "label": "English", "value": "en" },
+								{ "label": "Español", "value": "es" },
+								{ "label": "Deutsch", "value": "de" }
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

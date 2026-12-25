@@ -1,0 +1,63 @@
+{
+	"id": "modal-full",
+	"title": "Modal with five mixed components",
+	"area": "modals",
+	"covers": ["state:modal-full"],
+	"docs": "https://discord.com/developers/docs/components/reference",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 10,
+				"content": "Report a bug"
+			},
+			{
+				"type": 18,
+				"label": "Title",
+				"component": {
+					"type": 4,
+					"custom_id": "ti",
+					"style": 1,
+					"placeholder": "Short summary"
+				}
+			},
+			{
+				"type": 18,
+				"label": "Details",
+				"component": {
+					"type": 4,
+					"custom_id": "d",
+					"style": 2
+				}
+			},
+			{
+				"type": 18,
+				"label": "Severity",
+				"component": {
+					"type": 21,
+					"custom_id": "s",
+					"options": [
+						{
+							"label": "Minor",
+							"value": "1"
+						},
+						{
+							"label": "Major",
+							"value": "2"
+						}
+					]
+				}
+			},
+			{
+				"type": 18,
+				"label": "Attach logs",
+				"component": {
+					"type": 19,
+					"custom_id": "f"
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,84 @@
+{
+	"id": "v2-profile",
+	"title": "Profile card: avatar thumbnail, stats and rank card image",
+	"docs": "https://discordjs.guide/legacy/popular-topics/display-components",
+	"delivery": "message",
+	"files": ["member-mira.png", "rank-card.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"accent_color": 10181046,
+				"components": [
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "## mira"
+							},
+							{
+								"type": 10,
+								"content": "<@{{USER_ID}}>\nJoined <t:1672531200:R>"
+							}
+						],
+						"accessory": {
+							"type": 11,
+							"media": {
+								"url": "attachment://member-mira.png"
+							},
+							"description": "Avatar"
+						}
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 1
+					},
+					{
+						"type": 10,
+						"content": "**Level** 12\n**Messages** 8,204\n**Voice** 61 h"
+					},
+					{
+						"type": 12,
+						"items": [
+							{
+								"media": {
+									"url": "attachment://rank-card.png"
+								},
+								"description": "Rank card"
+							}
+						]
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Badges",
+								"emoji": {
+									"name": "🏅"
+								},
+								"custom_id": "pf:badges"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Edit bio",
+								"emoji": {
+									"name": "✏️"
+								},
+								"custom_id": "pf:bio"
+							}
+						]
+					}
+				]
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

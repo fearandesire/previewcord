@@ -1,0 +1,50 @@
+{
+	"name": "@previewcord/validate",
+	"version": "0.0.1",
+	"description": "Check Discord message and modal payloads against every documented API limit, with JSONPath errors and fix hints. Zero dependencies.",
+	"keywords": [
+		"components-v2",
+		"discord",
+		"discord.js",
+		"embed",
+		"modal",
+		"validate"
+	],
+	"homepage": "https://github.com/fearandesire/previewcord/tree/main/packages/validate#readme",
+	"bugs": {
+		"url": "https://github.com/fearandesire/previewcord/issues"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fearandesire/previewcord.git",
+		"directory": "packages/validate"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"@previewcord/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "tsdown",
+		"typecheck": "tsgo --noEmit",
+		"test": "bun test --conditions=@previewcord/source"
+	},
+	"devDependencies": {
+		"@typescript/native-preview": "^7.0.0-dev.20250524.1",
+		"tsdown": "^0.12.0",
+		"typescript": "^6.0.3"
+	},
+	"engines": {
+		"node": ">=20.19"
+	}
+}

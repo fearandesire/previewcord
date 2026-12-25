@@ -1,0 +1,31 @@
+{
+	"id": "v2-thumbnail-spoiler",
+	"title": "Thumbnail with description and spoiler",
+	"area": "components-v2",
+	"covers": ["state:thumbnail-spoiler", "state:thumbnail-description"],
+	"docs": "https://discord.com/developers/docs/components/reference#thumbnail",
+	"delivery": "message",
+	"files": ["square.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 9,
+				"components": [
+					{
+						"type": 10,
+						"content": "Spoilered thumbnail"
+					}
+				],
+				"accessory": {
+					"type": 11,
+					"media": {
+						"url": "attachment://square.png"
+					},
+					"description": "alt text",
+					"spoiler": true
+				}
+			}
+		]
+	}
+}

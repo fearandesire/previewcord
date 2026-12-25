@@ -1,0 +1,80 @@
+{
+	"id": "help-menu",
+	"title": "Help command with a category select that has emoji options",
+	"docs": "https://discordjs.guide/legacy/interactive-components/select-menus",
+	"delivery": "message",
+	"requires": ["EMOJI_ID"],
+	"payload": {
+		"embeds": [
+			{
+				"title": "Help",
+				"description": "Pick a category below, or run `/help <command>` for one command.",
+				"color": 5793266,
+				"fields": [
+					{
+						"name": "🛡️ Moderation",
+						"value": "`/ban` `/kick` `/timeout`",
+						"inline": true
+					},
+					{
+						"name": "🎵 Music",
+						"value": "`/play` `/skip` `/queue`",
+						"inline": true
+					},
+					{
+						"name": "🎲 Fun",
+						"value": "`/roll` `/8ball`",
+						"inline": true
+					}
+				]
+			}
+		],
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 3,
+						"custom_id": "help:category",
+						"placeholder": "Choose a category",
+						"options": [
+							{
+								"label": "Moderation",
+								"value": "mod",
+								"description": "Keep the server tidy",
+								"emoji": {
+									"name": "🛡️"
+								}
+							},
+							{
+								"label": "Music",
+								"value": "music",
+								"description": "Play tracks in voice",
+								"emoji": {
+									"name": "🎵"
+								}
+							},
+							{
+								"label": "Fun",
+								"value": "fun",
+								"description": "Games and dice",
+								"emoji": {
+									"name": "🎲"
+								}
+							},
+							{
+								"label": "Server perks",
+								"value": "perks",
+								"description": "Custom emoji and boosts",
+								"emoji": {
+									"id": "{{EMOJI_ID}}",
+									"name": "fidelity"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

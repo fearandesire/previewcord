@@ -1,0 +1,15 @@
+{
+	"id": "embed-title",
+	"title": "Title only",
+	"area": "embeds",
+	"covers": ["embed:title", "embed-type:rich"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"title": "Embed title"
+			}
+		]
+	}
+}

@@ -1,0 +1,60 @@
+{
+	"username": "Lantern",
+	"avatar_url": "data:image/png;base64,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",
+	"content": "**Support is open.** Pick a topic and we'll set up a private thread 🎫",
+	"embeds": [
+		{
+			"title": "Open tickets",
+			"color": 5793266,
+			"description": "Average first reply: **4 minutes**",
+			"fields": [
+				{
+					"name": "Billing",
+					"value": "3 waiting",
+					"inline": true
+				},
+				{
+					"name": "Bugs",
+					"value": "1 waiting",
+					"inline": true
+				},
+				{
+					"name": "Other",
+					"value": "0 waiting",
+					"inline": true
+				}
+			],
+			"footer": {
+				"text": "Updated every minute"
+			}
+		}
+	],
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 2,
+					"style": 1,
+					"label": "Open a ticket",
+					"custom_id": "open",
+					"emoji": {
+						"name": "📩"
+					}
+				},
+				{
+					"type": 2,
+					"style": 2,
+					"label": "My tickets",
+					"custom_id": "mine"
+				},
+				{
+					"type": 2,
+					"style": 5,
+					"label": "Help center",
+					"url": "https://example.com/help"
+				}
+			]
+		}
+	]
+}

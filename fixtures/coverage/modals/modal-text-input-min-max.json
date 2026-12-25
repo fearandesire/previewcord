@@ -1,0 +1,26 @@
+{
+	"id": "modal-text-input-min-max",
+	"title": "Text input with min and max length",
+	"area": "modals",
+	"covers": ["state:text-input-min-max"],
+	"docs": "https://discord.com/developers/docs/components/reference#text-input",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Code",
+				"component": {
+					"type": 4,
+					"custom_id": "ti",
+					"style": 1,
+					"min_length": 4,
+					"max_length": 8,
+					"placeholder": "4 to 8 characters"
+				}
+			}
+		]
+	}
+}

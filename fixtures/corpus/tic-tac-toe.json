@@ -1,0 +1,92 @@
+{
+	"id": "tic-tac-toe",
+	"title": "Tic-tac-toe grid: three rows of three buttons",
+	"docs": "https://discordjs.guide/legacy/interactive-components/buttons",
+	"delivery": "message",
+	"payload": {
+		"content": "**Tic-tac-toe**\n<@{{USER_ID}}> (X) vs <@{{USER_ID}}> (O). It is X to move.",
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 1,
+						"label": "X",
+						"custom_id": "ttt:0",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 4,
+						"label": "O",
+						"custom_id": "ttt:1",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "​",
+						"custom_id": "ttt:2",
+						"disabled": false
+					}
+				]
+			},
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 2,
+						"label": "​",
+						"custom_id": "ttt:3",
+						"disabled": false
+					},
+					{
+						"type": 2,
+						"style": 1,
+						"label": "X",
+						"custom_id": "ttt:4",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "​",
+						"custom_id": "ttt:5",
+						"disabled": false
+					}
+				]
+			},
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 4,
+						"label": "O",
+						"custom_id": "ttt:6",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "​",
+						"custom_id": "ttt:7",
+						"disabled": false
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "​",
+						"custom_id": "ttt:8",
+						"disabled": false
+					}
+				]
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

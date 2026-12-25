@@ -1,0 +1,6 @@
+{"backend":"takumi","installMs":1357,"firstRenderProcessMs":140,"nodeModulesKB":9993,"browserKB":0,"render":{"backend":"takumi","renderMs":32,"bytes":53140}}
+{"backend":"takumi","installMs":720,"firstRenderProcessMs":112,"nodeModulesKB":9993,"browserKB":0,"render":{"backend":"takumi","renderMs":29,"bytes":53140}}
+{"backend":"takumi","installMs":792,"firstRenderProcessMs":118,"nodeModulesKB":9993,"browserKB":0,"render":{"backend":"takumi","renderMs":29,"bytes":53140}}
+{"backend":"satori","installMs":1706,"firstRenderProcessMs":428,"nodeModulesKB":39213,"browserKB":0,"render":{"backend":"satori","renderMs":201,"bytes":62999}}
+{"backend":"satori","installMs":1203,"firstRenderProcessMs":401,"nodeModulesKB":39213,"browserKB":0,"render":{"backend":"satori","renderMs":163,"bytes":62999}}
+{"backend":"satori","installMs":1520,"firstRenderProcessMs":446,"nodeModulesKB":39213,"browserKB":0,"render":{"backend":"satori","renderMs":179,"bytes":62999}}

@@ -1,0 +1,11 @@
+{
+	"id": "chrome-long-content",
+	"title": "Long paragraph wrapping at desktop width",
+	"area": "message-chrome",
+	"covers": ["chrome:wrapping"],
+	"docs": "https://discord.com/developers/docs/resources/message#create-message",
+	"delivery": "message",
+	"payload": {
+		"content": "Discord wraps long paragraphs at the message column width, and the preview must break lines at the same words. Discord wraps long paragraphs at the message column width, and the preview must break lines at the same words. Discord wraps long paragraphs at the message column width, and the preview must break lines at the same words. Discord wraps long paragraphs at the message column width, and the preview must break lines at the same words."
+	}
+}

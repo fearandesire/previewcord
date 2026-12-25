@@ -1,0 +1,14 @@
+{
+	"id": "markdown-mention-command",
+	"title": "Slash command mention",
+	"area": "markdown",
+	"covers": ["markdown:mention-command"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "Use </fixture:{{COMMAND_ID}}> to run it",
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

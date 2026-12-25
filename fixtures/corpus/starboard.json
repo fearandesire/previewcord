@@ -1,0 +1,56 @@
+{
+	"id": "starboard",
+	"title": "Starboard repost with four merged embed images",
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"files": ["member-jun.png", "landscape.png", "portrait.png", "square.png", "wide.png"],
+	"payload": {
+		"content": "⭐ **14** | <#{{CHANNEL_ID}}>",
+		"embeds": [
+			{
+				"author": {
+					"name": "jun",
+					"icon_url": "attachment://member-jun.png"
+				},
+				"description": "Four from the weekend trip. The pancakes were worth the drive.",
+				"url": "https://example.com/posts/77",
+				"color": 16755763,
+				"image": {
+					"url": "attachment://landscape.png"
+				},
+				"timestamp": "2026-01-15T18:30:00.000Z"
+			},
+			{
+				"url": "https://example.com/posts/77",
+				"image": {
+					"url": "attachment://portrait.png"
+				}
+			},
+			{
+				"url": "https://example.com/posts/77",
+				"image": {
+					"url": "attachment://square.png"
+				}
+			},
+			{
+				"url": "https://example.com/posts/77",
+				"image": {
+					"url": "attachment://wide.png"
+				}
+			}
+		],
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 5,
+						"label": "Jump to message",
+						"url": "https://example.com/posts/77"
+					}
+				]
+			}
+		]
+	}
+}

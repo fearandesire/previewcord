@@ -1,0 +1,47 @@
+{
+	"title": "Report a bug",
+	"custom_id": "bug:submit",
+	"components": [
+		{
+			"type": 18,
+			"label": "Summary",
+			"description": "A one-line summary of the bug (max 100 characters).",
+			"component": {
+				"type": 4,
+				"custom_id": "bug:summary",
+				"style": 1,
+				"placeholder": "Briefly describe what went wrong",
+				"max_length": 100,
+				"required": true
+			}
+		},
+		{
+			"type": 18,
+			"label": "Steps to reproduce",
+			"description": "Tell us how to trigger the bug, step by step.",
+			"component": {
+				"type": 4,
+				"custom_id": "bug:steps",
+				"style": 2,
+				"placeholder": "1. Open ...\n2. Click ...\n3. See ...",
+				"required": true
+			}
+		},
+		{
+			"type": 18,
+			"label": "Severity",
+			"description": "How much is this affecting you?",
+			"component": {
+				"type": 3,
+				"custom_id": "bug:severity",
+				"placeholder": "Select severity",
+				"options": [
+					{ "label": "Low", "value": "low" },
+					{ "label": "Medium", "value": "medium" },
+					{ "label": "High", "value": "high" }
+				],
+				"required": true
+			}
+		}
+	]
+}

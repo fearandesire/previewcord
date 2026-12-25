@@ -1,0 +1,42 @@
+{
+	"id": "v2-collapsible",
+	"title": "Collapsible with an expanded and a collapsed item",
+	"area": "components-v2",
+	"covers": ["component:Collapsible", "state:collapsible-expanded"],
+	"docs": "https://discord.com/developers/docs/components/reference#collapsible",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 10,
+				"content": "# Version 3.5 released"
+			},
+			{
+				"type": 24,
+				"items": [
+					{
+						"label": "New content",
+						"expanded": true,
+						"components": [
+							{
+								"type": 10,
+								"content": "**Bort:** a hoarder hero\n**Morg:** a shoveler hero"
+							}
+						]
+					},
+					{
+						"label": "Fixes",
+						"description": "Four bugs squashed",
+						"components": [
+							{
+								"type": 10,
+								"content": "- Cows no longer stack"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

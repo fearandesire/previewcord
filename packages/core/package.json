@@ -1,0 +1,60 @@
+{
+	"name": "@previewcord/core",
+	"version": "0.0.1",
+	"description": "React components that render Discord message, embed, component and modal payloads.",
+	"homepage": "https://github.com/fearandesire/previewcord/tree/main/packages/core#readme",
+	"bugs": {
+		"url": "https://github.com/fearandesire/previewcord/issues"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fearandesire/previewcord.git",
+		"directory": "packages/core"
+	},
+	"files": [
+		"dist",
+		"THIRD_PARTY_NOTICES.md"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"@previewcord/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./styles": "./dist/previewcord.css"
+	},
+	"scripts": {
+		"build": "tsdown && bun run build:css",
+		"build:css": "bunx @tailwindcss/cli -i src/styles/tailwind.css -o dist/previewcord.css --minify",
+		"typecheck": "tsgo --noEmit",
+		"test": "bun test --conditions=@previewcord/source"
+	},
+	"dependencies": {
+		"discord-api-types": "^0.38.64",
+		"highlight.js": "^11.11.1",
+		"tailwind-merge": "^2.5.4"
+	},
+	"devDependencies": {
+		"@tailwindcss/cli": "^4.1.7",
+		"@types/react": "^19.1.5",
+		"@types/react-dom": "^19.1.5",
+		"@typescript/native-preview": "^7.0.0-dev.20250524.1",
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0",
+		"tailwindcss": "^4.1.7",
+		"tsdown": "^0.12.0",
+		"typescript": "^6.0.3"
+	},
+	"peerDependencies": {
+		"react": "^18 || ^19",
+		"react-dom": "^18 || ^19"
+	},
+	"engines": {
+		"node": ">=20.19"
+	}
+}

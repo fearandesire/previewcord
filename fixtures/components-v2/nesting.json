@@ -1,0 +1,116 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 10,
+			"content": "Top-level text display above a container"
+		},
+		{
+			"type": 17,
+			"accent_color": 16705372,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "### Weekly recap\nYour server grew by **128 members** this week."
+						}
+					],
+					"accessory": {
+						"type": 11,
+						"media": {
+							"url": "attachment://photo-1.png"
+						}
+					}
+				},
+				{
+					"type": 14
+				},
+				{
+					"type": 12,
+					"items": [
+						{
+							"media": {
+								"url": "attachment://photo-2.png"
+							}
+						},
+						{
+							"media": {
+								"url": "attachment://photo-3.png"
+							}
+						},
+						{
+							"media": {
+								"url": "attachment://photo-4.png"
+							}
+						}
+					]
+				},
+				{
+					"type": 13,
+					"file": {
+						"url": "attachment://recap.csv"
+					},
+					"name": "recap.csv",
+					"size": 5120
+				},
+				{
+					"type": 14,
+					"spacing": 2
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Previous week",
+							"custom_id": "prev"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Share",
+							"custom_id": "share"
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 2,
+					"style": 2,
+					"label": "Top-level row",
+					"custom_id": "row"
+				}
+			]
+		}
+	],
+	"files": [
+		{
+			"name": "photo-1.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1ODY1ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMzI3MmEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NTUgMzI4KXNjYWxlKDkpIj48cGF0aCBkPSJNMyA0IDYgMVYxNSIvPjwvZz48L3N2Zz4="
+		},
+		{
+			"name": "photo-2.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlYjQ1OWUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMzI3MmEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NTUgMzI4KXNjYWxlKDkpIj48cGF0aCBkPSJNMSA0UTEgMSA1IDFUOSA1UTkgNyAxIDE1SDkiLz48L2c+PC9zdmc+"
+		},
+		{
+			"name": "photo-3.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1N2YyODciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMzI3MmEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NTUgMzI4KXNjYWxlKDkpIj48cGF0aCBkPSJNMSAxSDlMNCA3UTkgNyA5IDExVDUgMTVRMiAxNSAxIDEzIi8+PC9nPjwvc3ZnPg=="
+		},
+		{
+			"name": "photo-4.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZWU3NWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMzI3MmEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NTUgMzI4KXNjYWxlKDkpIj48cGF0aCBkPSJNNyAxNVYxTDEgMTFIMTAiLz48L2c+PC9zdmc+"
+		}
+	]
+}

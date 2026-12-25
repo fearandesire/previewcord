@@ -1,0 +1,14 @@
+{
+	"id": "markdown-mention-role",
+	"title": "Role mention",
+	"area": "markdown",
+	"covers": ["markdown:mention-role"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "Pinging <@&{{ROLE_ID}}>",
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

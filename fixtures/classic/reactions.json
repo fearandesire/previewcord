@@ -1,0 +1,79 @@
+{
+	"author": {
+		"name": "Echo",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"content": "React to vote!",
+	"reactions": [
+		{
+			"emoji": {
+				"id": null,
+				"name": "👍"
+			},
+			"count": 12,
+			"me": true,
+			"count_details": {
+				"burst": 0,
+				"normal": 12
+			},
+			"burst_colors": [],
+			"me_burst": false,
+			"burst_me": false,
+			"burst_count": 0
+		},
+		{
+			"emoji": {
+				"id": null,
+				"name": "🔥"
+			},
+			"count": 3,
+			"me": false,
+			"count_details": {
+				"burst": 0,
+				"normal": 3
+			},
+			"burst_colors": [],
+			"me_burst": false,
+			"burst_me": false,
+			"burst_count": 0
+		},
+		{
+			"emoji": {
+				"id": "100000000000000011",
+				"name": "pepe"
+			},
+			"count": 1,
+			"me": false,
+			"count_details": {
+				"burst": 0,
+				"normal": 1
+			},
+			"burst_colors": [],
+			"me_burst": false,
+			"burst_me": false,
+			"burst_count": 0
+		},
+		{
+			"emoji": {
+				"id": "100000000000000012",
+				"name": "party",
+				"animated": true
+			},
+			"count": 128,
+			"me": false,
+			"count_details": {
+				"burst": 0,
+				"normal": 128
+			},
+			"burst_colors": [],
+			"me_burst": false,
+			"burst_me": false,
+			"burst_count": 0
+		}
+	]
+}

@@ -1,0 +1,11 @@
+{
+	"id": "markdown-list-nested",
+	"title": "Nested list",
+	"area": "markdown",
+	"covers": ["markdown:list-nested"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "- parent\n  - child\n    - grandchild\n- sibling"
+	}
+}

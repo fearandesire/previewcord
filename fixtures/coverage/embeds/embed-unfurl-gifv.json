@@ -1,0 +1,14 @@
+{
+	"id": "embed-unfurl-gifv",
+	"title": "GIF link unfurl (gifv)",
+	"area": "embeds",
+	"covers": ["embed-type:gifv"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object-embed-types",
+	"delivery": "message",
+	"capture": {
+		"waitForEmbeds": true
+	},
+	"payload": {
+		"content": "https://tenor.com/view/discord-gif-26147542"
+	}
+}

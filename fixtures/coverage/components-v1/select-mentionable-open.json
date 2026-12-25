@@ -1,0 +1,25 @@
+{
+	"id": "select-mentionable-open",
+	"title": "MentionableSelect, open menu",
+	"area": "components-v1",
+	"covers": ["state:select-open-mentionable"],
+	"docs": "https://discord.com/developers/docs/components/reference#mentionable-select",
+	"delivery": "message",
+	"client": {
+		"action": "open-select"
+	},
+	"payload": {
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 7,
+						"custom_id": "mentionable-select",
+						"placeholder": "Pick a mentionable"
+					}
+				]
+			}
+		]
+	}
+}

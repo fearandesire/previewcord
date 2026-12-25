@@ -1,0 +1,22 @@
+{
+	"id": "git-push",
+	"title": "Repository feed: pushed commits",
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"files": ["member-cat.png"],
+	"payload": {
+		"embeds": [
+			{
+				"author": {
+					"name": "octo-dev",
+					"url": "https://github.com/octocat",
+					"icon_url": "attachment://member-cat.png"
+				},
+				"title": "[demo/app:main] 3 new commits",
+				"url": "https://github.com/octocat/Hello-World",
+				"description": "[`a1b2c3d`](https://github.com/octocat/Hello-World) Fix retry loop on 429 - octo-dev\n[`e4f5a6b`](https://github.com/octocat/Hello-World) Add queue tests - octo-dev\n[`c7d8e9f`](https://github.com/octocat/Hello-World) Bump version to 2.4.1 - octo-dev",
+				"color": 7506394
+			}
+		]
+	}
+}

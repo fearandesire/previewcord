@@ -1,0 +1,11 @@
+{
+	"id": "markdown-code-block",
+	"title": "Code block without language",
+	"area": "markdown",
+	"covers": ["markdown:code-block"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "```\nplain code block\n  indented line\n```"
+	}
+}

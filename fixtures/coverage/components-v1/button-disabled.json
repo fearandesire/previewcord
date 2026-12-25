@@ -1,0 +1,52 @@
+{
+	"id": "button-disabled",
+	"title": "Disabled buttons, every style",
+	"area": "components-v1",
+	"covers": ["state:button-disabled"],
+	"docs": "https://discord.com/developers/docs/components/reference#button",
+	"delivery": "message",
+	"payload": {
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 1,
+						"label": "Primary",
+						"custom_id": "btn-1-Primary",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Secondary",
+						"custom_id": "btn-2-Secondary",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 3,
+						"label": "Success",
+						"custom_id": "btn-3-Success",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 4,
+						"label": "Danger",
+						"custom_id": "btn-4-Danger",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 5,
+						"label": "Link",
+						"url": "https://example.com/previewcord",
+						"disabled": true
+					}
+				]
+			}
+		]
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"id": "select-role-default",
+	"title": "RoleSelect with a default value",
+	"area": "components-v1",
+	"covers": ["select-default-type:role", "state:select-default-role"],
+	"docs": "https://discord.com/developers/docs/components/reference#role-select",
+	"delivery": "message",
+	"payload": {
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 6,
+						"custom_id": "role-select",
+						"placeholder": "Pick a role",
+						"default_values": [
+							{
+								"id": "{{ROLE_ID}}",
+								"type": "role"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

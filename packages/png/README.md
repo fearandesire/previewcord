@@ -1,0 +1,41 @@
+# @previewcord/png
+
+Renders messages and modals to PNG with Chromium through `playwright-core`, or to a standalone HTML document without a browser.
+
+<!-- before-npm: remove this note once the package is published -->
+
+This package isn't on npm yet. For now, clone the repository, run `bun install` and `bun run build`, save your script inside the clone and run it with `bun <file>`.
+
+<!-- /before-npm -->
+
+```ts
+import {
+	renderMessageToPng,
+	renderMessageToHtml,
+	renderModalToPng,
+	closeBrowser,
+} from "@previewcord/png";
+
+const png = await renderMessageToPng({ content: "Hello" }, { deviceScaleFactor: 2 });
+const html = await renderMessageToHtml({ content: "Hello" });
+await closeBrowser();
+```
+
+`renderMessageToPng` returns a `Buffer` with PNG data. It keeps one Chromium instance open between calls, so call `closeBrowser()` when you are done, or the process does not exit.
+
+## Options
+
+| Option              | Default | Meaning                                                                                               |
+| ------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
+| `deviceScaleFactor` | `2`     | Pixel density of the screenshot.                                                                      |
+| `viewportWidth`     | `1280`  | Browser viewport width in CSS pixels. Use a narrow width, such as `390`, for a mobile capture.        |
+| `fontCss`           | `""`    | `@font-face` CSS injected into the page. Pass only CSS you trust.                                     |
+| `allowRemoteHosts`  | `[]`    | Extra hosts Chromium may fetch over `https`. Discord's CDN hosts and `data:` URLs are always allowed. |
+| `allowAllRemote`    | `false` | Let Chromium fetch any `http` or `https` URL in the message. Use only for trusted input.              |
+| `assetTimeoutMs`    | `5000`  | How long to wait for fonts and images before taking the screenshot.                                   |
+
+## Browser
+
+Chromium runs without its sandbox by default, as Playwright does, because Ubuntu 23.10 and later and most root containers cannot start it. On a host that can, set `PREVIEWCORD_SANDBOX=1` to turn it on. Do this when you render untrusted input.
+
+Browser order ([ADR 0010](../../docs/decisions/0010-render-backend-measured.md)): `PREVIEWCORD_CHROME` or `PLAYWRIGHT_EXECUTABLE_PATH`, a Playwright-installed Chromium, then a system Chrome, Chromium or Edge. With none, rendering throws `BrowserNotFoundError` unless `installBrowser: true` downloads Playwright's headless shell once (about 270 MB). Unicode emoji are drawn from a bundled copy of Twemoji, in PNG and HTML, and need no network. Remote images load only from Discord's CDN unless `allowRemoteHosts` or `allowAllRemote` is set.

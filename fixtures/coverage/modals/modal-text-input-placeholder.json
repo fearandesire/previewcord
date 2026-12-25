@@ -1,0 +1,24 @@
+{
+	"id": "modal-text-input-placeholder",
+	"title": "Text input placeholder",
+	"area": "modals",
+	"covers": ["state:text-input-placeholder"],
+	"docs": "https://discord.com/developers/docs/components/reference#text-input",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Search",
+				"component": {
+					"type": 4,
+					"custom_id": "ti",
+					"style": 1,
+					"placeholder": "Type to search"
+				}
+			}
+		]
+	}
+}

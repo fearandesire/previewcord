@@ -1,0 +1,23 @@
+{
+	"id": "modal-text-input-short",
+	"title": "Label with short text input",
+	"area": "modals",
+	"covers": ["component:Label", "state:text-input-label"],
+	"docs": "https://discord.com/developers/docs/components/reference#label",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Your name",
+				"component": {
+					"type": 4,
+					"custom_id": "ti",
+					"style": 1
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"theme": "light",
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAeklEQVR4nO3PUQkAIBTAwBfTAvYHExjCj0MYLMBt1j5fN1zQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1owWMXpebxhx71FDUAAAAASUVORK5CYII="
+	},
+	"embeds": [
+		{
+			"color": 5763719,
+			"title": "Light mode",
+			"description": "Light theme check with **markdown**.",
+			"fields": [
+				{
+					"name": "A",
+					"value": "1",
+					"inline": true
+				},
+				{
+					"name": "B",
+					"value": "2",
+					"inline": true
+				}
+			]
+		}
+	]
+}

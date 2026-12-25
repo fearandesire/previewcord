@@ -1,0 +1,22 @@
+{
+	"id": "modal-role-select",
+	"title": "Role select in a label",
+	"area": "modals",
+	"covers": ["state:modal-role-select"],
+	"docs": "https://discord.com/developers/docs/components/reference#role-select",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Role",
+				"component": {
+					"type": 6,
+					"custom_id": "r"
+				}
+			}
+		]
+	}
+}

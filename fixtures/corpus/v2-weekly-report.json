@@ -1,0 +1,84 @@
+{
+	"id": "v2-weekly-report",
+	"title": "Weekly report: attached chart, figures and period select",
+	"docs": "https://discordjs.guide/legacy/popular-topics/display-components",
+	"delivery": "message",
+	"files": ["chart.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"accent_color": 3447003,
+				"components": [
+					{
+						"type": 10,
+						"content": "## 📈 Weekly report\nMembers grew by **4.2%** to **2,481**."
+					},
+					{
+						"type": 12,
+						"items": [
+							{
+								"media": {
+									"url": "attachment://chart.png"
+								},
+								"description": "Members per day"
+							}
+						]
+					},
+					{
+						"type": 10,
+						"content": "```\nDay   Joined  Left\nMon       18     4\nTue       22     6\nWed       31     5\n```"
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 3,
+								"custom_id": "rp:range",
+								"placeholder": "Period",
+								"options": [
+									{
+										"label": "Last 7 days",
+										"value": "7",
+										"emoji": {
+											"name": "📅"
+										},
+										"default": true
+									},
+									{
+										"label": "Last 30 days",
+										"value": "30",
+										"emoji": {
+											"name": "🗓️"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Export CSV",
+								"emoji": {
+									"name": "📤"
+								},
+								"custom_id": "rp:csv"
+							},
+							{
+								"type": 2,
+								"style": 5,
+								"label": "Dashboard",
+								"url": "https://example.com/dashboard"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

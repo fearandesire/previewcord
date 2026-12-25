@@ -1,0 +1,22 @@
+{
+	"id": "modal-color-picker",
+	"title": "Color picker",
+	"area": "modals",
+	"covers": ["component:ColorPicker"],
+	"docs": "https://discord.com/developers/docs/components/reference#color-picker",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Accent color",
+				"component": {
+					"type": 28,
+					"custom_id": "color"
+				}
+			}
+		]
+	}
+}

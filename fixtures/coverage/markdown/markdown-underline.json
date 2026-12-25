@@ -1,0 +1,11 @@
+{
+	"id": "markdown-underline",
+	"title": "Underline",
+	"area": "markdown",
+	"covers": ["markdown:underline"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "__underlined text__"
+	}
+}

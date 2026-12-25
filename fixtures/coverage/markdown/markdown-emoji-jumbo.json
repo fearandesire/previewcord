@@ -1,0 +1,11 @@
+{
+	"id": "markdown-emoji-jumbo",
+	"title": "Jumbo emoji (emoji-only message)",
+	"area": "markdown",
+	"covers": ["markdown:emoji-jumbo"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "🎉🔥<:fidelity:{{EMOJI_ID}}>"
+	}
+}

@@ -1,0 +1,38 @@
+{
+	"id": "modal-radio-group",
+	"title": "Radio group",
+	"area": "modals",
+	"covers": ["component:RadioGroup"],
+	"docs": "https://discord.com/developers/docs/components/reference#radio-group",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Priority",
+				"component": {
+					"type": 21,
+					"custom_id": "p",
+					"options": [
+						{
+							"label": "Low",
+							"value": "low"
+						},
+						{
+							"label": "Medium",
+							"value": "med",
+							"description": "Default",
+							"default": true
+						},
+						{
+							"label": "High",
+							"value": "high"
+						}
+					]
+				}
+			}
+		]
+	}
+}

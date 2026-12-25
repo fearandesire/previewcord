@@ -1,0 +1,24 @@
+{
+	"id": "modal-text-input-value",
+	"title": "Prefilled text input value",
+	"area": "modals",
+	"covers": ["state:text-input-value"],
+	"docs": "https://discord.com/developers/docs/components/reference#text-input",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Title",
+				"component": {
+					"type": 4,
+					"custom_id": "ti",
+					"style": 1,
+					"value": "Prefilled value"
+				}
+			}
+		]
+	}
+}

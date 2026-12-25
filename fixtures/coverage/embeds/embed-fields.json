@@ -1,0 +1,25 @@
+{
+	"id": "embed-fields",
+	"title": "Non-inline fields",
+	"area": "embeds",
+	"covers": ["embed:field"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"title": "Fields",
+				"fields": [
+					{
+						"name": "Field one",
+						"value": "Value one"
+					},
+					{
+						"name": "Field two",
+						"value": "Value two\nwith two lines"
+					}
+				]
+			}
+		]
+	}
+}

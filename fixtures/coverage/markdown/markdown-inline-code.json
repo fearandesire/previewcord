@@ -1,0 +1,11 @@
+{
+	"id": "markdown-inline-code",
+	"title": "Inline code",
+	"area": "markdown",
+	"covers": ["markdown:inline-code"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "Run `bun run test` now"
+	}
+}

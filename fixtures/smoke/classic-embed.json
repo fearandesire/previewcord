@@ -1,0 +1,14 @@
+{
+	"author": {
+		"name": "Echo",
+		"bot": true
+	},
+	"embeds": [
+		{
+			"title": "Classic embed smoke",
+			"description": "# Item Offer\n\n**Copper Guild** sends a silver key.\n\n## Details\nItem swap demo for PNG CLI.",
+			"color": 3447003,
+			"footer": { "text": "previewcord smoke · classic embed" }
+		}
+	]
+}

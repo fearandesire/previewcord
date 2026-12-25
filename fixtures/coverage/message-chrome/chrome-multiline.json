@@ -1,0 +1,11 @@
+{
+	"id": "chrome-multiline",
+	"title": "Multiple lines and blank lines",
+	"area": "message-chrome",
+	"covers": ["chrome:line-breaks"],
+	"docs": "https://discord.com/developers/docs/resources/message#create-message",
+	"delivery": "message",
+	"payload": {
+		"content": "First line\nSecond line\n\nAfter a blank line"
+	}
+}

@@ -1,0 +1,55 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 10,
+					"content": "Small spacing, divider"
+				},
+				{
+					"type": 14,
+					"divider": true,
+					"spacing": 1
+				},
+				{
+					"type": 10,
+					"content": "Large spacing, divider"
+				},
+				{
+					"type": 14,
+					"divider": true,
+					"spacing": 2
+				},
+				{
+					"type": 10,
+					"content": "Small spacing, no divider"
+				},
+				{
+					"type": 14,
+					"divider": false,
+					"spacing": 1
+				},
+				{
+					"type": 10,
+					"content": "Large spacing, no divider"
+				},
+				{
+					"type": 14,
+					"divider": false,
+					"spacing": 2
+				},
+				{
+					"type": 10,
+					"content": "End"
+				}
+			]
+		}
+	]
+}

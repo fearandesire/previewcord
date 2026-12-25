@@ -1,0 +1,23 @@
+{
+	"id": "modal-text-input-paragraph",
+	"title": "Paragraph text input",
+	"area": "modals",
+	"covers": ["text-input-style:Paragraph"],
+	"docs": "https://discord.com/developers/docs/components/reference#text-input",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Feedback",
+				"component": {
+					"type": 4,
+					"custom_id": "ti",
+					"style": 2
+				}
+			}
+		]
+	}
+}

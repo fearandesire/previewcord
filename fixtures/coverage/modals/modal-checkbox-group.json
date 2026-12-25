@@ -1,0 +1,41 @@
+{
+	"id": "modal-checkbox-group",
+	"title": "Checkbox group",
+	"area": "modals",
+	"covers": ["component:CheckboxGroup"],
+	"docs": "https://discord.com/developers/docs/components/reference#checkbox-group",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Platforms",
+				"component": {
+					"type": 22,
+					"custom_id": "cg",
+					"options": [
+						{
+							"label": "Windows",
+							"value": "win"
+						},
+						{
+							"label": "macOS",
+							"value": "mac",
+							"default": true
+						},
+						{
+							"label": "Linux",
+							"value": "linux",
+							"description": "Any distro"
+						}
+					],
+					"required": false,
+					"min_values": 0,
+					"max_values": 3
+				}
+			}
+		]
+	}
+}

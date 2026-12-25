@@ -1,0 +1,21 @@
+{
+	"id": "embed-author-icon-url",
+	"title": "Author with icon and link",
+	"area": "embeds",
+	"covers": ["embed:author-icon", "embed:author-url"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"files": ["icon.png"],
+	"payload": {
+		"embeds": [
+			{
+				"author": {
+					"name": "Linked Author",
+					"url": "https://discord.com",
+					"icon_url": "attachment://icon.png"
+				},
+				"description": "With author icon"
+			}
+		]
+	}
+}

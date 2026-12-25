@@ -1,0 +1,53 @@
+{
+	"author": {
+		"name": "Echo",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"attachments": [
+		{
+			"id": "0",
+			"filename": "img0.jpg",
+			"size": 1000,
+			"url": "https://picsum.photos/seed/g0/800/600",
+			"proxy_url": "https://picsum.photos/seed/g0/800/600",
+			"width": 800,
+			"height": 600,
+			"content_type": "image/jpeg"
+		},
+		{
+			"id": "1",
+			"filename": "img1.jpg",
+			"size": 1000,
+			"url": "https://picsum.photos/seed/g1/800/600",
+			"proxy_url": "https://picsum.photos/seed/g1/800/600",
+			"width": 800,
+			"height": 600,
+			"content_type": "image/jpeg"
+		},
+		{
+			"id": "2",
+			"filename": "img2.jpg",
+			"size": 1000,
+			"url": "https://picsum.photos/seed/g2/800/600",
+			"proxy_url": "https://picsum.photos/seed/g2/800/600",
+			"width": 800,
+			"height": 600,
+			"content_type": "image/jpeg"
+		},
+		{
+			"id": "3",
+			"filename": "img3.jpg",
+			"size": 1000,
+			"url": "https://picsum.photos/seed/g3/800/600",
+			"proxy_url": "https://picsum.photos/seed/g3/800/600",
+			"width": 800,
+			"height": 600,
+			"content_type": "image/jpeg"
+		}
+	]
+}

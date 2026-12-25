@@ -1,0 +1,19 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 10,
+					"content": "A container without an accent color."
+				}
+			]
+		}
+	]
+}

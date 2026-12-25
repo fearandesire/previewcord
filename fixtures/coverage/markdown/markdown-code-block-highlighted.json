@@ -1,0 +1,11 @@
+{
+	"id": "markdown-code-block-highlighted",
+	"title": "Code block with syntax highlighting",
+	"area": "markdown",
+	"covers": ["markdown:code-block-highlighted"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "```ts\nconst answer: number = 42;\nexport function greet(name: string) {\n  return `hi ${name}`; // comment\n}\n```"
+	}
+}

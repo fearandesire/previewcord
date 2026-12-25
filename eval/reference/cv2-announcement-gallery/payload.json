@@ -1,0 +1,53 @@
+{
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 10,
+					"content": "# Patch 1.4"
+				},
+				{
+					"type": 10,
+					"content": "New maps and a reworked ranked queue."
+				},
+				{
+					"type": 10,
+					"content": "Plus 40 bug fixes."
+				},
+				{
+					"type": 12,
+					"items": [
+						{
+							"media": {
+								"url": "https://cdn.discordapp.com/embed/avatars/1.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://cdn.discordapp.com/embed/avatars/2.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://cdn.discordapp.com/embed/avatars/3.png"
+							}
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Full notes",
+							"url": "https://example.com/patch-1-4"
+						}
+					]
+				}
+			]
+		}
+	]
+}

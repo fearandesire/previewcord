@@ -1,0 +1,25 @@
+{
+	"id": "modal-file-upload",
+	"title": "File upload",
+	"area": "modals",
+	"covers": ["component:FileUpload"],
+	"docs": "https://discord.com/developers/docs/components/reference#file-upload",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Screenshot",
+				"component": {
+					"type": 19,
+					"custom_id": "f",
+					"min_values": 1,
+					"max_values": 3
+				},
+				"description": "Up to three images"
+			}
+		]
+	}
+}

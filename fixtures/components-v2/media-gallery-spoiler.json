@@ -1,0 +1,45 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 10,
+					"content": "Gallery inside a container, second item spoilered"
+				},
+				{
+					"type": 12,
+					"items": [
+						{
+							"media": {
+								"url": "attachment://photo-1.png"
+							}
+						},
+						{
+							"media": {
+								"url": "attachment://photo-2.png"
+							},
+							"spoiler": true
+						}
+					]
+				}
+			]
+		}
+	],
+	"files": [
+		{
+			"name": "photo-1.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1ODY1ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMzI3MmEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NTUgMzI4KXNjYWxlKDkpIj48cGF0aCBkPSJNMyA0IDYgMVYxNSIvPjwvZz48L3N2Zz4="
+		},
+		{
+			"name": "photo-2.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlYjQ1OWUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMzI3MmEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NTUgMzI4KXNjYWxlKDkpIj48cGF0aCBkPSJNMSA0UTEgMSA1IDFUOSA1UTkgNyAxIDE1SDkiLz48L2c+PC9zdmc+"
+		}
+	]
+}

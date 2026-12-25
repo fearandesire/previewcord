@@ -1,0 +1,117 @@
+{
+	"id": "v2-settings-toggles",
+	"title": "Settings page: on and off toggles as section accessories",
+	"docs": "https://discordjs.guide/legacy/popular-topics/display-components",
+	"delivery": "interaction",
+	"payload": {
+		"flags": 32832,
+		"components": [
+			{
+				"type": 17,
+				"components": [
+					{
+						"type": 10,
+						"content": "## ⚙️ Auto-moderation\nOnly admins can change these."
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 1
+					},
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "**Spam filter**"
+							},
+							{
+								"type": 10,
+								"content": "Deletes repeated messages"
+							}
+						],
+						"accessory": {
+							"type": 2,
+							"style": 3,
+							"label": "On",
+							"custom_id": "am:spam"
+						}
+					},
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "**Link filter**"
+							},
+							{
+								"type": 10,
+								"content": "Blocks unknown domains"
+							}
+						],
+						"accessory": {
+							"type": 2,
+							"style": 4,
+							"label": "Off",
+							"custom_id": "am:links"
+						}
+					},
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "**Caps filter**"
+							},
+							{
+								"type": 10,
+								"content": "Warns above 70% capitals"
+							}
+						],
+						"accessory": {
+							"type": 2,
+							"style": 3,
+							"label": "On",
+							"custom_id": "am:caps"
+						}
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 1
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 8,
+								"custom_id": "am:log",
+								"placeholder": "Log channel"
+							}
+						]
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Back",
+								"emoji": {
+									"name": "↩️"
+								},
+								"custom_id": "am:back"
+							},
+							{
+								"type": 2,
+								"style": 4,
+								"label": "Reset all",
+								"custom_id": "am:reset"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

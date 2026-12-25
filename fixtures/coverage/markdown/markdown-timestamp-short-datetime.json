@@ -1,0 +1,11 @@
+{
+	"id": "markdown-timestamp-short-datetime",
+	"title": "Timestamp, short date/time (:f)",
+	"area": "markdown",
+	"covers": ["markdown:timestamp-short-datetime"],
+	"docs": "https://discord.com/developers/docs/reference#message-formatting-timestamp-styles",
+	"delivery": "message",
+	"payload": {
+		"content": "At <t:1767225600:f>"
+	}
+}

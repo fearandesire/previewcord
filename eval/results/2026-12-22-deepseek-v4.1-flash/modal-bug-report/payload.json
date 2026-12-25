@@ -1,0 +1,47 @@
+{
+	"title": "Report a bug",
+	"custom_id": "bug:submit",
+	"components": [
+		{
+			"type": 18,
+			"label": "One-line summary",
+			"description": "A short title for the bug, up to 100 characters.",
+			"component": {
+				"type": 4,
+				"custom_id": "summary",
+				"style": 1,
+				"placeholder": "e.g. /ticket closes the wrong thread",
+				"required": true,
+				"max_length": 100
+			}
+		},
+		{
+			"type": 18,
+			"label": "Steps to reproduce",
+			"component": {
+				"type": 4,
+				"custom_id": "steps",
+				"style": 2,
+				"placeholder": "1. Run /ticket on a message\n2. Click Close\n3. ...",
+				"required": true
+			}
+		},
+		{
+			"type": 18,
+			"label": "Severity",
+			"component": {
+				"type": 3,
+				"custom_id": "severity",
+				"placeholder": "Pick severity",
+				"required": true,
+				"min_values": 1,
+				"max_values": 1,
+				"options": [
+					{ "label": "Low", "value": "low" },
+					{ "label": "Medium", "value": "medium" },
+					{ "label": "High", "value": "high" }
+				]
+			}
+		}
+	]
+}

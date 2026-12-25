@@ -1,0 +1,24 @@
+{
+	"author": {
+		"name": "Echo",
+		"bot": true
+	},
+	"embeds": [
+		{
+			"title": "Seat reserved",
+			"description": "Your spot is **locked in**.",
+			"color": 5793266,
+			"fields": [
+				{
+					"name": "Event",
+					"value": "**Trivia** and *Drawing*\nStarts `7:30 PM ET`",
+					"inline": false
+				},
+				{ "name": "**Pick**", "value": "**Pick:** Red\nSeats: 4 of 8", "inline": true },
+				{ "name": "__Price__", "value": "`$25.00`\nWith snacks: **$32.50**", "inline": true },
+				{ "name": "*Room*", "value": "__Lounge__\n[Map](https://example.com)", "inline": true }
+			],
+			"footer": { "text": "previewcord smoke · embed field markdown" }
+		}
+	]
+}

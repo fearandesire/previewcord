@@ -1,0 +1,17 @@
+{
+	"id": "chrome-basic",
+	"title": "Plain message: avatar, username, APP tag, timestamp",
+	"area": "message-chrome",
+	"covers": [
+		"chrome:avatar",
+		"chrome:username",
+		"chrome:app-tag",
+		"chrome:timestamp",
+		"markdown:paragraph"
+	],
+	"docs": "https://discord.com/developers/docs/resources/message#create-message",
+	"delivery": "message",
+	"payload": {
+		"content": "Hello from the preview bot. This is a plain message."
+	}
+}

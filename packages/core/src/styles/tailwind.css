@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+	--color-discord-bg-dark: #313338;
+	--color-discord-bg-light: #ffffff;
+	--color-discord-surface: #2b2d31;
+	--color-discord-surface-2: #1e1f22;
+	--color-discord-text: #dbdee1;
+	--color-discord-text-muted: #80848e;
+	--color-discord-text-dark: #060607;
+	--color-discord-link: #00a8fc;
+	--color-discord-blurple: #5865f2;
+	--color-discord-green: #248046;
+	--color-discord-red: #da373c;
+	--color-discord-secondary: #4e5058;
+	--color-discord-border: #1e1f22;
+
+	--font-discord: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}

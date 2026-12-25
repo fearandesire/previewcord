@@ -1,0 +1,11 @@
+{
+	"id": "markdown-masked-link",
+	"title": "Masked link",
+	"area": "markdown",
+	"covers": ["markdown:masked-link"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "[previewcord](https://example.com/previewcord)"
+	}
+}

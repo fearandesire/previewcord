@@ -1,0 +1,38 @@
+{
+	"id": "native-poll",
+	"title": "Native poll with emoji answers",
+	"docs": "https://discord.com/developers/docs/resources/poll",
+	"delivery": "message",
+	"payload": {
+		"poll": {
+			"question": {
+				"text": "Which day works for game night?"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Friday",
+						"emoji": {
+							"name": "🌙"
+						}
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Saturday",
+						"emoji": {
+							"name": "☀️"
+						}
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Sunday"
+					}
+				}
+			],
+			"duration": 24,
+			"allow_multiselect": true
+		}
+	}
+}

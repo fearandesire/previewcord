@@ -1,0 +1,11 @@
+{
+	"date": "2026-12-21",
+	"model": "deepseek/deepseek-v4.1-flash-1017",
+	"agents": 3,
+	"setup": "The three tasks for isolated export, uploaded images and compare, each in a fresh subagent with only the skill file and the packed CLI on PATH; no repository access, no human help.",
+	"firstTrySuccess": "3/3",
+	"firstValidateClean": "3/3",
+	"friction": [
+		"The skill did not say that each isolated compare image is a side-by-side pair, that unchanged parts are written too, or that changedPixels is a fraction"
+	]
+}

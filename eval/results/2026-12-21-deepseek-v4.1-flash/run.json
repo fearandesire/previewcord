@@ -1,0 +1,14 @@
+{
+	"date": "2026-12-21",
+	"model": "deepseek/deepseek-v4.1-flash-1017",
+	"agents": 13,
+	"setup": "Each task ran in a fresh subagent with only the skill file (pre-feedback version) and the packed CLI on PATH; no repository access, no human help.",
+	"firstTrySuccess": "13/13",
+	"firstValidateClean": "12/12 build tasks; fix-rejected-payload's first validate reported the 4 seeded errors and its second was clean",
+	"friction": [
+		"Skill led with `npx -y` with the old package name, which resolves to an unrelated npm package of the same name (5 of 13 agents flagged it)",
+		"Short messages give small PNGs because the capture is cropped to the message",
+		"Select menus render closed, so options cannot be checked from the PNG",
+		"A disabled indicator button still needs a custom_id"
+	]
+}

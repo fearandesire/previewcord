@@ -1,0 +1,38 @@
+{
+	"id": "warn-ephemeral",
+	"title": "Ephemeral confirmation before a moderation action",
+	"docs": "https://discord.com/developers/docs/interactions/receiving-and-responding#create-interaction-response",
+	"delivery": "interaction",
+	"payload": {
+		"flags": 64,
+		"embeds": [
+			{
+				"title": "Warn this member?",
+				"description": "<@{{USER_ID}}> already has **2** warnings. A third one mutes them for a day.",
+				"color": 15548997
+			}
+		],
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 4,
+						"label": "Warn",
+						"custom_id": "warn:yes"
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Cancel",
+						"custom_id": "warn:no"
+					}
+				]
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

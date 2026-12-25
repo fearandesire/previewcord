@@ -1,0 +1,59 @@
+import { describe, expect, test } from "bun:test";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Message, Modal, renderableNodes } from "../src/index.js";
+
+const FIXTURES = join(import.meta.dir, "../../../fixtures");
+
+function eachFixture(dir: string, check: (fixture: ReturnType<typeof JSON.parse>) => void) {
+	for (const file of readdirSync(join(FIXTURES, dir)).filter((f) => f.endsWith(".json")))
+		test(`${dir}/${file}`, () =>
+			check(JSON.parse(readFileSync(join(FIXTURES, dir, file), "utf8"))));
+}
+
+function drawnPaths(html: string): string[] {
+	return [...html.matchAll(/data-dp-path="([^"]+)"/g)].map((match) => match[1]!);
+}
+
+function expectEveryNodeOnce(payload: unknown, html: string) {
+	const drawn = drawnPaths(html);
+	expect(drawn.filter((path, i) => drawn.indexOf(path) !== i)).toEqual([]);
+	const expected = renderableNodes(payload).map((node) => node.path);
+	expect(expected.filter((path) => !drawn.includes(path))).toEqual([]);
+}
+
+describe("every payload node is drawn by exactly one element", () => {
+	eachFixture("components-v2", (data) =>
+		expectEveryNodeOnce(
+			{ flags: data.flags, components: data.components },
+			renderToStaticMarkup(<Message data={data} />),
+		),
+	);
+	eachFixture("coverage/components-v2", ({ payload }) => {
+		if (((payload.flags ?? 0) & (1 << 15)) === 0) return;
+		expectEveryNodeOnce(payload, renderToStaticMarkup(<Message data={payload} />));
+	});
+	eachFixture("modals", ({ modal, state = {} }) =>
+		expectEveryNodeOnce(modal, renderToStaticMarkup(<Modal modal={modal} state={state} />)),
+	);
+	eachFixture("coverage/modals", ({ payload }) =>
+		expectEveryNodeOnce(payload, renderToStaticMarkup(<Modal modal={payload} />)),
+	);
+});
+
+test("an open overflow menu draws its items at their own paths", () => {
+	const menu = {
+		type: 25,
+		groups: [{ components: [{ type: 26, custom_id: "kick", label: "Kick" }] }],
+	};
+	const data = { flags: 1 << 15, components: [{ type: 1, components: [menu, menu] }] };
+	const render = (openOverflow?: string) =>
+		drawnPaths(
+			renderToStaticMarkup(<Message data={{ ...data, preview: { openOverflow } } as never} />),
+		).filter((path) => path.includes("groups"));
+	expect(render()).toEqual([]);
+	expect(render("$.components[0].components[1]")).toEqual([
+		"$.components[0].components[1].groups[0].components[0]",
+	]);
+});

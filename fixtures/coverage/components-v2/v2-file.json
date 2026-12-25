@@ -1,0 +1,20 @@
+{
+	"id": "v2-file",
+	"title": "File component",
+	"area": "components-v2",
+	"covers": ["component:File"],
+	"docs": "https://discord.com/developers/docs/components/reference#file",
+	"delivery": "message",
+	"files": ["notes.txt"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 13,
+				"file": {
+					"url": "attachment://notes.txt"
+				}
+			}
+		]
+	}
+}

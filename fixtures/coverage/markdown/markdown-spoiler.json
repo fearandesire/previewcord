@@ -1,0 +1,11 @@
+{
+	"id": "markdown-spoiler",
+	"title": "Spoiler (hidden)",
+	"area": "markdown",
+	"covers": ["markdown:spoiler"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "Before ||hidden spoiler text|| after"
+	}
+}

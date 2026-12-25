@@ -1,0 +1,26 @@
+{
+	"id": "v2-separator-no-divider",
+	"title": "Separator without divider line",
+	"area": "components-v2",
+	"covers": ["state:separator-no-divider"],
+	"docs": "https://discord.com/developers/docs/components/reference#separator",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 10,
+				"content": "Above"
+			},
+			{
+				"type": 14,
+				"divider": false,
+				"spacing": 2
+			},
+			{
+				"type": 10,
+				"content": "Below"
+			}
+		]
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"id": "embed-unfurl-image",
+	"title": "Image URL unfurl",
+	"area": "embeds",
+	"covers": ["embed-type:image"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object-embed-types",
+	"delivery": "message",
+	"capture": {
+		"waitForEmbeds": true
+	},
+	"payload": {
+		"content": "https://cdn.discordapp.com/embed/avatars/0.png"
+	}
+}

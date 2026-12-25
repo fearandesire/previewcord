@@ -1,0 +1,47 @@
+{
+	"author": {
+		"name": "Echo",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"poll": {
+		"question": {
+			"text": "Which game should we play tonight?"
+		},
+		"answers": [
+			{
+				"answer_id": 1,
+				"poll_media": {
+					"text": "Valorant",
+					"emoji": {
+						"id": null,
+						"name": "🔫"
+					}
+				}
+			},
+			{
+				"answer_id": 2,
+				"poll_media": {
+					"text": "Minecraft",
+					"emoji": {
+						"id": null,
+						"name": "⛏️"
+					}
+				}
+			},
+			{
+				"answer_id": 3,
+				"poll_media": {
+					"text": "Rocket League"
+				}
+			}
+		],
+		"expiry": "2026-12-22T19:41:00.000Z",
+		"allow_multiselect": false,
+		"layout_type": 1
+	}
+}

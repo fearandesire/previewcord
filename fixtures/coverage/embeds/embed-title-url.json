@@ -1,0 +1,16 @@
+{
+	"id": "embed-title-url",
+	"title": "Linked title",
+	"area": "embeds",
+	"covers": ["embed:url"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"title": "Linked embed title",
+				"url": "https://example.com/previewcord"
+			}
+		]
+	}
+}

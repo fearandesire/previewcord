@@ -1,0 +1,21 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"spoiler": true,
+			"accent_color": 15548997,
+			"components": [
+				{
+					"type": 10,
+					"content": "## Season finale\nThe hero was the villain all along."
+				}
+			]
+		}
+	]
+}

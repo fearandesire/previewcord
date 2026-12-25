@@ -1,0 +1,14 @@
+{
+	"id": "embed-unfurl-link",
+	"title": "Generic link unfurl",
+	"area": "embeds",
+	"covers": ["embed-type:link"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object-embed-types",
+	"delivery": "message",
+	"capture": {
+		"waitForEmbeds": true
+	},
+	"payload": {
+		"content": "https://discord.com/developers/docs/intro"
+	}
+}

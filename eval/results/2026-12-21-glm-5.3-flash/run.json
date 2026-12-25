@@ -1,0 +1,15 @@
+{
+	"date": "2026-12-21",
+	"model": "zai/glm-5.3-flash",
+	"agents": 13,
+	"setup": "Each task ran in a fresh subagent with only the skill file (post-feedback version, before the gaps below were fixed) and the packed CLI on PATH; no repository access, no human help.",
+	"firstTrySuccess": "13/13",
+	"firstValidateClean": "9/12 build tasks, as reported by the agents; the other 3 were clean on the second validate",
+	"friction": [
+		"paginated-embed: a disabled button still needs a custom_id",
+		"cv2-settings-card: put a string select directly in a Container instead of an action row",
+		"cv2-announcement-gallery: did not know the media gallery item shape",
+		"The builders example used TypeScript generics, which are invalid in a .mjs module",
+		"The skill never gave the ephemeral flag value (64)"
+	]
+}

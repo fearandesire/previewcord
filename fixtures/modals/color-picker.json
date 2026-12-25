@@ -1,0 +1,31 @@
+{
+	"modal": {
+		"custom_id": "team",
+		"title": "Team Setup",
+		"components": [
+			{
+				"type": 18,
+				"label": "Accent color",
+				"description": "Used on your team's cards.",
+				"component": {
+					"type": 28,
+					"custom_id": "accent"
+				}
+			},
+			{
+				"type": 18,
+				"label": "Banner color",
+				"description": "Leave blank to use the accent color.",
+				"component": {
+					"type": 28,
+					"custom_id": "banner",
+					"required": false,
+					"default": 13734469
+				}
+			}
+		]
+	},
+	"application": {
+		"name": "Ticket Bot"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"author": {
+		"name": "Echo",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"content": "Inline `const x = 1` then a block:\n```ts\nimport { Client } from \"discord.js\";\n// create the client\nconst client = new Client({ intents: [1 << 0] });\nclient.on(\"ready\", () => console.log(`Logged in as ${client.user?.tag}`));\n```\n```py\ndef add(a: int, b: int) -> int:\n    return a + b  # comment\n```\n```ansi\n\u001b[2;31mred\u001b[0m \u001b[1;32mbold green\u001b[0m \u001b[4;34munderlined blue\u001b[0m\n```\n```\nno language\n```"
+}

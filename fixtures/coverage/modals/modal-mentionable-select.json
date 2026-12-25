@@ -1,0 +1,22 @@
+{
+	"id": "modal-mentionable-select",
+	"title": "Mentionable select in a label",
+	"area": "modals",
+	"covers": ["state:modal-mentionable-select"],
+	"docs": "https://discord.com/developers/docs/components/reference#mentionable-select",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Who",
+				"component": {
+					"type": 7,
+					"custom_id": "m"
+				}
+			}
+		]
+	}
+}

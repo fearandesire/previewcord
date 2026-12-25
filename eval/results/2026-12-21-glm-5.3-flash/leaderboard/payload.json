@@ -1,0 +1,19 @@
+{
+	"content": null,
+	"embeds": [
+		{
+			"title": "Weekly XP Leaderboard",
+			"color": 16771584,
+			"author": {
+				"name": "Season 3 Leaderboard",
+				"icon_url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"thumbnail": {
+				"url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"description": "**1. NovaKnight** — 12,450 XP\n**2. PixelPioneer** — 11,890 XP\n**3. Cascade** — 11,240 XP\n**4. Inkling** — 10,775 XP\n**5. Rustler** — 10,310 XP\n**6. MochiMint** — 9,860 XP\n**7. Quasar** — 9,405 XP\n**8. Fable** — 8,920 XP\n**9. Tidewalker** — 8,475 XP\n**10. Marigold** — 8,030 XP",
+			"timestamp": "2026-12-21T22:00:00.000Z",
+			"footer": { "text": "Resets every Monday at midnight UTC" }
+		}
+	]
+}

@@ -1,0 +1,14 @@
+{
+	"id": "markdown-mention-everyone",
+	"title": "@everyone and @here",
+	"area": "markdown",
+	"covers": ["markdown:mention-everyone"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "@everyone and @here (not pinged: allowed_mentions empty)",
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

@@ -1,0 +1,60 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "### Ticket Bot Premium\nUnlock faster renders, priority queues and custom themes for your whole server."
+						}
+					],
+					"accessory": {
+						"type": 11,
+						"media": {
+							"url": "attachment://photo-1.png"
+						},
+						"description": "Ticket Bot logo"
+					}
+				},
+				{
+					"type": 14
+				},
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "**Long description wraps below the thumbnail.** Discord floats the accessory to the right and lets the text flow underneath it once the text is taller than the thumbnail, so long copy uses the full width of the container instead of a narrow column. This line keeps going to prove the wrap."
+						}
+					],
+					"accessory": {
+						"type": 11,
+						"media": {
+							"url": "attachment://photo-2.png"
+						}
+					}
+				}
+			]
+		}
+	],
+	"files": [
+		{
+			"name": "photo-1.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgNjAwIDYwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNTg2NWYyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjMyNzJhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjZykiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjYuMjUgMjQ2KXNjYWxlKDYuNzUpIj48cGF0aCBkPSJNMyA0IDYgMVYxNSIvPjwvZz48L3N2Zz4="
+		},
+		{
+			"name": "photo-2.png",
+			"url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgNjAwIDYwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWI0NTllIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjMyNzJhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjZykiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjYuMjUgMjQ2KXNjYWxlKDYuNzUpIj48cGF0aCBkPSJNMSA0UTEgMSA1IDFUOSA1UTkgNyAxIDE1SDkiLz48L2c+PC9zdmc+"
+		}
+	],
+	"width": 390
+}

@@ -1,0 +1,11 @@
+{
+	"id": "markdown-blockquote-multiline",
+	"title": "Multi-line blockquote",
+	"area": "markdown",
+	"covers": ["markdown:blockquote-multiline"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": ">>> everything after\nthis marker\nis quoted"
+	}
+}

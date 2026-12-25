@@ -1,0 +1,78 @@
+{
+	"author": { "name": "Echo", "bot": true, "verified": true },
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"content": "Unicode 🎉 👨‍👩‍👧‍👦 👍🏽 🇺🇸 1️⃣ ❤️, custom <:static:100000000000000011>, animated <a:moving:100000000000000012>, text ™ ©",
+	"embeds": [
+		{
+			"title": "Season results 🏆",
+			"description": "Shipped 🚀 with <:static:100000000000000011> and <a:moving:100000000000000012>",
+			"fields": [{ "name": "Status ✅", "value": "All green 🟢" }]
+		}
+	],
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{ "type": 2, "style": 1, "custom_id": "a", "label": "Unicode", "emoji": { "name": "🎯" } },
+				{
+					"type": 2,
+					"style": 2,
+					"custom_id": "b",
+					"label": "Custom",
+					"emoji": { "id": "100000000000000011", "name": "static" }
+				},
+				{
+					"type": 2,
+					"style": 3,
+					"custom_id": "c",
+					"label": "Animated",
+					"emoji": { "id": "100000000000000012", "name": "moving", "animated": true }
+				},
+				{ "type": 2, "style": 2, "custom_id": "d", "emoji": { "name": "⚙️" } }
+			]
+		},
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 3,
+					"custom_id": "s",
+					"options": [
+						{ "label": "Alerts", "value": "1", "emoji": { "name": "🔔" }, "default": true },
+						{
+							"label": "Custom",
+							"value": "2",
+							"description": "With a description",
+							"emoji": { "id": "100000000000000011", "name": "static" }
+						},
+						{
+							"label": "Animated",
+							"value": "3",
+							"emoji": { "id": "100000000000000012", "name": "moving", "animated": true }
+						}
+					]
+				}
+			]
+		}
+	],
+	"preview": { "openSelect": "s" },
+	"reactions": [
+		{
+			"count": 4,
+			"count_details": { "burst": 0, "normal": 4 },
+			"me": true,
+			"me_burst": false,
+			"burst_colors": [],
+			"emoji": { "id": null, "name": "🔥" }
+		},
+		{
+			"count": 2,
+			"count_details": { "burst": 0, "normal": 2 },
+			"me": false,
+			"me_burst": false,
+			"burst_colors": [],
+			"emoji": { "id": "100000000000000011", "name": "static" }
+		}
+	]
+}

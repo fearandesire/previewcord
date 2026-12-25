@@ -1,0 +1,28 @@
+{
+	"id": "select-mentionable-default",
+	"title": "MentionableSelect with a default value",
+	"area": "components-v1",
+	"covers": ["select-default-type:user", "state:select-default-mentionable"],
+	"docs": "https://discord.com/developers/docs/components/reference#mentionable-select",
+	"delivery": "message",
+	"payload": {
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 7,
+						"custom_id": "mentionable-select",
+						"placeholder": "Pick a mentionable",
+						"default_values": [
+							{
+								"id": "{{USER_ID}}",
+								"type": "user"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

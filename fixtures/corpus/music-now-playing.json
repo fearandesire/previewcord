@@ -1,0 +1,120 @@
+{
+	"id": "music-now-playing",
+	"title": "Now playing: cover art, progress bar and five emoji controls",
+	"docs": "https://discordjs.guide/legacy/interactive-components/buttons",
+	"delivery": "message",
+	"files": ["cover-art.png"],
+	"requires": ["EMOJI_ID", "ANIMATED_EMOJI_ID"],
+	"payload": {
+		"embeds": [
+			{
+				"author": {
+					"name": "Now playing"
+				},
+				"title": "Paper Lanterns",
+				"url": "https://example.com/track/paper-lanterns",
+				"description": "by **The Quiet Hours**\n\n`1:24` ▬▬▬▬▬🔘▬▬▬▬▬▬▬ `3:52`",
+				"color": 14711391,
+				"thumbnail": {
+					"url": "attachment://cover-art.png"
+				},
+				"fields": [
+					{
+						"name": "Requested by",
+						"value": "<@{{USER_ID}}>",
+						"inline": true
+					},
+					{
+						"name": "Volume",
+						"value": "80%",
+						"inline": true
+					},
+					{
+						"name": "Loop",
+						"value": "Off",
+						"inline": true
+					}
+				]
+			}
+		],
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 2,
+						"emoji": {
+							"name": "⏮️"
+						},
+						"custom_id": "m:prev"
+					},
+					{
+						"type": 2,
+						"style": 1,
+						"emoji": {
+							"name": "⏸️"
+						},
+						"custom_id": "m:pause"
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"emoji": {
+							"name": "⏭️"
+						},
+						"custom_id": "m:next"
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"emoji": {
+							"id": "{{EMOJI_ID}}",
+							"name": "fidelity"
+						},
+						"custom_id": "m:like"
+					},
+					{
+						"type": 2,
+						"style": 4,
+						"emoji": {
+							"id": "{{ANIMATED_EMOJI_ID}}",
+							"name": "fidelity_animated",
+							"animated": true
+						},
+						"custom_id": "m:stop"
+					}
+				]
+			},
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Queue",
+						"emoji": {
+							"name": "📜"
+						},
+						"custom_id": "m:queue"
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Lyrics",
+						"custom_id": "m:lyrics"
+					},
+					{
+						"type": 2,
+						"style": 5,
+						"label": "Open track",
+						"url": "https://example.com/track/paper-lanterns"
+					}
+				]
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

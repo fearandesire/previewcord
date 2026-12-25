@@ -1,0 +1,14 @@
+{
+	"id": "embed-unfurl-audio",
+	"title": "Audio file link unfurl (inline player)",
+	"area": "embeds",
+	"covers": ["embed-type:audio"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object-embed-types",
+	"delivery": "message",
+	"capture": {
+		"waitForEmbeds": true
+	},
+	"payload": {
+		"content": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+	}
+}

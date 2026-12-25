@@ -1,0 +1,71 @@
+# Copy to .github/workflows/previewcord.yml in a bot repository.
+# Validates each payload in payloads/ against Discord's documented limits and uploads
+# before/after PNGs of what the pull request changes.
+name: Discord payloads
+
+on:
+  pull_request:
+    paths: ["payloads/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # The packages are not on npm yet, so this builds the CLI from source.
+      # Do not run `npx previewcord` before it is published.
+      - uses: actions/checkout@v4
+        with:
+          repository: fearandesire/previewcord
+          ref: main # pin to a commit SHA
+          path: .previewcord
+          # While that repository is private, pass a token that can read it:
+          # token: ${{ secrets.PREVIEWCORD_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - name: Install previewcord
+        run: |
+          cd .previewcord
+          bun install --frozen-lockfile
+          bun run build
+          (cd packages/cli && bun pm pack --destination "$RUNNER_TEMP/pack")
+          npm install --prefix "$RUNNER_TEMP/previewcord-cli" "$RUNNER_TEMP"/pack/*.tgz
+          echo "$RUNNER_TEMP/previewcord-cli/node_modules/.bin" >> "$GITHUB_PATH"
+          cd .. && rm -rf .previewcord
+      # Validation needs no browser. Fails the job if Discord would reject a payload.
+      - name: Validate payloads
+        run: |
+          status=0
+          for f in payloads/*.json; do
+            previewcord validate "$f" || status=1
+          done
+          exit $status
+      # ubuntu-24.04 runners ship Google Chrome, which previewcord reuses; nothing is downloaded.
+      - name: Render before and after
+        if: always()
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          mkdir -p previews
+          for f in payloads/*.json; do
+            name=$(basename "$f" .json)
+            if git cat-file -e "$BASE:$f" 2>/dev/null; then
+              previewcord compare "git:$BASE:$f" "$f" -o "previews/$name-compare.png"
+            else
+              previewcord render "$f" -o "previews/$name.png"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: previewcord-renders
+          path: previews/

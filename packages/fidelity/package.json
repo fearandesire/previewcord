@@ -1,0 +1,27 @@
+{
+	"name": "@previewcord/fidelity",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"typecheck": "tsgo --noEmit",
+		"test": "bun test"
+	},
+	"dependencies": {
+		"@previewcord/core": "workspace:*",
+		"@previewcord/png": "workspace:*",
+		"@previewcord/validate": "workspace:*",
+		"discord-api-types": "0.38.64",
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0"
+	},
+	"devDependencies": {
+		"@types/pngjs": "^6.0.5",
+		"@types/react": "^19.1.5",
+		"@types/react-dom": "^19.1.5",
+		"@typescript/native-preview": "^7.0.0-dev.20250524.1",
+		"pixelmatch": "^8",
+		"playwright": "^1.52.0",
+		"pngjs": "^7"
+	}
+}

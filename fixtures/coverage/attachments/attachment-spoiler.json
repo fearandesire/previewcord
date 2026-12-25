@@ -1,0 +1,10 @@
+{
+	"id": "attachment-spoiler",
+	"title": "Spoilered image (SPOILER_ filename)",
+	"area": "attachments",
+	"covers": ["attachment:spoiler"],
+	"docs": "https://discord.com/developers/docs/resources/message#attachment-object",
+	"delivery": "message",
+	"files": ["SPOILER_landscape.png"],
+	"payload": {}
+}

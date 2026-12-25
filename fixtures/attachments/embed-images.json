@@ -1,0 +1,34 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true
+	},
+	"content": "Your ticket was closed.",
+	"embeds": [
+		{
+			"title": "Transcript ready",
+			"description": "The log is attached.",
+			"color": 5793266,
+			"author": {
+				"name": "Support",
+				"icon_url": "attachment://icon.png"
+			},
+			"thumbnail": {
+				"url": "attachment://icon.png"
+			},
+			"image": {
+				"url": "attachment://banner.png"
+			},
+			"footer": {
+				"text": "Ticket 42",
+				"icon_url": "attachment://icon.png"
+			}
+		}
+	],
+	"attachments": [
+		{
+			"id": 0,
+			"filename": "transcript.txt"
+		}
+	]
+}

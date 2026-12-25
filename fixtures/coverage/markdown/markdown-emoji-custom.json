@@ -1,0 +1,11 @@
+{
+	"id": "markdown-emoji-custom",
+	"title": "Custom emoji inline",
+	"area": "markdown",
+	"covers": ["markdown:emoji-custom"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "Custom <:fidelity:{{EMOJI_ID}}> inline"
+	}
+}

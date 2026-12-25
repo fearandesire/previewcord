@@ -1,0 +1,45 @@
+{
+	"id": "giveaway",
+	"title": "Giveaway with entry counter button",
+	"docs": "https://discordjs.guide/legacy/interactive-components/buttons",
+	"delivery": "message",
+	"payload": {
+		"content": "🎉 **GIVEAWAY** 🎉",
+		"embeds": [
+			{
+				"title": "One month of Nitro",
+				"description": "Click 🎉 to enter.\n\n**Ends:** <t:1768501800:R> (<t:1768501800:f>)\n**Hosted by:** <@{{USER_ID}}>\n**Entries:** 128\n**Winners:** 2",
+				"color": 5793266,
+				"timestamp": "2026-01-15T18:30:00.000Z"
+			}
+		],
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 1,
+						"label": "128",
+						"emoji": {
+							"name": "🎉"
+						},
+						"custom_id": "g:enter"
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Participants",
+						"emoji": {
+							"name": "👥"
+						},
+						"custom_id": "g:list"
+					}
+				]
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

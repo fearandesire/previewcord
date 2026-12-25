@@ -1,0 +1,72 @@
+{
+	"id": "v2-assistant-answer",
+	"title": "AI assistant answer: long markdown, code and feedback buttons",
+	"docs": "https://discordjs.guide/legacy/popular-topics/display-components",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 10,
+				"content": "> How do I retry a request in TypeScript?"
+			},
+			{
+				"type": 17,
+				"components": [
+					{
+						"type": 10,
+						"content": "Wrap the call and back off between tries:\n```ts\nasync function retry<T>(run: () => Promise<T>, times = 3): Promise<T> {\n  try {\n    return await run();\n  } catch (error) {\n    if (times <= 1) throw error;\n    return retry(run, times - 1);\n  }\n}\n```\n1. **Limit the tries** so a dead service fails fast.\n2. *Only* retry calls that are safe to repeat."
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 1
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 2,
+								"style": 2,
+								"emoji": {
+									"name": "👍"
+								},
+								"custom_id": "ai:up"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"emoji": {
+									"name": "👎"
+								},
+								"custom_id": "ai:down"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Regenerate",
+								"emoji": {
+									"name": "🔄"
+								},
+								"custom_id": "ai:again"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"label": "Sources",
+								"emoji": {
+									"name": "🔗"
+								},
+								"custom_id": "ai:src"
+							}
+						]
+					},
+					{
+						"type": 10,
+						"content": "-# Answers can be wrong. Check important facts."
+					}
+				]
+			}
+		]
+	}
+}

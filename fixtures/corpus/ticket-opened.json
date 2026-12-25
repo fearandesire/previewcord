@@ -1,0 +1,80 @@
+{
+	"id": "ticket-opened",
+	"title": "Ticket opened: mention, summary embed and staff actions",
+	"docs": "https://discordjs.guide/legacy/interactive-components/buttons",
+	"delivery": "message",
+	"files": ["icon.png"],
+	"payload": {
+		"content": "<@{{USER_ID}}> your ticket is open. <@&{{ROLE_ID}}> will be with you shortly.",
+		"embeds": [
+			{
+				"author": {
+					"name": "Ticket #0042",
+					"icon_url": "attachment://icon.png"
+				},
+				"title": "Refund not received",
+				"description": "> I cancelled my order last week and the refund has not arrived yet.",
+				"color": 5763719,
+				"fields": [
+					{
+						"name": "Category",
+						"value": "Billing",
+						"inline": true
+					},
+					{
+						"name": "Priority",
+						"value": "🟠 High",
+						"inline": true
+					},
+					{
+						"name": "Opened",
+						"value": "<t:1768501800:f>",
+						"inline": true
+					}
+				],
+				"footer": {
+					"text": "Reply here to add details"
+				},
+				"timestamp": "2026-01-15T18:30:00.000Z"
+			}
+		],
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 4,
+						"label": "Close",
+						"emoji": {
+							"name": "🔒"
+						},
+						"custom_id": "ticket:close"
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Claim",
+						"emoji": {
+							"name": "🙋"
+						},
+						"custom_id": "ticket:claim"
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Transcript",
+						"emoji": {
+							"name": "📄"
+						},
+						"custom_id": "ticket:transcript",
+						"disabled": true
+					}
+				]
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

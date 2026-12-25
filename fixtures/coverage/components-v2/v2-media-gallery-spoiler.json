@@ -1,0 +1,30 @@
+{
+	"id": "v2-media-gallery-spoiler",
+	"title": "Media gallery with a spoilered item",
+	"area": "components-v2",
+	"covers": ["state:media-gallery-spoiler"],
+	"docs": "https://discord.com/developers/docs/components/reference#media-gallery",
+	"delivery": "message",
+	"files": ["landscape.png", "square.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 12,
+				"items": [
+					{
+						"media": {
+							"url": "attachment://landscape.png"
+						},
+						"spoiler": true
+					},
+					{
+						"media": {
+							"url": "attachment://square.png"
+						}
+					}
+				]
+			}
+		]
+	}
+}

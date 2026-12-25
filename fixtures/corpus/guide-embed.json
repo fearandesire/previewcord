@@ -1,0 +1,58 @@
+{
+	"id": "guide-embed",
+	"title": "The discord.js guide embed layout with every part filled",
+	"docs": "https://discordjs.guide/legacy/popular-topics/embeds",
+	"delivery": "message",
+	"files": ["icon.png", "landscape.png"],
+	"payload": {
+		"embeds": [
+			{
+				"color": 39423,
+				"title": "Fern Valley loop is open again",
+				"url": "https://example.com/trails/fern-valley",
+				"author": {
+					"name": "Pixel Garden Trail Club",
+					"icon_url": "attachment://icon.png",
+					"url": "https://example.com/trails"
+				},
+				"description": "The footbridge is repaired and the river path is dry. Early starts get the best light.",
+				"thumbnail": {
+					"url": "attachment://icon.png"
+				},
+				"fields": [
+					{
+						"name": "Getting there",
+						"value": "Bus 14 stops at the north gate every 20 minutes."
+					},
+					{
+						"name": "​",
+						"value": "​"
+					},
+					{
+						"name": "Distance",
+						"value": "8.4 km",
+						"inline": true
+					},
+					{
+						"name": "Climb",
+						"value": "310 m",
+						"inline": true
+					},
+					{
+						"name": "Time",
+						"value": "2 h 45 min",
+						"inline": true
+					}
+				],
+				"image": {
+					"url": "attachment://landscape.png"
+				},
+				"timestamp": "2026-01-15T18:30:00.000Z",
+				"footer": {
+					"text": "Checked by the trail team",
+					"icon_url": "attachment://icon.png"
+				}
+			}
+		]
+	}
+}

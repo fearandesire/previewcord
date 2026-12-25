@@ -1,0 +1,10 @@
+{
+	"id": "attachment-portrait",
+	"title": "Portrait image attachment",
+	"area": "attachments",
+	"covers": ["attachment:image-portrait"],
+	"docs": "https://discord.com/developers/docs/resources/message#attachment-object",
+	"delivery": "message",
+	"files": ["portrait.png"],
+	"payload": {}
+}

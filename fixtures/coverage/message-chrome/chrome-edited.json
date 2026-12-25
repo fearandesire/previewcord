@@ -1,0 +1,19 @@
+{
+	"id": "chrome-edited",
+	"title": "Edited message with (edited) marker",
+	"area": "message-chrome",
+	"covers": ["chrome:edited"],
+	"docs": "https://discord.com/developers/docs/resources/message#edit-message",
+	"delivery": "message",
+	"setup": {
+		"edit": {
+			"content": "This text was edited after sending."
+		},
+		"initial": {
+			"content": "Original text."
+		}
+	},
+	"payload": {
+		"content": "This text was edited after sending."
+	}
+}

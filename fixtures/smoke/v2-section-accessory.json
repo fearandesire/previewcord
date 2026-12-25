@@ -1,0 +1,21 @@
+{
+	"author": { "name": "Echo", "bot": true },
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 9,
+					"components": [{ "type": 10, "content": "**Offer details**\nReview this offer." }],
+					"accessory": {
+						"type": 2,
+						"style": 2,
+						"label": "Details",
+						"custom_id": "offer:details"
+					}
+				}
+			]
+		}
+	]
+}

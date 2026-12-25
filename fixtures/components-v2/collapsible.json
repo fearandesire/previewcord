@@ -1,0 +1,39 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 10,
+			"content": "# Version 3.5 Released!\nThis version brings stability along with two new heroes and one new stage."
+		},
+		{
+			"type": 24,
+			"items": [
+				{
+					"label": "New Content",
+					"expanded": true,
+					"components": [
+						{
+							"type": 10,
+							"content": "**Bort:** a hoarder type hero - collects trash from the battlefield turning it into ammo\n**Morg:** a shoveler type hero - digs for loot\n\n**Scar:** a wasteland map - pay attention to the sun, flares will burn everything out of cover regularly"
+						}
+					]
+				},
+				{
+					"label": "Fixes",
+					"components": [
+						{
+							"type": 10,
+							"content": "- Cows no longer stack"
+						}
+					]
+				}
+			]
+		}
+	],
+	"width": 690
+}

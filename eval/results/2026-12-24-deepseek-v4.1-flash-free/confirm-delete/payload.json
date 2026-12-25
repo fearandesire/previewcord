@@ -1,0 +1,23 @@
+{
+	"flags": 64,
+	"content": "Delete the last 50 messages?",
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{
+					"type": 2,
+					"style": 4,
+					"label": "Delete",
+					"custom_id": "purge:confirm"
+				},
+				{
+					"type": 2,
+					"style": 2,
+					"label": "Cancel",
+					"custom_id": "purge:cancel"
+				}
+			]
+		}
+	]
+}

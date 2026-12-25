@@ -1,0 +1,54 @@
+# Known Limitations
+
+## Font fidelity
+
+Discord uses "gg sans". No font is bundled. The renderer requests installed gg sans, then Noto Sans, Helvetica, and Arial; headless Linux may resolve a different fallback. PNG callers can supply trusted `fontCss` with a locally available font as an inline data URL. Font choice, client zoom, theme, viewport, and Discord client version affect wrapping and dimensions. A preview is not proof of pixel parity with the native client.
+
+## Refreshed appearance
+
+`RenderMessage.appearance: "refresh"` enables pill buttons calibrated to the supplied October 2026 Discord screenshots. The default keeps the original buttons. The message background, Components V2 containers and modals ignore it: they always use values from the web client's CSS. The refreshed palette is a screenshot-derived approximation, not a live client capture. `width` controls message width and `renderMessageToPng` accepts `viewportWidth` for mobile captures.
+
+Timestamps use the rendering process locale and timezone, and relative timestamps use its clock. Configure `TZ` before running the preview when matching a user's client. Mentions display `@unknown-user`, `@unknown-role` and `unknown` unless the payload supplies names through the top-level `mentions` key, such as `"mentions": { "users": { "<id>": "Nova" } }`. These differences must be disclosed for affected previews.
+
+## Modals are mockups
+
+Discord modals only appear on interaction. `Modal` draws a static copy of the client's current modal: app icon, title, close button, the "This form will be submitted to" notice, Cancel and Submit. It renders every component the API allows in a modal: Label with description, short and paragraph text inputs, all five select types, file upload, radio group, checkbox group, checkbox, color picker, text display and legacy action-row text inputs. `state` picks one focused input, one open select or color picker, and validation errors. An open select or color picker takes up space in the modal, where the client floats it over what follows. Hover, typing, drag-over and uploaded files are not shown. The file upload hint assumes the 10 MB limit of a server without boosts.
+
+## Components V2 layout estimates
+
+The client measures a section's text against its accessory before choosing between a side-by-side row and text that wraps under the accessory. Static HTML cannot measure, so `Section` estimates text width from character counts. Text near the threshold can pick the other layout. Responsive thumbnail sizes follow `RenderMessage.width`; without a width, the desktop sizes are used.
+
+An open overflow menu (`RenderMessage.preview.openOverflow`) takes up space in the message, where the client floats it, so an exported image includes the whole menu. In a section it lines up with the right edge.
+
+## Spoiler pill on thumbnails
+
+The client's CSS gives one size for the SPOILER pill, and it is wider than a thumbnail. Thumbnails draw a smaller pill so the whole word shows. That size is our choice and has not been compared with the client.
+
+## Videos
+
+Gallery videos draw paused under the client's play button. The first frame shows only when the browser can load and decode the file in time; otherwise the tile is black.
+
+## Emoji
+
+Unicode emoji are the Twemoji files the Discord client ships. PNG and HTML output carry them inline from a bundled copy and need no network. The React components load them from `cdn.jsdelivr.net`; when that is blocked, the browser shows its own broken-image box.
+
+PNG renders draw animated emoji and GIF avatars as one still frame. Emoji use their static first frame, the one the client shows before you hover. A custom emoji that cannot be fetched becomes a grey square of the same size, so the layout around it does not move.
+
+## tsgo is preview-grade
+
+`@typescript/native-preview` (`tsgo`) is a pre-release TypeScript implementation. If a TS language feature breaks typecheck, fall back to `tsc --noEmit` for that package. Declaration emit always goes through `tsdown` (which uses `tsc` internally).
+
+## Code highlighting covers 26 languages
+
+Code blocks use highlight.js, the library the Discord client uses, with 26 registered languages (see `packages/core/src/markdown/highlight.ts`). It adds 149 kB minified (49 kB gzipped) to the browser bundle. Other languages render as plain monospace.
+
+## Visual baselines use test fonts
+
+The visual baselines in `packages/core/tests-visual/__snapshots__/` render with pinned Noto Sans and
+Noto Sans Mono (Fontsource, SIL OFL 1.1) aliased to `gg sans` and `Consolas`, inlined by
+`tests-visual/support.ts` with the network blocked. They prove layout stays stable, not that text
+matches the Discord client glyph for glyph; that is the fidelity oracle's job (`bun run fidelity`).
+Linux in CI is the canonical environment; baselines from other OSes are not kept. Glyphs outside the
+Latin subset (emoji, symbols, non-Latin scripts) fall back to system fonts and need a pinned font
+before a fixture uses them. Text inside an SVG image cannot use the pinned fonts, so draw it as
+paths.

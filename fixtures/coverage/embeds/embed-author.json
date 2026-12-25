@@ -1,0 +1,18 @@
+{
+	"id": "embed-author",
+	"title": "Author name",
+	"area": "embeds",
+	"covers": ["embed:author"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"author": {
+					"name": "Embed Author"
+				},
+				"description": "With author"
+			}
+		]
+	}
+}

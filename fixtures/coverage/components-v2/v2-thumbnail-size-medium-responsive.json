@@ -1,0 +1,30 @@
+{
+	"id": "v2-thumbnail-size-medium-responsive",
+	"title": "Thumbnail size MediumResponsive",
+	"area": "components-v2",
+	"covers": ["thumbnail-size:MediumResponsive"],
+	"docs": "https://discord.com/developers/docs/components/reference#thumbnail-thumbnail-sizes",
+	"delivery": "message",
+	"files": ["square.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 9,
+				"components": [
+					{
+						"type": 10,
+						"content": "Thumbnail size MediumResponsive"
+					}
+				],
+				"accessory": {
+					"type": 11,
+					"media": {
+						"url": "attachment://square.png"
+					},
+					"size": 2
+				}
+			}
+		]
+	}
+}

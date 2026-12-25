@@ -1,0 +1,25 @@
+{
+	"embeds": [
+		{
+			"title": "Inventory",
+			"description": "Items in your inventory:",
+			"color": 5793266,
+			"fields": [
+				{ "name": "Iron Sword", "value": "x1", "inline": true },
+				{ "name": "Health Potion", "value": "x5", "inline": true },
+				{ "name": "Wooden Shield", "value": "x2", "inline": true }
+			],
+			"footer": { "text": "Page 2/5" }
+		}
+	],
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{ "type": 2, "style": 2, "label": "◀ Prev", "custom_id": "inv:page:1" },
+				{ "type": 2, "style": 2, "label": "2/5", "custom_id": "inv:page:2", "disabled": true },
+				{ "type": 2, "style": 2, "label": "Next ▶", "custom_id": "inv:page:3" }
+			]
+		}
+	]
+}

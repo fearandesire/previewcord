@@ -1,0 +1,46 @@
+{
+	"id": "user-info",
+	"title": "User info with roles, dates and key permissions",
+	"docs": "https://discordjs.guide/legacy/popular-topics/embeds",
+	"delivery": "message",
+	"files": ["member-mira.png"],
+	"payload": {
+		"embeds": [
+			{
+				"author": {
+					"name": "mira",
+					"icon_url": "attachment://member-mira.png"
+				},
+				"description": "<@{{USER_ID}}>",
+				"thumbnail": {
+					"url": "attachment://member-mira.png"
+				},
+				"color": 10181046,
+				"fields": [
+					{
+						"name": "Joined",
+						"value": "<t:1672531200:f>",
+						"inline": true
+					},
+					{
+						"name": "Registered",
+						"value": "<t:1546300800:f>",
+						"inline": true
+					},
+					{
+						"name": "Roles [1]",
+						"value": "<@&{{ROLE_ID}}>"
+					},
+					{
+						"name": "Key permissions",
+						"value": "`Manage Messages` `Kick Members` `Mention Everyone`"
+					}
+				],
+				"timestamp": "2026-01-15T18:30:00.000Z"
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

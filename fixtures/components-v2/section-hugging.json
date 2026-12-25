@@ -1,0 +1,75 @@
+{
+	"author": {
+		"name": "Status Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"accent_color": 5763719,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "### API"
+						},
+						{
+							"type": 10,
+							"content": "Operational, 42 ms"
+						}
+					],
+					"accessory": {
+						"type": 2,
+						"style": 2,
+						"label": "Details",
+						"custom_id": "x:Details"
+					}
+				}
+			]
+		},
+		{
+			"type": 17,
+			"accent_color": 15548997,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "### Voice"
+						},
+						{
+							"type": 10,
+							"content": "Outage in one region"
+						}
+					],
+					"accessory": {
+						"type": 2,
+						"style": 4,
+						"label": "Restart now",
+						"custom_id": "voice"
+					}
+				}
+			]
+		},
+		{
+			"type": 9,
+			"components": [
+				{
+					"type": 10,
+					"content": "Hi"
+				}
+			],
+			"accessory": {
+				"type": 2,
+				"style": 2,
+				"label": "Open the full dashboard",
+				"custom_id": "x:Open the full dashbo"
+			}
+		}
+	]
+}

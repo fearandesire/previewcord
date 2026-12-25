@@ -1,0 +1,15 @@
+{
+	"name": "render-backend-experiment",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"fidelity": "bun fidelity.tsx && FIXTURES=$PWD/stress OUT=$PWD/out-stress bun fidelity.tsx"
+	},
+	"dependencies": {
+		"@resvg/resvg-js": "2.6.2",
+		"@takumi-rs/core": "2.23.2",
+		"pixelmatch": "8.0.0",
+		"pngjs": "7.0.0",
+		"satori": "0.67.1"
+	}
+}

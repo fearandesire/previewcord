@@ -1,0 +1,10 @@
+{
+	"id": "attachment-video",
+	"title": "Video attachment with player chrome",
+	"area": "attachments",
+	"covers": ["attachment:video"],
+	"docs": "https://discord.com/developers/docs/resources/message#attachment-object",
+	"delivery": "message",
+	"files": ["video.mp4"],
+	"payload": {}
+}

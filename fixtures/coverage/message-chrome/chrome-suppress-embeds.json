@@ -1,0 +1,12 @@
+{
+	"id": "chrome-suppress-embeds",
+	"title": "Link with embeds suppressed",
+	"area": "message-chrome",
+	"covers": ["flag:SuppressEmbeds"],
+	"docs": "https://discord.com/developers/docs/resources/message#message-object-message-flags",
+	"delivery": "message",
+	"payload": {
+		"content": "https://example.com/previewcord",
+		"flags": 4
+	}
+}

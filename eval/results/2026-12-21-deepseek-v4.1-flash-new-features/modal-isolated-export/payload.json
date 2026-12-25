@@ -1,0 +1,28 @@
+{
+	"title": "Send feedback",
+	"custom_id": "feedback",
+	"components": [
+		{
+			"type": 18,
+			"label": "Topic",
+			"component": {
+				"type": 3,
+				"custom_id": "topic",
+				"options": [
+					{ "label": "Bug", "value": "bug" },
+					{ "label": "Idea", "value": "idea" },
+					{ "label": "Praise", "value": "praise" }
+				]
+			}
+		},
+		{
+			"type": 18,
+			"label": "Details",
+			"component": {
+				"type": 4,
+				"custom_id": "details",
+				"style": 2
+			}
+		}
+	]
+}

@@ -1,0 +1,152 @@
+{
+	"id": "v2-music-player",
+	"title": "Music player: cover thumbnail, five emoji buttons and an emoji select",
+	"docs": "https://discordjs.guide/legacy/popular-topics/display-components",
+	"delivery": "message",
+	"files": ["cover-art.png"],
+	"requires": ["EMOJI_ID", "ANIMATED_EMOJI_ID"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"accent_color": 14711391,
+				"components": [
+					{
+						"type": 9,
+						"components": [
+							{
+								"type": 10,
+								"content": "-# NOW PLAYING"
+							},
+							{
+								"type": 10,
+								"content": "## Paper Lanterns"
+							},
+							{
+								"type": 10,
+								"content": "The Quiet Hours"
+							}
+						],
+						"accessory": {
+							"type": 11,
+							"media": {
+								"url": "attachment://cover-art.png"
+							},
+							"description": "Album cover"
+						}
+					},
+					{
+						"type": 10,
+						"content": "`1:24` ▬▬▬▬▬🔘▬▬▬▬▬▬▬ `3:52`"
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 2,
+								"style": 2,
+								"emoji": {
+									"name": "⏮️"
+								},
+								"custom_id": "p:prev"
+							},
+							{
+								"type": 2,
+								"style": 1,
+								"emoji": {
+									"name": "⏸️"
+								},
+								"custom_id": "p:pause"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"emoji": {
+									"name": "⏭️"
+								},
+								"custom_id": "p:next"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"emoji": {
+									"id": "{{EMOJI_ID}}",
+									"name": "fidelity"
+								},
+								"custom_id": "p:like"
+							},
+							{
+								"type": 2,
+								"style": 2,
+								"emoji": {
+									"id": "{{ANIMATED_EMOJI_ID}}",
+									"name": "fidelity_animated",
+									"animated": true
+								},
+								"custom_id": "p:fx"
+							}
+						]
+					},
+					{
+						"type": 1,
+						"components": [
+							{
+								"type": 3,
+								"custom_id": "p:filter",
+								"placeholder": "Audio filter",
+								"options": [
+									{
+										"label": "None",
+										"value": "none",
+										"description": "Original sound",
+										"emoji": {
+											"name": "🎧"
+										},
+										"default": true
+									},
+									{
+										"label": "Bass boost",
+										"value": "bass",
+										"description": "More low end",
+										"emoji": {
+											"name": "🔊"
+										}
+									},
+									{
+										"label": "Nightcore",
+										"value": "nc",
+										"description": "Faster and higher",
+										"emoji": {
+											"id": "{{ANIMATED_EMOJI_ID}}",
+											"name": "fidelity_animated",
+											"animated": true
+										}
+									},
+									{
+										"label": "Server mix",
+										"value": "mix",
+										"description": "Tuned for this server",
+										"emoji": {
+											"id": "{{EMOJI_ID}}",
+											"name": "fidelity"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": 14,
+						"divider": true,
+						"spacing": 1
+					},
+					{
+						"type": 10,
+						"content": "**Up next:** Low Tide, Glass Harbor, Northbound"
+					}
+				]
+			}
+		]
+	}
+}

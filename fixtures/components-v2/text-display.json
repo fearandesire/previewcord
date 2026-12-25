@@ -1,0 +1,18 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"components": [
+		{
+			"type": 10,
+			"content": "# Heading one\n## Heading two\n### Heading three\nBody text with **bold**, *italic*, `code` and a [link](https://discord.com).\n-# Subtext at the bottom"
+		},
+		{
+			"type": 10,
+			"content": "> Quoted line\n- item one\n- item two"
+		}
+	]
+}

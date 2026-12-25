@@ -1,0 +1,42 @@
+{
+	"id": "poll-emoji",
+	"title": "Poll answers with emoji",
+	"area": "polls",
+	"covers": ["state:poll-emoji"],
+	"docs": "https://discord.com/developers/docs/resources/poll#poll-create-request-object",
+	"delivery": "message",
+	"payload": {
+		"poll": {
+			"question": {
+				"text": "Pick a fruit"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Apple",
+						"emoji": {
+							"name": "🍎"
+						}
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Custom",
+						"emoji": {
+							"id": "{{EMOJI_ID}}"
+						}
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Banana",
+						"emoji": {
+							"name": "🍌"
+						}
+					}
+				}
+			],
+			"duration": 24
+		}
+	}
+}

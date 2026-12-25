@@ -1,0 +1,13 @@
+{
+	"id": "level-up",
+	"title": "Rank card sent as a plain attachment",
+	"docs": "https://discord.com/developers/docs/reference#uploading-files",
+	"delivery": "message",
+	"files": ["rank-card.png"],
+	"payload": {
+		"content": "GG <@{{USER_ID}}>, you reached **level 12**!",
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

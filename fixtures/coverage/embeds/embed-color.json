@@ -1,0 +1,16 @@
+{
+	"id": "embed-color",
+	"title": "Color pill",
+	"area": "embeds",
+	"covers": ["embed:color"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"description": "Green color pill",
+				"color": 5763719
+			}
+		]
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"id": "modal-user-select",
+	"title": "User select in a label",
+	"area": "modals",
+	"covers": ["state:modal-user-select"],
+	"docs": "https://discord.com/developers/docs/components/reference#user-select",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Assignee",
+				"component": {
+					"type": 5,
+					"custom_id": "u"
+				}
+			}
+		]
+	}
+}

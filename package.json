@@ -1,0 +1,48 @@
+{
+	"name": "previewcord",
+	"version": "0.0.1",
+	"private": true,
+	"homepage": "https://github.com/fearandesire/previewcord#readme",
+	"bugs": {
+		"url": "https://github.com/fearandesire/previewcord/issues"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fearandesire/previewcord.git"
+	},
+	"workspaces": [
+		"packages/*",
+		"apps/*"
+	],
+	"scripts": {
+		"build": "bun run -F '*' build",
+		"typecheck": "bun run -F '*' typecheck",
+		"test": "bun test --conditions=@previewcord/source",
+		"test:visual": "bun run -F @previewcord/core build && bunx playwright test",
+		"lint": "oxlint .",
+		"lint:fix": "oxlint --fix .",
+		"format": "oxfmt .",
+		"format:check": "oxfmt --check .",
+		"playground": "bun run -F playground dev",
+		"render": "bun --conditions=@previewcord/source packages/cli/src/cli.ts render",
+		"coverage": "bun --conditions=@previewcord/source packages/fidelity/src/coverage-cli.ts",
+		"presence": "bun --conditions=@previewcord/source packages/fidelity/src/presence-cli.ts",
+		"fidelity": "bun --conditions=@previewcord/source packages/fidelity/src/cli.ts",
+		"fidelity:capture": "bun --conditions=@previewcord/source packages/fidelity/src/capture-cli.ts",
+		"fidelity:login": "bun --conditions=@previewcord/source packages/fidelity/src/capture-cli.ts login",
+		"tokens:extract": "bun --conditions=@previewcord/source scripts/extract-tokens.ts",
+		"emoji:build": "bun --conditions=@previewcord/source scripts/build-emoji.ts",
+		"emoji:measure": "bun --conditions=@previewcord/source scripts/measure-emoji.ts"
+	},
+	"devDependencies": {
+		"@discordapp/twemoji": "17.0.3",
+		"@fontsource/noto-sans": "5.3.1",
+		"@fontsource/noto-sans-mono": "5.3.1",
+		"@playwright/test": "^1.52.0",
+		"@types/bun": "^1.4.4",
+		"lefthook": "^1.11.13",
+		"oxfmt": "^0.52.0",
+		"oxlint": "^1.67.0"
+	}
+}

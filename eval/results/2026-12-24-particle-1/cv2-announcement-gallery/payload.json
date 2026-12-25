@@ -1,0 +1,47 @@
+{
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 10,
+					"content": "# Patch 1.4"
+				},
+				{
+					"type": 10,
+					"content": "Patch 1.4 is out, with a faster command pipeline, fewer dropped interactions, and clearer error messages across every command."
+				},
+				{
+					"type": 10,
+					"content": "Check the screenshots below for the new look, then read the full notes for the complete list of changes and bug fixes."
+				},
+				{
+					"type": 12,
+					"items": [
+						{
+							"media": { "url": "https://cdn.discordapp.com/embed/avatars/1.png" }
+						},
+						{
+							"media": { "url": "https://cdn.discordapp.com/embed/avatars/2.png" }
+						},
+						{
+							"media": { "url": "https://cdn.discordapp.com/embed/avatars/3.png" }
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Full notes",
+							"url": "https://example.com/patch-1-4"
+						}
+					]
+				}
+			]
+		}
+	]
+}

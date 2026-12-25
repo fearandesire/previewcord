@@ -1,0 +1,10 @@
+{
+	"date": "2026-12-24",
+	"setup": "One fresh agent per task, given only the skill file, the CLI packed from 3a314ca on PATH and the brief; no human help. Agents were told to stay in their task folder; the folder was not a sandbox. builders-ticket-panel had discord.js installed.",
+	"model": "opencode/mimo-v2.6-flash-free",
+	"firstTrySuccess": "12/13",
+	"harness": "opencode 2.6.7",
+	"failed": ["role-picker"],
+	"notRun": ["paginated-embed", "poll-select", "shop-item-card"],
+	"reruns": "A machine restart and the provider refusing the free route cut runs off before they delivered; those tasks were run again. Three were refused every time and never ran."
+}

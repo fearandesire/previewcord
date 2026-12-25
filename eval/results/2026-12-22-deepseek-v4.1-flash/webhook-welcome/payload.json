@@ -1,0 +1,28 @@
+{
+	"username": "Welcome Bot",
+	"avatar_url": "https://cdn.discordapp.com/embed/avatars/4.png",
+	"author": {
+		"name": "Welcome Bot",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/4.png",
+		"bot": true
+	},
+	"mentions": {
+		"channels": {
+			"123456789012345678": "introductions"
+		}
+	},
+	"embeds": [
+		{
+			"title": "Welcome to the server!",
+			"description": "We're glad you're here. Introduce yourself in <#123456789012345678> and check out the rules to get started.",
+			"color": 5793266,
+			"image": {
+				"url": "https://cdn.discordapp.com/embed/avatars/5.png"
+			},
+			"footer": {
+				"text": "Welcome Bot",
+				"icon_url": "https://cdn.discordapp.com/embed/avatars/4.png"
+			}
+		}
+	]
+}

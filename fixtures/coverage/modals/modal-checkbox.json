@@ -1,0 +1,22 @@
+{
+	"id": "modal-checkbox",
+	"title": "Single checkbox",
+	"area": "modals",
+	"covers": ["component:Checkbox"],
+	"docs": "https://discord.com/developers/docs/components/reference#checkbox",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Agree to the rules",
+				"component": {
+					"type": 23,
+					"custom_id": "cb"
+				}
+			}
+		]
+	}
+}

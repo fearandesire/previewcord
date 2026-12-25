@@ -1,0 +1,46 @@
+{
+	"id": "modal-string-select",
+	"title": "String select in a label",
+	"area": "modals",
+	"covers": ["state:modal-string-select"],
+	"docs": "https://discord.com/developers/docs/components/reference#string-select",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Favorite fruit",
+				"component": {
+					"type": 3,
+					"custom_id": "string-select",
+					"options": [
+						{
+							"label": "Option one",
+							"value": "one",
+							"description": "First option description",
+							"emoji": {
+								"name": "🍎"
+							}
+						},
+						{
+							"label": "Option two",
+							"value": "two",
+							"description": "Second option"
+						},
+						{
+							"label": "Option three",
+							"value": "three",
+							"emoji": {
+								"name": "fidelity",
+								"id": "{{EMOJI_ID}}"
+							}
+						}
+					],
+					"placeholder": "Choose an option"
+				}
+			}
+		]
+	}
+}

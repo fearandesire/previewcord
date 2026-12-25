@@ -1,0 +1,65 @@
+{
+	"name": "previewcord",
+	"version": "0.0.1",
+	"description": "1:1 previews of the embeds, message components, action rows and modals your Discord bot sends, with limit checks, from the command line or code.",
+	"keywords": [
+		"cli",
+		"components-v2",
+		"discord",
+		"discord.js",
+		"embed",
+		"preview",
+		"validate"
+	],
+	"homepage": "https://github.com/fearandesire/previewcord/tree/main/packages/cli#readme",
+	"bugs": {
+		"url": "https://github.com/fearandesire/previewcord/issues"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fearandesire/previewcord.git",
+		"directory": "packages/cli"
+	},
+	"bin": {
+		"previewcord": "./dist/cli.js"
+	},
+	"files": [
+		"dist",
+		"assets",
+		"THIRD_PARTY_NOTICES.md"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"@previewcord/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"typecheck": "tsgo --noEmit",
+		"test": "bun test --conditions=@previewcord/source"
+	},
+	"dependencies": {
+		"playwright-core": "^1.52.0"
+	},
+	"devDependencies": {
+		"@previewcord/builders": "workspace:*",
+		"@previewcord/core": "workspace:*",
+		"@previewcord/png": "workspace:*",
+		"@previewcord/validate": "workspace:*",
+		"@typescript/native-preview": "^7.0.0-dev.20250524.1",
+		"discord-api-types": "^0.38.64",
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0"
+	},
+	"engines": {
+		"node": ">=20.19"
+	}
+}

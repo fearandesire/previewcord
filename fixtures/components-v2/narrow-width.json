@@ -1,0 +1,96 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"verified": true
+	},
+	"flags": 32768,
+	"width": 400,
+	"components": [
+		{
+			"type": 17,
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "queue",
+							"options": [
+								{
+									"label": "Billing and refunds for annual plans",
+									"value": "billing",
+									"default": true
+								},
+								{
+									"label": "Bug report",
+									"value": "bug"
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 5,
+							"custom_id": "assignee",
+							"placeholder": "Choose who takes this ticket from the on-call rota"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Claim ticket",
+							"custom_id": "claim"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Resolve ticket",
+							"custom_id": "resolve"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Escalate to staff",
+							"custom_id": "escalate"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Add private note",
+							"custom_id": "note"
+						},
+						{
+							"type": 2,
+							"style": 2,
+							"label": "Close",
+							"custom_id": "close"
+						}
+					]
+				},
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "Subscribers get an update every time the status of this ticket changes."
+						}
+					],
+					"accessory": {
+						"type": 2,
+						"style": 2,
+						"label": "Subscribe to every ticket update",
+						"custom_id": "subscribe"
+					}
+				}
+			]
+		}
+	]
+}

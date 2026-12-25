@@ -1,0 +1,8 @@
+pre-commit:
+  commands:
+    format-check:
+      run: bunx oxfmt --check --no-error-on-unmatched-pattern {staged_files}
+      glob: "*.{ts,tsx,js,mjs,json}"
+    lint:
+      run: bunx oxlint {staged_files}
+      glob: "*.{ts,tsx,js,mjs}"

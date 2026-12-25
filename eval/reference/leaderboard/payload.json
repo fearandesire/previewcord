@@ -1,0 +1,16 @@
+{
+	"embeds": [
+		{
+			"color": 15844367,
+			"author": {
+				"name": "Season 3 Leaderboard",
+				"icon_url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"thumbnail": {
+				"url": "https://cdn.discordapp.com/embed/avatars/0.png"
+			},
+			"description": "1. **Player1** — 950 XP\n2. **Player2** — 900 XP\n3. **Player3** — 850 XP\n4. **Player4** — 800 XP\n5. **Player5** — 750 XP\n6. **Player6** — 700 XP\n7. **Player7** — 650 XP\n8. **Player8** — 600 XP\n9. **Player9** — 550 XP\n10. **Player10** — 500 XP",
+			"timestamp": "2026-12-21T00:00:00.000Z"
+		}
+	]
+}

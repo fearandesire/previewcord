@@ -1,0 +1,71 @@
+{
+	"id": "server-info",
+	"title": "Server info: nine inline fields in rows of three",
+	"docs": "https://discordjs.guide/legacy/popular-topics/embeds",
+	"delivery": "message",
+	"files": ["icon.png"],
+	"payload": {
+		"embeds": [
+			{
+				"title": "Pixel Garden",
+				"thumbnail": {
+					"url": "attachment://icon.png"
+				},
+				"color": 5793266,
+				"fields": [
+					{
+						"name": "Owner",
+						"value": "<@{{USER_ID}}>",
+						"inline": true
+					},
+					{
+						"name": "Members",
+						"value": "2,481",
+						"inline": true
+					},
+					{
+						"name": "Online",
+						"value": "🟢 612",
+						"inline": true
+					},
+					{
+						"name": "Text channels",
+						"value": "34",
+						"inline": true
+					},
+					{
+						"name": "Voice channels",
+						"value": "8",
+						"inline": true
+					},
+					{
+						"name": "Threads",
+						"value": "19",
+						"inline": true
+					},
+					{
+						"name": "Roles",
+						"value": "27",
+						"inline": true
+					},
+					{
+						"name": "Boosts",
+						"value": "14 (Level 3)",
+						"inline": true
+					},
+					{
+						"name": "Created",
+						"value": "<t:1609459200:D>",
+						"inline": true
+					}
+				],
+				"footer": {
+					"text": "ID: 100000000000000008"
+				}
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

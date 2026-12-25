@@ -1,0 +1,14 @@
+{
+	"id": "embed-unfurl-video",
+	"title": "YouTube link unfurl (video + provider)",
+	"area": "embeds",
+	"covers": ["embed-type:video", "embed:provider", "embed:video"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object-embed-types",
+	"delivery": "message",
+	"capture": {
+		"waitForEmbeds": true
+	},
+	"payload": {
+		"content": "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+	}
+}

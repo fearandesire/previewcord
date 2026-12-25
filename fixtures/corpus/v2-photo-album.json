@@ -1,0 +1,87 @@
+{
+	"id": "v2-photo-album",
+	"title": "Photo album: five attached images, alt text and one spoiler",
+	"docs": "https://discord.com/developers/docs/components/reference#media-gallery",
+	"delivery": "message",
+	"files": ["banner.png", "landscape.png", "portrait.png", "square.png", "wide.png"],
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 10,
+				"content": "## Weekend at Lantern Bay\nShared by <@{{USER_ID}}>"
+			},
+			{
+				"type": 12,
+				"items": [
+					{
+						"media": {
+							"url": "attachment://landscape.png"
+						},
+						"description": "Sunrise on the river"
+					},
+					{
+						"media": {
+							"url": "attachment://portrait.png"
+						},
+						"description": "The old lighthouse at dusk"
+					},
+					{
+						"media": {
+							"url": "attachment://square.png"
+						},
+						"description": "Pancakes on the pier"
+					},
+					{
+						"media": {
+							"url": "attachment://wide.png"
+						},
+						"description": "The whole bay"
+					},
+					{
+						"media": {
+							"url": "attachment://banner.png"
+						},
+						"description": "Lantern night",
+						"spoiler": true
+					}
+				]
+			},
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Previous",
+						"emoji": {
+							"name": "◀️"
+						},
+						"custom_id": "album:prev"
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Next",
+						"emoji": {
+							"name": "▶️"
+						},
+						"custom_id": "album:next"
+					},
+					{
+						"type": 2,
+						"style": 1,
+						"label": "Download all",
+						"emoji": {
+							"name": "📦"
+						},
+						"custom_id": "album:zip"
+					}
+				]
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

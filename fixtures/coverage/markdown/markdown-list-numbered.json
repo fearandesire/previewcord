@@ -1,0 +1,11 @@
+{
+	"id": "markdown-list-numbered",
+	"title": "Numbered list",
+	"area": "markdown",
+	"covers": ["markdown:list-numbered"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "1. first\n2. second\n3. third"
+	}
+}

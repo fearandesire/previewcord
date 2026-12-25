@@ -1,0 +1,19 @@
+{
+	"author": { "name": "Support Bot", "bot": true },
+	"embeds": [
+		{
+			"title": "Need help?",
+			"description": "Open a ticket and a member of our support team will get back to you here.",
+			"color": 5793266
+		}
+	],
+	"components": [
+		{
+			"type": 1,
+			"components": [
+				{ "type": 2, "style": 1, "label": "Open ticket", "custom_id": "ticket:open" },
+				{ "type": 2, "style": 5, "label": "Read the FAQ", "url": "https://example.com/faq" }
+			]
+		}
+	]
+}

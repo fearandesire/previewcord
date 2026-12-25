@@ -1,0 +1,42 @@
+{
+	"author": {
+		"name": "Echo",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"content": "Files attached:",
+	"attachments": [
+		{
+			"id": "1",
+			"filename": "sunset.jpg",
+			"size": 182044,
+			"url": "https://picsum.photos/seed/sunset/1200/800",
+			"proxy_url": "https://picsum.photos/seed/sunset/1200/800",
+			"width": 1200,
+			"height": 800,
+			"content_type": "image/jpeg"
+		},
+		{
+			"id": "2",
+			"filename": "report-q4.pdf",
+			"size": 2483021,
+			"url": "https://example.com/report-q4.pdf",
+			"proxy_url": "https://example.com/report-q4.pdf",
+			"content_type": "application/pdf"
+		},
+		{
+			"id": "3",
+			"filename": "clip.mp4",
+			"size": 9430221,
+			"url": "https://example.com/clip.mp4",
+			"proxy_url": "https://example.com/clip.mp4",
+			"width": 1280,
+			"height": 720,
+			"content_type": "video/mp4"
+		}
+	]
+}

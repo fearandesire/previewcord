@@ -1,0 +1,24 @@
+{
+	"id": "embed-multiple",
+	"title": "Three embeds on one message",
+	"area": "embeds",
+	"covers": ["embed:multiple"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"title": "First",
+				"color": 15548997
+			},
+			{
+				"title": "Second",
+				"color": 16705372
+			},
+			{
+				"title": "Third",
+				"color": 5763719
+			}
+		]
+	}
+}

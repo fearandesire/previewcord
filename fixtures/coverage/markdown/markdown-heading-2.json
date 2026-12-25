@@ -1,0 +1,11 @@
+{
+	"id": "markdown-heading-2",
+	"title": "Heading 2",
+	"area": "markdown",
+	"covers": ["markdown:heading-2"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "## Heading two\nbody text"
+	}
+}

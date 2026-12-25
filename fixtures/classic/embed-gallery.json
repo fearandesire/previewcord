@@ -1,0 +1,40 @@
+{
+	"author": {
+		"name": "Echo",
+		"avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-12-21T19:41:00.000Z",
+	"now": "2026-12-21T21:00:00.000Z",
+	"embeds": [
+		{
+			"title": "Four images, one URL",
+			"url": "https://example.com/gallery",
+			"description": "Embeds that share a url merge into a gallery.",
+			"color": 5793266,
+			"image": {
+				"url": "https://picsum.photos/seed/a1/800/600"
+			}
+		},
+		{
+			"url": "https://example.com/gallery",
+			"image": {
+				"url": "https://picsum.photos/seed/a2/800/600"
+			}
+		},
+		{
+			"url": "https://example.com/gallery",
+			"image": {
+				"url": "https://picsum.photos/seed/a3/800/600"
+			}
+		},
+		{
+			"url": "https://example.com/gallery",
+			"image": {
+				"url": "https://picsum.photos/seed/a4/800/600"
+			}
+		}
+	]
+}

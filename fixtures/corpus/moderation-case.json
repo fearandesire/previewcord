@@ -1,0 +1,60 @@
+{
+	"id": "moderation-case",
+	"title": "Moderation log entry with case fields",
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"files": ["member-jun.png", "icon.png"],
+	"payload": {
+		"embeds": [
+			{
+				"author": {
+					"name": "Case 118 | Timeout",
+					"icon_url": "attachment://member-jun.png"
+				},
+				"color": 16705372,
+				"thumbnail": {
+					"url": "attachment://member-jun.png"
+				},
+				"fields": [
+					{
+						"name": "Member",
+						"value": "<@{{USER_ID}}>\n`100000000000000001`",
+						"inline": true
+					},
+					{
+						"name": "Moderator",
+						"value": "<@{{USER_ID}}>",
+						"inline": true
+					},
+					{
+						"name": "Duration",
+						"value": "1 hour",
+						"inline": true
+					},
+					{
+						"name": "Reason",
+						"value": "Posting the same invite link in five channels after a warning."
+					},
+					{
+						"name": "Channel",
+						"value": "<#{{CHANNEL_ID}}>",
+						"inline": true
+					},
+					{
+						"name": "Ends",
+						"value": "<t:1768501800:t>",
+						"inline": true
+					}
+				],
+				"footer": {
+					"text": "Mod Bot",
+					"icon_url": "attachment://icon.png"
+				},
+				"timestamp": "2026-01-15T18:30:00.000Z"
+			}
+		],
+		"allowed_mentions": {
+			"parse": []
+		}
+	}
+}

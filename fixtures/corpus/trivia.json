@@ -1,0 +1,76 @@
+{
+	"id": "trivia",
+	"title": "Trivia round after answering: right, wrong and disabled buttons",
+	"docs": "https://discordjs.guide/legacy/interactive-components/buttons",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"author": {
+					"name": "Trivia | Science"
+				},
+				"title": "Which planet has the shortest day?",
+				"description": "✅ Correct, the answer was **Jupiter**. It turns once in about 10 hours.",
+				"color": 5763719,
+				"footer": {
+					"text": "Round 4 of 10 | Streak: 3"
+				}
+			}
+		],
+		"components": [
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Mercury",
+						"custom_id": "t:a",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 3,
+						"label": "Jupiter",
+						"emoji": {
+							"name": "✅"
+						},
+						"custom_id": "t:b",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 4,
+						"label": "Mars",
+						"emoji": {
+							"name": "❌"
+						},
+						"custom_id": "t:c",
+						"disabled": true
+					},
+					{
+						"type": 2,
+						"style": 2,
+						"label": "Neptune",
+						"custom_id": "t:d",
+						"disabled": true
+					}
+				]
+			},
+			{
+				"type": 1,
+				"components": [
+					{
+						"type": 2,
+						"style": 1,
+						"label": "Next question",
+						"emoji": {
+							"name": "➡️"
+						},
+						"custom_id": "t:next"
+					}
+				]
+			}
+		]
+	}
+}

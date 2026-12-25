@@ -1,0 +1,11 @@
+{
+	"id": "markdown-emoji-unicode",
+	"title": "Unicode emoji inline",
+	"area": "markdown",
+	"covers": ["markdown:emoji-unicode"],
+	"docs": "https://support.discord.com/hc/en-us/articles/210298617",
+	"delivery": "message",
+	"payload": {
+		"content": "Shipping it 🚀 with ✨ sparkle"
+	}
+}

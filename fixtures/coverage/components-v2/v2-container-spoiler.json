@@ -1,0 +1,23 @@
+{
+	"id": "v2-container-spoiler",
+	"title": "Spoilered container",
+	"area": "components-v2",
+	"covers": ["state:container-spoiler"],
+	"docs": "https://discord.com/developers/docs/components/reference#container",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 17,
+				"spoiler": true,
+				"components": [
+					{
+						"type": 10,
+						"content": "Hidden container content"
+					}
+				]
+			}
+		]
+	}
+}

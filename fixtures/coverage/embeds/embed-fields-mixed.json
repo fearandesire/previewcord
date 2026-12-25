@@ -1,0 +1,35 @@
+{
+	"id": "embed-fields-mixed",
+	"title": "Inline and block fields mixed",
+	"area": "embeds",
+	"covers": ["embed:field-mixed"],
+	"docs": "https://discord.com/developers/docs/resources/message#embed-object",
+	"delivery": "message",
+	"payload": {
+		"embeds": [
+			{
+				"fields": [
+					{
+						"name": "Inline 1",
+						"value": "a",
+						"inline": true
+					},
+					{
+						"name": "Inline 2",
+						"value": "b",
+						"inline": true
+					},
+					{
+						"name": "Block",
+						"value": "full width"
+					},
+					{
+						"name": "Inline 3",
+						"value": "c",
+						"inline": true
+					}
+				]
+			}
+		]
+	}
+}

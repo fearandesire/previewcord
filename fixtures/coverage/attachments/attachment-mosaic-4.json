@@ -1,0 +1,10 @@
+{
+	"id": "attachment-mosaic-4",
+	"title": "Four images (mosaic)",
+	"area": "attachments",
+	"covers": ["attachment:mosaic-4"],
+	"docs": "https://discord.com/developers/docs/resources/message#attachment-object",
+	"delivery": "message",
+	"files": ["landscape.png", "portrait.png", "square.png", "wide.png"],
+	"payload": {}
+}

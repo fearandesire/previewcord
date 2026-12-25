@@ -1,0 +1,22 @@
+{
+	"id": "modal-channel-select",
+	"title": "Channel select in a label",
+	"area": "modals",
+	"covers": ["state:modal-channel-select"],
+	"docs": "https://discord.com/developers/docs/components/reference#channel-select",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 18,
+				"label": "Channel",
+				"component": {
+					"type": 8,
+					"custom_id": "c"
+				}
+			}
+		]
+	}
+}

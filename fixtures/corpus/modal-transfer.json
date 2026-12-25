@@ -1,0 +1,43 @@
+{
+	"id": "modal-transfer",
+	"title": "Transfer coins: user select and a prefilled amount",
+	"docs": "https://discord.com/developers/docs/components/reference#user-select",
+	"delivery": "modal",
+	"payload": {
+		"title": "Send coins",
+		"custom_id": "coins:send",
+		"components": [
+			{
+				"type": 18,
+				"label": "To",
+				"component": {
+					"type": 5,
+					"custom_id": "coins:to",
+					"placeholder": "Pick a member"
+				}
+			},
+			{
+				"type": 18,
+				"label": "Amount",
+				"description": "You have 1,250 coins",
+				"component": {
+					"type": 4,
+					"custom_id": "coins:amount",
+					"style": 1,
+					"value": "150"
+				}
+			},
+			{
+				"type": 18,
+				"label": "Note",
+				"component": {
+					"type": 4,
+					"custom_id": "coins:note",
+					"style": 1,
+					"placeholder": "Optional",
+					"required": false
+				}
+			}
+		]
+	}
+}

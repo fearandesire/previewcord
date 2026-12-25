@@ -1,0 +1,27 @@
+{
+	"id": "modal-text-display",
+	"title": "Text display inside a modal",
+	"area": "modals",
+	"covers": ["state:modal-text-display"],
+	"docs": "https://discord.com/developers/docs/components/reference#text-display",
+	"delivery": "modal",
+	"payload": {
+		"custom_id": "fixture-modal",
+		"title": "Fixture modal",
+		"components": [
+			{
+				"type": 10,
+				"content": "Read this before submitting. **Markdown** works here."
+			},
+			{
+				"type": 18,
+				"label": "Answer",
+				"component": {
+					"type": 4,
+					"custom_id": "ti",
+					"style": 1
+				}
+			}
+		]
+	}
+}

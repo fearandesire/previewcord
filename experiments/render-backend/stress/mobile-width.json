@@ -1,0 +1,9 @@
+{
+	"width": 360,
+	"author": {
+		"name": "Ticket Bot",
+		"bot": true,
+		"avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAeklEQVR4nO3PUQkAIBTAwBfTAvYHExjCj0MYLMBt1j5fN1zQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1oQQNa0IAWNKAFDWhBA1rQgBY0oAUNaEEDWtCAFjSgBQ1owWMXpebxhx71FDUAAAAASUVORK5CYII="
+	},
+	"content": "A long message at a mobile width that has to wrap over several lines to test line breaking behaviour across renderers, including https://example.com/a/very/long/url/that/needs/breaking/somewhere"
+}

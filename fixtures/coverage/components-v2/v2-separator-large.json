@@ -1,0 +1,26 @@
+{
+	"id": "v2-separator-large",
+	"title": "Separator, large spacing with divider",
+	"area": "components-v2",
+	"covers": ["separator-spacing:Large"],
+	"docs": "https://discord.com/developers/docs/components/reference#separator",
+	"delivery": "message",
+	"payload": {
+		"flags": 32768,
+		"components": [
+			{
+				"type": 10,
+				"content": "Above"
+			},
+			{
+				"type": 14,
+				"divider": true,
+				"spacing": 2
+			},
+			{
+				"type": 10,
+				"content": "Below"
+			}
+		]
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"date": "2026-12-24",
+	"setup": "One fresh agent per task, given only the skill file, the CLI packed from 3a314ca on PATH and the brief; no human help. Agents were told to stay in their task folder; the folder was not a sandbox. builders-ticket-panel had discord.js installed.",
+	"model": "opencode/deepseek-v4.1-flash-free",
+	"firstTrySuccess": "16/16",
+	"harness": "opencode 2.6.7",
+	"reruns": "role-picker, shop-item-card and webhook-welcome were cut off or not started when the machine restarted, and were run again."
+}
