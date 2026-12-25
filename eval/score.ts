@@ -1,7 +1,7 @@
 /**
  * Score eval deliverables.
  *   bun --conditions=@previewcord/source eval/score.ts <runDir>     # runDir/<task-id>/ per task
- * A task succeeds when its deliverable loads, Discord would accept it (validate: no errors),
+ * A task succeeds when its deliverable loads, the local previewcord validator reports no errors,
  * the brief's checks pass, and the agent rendered a PNG preview in the same directory.
  */
 /* eslint-disable no-console -- prints the score table */

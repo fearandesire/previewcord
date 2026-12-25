@@ -5,7 +5,7 @@
 	"benchmark": true,
 	"briefs": "held-out (eval/heldout.ts)",
 	"harness": "Fresh Capy subagent per brief, one task directory from `eval/benchmark.ts seed --arm no-tool`, no previewcord CLI or skill available; same model and briefs as the previewcord arm.",
-	"judge": "Local previewcord validator (141 rules) plus the brief checks; payloads were not posted to Discord. The validator agrees with 213 of 218 payloads posted to Discord's API on 2026-12-23.",
+	"judge": "Local previewcord validator (141 rules) plus the brief checks; payloads were not posted to Discord. The validator agrees with 213 of 218 payloads posted to Discord's API on 2026-12-23 (not a blind test).",
 	"firstTrySuccess": "7/8",
 	"validatorClean": "8/8",
 	"checksMet": "7/8",

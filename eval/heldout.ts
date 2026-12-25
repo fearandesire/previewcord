@@ -3,7 +3,9 @@ import type { EvalTask } from "./tasks.ts";
 /**
  * Held-out briefs for the no-tool vs previewcord benchmark. None of these briefs or their
  * reference payloads were used to build the tool or its skill; they were added with the
- * benchmark on 2026-12-25. Same shape and checks as `tasks.ts`.
+ * benchmark on 2026-12-25. Some cover areas also touched by development briefs with different
+ * details (modal form, channel list, game-night poll): new, not topic-disjoint. Same shape and
+ * checks as `tasks.ts`.
  */
 // oxlint-disable-next-line typescript/no-explicit-any -- checks probe arbitrary agent JSON
 type Json = Record<string, any>;
