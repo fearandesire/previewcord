@@ -1,6 +1,6 @@
 /* eslint-disable no-console -- experiment output is printed on purpose */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { chromium } from "playwright-core";
 import { closeBrowser, screenshotHtml } from "../../packages/png/src/index.ts";
@@ -9,9 +9,22 @@ import { payloadToHtml } from "./html.ts";
 
 /** Draws every message fixture with both engines. Usage: bun sweep.ts OUT_DIR [folder ...] */
 const [out = "dist/sweep", ...only] = process.argv.slice(2);
+/** Playwright names only the full browser's path, but runs the headless shell beside it on Linux. */
+function headlessShell(): string {
+	const shell = chromium
+		.executablePath()
+		.replace(
+			/chromium-(\d+).*$/,
+			"chromium_headless_shell-$1/chrome-headless-shell-linux64/chrome-headless-shell",
+		);
+	if (!existsSync(shell))
+		throw new Error("no headless shell: npx playwright-core install --only-shell chromium");
+	return shell;
+}
+
 // The reference must not depend on this machine's text settings. HOST_TEXT=1 keeps them.
 if (process.env.HOST_TEXT !== "1") {
-	process.env.REAL_CHROME = process.env.PREVIEWCORD_CHROME ?? chromium.executablePath();
+	process.env.REAL_CHROME = process.env.PREVIEWCORD_CHROME ?? headlessShell();
 	process.env.PREVIEWCORD_CHROME = join(import.meta.dirname, "neutral-chrome.sh");
 }
 
