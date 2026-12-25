@@ -39,7 +39,7 @@ async function readStdin(): Promise<string> {
 	return Buffer.concat(chunks).toString("utf8");
 }
 
-function parseJson(text: string, source: string): unknown {
+export function parseJson(text: string, source: string): unknown {
 	try {
 		return JSON.parse(text.replace(/^\uFEFF/, ""));
 	} catch (error) {
@@ -47,7 +47,10 @@ function parseJson(text: string, source: string): unknown {
 	}
 }
 
-async function importPayload(path: string, label: string, exportName = "default") {
+/** Runs the module at `path` and returns the payload it exports. `label` names it in errors. */
+export type ModuleImporter = (path: string, label: string, exportName?: string) => Promise<unknown>;
+
+export const importPayload: ModuleImporter = async (path, label, exportName = "default") => {
 	let mod: Record<string, unknown>;
 	try {
 		mod = (await import(pathToFileURL(path).href)) as Record<string, unknown>;
@@ -66,7 +69,7 @@ async function importPayload(path: string, label: string, exportName = "default"
 		);
 	const value = mod[exportName];
 	return typeof value === "function" ? await (value as () => unknown)() : value;
-}
+};
 
 async function git(args: string[], env: Record<string, string> = {}): Promise<Buffer> {
 	const { stdout } = await promisify(execFile)("git", args, {
@@ -84,7 +87,11 @@ const GIT_SPEC = /^((?:[^:{]|\{[^}]*\})+):(.+)$/s;
 const isInside = (path: string): boolean => path !== ".." && !path.startsWith("../");
 
 /** A payload at a commit, with the path from the repository root or from the working directory. */
-async function loadFromGit(source: string, exportName?: string): Promise<LoadedPayload> {
+async function loadFromGit(
+	source: string,
+	exportName: string | undefined,
+	importModule: ModuleImporter,
+): Promise<LoadedPayload> {
 	const [, rev, written] = GIT_SPEC.exec(source.slice(GIT_PREFIX.length)) ?? [];
 	if (!rev || !written)
 		throw new InputError(
@@ -138,7 +145,7 @@ async function loadFromGit(source: string, exportName?: string): Promise<LoadedP
 				);
 			if (at === ".") break;
 		}
-		const payload = await importPayload(join(checkout, path), source, exportName);
+		const payload = await importModule(join(checkout, path), source, exportName);
 		// Paths in the module's `files` point into the checkout or the repository: both mean the commit.
 		const allowPayloadPaths = async (name: string) => {
 			const absolute = resolve(name);
@@ -161,15 +168,16 @@ async function loadFromGit(source: string, exportName?: string): Promise<LoadedP
 export async function loadPayload(
 	source: string | undefined,
 	exportName?: string,
+	importModule: ModuleImporter = importPayload,
 ): Promise<LoadedPayload> {
 	if (source === undefined || source === "-")
 		return { payload: parseJson(await readStdin(), "stdin"), attachments: {} };
-	if (source.startsWith(GIT_PREFIX)) return loadFromGit(source, exportName);
+	if (source.startsWith(GIT_PREFIX)) return loadFromGit(source, exportName, importModule);
 	const path = resolve(source);
 	const attachmentsFrom = dirname(path);
 	if (MODULE_EXTENSIONS.has(extname(path)))
 		return {
-			payload: await importPayload(path, source, exportName),
+			payload: await importModule(path, source, exportName),
 			// A module already runs code, so the paths it names are as trusted as it is.
 			attachments: { attachmentsFrom, allowPayloadPaths: true },
 		};

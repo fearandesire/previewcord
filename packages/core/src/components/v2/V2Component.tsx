@@ -72,7 +72,9 @@ export function V2Component({ component, ctx, last, path }: V2ComponentProps) {
 		case ComponentType.MediaGallery:
 			return <MediaGallery component={component} files={files} theme={theme} path={path} />;
 		case ComponentType.File:
-			return <File component={component} files={files} theme={theme} path={path} />;
+			return (
+				<File component={component} files={files} theme={theme} message={message} path={path} />
+			);
 		case ComponentType.Separator:
 			return <Separator component={component} theme={theme} path={path} />;
 		case ComponentType.ActionRow:

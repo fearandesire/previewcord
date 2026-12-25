@@ -15,7 +15,7 @@ export function getAppearanceStyles(
 				"--preview-button-primary": "#1984ff",
 				"--preview-button-secondary": "transparent",
 				"--preview-button-secondary-text":
-					theme === "light" ? tokens.textNormal : tokens.textOnAccent,
+					theme === "dark" ? tokens.textOnAccent : tokens.textNormal,
 				"--preview-button-border": `1px solid ${theme === "dark" ? "#51525a" : tokens.border}`,
 				"--preview-button-border-color": theme === "dark" ? "#51525a" : tokens.border,
 			} as CSSProperties)

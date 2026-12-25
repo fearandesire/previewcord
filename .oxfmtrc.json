@@ -5,5 +5,11 @@
 	"semi": true,
 	"trailingComma": "all",
 	"endOfLine": "lf",
-	"ignorePatterns": ["dist/**", "node_modules/**", "CHANGELOG.md", ".release-please-manifest.json"]
+	"ignorePatterns": [
+		"dist/**",
+		"node_modules/**",
+		"CHANGELOG.md",
+		".release-please-manifest.json",
+		"skills/.claude-plugin/plugin.json"
+	]
 }

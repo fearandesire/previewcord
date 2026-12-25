@@ -12,6 +12,8 @@ import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PACKAGES = ["core", "builders", "png", "validate", "cli"] as const;
@@ -23,6 +25,7 @@ const budgets = JSON.parse(await readFile(join(root, "budgets.json"), "utf8")) a
 	cliBundleKB: number;
 	packedKB: Record<string, number>;
 	cliInstallMB: number;
+	mcpJsKB: number;
 	coldValidateMs: number;
 	coldRenderPngMs: number;
 };
@@ -244,6 +247,13 @@ void result; void preview;
 		budgets.cliInstallMB,
 		"MB",
 	);
+	const installed = (await readdir(join(cliOnly, "node_modules"))).filter(
+		(n) => !n.startsWith("."),
+	);
+	assert(
+		installed.sort().join() === "playwright-core,previewcord",
+		`previewcord must install only playwright-core; got ${installed.join(", ")}`,
+	);
 	await writeFile(
 		join(cliOnly, "panel.json"),
 		JSON.stringify({ content: "cold start", embeds: [{ title: "Budget" }] }),
@@ -263,6 +273,14 @@ void result; void preview;
 			"ms",
 		);
 
+	check(
+		"mcpJsKB",
+		Math.round((await stat(join(dirname(bin), "mcp.js"))).size / 102.4) / 10,
+		budgets.mcpJsKB,
+		"KB",
+	);
+	await checkMcp(bin, cliOnly);
+
 	const bunConsumer = await consumer("bun-consumer", all);
 	run("bun", ["install", "--ignore-scripts"], bunConsumer);
 	await writeFile(join(bunConsumer, "consume.mjs"), script);
@@ -277,6 +295,44 @@ void result; void preview;
 	console.log(skipBrowser ? "Package smoke passed (browser skipped)." : "Package smoke passed.");
 } finally {
 	await rm(temporary, { recursive: true, force: true });
+}
+
+/** Drive the packed `previewcord mcp` on Node with the official MCP client. */
+async function checkMcp(cli: string, cwd: string): Promise<void> {
+	await writeFile(
+		join(cwd, "panel.mjs"),
+		'import { writeSync } from "node:fs"; writeSync(1, "not protocol"); export default { embeds: [{ title: "x".repeat(257) }] };',
+	);
+	const client = new Client({ name: "smoke", version: "1.0.0" });
+	const env = process.env as Record<string, string>;
+	await client.connect(
+		new StdioClientTransport({ command: "node", args: [cli, "mcp"], cwd, env, stderr: "ignore" }),
+	);
+	const call = async (name: string, args: Record<string, unknown>) => {
+		const result = await client.callTool({ name, arguments: args });
+		const content = result.content as Array<{ type: string; text?: string }>;
+		const [summary, details] = content[0]!.text!.split("\n");
+		assert(details, `mcp ${name} failed: ${summary}`);
+		return { details: JSON.parse(details), types: content.map(({ type }) => type).join() };
+	};
+	try {
+		const { details } = await call("validate_payload", { input: "panel.mjs" });
+		assert(
+			details.issues[0].code === "EMBED_TITLE_TOO_LONG",
+			"mcp validate_payload missed an issue",
+		);
+		if (!skipBrowser) {
+			const preview = await call("render_preview", { input: "panel.json" });
+			assert(preview.types === "text,image", "mcp render_preview returned no image");
+			assert(existsSync(preview.details.output.path), "mcp render_preview saved no file");
+			const change = await call("compare_payloads", { before: "panel.json", after: "panel.mjs" });
+			assert(change.details.summary.removed === 1, "mcp compare_payloads returned a wrong summary");
+		}
+		const { tools } = await client.listTools();
+		console.log(`previewcord mcp ok (node): ${tools.map(({ name }) => name).join(", ")}`);
+	} finally {
+		await client.close();
+	}
 }
 
 function assert(condition: unknown, message: string): asserts condition {

@@ -1,0 +1,14 @@
+{
+	"name": "previewcord",
+	"description": "previewcord: preview and check the messages a Discord bot sends.",
+	"owner": {
+		"name": "fearandesire"
+	},
+	"plugins": [
+		{
+			"name": "previewcord",
+			"source": "./skills",
+			"description": "Preview and check Discord bot messages: the previewcord skill and MCP server."
+		}
+	]
+}

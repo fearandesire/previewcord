@@ -57,7 +57,7 @@ function Item({
 					cursor: "pointer",
 				}}
 			>
-				<div style={{ minWidth: 0, overflowWrap: "anywhere" }}>
+				<div style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
 					<div
 						style={{
 							...clamp(1),
