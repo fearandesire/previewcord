@@ -2,25 +2,17 @@ import { describe, expect, it } from "bun:test";
 import { getTheme } from "../src/lib/theme.js";
 
 describe("getTheme", () => {
-	it("returns the documented dark palette for load-bearing tokens", () => {
-		const tokens = getTheme("dark");
-		expect(tokens.bgPrimary).toBe("#313338");
-		expect(tokens.bgSecondary).toBe("#2b2d31");
-		expect(tokens.textNormal).toBe("#dbdee1");
-		expect(tokens.blurple).toBe("#5865f2");
-		expect(tokens.link).toBe("#00a8fc");
-		expect(tokens.textMuted).toBe("#80848e");
-	});
-
-	it("returns a readable light palette", () => {
-		const tokens = getTheme("light");
-		expect(tokens.bgPrimary).toBe("#ffffff");
-		expect(tokens.textNormal).toBe("#060607");
-	});
-
-	it("defines the same token keys across themes", () => {
-		const darkKeys = Object.keys(getTheme("dark")).sort();
-		const lightKeys = Object.keys(getTheme("light")).sort();
-		expect(darkKeys).toEqual(lightKeys);
+	it("returns the documented palettes and the same token keys across themes", () => {
+		const dark = getTheme("dark");
+		expect(dark.bgPrimary).toBe("#313338");
+		expect(dark.bgSecondary).toBe("#2b2d31");
+		expect(dark.textNormal).toBe("#dbdee1");
+		expect(dark.blurple).toBe("#5865f2");
+		expect(dark.link).toBe("#00a8fc");
+		expect(dark.textMuted).toBe("#80848e");
+		const light = getTheme("light");
+		expect(light.bgPrimary).toBe("#ffffff");
+		expect(light.textNormal).toBe("#060607");
+		expect(Object.keys(dark).sort()).toEqual(Object.keys(light).sort());
 	});
 });

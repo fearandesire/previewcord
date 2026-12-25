@@ -36,28 +36,22 @@ function expectEmojiSources(html: string, base: string, ids: string[]) {
 }
 
 describe("Message cdnBase", () => {
-	it("uses the custom CDN for content emoji", () => {
-		const html = renderToStaticMarkup(
+	it("uses the custom CDN for content, embeds and V2 text, and the default CDN otherwise", () => {
+		const contentHtml = renderToStaticMarkup(
 			<Message data={{ content, cdnBase: "https://example.test" }} />,
 		);
-		expectEmojiSources(html, "https://example.test", ["123"]);
-	});
+		expectEmojiSources(contentHtml, "https://example.test", ["123"]);
 
-	it("uses the custom CDN for embed descriptions and field names and values", () => {
-		const html = renderToStaticMarkup(
+		const embedHtml = renderToStaticMarkup(
 			<Message data={{ embeds, cdnBase: "https://example.test" }} />,
 		);
-		expectEmojiSources(html, "https://example.test", ["234", "345", "456"]);
-	});
+		expectEmojiSources(embedHtml, "https://example.test", ["234", "345", "456"]);
 
-	it("uses the custom CDN for top-level and nested V2 text displays", () => {
-		const html = renderToStaticMarkup(
+		const v2Html = renderToStaticMarkup(
 			<Message data={{ flags: 1 << 15, components, cdnBase: "https://example.test" }} />,
 		);
-		expectEmojiSources(html, "https://example.test", ["567", "789", "678", "789"]);
-	});
+		expectEmojiSources(v2Html, "https://example.test", ["567", "789", "678", "789"]);
 
-	it("keeps the default Discord CDN throughout both component trees", () => {
 		const classic = renderToStaticMarkup(<Message data={{ content, embeds }} />);
 		const v2 = renderToStaticMarkup(<Message data={{ flags: 1 << 15, components }} />);
 		expectEmojiSources(classic, "https://cdn.discordapp.com", ["123", "234", "345", "456"]);

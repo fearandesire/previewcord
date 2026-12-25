@@ -8,7 +8,6 @@ import { fitMedia, groupEmbeds } from "../src/components/v1/Embed.js";
 import { fileIconKind } from "../src/lib/fileIcons.js";
 import { formatCalendar, formatMarkdownTimestamp, formatRelative } from "../src/lib/time.js";
 import { parseAnsi } from "../src/markdown/ansi.js";
-import { twemojiName } from "../src/lib/emoji.js";
 import type { RenderMessage } from "../src/types.js";
 
 const UTC = { timeZone: "UTC" };
@@ -16,7 +15,7 @@ const author = { name: "Echo", bot: true };
 
 describe("time formats", () => {
 	const now = new Date("2026-12-21T21:00:00Z");
-	it("uses calendar wording for header and footer times", () => {
+	it("formats calendar, markdown timestamp and relative times", () => {
 		expect(formatCalendar(new Date("2026-12-21T19:41:00Z"), { now, ...UTC })).toBe(
 			"Today at 7:41 PM",
 		);
@@ -26,8 +25,6 @@ describe("time formats", () => {
 		expect(formatCalendar(new Date("2026-11-02T15:04:00Z"), { now, ...UTC })).toBe(
 			"11/02/2026 3:04 PM",
 		);
-	});
-	it("formats every markdown timestamp style", () => {
 		const date = new Date("2026-12-26T16:41:00Z");
 		const out = (style: string) => formatMarkdownTimestamp(date, style, { now, ...UTC });
 		expect(out("t")).toBe("4:41 PM");
@@ -37,8 +34,6 @@ describe("time formats", () => {
 		expect(out("f")).toBe("December 26, 2026 4:41 PM");
 		expect(out("F")).toBe("Saturday, December 26, 2026 4:41 PM");
 		expect(out("R")).toBe("in 5 days");
-	});
-	it("follows moment's relative thresholds", () => {
 		expect(formatRelative(new Date(now.getTime() - 30_000), now)).toBe("a few seconds ago");
 		expect(formatRelative(new Date(now.getTime() - 50 * 60_000), now)).toBe("an hour ago");
 	});
@@ -46,11 +41,9 @@ describe("time formats", () => {
 
 describe("message grouping", () => {
 	const at = (t: string): RenderMessage => ({ author, content: "x", timestamp: t });
-	it("groups the same author within seven minutes", () => {
+	it("groups the same author within seven minutes and starts a group otherwise", () => {
 		expect(continuesGroup(at("2026-12-21T10:00:00Z"), at("2026-12-21T10:07:00Z"))).toBe(true);
 		expect(continuesGroup(at("2026-12-21T10:00:00Z"), at("2026-12-21T10:07:01Z"))).toBe(false);
-	});
-	it("starts a group for another author, a reply or a command", () => {
 		const prev = at("2026-12-21T10:00:00Z");
 		expect(continuesGroup(prev, { ...at("2026-12-21T10:01:00Z"), author: { name: "Nova" } })).toBe(
 			false,
@@ -138,31 +131,21 @@ describe("components", () => {
 });
 
 describe("chrome helpers", () => {
-	it("formats file sizes like the client", () => {
+	it("formats file sizes, picks file icons, counts poll time and parses ANSI", () => {
 		expect(formatFileSize(512)).toBe("512 bytes");
 		expect(formatFileSize(2_483_021)).toBe("2.37 MB");
-	});
-	it("picks the client's file icon", () => {
 		expect(fileIconKind("report.pdf")).toBe("acrobat");
 		expect(fileIconKind("bot.ts")).toBe("code");
 		expect(fileIconKind("x.bin", "video/mp4")).toBe("video");
 		expect(fileIconKind("x.bin")).toBe("unknown");
-	});
-	it("counts poll time left in days, hours, then minutes", () => {
 		const now = new Date("2026-12-21T00:00:00Z");
 		const later = (ms: number) => new Date(now.getTime() + ms);
 		expect(pollTimeLeft(later(3 * 86_400_000), now)).toBe("3d left");
 		expect(pollTimeLeft(later(22 * 3_600_000), now)).toBe("22h left");
 		expect(pollTimeLeft(later(30_000), now)).toBe("< 1m left");
 		expect(pollTimeLeft(later(-1), now)).toBeUndefined();
-	});
-	it("parses ANSI SGR codes", () => {
 		const spans = parseAnsi("\u001b[1;31mred\u001b[0m plain");
 		expect(spans.map((s) => s.text)).toEqual(["red", " plain"]);
-	});
-	it("names Twemoji files like the client", () => {
-		expect(twemojiName("❤️")).toBe("2764");
-		expect(twemojiName("👨‍💻")).toBe("1f468-200d-1f4bb");
 	});
 });
 

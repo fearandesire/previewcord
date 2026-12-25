@@ -6,10 +6,16 @@ import { Message, Modal, renderableNodes } from "../src/index.js";
 
 const FIXTURES = join(import.meta.dir, "../../../fixtures");
 
-function eachFixture(dir: string, check: (fixture: ReturnType<typeof JSON.parse>) => void) {
-	for (const file of readdirSync(join(FIXTURES, dir)).filter((f) => f.endsWith(".json")))
-		test(`${dir}/${file}`, () =>
-			check(JSON.parse(readFileSync(join(FIXTURES, dir, file), "utf8"))));
+function checkFixtures(dir: string, check: (fixture: ReturnType<typeof JSON.parse>) => void) {
+	const failures: string[] = [];
+	for (const file of readdirSync(join(FIXTURES, dir)).filter((f) => f.endsWith(".json"))) {
+		try {
+			check(JSON.parse(readFileSync(join(FIXTURES, dir, file), "utf8")));
+		} catch (error) {
+			failures.push(`${dir}/${file}: ${(error as Error).message}`);
+		}
+	}
+	expect(failures).toEqual([]);
 }
 
 function drawnPaths(html: string): string[] {
@@ -24,22 +30,26 @@ function expectEveryNodeOnce(payload: unknown, html: string) {
 }
 
 describe("every payload node is drawn by exactly one element", () => {
-	eachFixture("components-v2", (data) =>
-		expectEveryNodeOnce(
-			{ flags: data.flags, components: data.components },
-			renderToStaticMarkup(<Message data={data} />),
-		),
-	);
-	eachFixture("coverage/components-v2", ({ payload }) => {
-		if (((payload.flags ?? 0) & (1 << 15)) === 0) return;
-		expectEveryNodeOnce(payload, renderToStaticMarkup(<Message data={payload} />));
-	});
-	eachFixture("modals", ({ modal, state = {} }) =>
-		expectEveryNodeOnce(modal, renderToStaticMarkup(<Modal modal={modal} state={state} />)),
-	);
-	eachFixture("coverage/modals", ({ payload }) =>
-		expectEveryNodeOnce(payload, renderToStaticMarkup(<Modal modal={payload} />)),
-	);
+	test("components-v2 fixtures", () =>
+		checkFixtures("components-v2", (data) =>
+			expectEveryNodeOnce(
+				{ flags: data.flags, components: data.components },
+				renderToStaticMarkup(<Message data={data} />),
+			),
+		));
+	test("coverage components-v2 fixtures", () =>
+		checkFixtures("coverage/components-v2", ({ payload }) => {
+			if (((payload.flags ?? 0) & (1 << 15)) === 0) return;
+			expectEveryNodeOnce(payload, renderToStaticMarkup(<Message data={payload} />));
+		}));
+	test("modal fixtures", () =>
+		checkFixtures("modals", ({ modal, state = {} }) =>
+			expectEveryNodeOnce(modal, renderToStaticMarkup(<Modal modal={modal} state={state} />)),
+		));
+	test("coverage modal fixtures", () =>
+		checkFixtures("coverage/modals", ({ payload }) =>
+			expectEveryNodeOnce(payload, renderToStaticMarkup(<Modal modal={payload} />)),
+		));
 });
 
 test("an open overflow menu draws its items at their own paths", () => {

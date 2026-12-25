@@ -12,26 +12,35 @@ describe("bot UI corpus", () => {
 		expect((await loadAll()).length).toBeGreaterThan(corpus.length);
 	});
 
-	test.each(corpus.map((entry) => [entry.id, entry] as const))("%s is valid", (_, entry) => {
-		const kind = entry.delivery === "modal" ? "modal" : "message";
-		expect(validatePayload(fillTemplate(entry.payload, RENDER_VARS), kind).issues).toEqual([]);
+	test("every corpus UI is a payload Discord accepts", () => {
+		const failures: string[] = [];
+		for (const entry of corpus) {
+			const kind = entry.delivery === "modal" ? "modal" : "message";
+			const issues = validatePayload(fillTemplate(entry.payload, RENDER_VARS), kind).issues;
+			if (issues.length)
+				failures.push(`${entry.id}: ${issues.map((i) => `${i.code} ${i.path}`).join(", ")}`);
+		}
+		expect(failures).toEqual([]);
 	});
 });
 
 const rows = await loadFixtures();
 
-test.each(rows.map((row) => [row.id, row] as const))(
-	"coverage row %s is a payload Discord accepts",
-	(_, row) => {
+test("every coverage row is a payload Discord accepts", () => {
+	const failures: string[] = [];
+	for (const row of rows) {
 		const payload = fillTemplate(row.payload, RENDER_VARS);
 		const attachments = (row.files ?? []).map((filename, id) => ({ id, filename }));
 		const { issues } =
 			row.delivery === "modal"
 				? validatePayload(payload, "modal")
 				: validatePayload(attachments.length ? { ...payload, attachments } : payload, "message");
-		expect(issues.filter((issue) => issue.severity === "error")).toEqual([]);
-	},
-);
+		const errors = issues.filter((issue) => issue.severity === "error");
+		if (errors.length)
+			failures.push(`${row.id}: ${errors.map((i) => `${i.code} ${i.path}`).join(", ")}`);
+	}
+	expect(failures).toEqual([]);
+});
 
 test("a validation issue and the element it is about share one path", () => {
 	const button = { type: 2, style: 1, custom_id: "same", label: "Go" };

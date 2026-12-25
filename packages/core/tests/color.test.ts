@@ -2,35 +2,22 @@ import { describe, expect, it } from "bun:test";
 import { decimalToHex, hexToDecimal } from "../src/lib/color.js";
 
 describe("decimalToHex", () => {
-	it("converts Discord red (16711680) to #ff0000", () => {
+	it("converts Discord colors and pads short hex values", () => {
 		expect(decimalToHex(16711680)).toBe("#ff0000");
-	});
-
-	it("converts Discord blurple (5793266) to #5865f2", () => {
 		expect(decimalToHex(5793266)).toBe("#5865f2");
-	});
-
-	it("pads short hex values with leading zeros", () => {
 		expect(decimalToHex(255)).toBe("#0000ff");
 	});
 
-	it("rejects values outside 0..0xffffff and non-integers", () => {
-		for (const value of [-1, 0x1000000, 1.5, Number.NaN]) {
-			expect(decimalToHex(value)).toBeUndefined();
+	it("rejects values outside 0..0xffffff, non-integers and strings", () => {
+		for (const value of [-1, 0x1000000, 1.5, Number.NaN, "0;background:url(https://x)"]) {
+			expect(decimalToHex(value as number)).toBeUndefined();
 		}
-	});
-
-	it("rejects strings so payloads cannot inject CSS", () => {
-		expect(decimalToHex("0;background:url(https://x)")).toBeUndefined();
 	});
 });
 
 describe("hexToDecimal", () => {
-	it("converts #ff0000 to 16711680", () => {
+	it("converts hex colors to decimal", () => {
 		expect(hexToDecimal("#ff0000")).toBe(16711680);
-	});
-
-	it("converts #5865f2 to 5793266", () => {
 		expect(hexToDecimal("#5865f2")).toBe(5793266);
 	});
 });

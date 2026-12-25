@@ -28,9 +28,23 @@ function file(name: string, value: unknown): string {
 }
 
 describe("previewcord CLI", () => {
-	it("prints help with exit 0 and usage error exit 2 without a command", () => {
+	it("prints help, rejects bad options and suggests the right command", () => {
 		expect(run(["--help"]).code).toBe(0);
 		expect(run([]).code).toBe(2);
+		const bad = run(["render", "x.json", "--theme", "blue", "--json"]);
+		expect(bad.code).toBe(2);
+		expect(JSON.parse(bad.stdout).error.code).toBe("BAD_OPTION");
+		const unknown = run(["render", "--nope", "--json"]);
+		expect(unknown.code).toBe(2);
+		expect(JSON.parse(unknown.stdout).error.code).toBe("BAD_OPTION");
+		const result = run(["panel.json", "--json"]);
+		expect(result.code).toBe(2);
+		expect(JSON.parse(result.stdout).error.message).toContain("previewcord render panel.json");
+		const two = run(["old.json", "new.json", "--json"]);
+		expect(JSON.parse(two.stdout).error.message).toContain("previewcord compare old.json new.json");
+		const typo = run(["rende.r", "--json"]);
+		expect(JSON.parse(typo.stdout).error.code).toBe("UNKNOWN_COMMAND");
+		expect(JSON.parse(typo.stdout).error.message).toContain('Unknown command "rende.r"');
 	});
 
 	it("demo draws a valid built-in example and takes no input", () => {
@@ -68,29 +82,6 @@ describe("previewcord CLI", () => {
 		},
 		30_000,
 	);
-
-	it("rejects unknown options and values with exit 2 and a JSON error", () => {
-		const bad = run(["render", "x.json", "--theme", "blue", "--json"]);
-		expect(bad.code).toBe(2);
-		expect(JSON.parse(bad.stdout).error.code).toBe("BAD_OPTION");
-		const unknown = run(["render", "--nope", "--json"]);
-		expect(unknown.code).toBe(2);
-		expect(JSON.parse(unknown.stdout).error.code).toBe("BAD_OPTION");
-	});
-
-	it("suggests the render command when only a file is given", () => {
-		const result = run(["panel.json", "--json"]);
-		expect(result.code).toBe(2);
-		expect(JSON.parse(result.stdout).error.message).toContain("previewcord render panel.json");
-	});
-
-	it("suggests compare for two files and keeps a mistyped command an unknown command", () => {
-		const two = run(["old.json", "new.json", "--json"]);
-		expect(JSON.parse(two.stdout).error.message).toContain("previewcord compare old.json new.json");
-		const typo = run(["rende.r", "--json"]);
-		expect(JSON.parse(typo.stdout).error.code).toBe("UNKNOWN_COMMAND");
-		expect(JSON.parse(typo.stdout).error.message).toContain('Unknown command "rende.r"');
-	});
 
 	it("validate exits 0 for a valid payload and 1 with JSON-path issues for an invalid one", () => {
 		expect(run(["validate", file("ok.json", { content: "hi" })]).code).toBe(0);
@@ -405,34 +396,40 @@ export default () => ({ embeds: [new EmbedBuilder({ title: "From builder" })] })
 			expect([...readFileSync(join(out, part.file)).subarray(0, 4)]).toEqual([
 				0x89, 0x50, 0x4e, 0x47,
 			]);
-	}, 30_000);
 
-	it("--layout isolated draws the line of a top-level separator", () => {
 		const components = [{ type: 10, content: "a" }, { type: 14 }, { type: 14, divider: false }];
-		const out = join(dir, "separator");
-		const args = ["--layout", "isolated", "-o", out, "--json"];
-		const input = file("separator.json", { flags: 32768, components });
-		const [, line, gap] = JSON.parse(run(["render", input, ...args]).stdout).output.files;
+		const separatorOut = join(dir, "separator");
+		const separatorArgs = ["--layout", "isolated", "-o", separatorOut, "--json"];
+		const separatorInput = file("separator.json", { flags: 32768, components });
+		const [, line, gap] = JSON.parse(run(["render", separatorInput, ...separatorArgs]).stdout)
+			.output.files;
 		expect(line.path).toBe("$.components[1]");
 		expect(line.width).toBe(gap.width);
-		const bytes = (part: { file: string }) => readFileSync(join(out, part.file)).byteLength;
+		const bytes = (part: { file: string }) =>
+			readFileSync(join(separatorOut, part.file)).byteLength;
 		expect(bytes(line)).toBeGreaterThan(bytes(gap));
-	}, 30_000);
 
-	it("--layout isolated splits every block of a classic message, with an open select", () => {
 		const image = { url: "https://cdn.discordapp.com/embed/avatars/1.png" };
 		const url = "https://example.com";
 		const select = { type: 3, custom_id: "pick", options: [{ label: "A", value: "a" }] };
-		const input = file("blocks.json", {
+		const blocksInput = file("blocks.json", {
 			attachments: [{ id: "0", filename: "log.txt" }],
 			embeds: [{ title: "Gallery", url, image }, { url, image }, { title: "Second" }, { url }],
 			poll: { question: { text: "Best?" }, answers: [{ poll_media: { text: "A" } }] },
 			components: [{ type: 1, components: [select] }],
 			reactions: [{ count: 1, me: false, emoji: { id: null, name: "👍" } }],
 		});
-		const args = ["--layout", "isolated", "--open", "pick", "-o", join(dir, "blocks"), "--json"];
-		const body = JSON.parse(run(["render", input, ...args]).stdout);
-		expect(body.output.files.map((f: { path: string }) => f.path)).toEqual([
+		const blocksArgs = [
+			"--layout",
+			"isolated",
+			"--open",
+			"pick",
+			"-o",
+			join(dir, "blocks"),
+			"--json",
+		];
+		const blocks = JSON.parse(run(["render", blocksInput, ...blocksArgs]).stdout);
+		expect(blocks.output.files.map((f: { path: string }) => f.path)).toEqual([
 			"$.attachments",
 			"$.embeds[0]",
 			"$.embeds[2]",
@@ -441,8 +438,8 @@ export default () => ({ embeds: [new EmbedBuilder({ title: "From builder" })] })
 			"$.reactions",
 			"$.components[0].components[0]",
 		]);
-		expect(body.output.files.at(-1).label).toBe("open select");
-	}, 30_000);
+		expect(blocks.output.files.at(-1).label).toBe("open select");
+	}, 60_000);
 
 	it("notes when --open has no effect in the joined layout", () => {
 		const select = { type: 3, custom_id: "pick", options: [{ label: "A", value: "a" }] };
@@ -455,21 +452,18 @@ export default () => ({ embeds: [new EmbedBuilder({ title: "From builder" })] })
 		expect(stderr("nope")).toContain("no component has that custom_id");
 	});
 
-	it("--layout isolated honours --kind", () => {
+	it("--layout isolated honours --kind, rejects json output and reports an unknown --open custom_id", () => {
 		const out = join(dir, "kind-parts");
 		const args = ["--layout", "isolated", "-f", "html", "-o", out, "--kind", "modal", "--json"];
 		const result = run(["render", file("kind.json", { content: "x" }), ...args]);
 		expect(result.code).toBe(3);
 		expect(JSON.parse(result.stdout).error.code).toBe("KIND_MISMATCH");
 		expect(existsSync(out)).toBe(false);
-	});
-
-	it("--layout isolated rejects json output and reports an unknown --open custom_id", () => {
 		expect(
 			run(["render", file("iso.json", { content: "x" }), "--layout", "isolated", "-f", "json"])
 				.code,
 		).toBe(2);
-		const result = run([
+		const unknownOpen = run([
 			"render",
 			file("iso2.json", { content: "x" }),
 			"--layout",
@@ -482,6 +476,8 @@ export default () => ({ embeds: [new EmbedBuilder({ title: "From builder" })] })
 			"nope",
 			"--json",
 		]);
-		expect(JSON.parse(result.stdout).notes.join(" ")).toContain("no component has that custom_id");
+		expect(JSON.parse(unknownOpen.stdout).notes.join(" ")).toContain(
+			"no component has that custom_id",
+		);
 	});
 });
