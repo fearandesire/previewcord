@@ -8,25 +8,30 @@ export interface TimeOptions {
 }
 
 const LOCALE = "en-US";
+const DEFAULT_TIME_ZONE = "UTC";
 
-function parts(date: Date, timeZone: string | undefined) {
+function parts(date: Date, timeZone: string | undefined = DEFAULT_TIME_ZONE) {
 	const formatter = new Intl.DateTimeFormat(LOCALE, {
 		year: "numeric",
 		month: "2-digit",
 		day: "2-digit",
-		...(timeZone ? { timeZone } : {}),
+		timeZone,
 	});
 	const p = Object.fromEntries(formatter.formatToParts(date).map((x) => [x.type, x.value]));
 	return { y: Number(p.year), m: Number(p.month), d: Number(p.day) };
 }
 
-function dayNumber(date: Date, timeZone: string | undefined): number {
+function dayNumber(date: Date, timeZone: string | undefined = DEFAULT_TIME_ZONE): number {
 	const { y, m, d } = parts(date, timeZone);
 	return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
 }
 
-function fmt(date: Date, options: Intl.DateTimeFormatOptions, timeZone?: string): string {
-	return new Intl.DateTimeFormat(LOCALE, { ...options, ...(timeZone ? { timeZone } : {}) })
+function fmt(
+	date: Date,
+	options: Intl.DateTimeFormatOptions,
+	timeZone: string | undefined = DEFAULT_TIME_ZONE,
+): string {
+	return new Intl.DateTimeFormat(LOCALE, { ...options, timeZone })
 		.format(date)
 		.replace(/\u202f/g, " ");
 }

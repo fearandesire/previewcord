@@ -37,6 +37,27 @@ describe("time formats", () => {
 		expect(formatRelative(new Date(now.getTime() - 30_000), now)).toBe("a few seconds ago");
 		expect(formatRelative(new Date(now.getTime() - 50 * 60_000), now)).toBe("an hour ago");
 	});
+	it("defaults to UTC when no time zone is set", () => {
+		const instant = new Date("2026-12-21T21:00:00Z");
+		expect(formatCalendar(new Date("2026-12-21T19:41:00Z"), { now: instant })).toBe(
+			"Today at 7:41 PM",
+		);
+		expect(formatMarkdownTimestamp(new Date("2026-12-26T16:41:00Z"), "F", { now: instant })).toBe(
+			"Saturday, December 26, 2026 4:41 PM",
+		);
+	});
+	it("ignores the host time zone when formatting", () => {
+		const entry = new URL("../src/lib/time.ts", import.meta.url).href;
+		const proc = Bun.spawnSync(
+			[
+				"bun",
+				"-e",
+				`import { formatCalendar } from ${JSON.stringify(entry)}; console.log(formatCalendar(new Date("2026-12-21T19:41:00Z"), { now: new Date("2026-12-21T21:00:00Z") }));`,
+			],
+			{ env: { ...process.env, TZ: "America/New_York" } },
+		);
+		expect(proc.stdout.toString().trim()).toBe("Today at 7:41 PM");
+	});
 });
 
 describe("message grouping", () => {

@@ -97,7 +97,7 @@ export interface RenderMessage {
 	preview?: PreviewOptions;
 	/** ISO 8601 "current time" for Today/Yesterday and relative timestamps. Defaults to the real clock. */
 	now?: string;
-	/** IANA time zone for every rendered time. Defaults to the host's zone. */
+	/** IANA time zone for every rendered time. Defaults to UTC. */
 	timeZone?: string;
 	theme?: "dark" | "light";
 	/** Screenshot-calibrated refreshed Discord controls; default preserves legacy styling. */

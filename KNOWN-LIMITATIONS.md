@@ -10,7 +10,7 @@ Without the cache, the renderer requests installed gg sans, then Noto Sans, Helv
 
 `RenderMessage.appearance: "refresh"` enables pill buttons calibrated to the supplied October 2026 Discord screenshots. The default keeps the original buttons. The message background, Components V2 containers and modals ignore it: they always use values from the web client's CSS. The refreshed palette is a screenshot-derived approximation, not a live client capture. `width` controls message width and `renderMessageToPng` accepts `viewportWidth` for mobile captures.
 
-Timestamps use the rendering process locale and timezone, and relative timestamps use its clock. Configure `TZ` before running the preview when matching a user's client. Mentions display `@unknown-user`, `@unknown-role` and `unknown` unless the payload supplies names through the top-level `mentions` key, such as `"mentions": { "users": { "<id>": "Nova" } }`. These differences must be disclosed for affected previews.
+Timestamps are formatted in `en-US` and UTC by default, so two machines draw the same time from one payload; relative timestamps use the process clock unless the payload sets `now`. Set the payload's `timeZone` (an IANA zone such as `America/New_York`) to match a user's client. The process `TZ` environment variable is no longer used. Mentions display `@unknown-user`, `@unknown-role` and `unknown` unless the payload supplies names through the top-level `mentions` key, such as `"mentions": { "users": { "<id>": "Nova" } }`. These differences must be disclosed for affected previews.
 
 ## Modals are mockups
 
