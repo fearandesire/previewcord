@@ -8,7 +8,7 @@ A CLI and agent skill that previews and validates Discord bot messages: embeds, 
 
 ## Setup
 
-Pick one. You need [Node.js](https://nodejs.org) 22.20 or newer.
+Pick one. The agent and skill options need [Node.js](https://nodejs.org) 22.20 or newer; the command alone runs on 20.19 or newer.
 
 **Tell your agent** (Claude Code, Codex, Cursor or any agent that runs commands):
 

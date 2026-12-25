@@ -59,4 +59,4 @@ The keys that need explaining:
 - `width` sets the message width in CSS pixels.
 - `cdnBase` sets the custom emoji URL base in message content, embed descriptions and fields, and Components V2 text displays (including those nested in containers and sections). It defaults to `https://cdn.discordapp.com`. In PNG output, a host other than Discord's CDN loads only if it is also in `allowRemoteHosts`.
 
-The full type is in [src/types.ts](src/types.ts).
+The full type is in [src/types.ts](https://github.com/fearandesire/previewcord/blob/main/packages/core/src/types.ts).
