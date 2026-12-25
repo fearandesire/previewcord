@@ -17,7 +17,7 @@ const style = `<style>
 body{margin:0;background:#000;color:#fff;font:14px sans-serif;display:inline-block}
 .pair{display:flex;gap:8px;align-items:flex-start}
 h2{font-size:16px;margin:0;padding:8px}
-p{margin:0;padding:4px 8px;background:#5a2ca0}
+p{margin:0;padding:4px 8px;color:#949ba4;font-size:12px}
 img{display:block}
 .sheet{display:grid;grid-template-columns:repeat(3,808px);gap:16px;padding:8px}
 .sheet img{width:400px;max-height:700px;object-fit:contain;object-position:top left}
