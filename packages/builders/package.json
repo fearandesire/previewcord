@@ -1,6 +1,6 @@
 {
 	"name": "@previewcord/builders",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "Turn discord.js builders or raw API JSON into previewcord input.",
 	"homepage": "https://github.com/fearandesire/previewcord/tree/main/packages/builders#readme",
 	"bugs": {

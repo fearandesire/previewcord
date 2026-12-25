@@ -2,11 +2,9 @@
 
 Preview and validate Discord bot messages and modals: PNG, HTML or JSON out, from the shell or from code.
 
-<!-- before-npm: replace this paragraph with the npm install once the package is published -->
-
-It is not on npm yet, so [install it from source](../../README.md#install). Don't run `npx previewcord` or install it from npm until it is published.
-
-<!-- /before-npm -->
+```bash
+npm install -g previewcord   # or run it once with: npx -y previewcord
+```
 
 ```bash
 previewcord validate payload.json --json

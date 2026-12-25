@@ -1,7 +1,7 @@
 {
 	"name": "previewcord",
-	"version": "0.0.1",
-	"description": "1:1 previews of the embeds, message components, action rows and modals your Discord bot sends, with limit checks, from the command line or code.",
+	"version": "0.1.0",
+	"description": "CLI and agent skill that previews Discord bot messages: embeds, buttons, menus, Components V2 and modals.",
 	"keywords": [
 		"cli",
 		"components-v2",

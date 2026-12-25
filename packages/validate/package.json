@@ -1,6 +1,6 @@
 {
 	"name": "@previewcord/validate",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "Check Discord message and modal payloads against every documented API limit, with JSONPath errors and fix hints. Zero dependencies.",
 	"keywords": [
 		"components-v2",

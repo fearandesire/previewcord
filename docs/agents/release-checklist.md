@@ -7,7 +7,6 @@ A maintainer gate, not permission to publish. Passing CI does not authorize a re
 - [ ] Package names: `previewcord` and the `@previewcord` scope. Neither was on the npm registry on 2026-12-24; check again and create the `previewcord` npm organization before the first publish.
 - [ ] Font policy: gg sans is proprietary and is not bundled.
 - [ ] Version, changelog and publish timing.
-- [ ] Install instructions: `rg "before-npm"` lists every block that says to build from source. Replace each with the npm install, and drop the "not on npm yet" notes.
 
 ## Review before the first publish
 
@@ -23,3 +22,11 @@ A maintainer gate, not permission to publish. Passing CI does not authorize a re
 - [ ] `bun scripts/smoke-package.ts`: publint, attw, packed consumers on Node and Bun, CLI, real PNG, and `budgets.json`.
 - [ ] Inspect each tarball (`bun pm pack`): compiled JS and declarations only, `workspace:` ranges rewritten, correct `bin`.
 - [ ] Publish with `bun publish` (rewrites `workspace:` ranges), never `npm publish` from the workspace, and only from a separately authorized release workflow.
+
+## Order of the first release
+
+The docs install from npm, so **the repository must not go public before the packages are live**.
+
+1. Publish to npm: `validate`, `core`, `builders`, `png`, then `cli`.
+2. Make the repository public straight after.
+3. Run the README's commands logged out.

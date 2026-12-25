@@ -1,6 +1,6 @@
 {
 	"name": "@previewcord/core",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "React components that render Discord message, embed, component and modal payloads.",
 	"homepage": "https://github.com/fearandesire/previewcord/tree/main/packages/core#readme",
 	"bugs": {

@@ -1,19 +1,55 @@
 # previewcord
 
-Power your AI tools with 1:1 previews of the embeds, message components and action rows your Discord bots send.
+**Let your AI agent see the Discord messages it builds.**
 
-**Fast, lightweight and easy to use.** A check takes under a second and a picture about a second. The command is a 1.3 MB package with one dependency, and one prompt sets it up. You don't need a bot token or a test server.
+A fast little CLI and agent skill that turns embeds, buttons, menus and modals into pictures, right in your project.
 
-Give it JSON or discord.js builders, and you get back a picture plus anything that breaks Discord's limits and how to fix it, for classic messages, Components V2 and modals.
-
-**Have a coding agent?** [Copy one prompt](#use-it-with-your-ai-agent) and it sets everything up for you.
+**Fast, lightweight, easy:** a check in under a second, a picture in about one, a 1.3 MB package with one dependency, and no bot token.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/hero.png">
-  <img src="docs/gallery/hero.gif" width="640" alt="Eight Discord previews drawn by previewcord, one after another: an event card with buttons, a shop with three items, an order update with its menu open, release notes with sections that open and close, a bug report form, a poll, a music player and a support ticket.">
+  <img src="docs/gallery/hero.gif" width="400" alt="Eight Discord previews drawn by previewcord, one after another: an event card with buttons, a shop with three items, an order update with its menu open, release notes with sections that open and close, a bug report form, a poll, a music player and a support ticket.">
 </picture>
 
 **[See every preview](docs/previews/README.md)** · **[Browse the image files](docs/previews/images)**
+
+## Setup
+
+Pick one. You need [Node.js](https://nodejs.org) 22.20 or newer.
+
+**Tell your agent** (Claude Code, Codex, Cursor or any agent that runs commands):
+
+```text
+Set up previewcord from https://github.com/fearandesire/previewcord, then show me a preview of one of my bot's messages.
+```
+
+**Add the skill yourself** (run it in your bot's folder):
+
+```bash
+npx -y skills add fearandesire/previewcord -y
+```
+
+**Just the command** (no agent). This draws a first message to `preview.png`:
+
+```bash
+echo '{"embeds":[{"title":"Need help?","color":5793266}],"components":[{"type":1,"components":[{"type":2,"style":1,"label":"Open ticket","custom_id":"open"}]}]}' | npx -y previewcord render -o preview.png
+```
+
+To keep the `previewcord` command, run `npm install -g previewcord`.
+
+Pictures are drawn in Chrome, Chromium or Edge. If you have none, the first one downloads Chromium once, about 270 MB.
+
+## Ask your agent
+
+```text
+Preview the ticket panel and show me.
+Make the "Open a ticket" button green, then show me before and after.
+Discord rejects our rules message with a 400. Find out why and fix it.
+```
+
+A before and after comes back as one picture:
+
+![A support ticket message before and after an edit, side by side. The average first reply drops from 4 minutes to 2, and Billing goes from 3 waiting to 0.](docs/gallery/panel-compare.png)
 
 ## How accurate is it?
 
@@ -25,161 +61,27 @@ Give it JSON or discord.js builders, and you get back a picture plus anything th
 
 The look is matched by eye and there is no measured match score yet. The font differs too, so a long line may wrap in a different place. [Known limitations](KNOWN-LIMITATIONS.md)
 
-## Use it with your AI agent
-
-This tool was built for coding agents first. An agent can write a perfectly good embed and still have no idea what it looks like. With previewcord it can look, notice the button in the wrong place, and fix it before you ever see it.
-
-Paste this into Claude Code, Codex, Cursor, or any agent that can run commands:
-
-<!-- before-npm: drop the npm sentence from this prompt once the package is published -->
-
-```text
-Set up previewcord for this project.
-
-Clone https://github.com/fearandesire/previewcord.git
-to ~/previewcord, then follow "Install" in its
-README.md, including "Add the skill". It is not on
-npm yet, so don't install it from there.
-
-Then render one of my bot's messages and show me.
-```
-
-After that, ask for what you want in plain words. Swap in the names of your own messages:
-
-```text
-Preview the ticket panel and show me.
-```
-
-```text
-Make the "Open a ticket" button green,
-then show me before and after.
-```
-
-```text
-Discord rejects our rules message with a 400.
-Find out why, fix it, and show me the result.
-```
-
-```text
-Add a GitHub Actions check for our bot's messages,
-using previewcord's example workflow.
-```
-
-A before and after comes back as one picture. In this one, the reply time and the queue counts changed:
-
-![A support ticket message before and after an edit, side by side. The average first reply drops from 4 minutes to 2, and Billing goes from 3 waiting to 0.](docs/gallery/panel-compare.png)
-
 ## Why I made this
 
 I have a lot of bots and do a lot of work with Discord. I wanted a quick, accurate way to make and preview embeds without going to Discohook or another outside preview tool. With this, your agent can do it right where the bot's code lives.
 
-## Install
-
-You need [Git](https://git-scm.com), [Bun](https://bun.sh) and [Node.js](https://nodejs.org) 22.20 or newer.
-
-<!-- before-npm: replace this block with the npm install once the package is published -->
-
-previewcord isn't on npm yet, so you build it once from source.
-
-```bash
-git clone https://github.com/fearandesire/previewcord.git ~/previewcord
-cd ~/previewcord
-bun install
-bun run build
-cd packages/cli
-bun link
-```
-
-<!-- /before-npm -->
-
-Check that it worked:
-
-```bash
-previewcord --version
-```
-
-This installs the command for your whole computer, so your bot's `package.json` doesn't change. If your shell can't find the command, add `~/.bun/bin` to your `PATH`. Keep the `~/previewcord` folder, because the command runs from it. To update, run `git pull`, `bun install` and `bun run build` there.
-
-### Add the skill
-
-The [skill](skills/previewcord/SKILL.md) is a short guide that teaches your agent when to reach for the command and how to use it. Run this in your bot's folder:
-
-```bash
-npx skills add fearandesire/previewcord --skill previewcord --agent claude-code codex -y
-```
-
-It adds the skill to your project in the two folders agents look in:
-
-| Your agent                           | Where it reads the skill | To call it by name |
-| ------------------------------------ | ------------------------ | ------------------ |
-| Claude Code                          | `.claude/skills/`        | `/previewcord`     |
-| Codex                                | `.agents/skills/`        | `$previewcord`     |
-| Cursor                               | `.agents/skills/`        | `/previewcord`     |
-| GitHub Copilot, Gemini CLI, OpenCode | `.agents/skills/`        | Just ask           |
-
-You rarely need the name. The agent picks the skill up on its own when you ask about a Discord message. Start a new session if it doesn't notice the skill right away.
-
-If your agent doesn't support skills, add this line to your project's `AGENTS.md`:
-
-```md
-Before you change any message this bot sends, read .agents/skills/previewcord/SKILL.md and preview the result.
-```
-
 ## Use it yourself
 
-Check a message. This one has a color Discord won't accept:
+These work after `npm install -g previewcord`. Without it, write `npx -y previewcord` in place of `previewcord`.
 
 ```bash
-echo '{"embeds":[{"title":"Hi","color":16777216}]}' | previewcord validate
+previewcord validate message.json                                  # what Discord would reject, and the fix
+previewcord render message.json -o message.png                     # a picture
+previewcord compare git:HEAD:panel.json panel.json -o change.png   # what your last edit changed
 ```
 
-```text
-1 error(s), 0 warning(s):
-error  $.embeds[0].color  EMBED_COLOR_OUT_OF_RANGE  Embed color 16777216 is outside the RGB range 0-16777215. Fix: Use an RGB integer such as 0x5865f2 (5793266).
-```
-
-Every problem comes with the exact field, the limit and the fix. Next, draw a message. The repository has examples to try:
-
-```bash
-cd ~/previewcord/docs/gallery
-previewcord render shop-card.json -o ~/shop-card.png
-previewcord render overflow-menu.json -o ~/overflow-menu.png
-```
-
-| Pictures and buttons                                                                                                                                                           | An open menu                                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![A shop card for a Crystal Sword at 450 coins, with a small picture of the sword, a large picture of a snowy forge, and Buy and Wishlist buttons](docs/gallery/shop-card.png) | ![An order update with its three-dot menu open, listing Change address, Get the invoice, Cancel order in red, and Returns policy](docs/gallery/overflow-menu.png) |
-
-| Sections that open and close                                                                                                | A modal                                                                                                                                    |
-| --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| ![Release notes for Pixel Garden 2.4, with What's new open and Fixes and Known issues closed](docs/gallery/collapsible.png) | ![A Report a bug form with a summary field, a severity menu, a longer text box, and Cancel and Submit buttons](docs/gallery/bug-modal.png) |
-
-See what your last edit did, by comparing a file with the version in your last commit:
-
-```bash
-previewcord compare git:HEAD:panel.json panel.json -o change.png
-```
-
-Pictures are drawn in Chrome, Chromium or Edge. If you have none of them, the first render downloads a copy of Chromium once, about 270 MB. Checking a message never opens a browser.
-
-`previewcord --help` lists every option, and the [CLI guide](packages/cli/README.md) explains them.
+It reads JSON or a discord.js builder module. `previewcord --help` lists every option, and the [CLI guide](packages/cli/README.md) explains them.
 
 ## Use it in your code
 
-Pack the folder you built above into a file, then install that file in your bot. Swap `~/my-bot` for your bot's folder:
-
-<!-- before-npm: replace this block with the npm install once the package is published -->
-
 ```bash
-cd ~/previewcord/packages/cli
-bun pm pack --destination ~/my-bot
-cd ~/my-bot
-npm install --save-dev ./previewcord-0.0.1.tgz
+npm install previewcord
 ```
-
-<!-- /before-npm -->
-
-Commit the `.tgz` file too, so the install works for your teammates and in CI.
 
 ```js
 import { writeFile } from "node:fs/promises";
@@ -198,18 +100,17 @@ await writeFile("message.png", data);
 await closeBrowser();
 ```
 
-The repository is also split into smaller packages, if you only want one piece. They aren't on npm yet either, so for now you use them from inside the cloned folder: [React components](packages/core/README.md), [PNG and HTML output](packages/png/README.md), [discord.js conversion](packages/builders/README.md), or [just the checks](packages/validate/README.md), which has no dependencies.
+Smaller pieces: [React components](packages/core/README.md), [PNG and HTML output](packages/png/README.md), [discord.js conversion](packages/builders/README.md) and [just the checks](packages/validate/README.md), which have no dependencies.
 
 ## Use it in GitHub Actions
 
-Put your message JSON in a `payloads/` folder, then copy the example workflow into your bot's repository:
+Put your message JSON in a `payloads/` folder, then add the example workflow to your bot's repository:
 
 ```bash
-mkdir -p .github/workflows
-cp ~/previewcord/examples/github-actions/previewcord.yml .github/workflows/
+mkdir -p .github/workflows && curl -fsSL https://raw.githubusercontent.com/fearandesire/previewcord/main/examples/github-actions/previewcord.yml -o .github/workflows/previewcord.yml
 ```
 
-Each pull request that touches `payloads/` fails if a message breaks one of Discord's limits. Before and after pictures are attached to the run as `previewcord-renders`. The [workflow file](examples/github-actions/previewcord.yml) installs everything it needs.
+A pull request that touches `payloads/` fails if a message breaks one of Discord's limits. Before and after pictures are attached to the run as `previewcord-renders`.
 
 ## More
 

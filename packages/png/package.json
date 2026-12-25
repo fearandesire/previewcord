@@ -1,6 +1,6 @@
 {
 	"name": "@previewcord/png",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "Render Discord message and modal payloads to PNG or standalone HTML with Chromium.",
 	"homepage": "https://github.com/fearandesire/previewcord/tree/main/packages/png#readme",
 	"bugs": {

@@ -1,6 +1,6 @@
 ---
 name: previewcord
-description: 1:1 previews of the embeds, message components, action rows and modals a Discord bot sends, with before and after comparison and checks against Discord's limits. Use when building or changing anything a Discord bot sends (embeds, buttons, select menus, Components V2 layouts, modals, webhook or interaction replies), when the user asks what a message will look like, or before committing a payload so Discord does not reject it with a 400.
+description: "CLI and agent skill that previews Discord bot messages: embeds, buttons, menus, Components V2 and modals. Use when building or changing anything a Discord bot sends (embeds, buttons, select menus, Components V2 layouts, modals, webhook or interaction replies), when the user asks what a message will look like, or before committing a payload so Discord does not reject it with a 400."
 ---
 
 # previewcord
@@ -13,22 +13,9 @@ Find the command, in this order. The rest of this guide writes `previewcord` for
 
 1. On PATH: `command -v previewcord`.
 2. In the project's dependencies, when `node_modules/.bin/previewcord` exists: `npx --no-install previewcord`.
-3. Neither: install it once from source. This needs Git, Bun and Node 20.19+.
+3. Neither: `npx -y previewcord`. It needs only Node 20.19+ and leaves the project alone.
 
-<!-- before-npm: replace this block with the npm install once the package is published -->
-
-```bash
-git clone https://github.com/fearandesire/previewcord.git ~/previewcord
-cd ~/previewcord && bun install && bun run build
-cd packages/cli && bun link
-previewcord --version   # if not found, add ~/.bun/bin to PATH
-```
-
-That puts the command on the user's PATH and leaves the project alone. Add it to the project's dependencies only when they ask for that.
-
-previewcord is not on npm yet, so never run plain `npx previewcord`, `bunx previewcord` or `npm install previewcord`.
-
-<!-- /before-npm -->
+It comes from npm, so there is nothing to clone or build. Run `npm install -g previewcord` or add it to the project's dependencies only when the user asks.
 
 | Goal                                | Command                                                            |
 | ----------------------------------- | ------------------------------------------------------------------ |
@@ -94,7 +81,7 @@ Use this after editing a bot's UI, to show the user the result in one image. Eac
 
 ## Check payloads in CI
 
-For GitHub Actions, copy `examples/github-actions/previewcord.yml` from the source checkout (`~/previewcord`) or from <https://github.com/fearandesire/previewcord> to `.github/workflows/`. It installs the CLI, fails the pull request when a payload breaks one of Discord's documented limits, and uploads before and after images. It reads `payloads/*.json`: change every `payloads` in the file if the bot keeps its JSON elsewhere. A message built in code has no JSON file, so the workflow skips it. Either add a step that runs `previewcord validate <module> --export <name>` on it, after `npm ci`, or tell the user which messages the check does not cover.
+For GitHub Actions, download <https://raw.githubusercontent.com/fearandesire/previewcord/main/examples/github-actions/previewcord.yml> to `.github/workflows/previewcord.yml`. It installs the CLI, fails the pull request when a payload breaks one of Discord's documented limits, and uploads before and after images. It reads `payloads/*.json`: change every `payloads` in the file if the bot keeps its JSON elsewhere. A message built in code has no JSON file, so the workflow skips it. Either add a step that runs `previewcord validate <module> --export <name>` on it, after `npm ci`, or tell the user which messages the check does not cover.
 
 ## Exit codes
 

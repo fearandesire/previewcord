@@ -17,30 +17,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      # The packages are not on npm yet, so this builds the CLI from source.
-      # Do not run `npx previewcord` before it is published.
-      - uses: actions/checkout@v4
-        with:
-          repository: fearandesire/previewcord
-          ref: main # pin to a commit SHA
-          path: .previewcord
-          # While that repository is private, pass a token that can read it:
-          # token: ${{ secrets.PREVIEWCORD_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.3
       - name: Install previewcord
-        run: |
-          cd .previewcord
-          bun install --frozen-lockfile
-          bun run build
-          (cd packages/cli && bun pm pack --destination "$RUNNER_TEMP/pack")
-          npm install --prefix "$RUNNER_TEMP/previewcord-cli" "$RUNNER_TEMP"/pack/*.tgz
-          echo "$RUNNER_TEMP/previewcord-cli/node_modules/.bin" >> "$GITHUB_PATH"
-          cd .. && rm -rf .previewcord
+        run: npm install -g previewcord@0.1.0
       # Validation needs no browser. Fails the job if Discord would reject a payload.
       - name: Validate payloads
         run: |
