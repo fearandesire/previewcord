@@ -29,6 +29,7 @@
 		"coverage": "bun --conditions=@previewcord/source packages/fidelity/src/coverage-cli.ts",
 		"presence": "bun --conditions=@previewcord/source packages/fidelity/src/presence-cli.ts",
 		"fidelity": "bun --conditions=@previewcord/source packages/fidelity/src/cli.ts",
+		"fidelity:geometry": "bun --conditions=@previewcord/source packages/fidelity/src/geometry-cli.ts",
 		"fidelity:capture": "bun --conditions=@previewcord/source packages/fidelity/src/capture-cli.ts",
 		"fidelity:login": "bun --conditions=@previewcord/source packages/fidelity/src/capture-cli.ts login",
 		"tokens:extract": "bun --conditions=@previewcord/source scripts/extract-tokens.ts",
