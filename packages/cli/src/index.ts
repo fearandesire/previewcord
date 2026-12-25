@@ -39,7 +39,12 @@ export {
 	type PartStatus,
 } from "./compare.js";
 export type { Normalized, PayloadKind, ValidationIssue, ValidationResult };
-export { BrowserNotFoundError, findSystemBrowser, installBrowser } from "@previewcord/png";
+export {
+	BrowserDepsMissingError,
+	BrowserNotFoundError,
+	findSystemBrowser,
+	installBrowser,
+} from "@previewcord/png";
 export { formatIssues } from "@previewcord/validate";
 export { normalize, PayloadShapeError } from "@previewcord/builders";
 export { closeBrowser, RULES };

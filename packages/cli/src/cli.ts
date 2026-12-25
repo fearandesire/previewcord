@@ -6,6 +6,7 @@ import { parseArgs } from "node:util";
 import pkg from "../package.json" with { type: "json" };
 import {
 	AttachmentReadError,
+	BrowserDepsMissingError,
 	BrowserNotFoundError,
 	InputError,
 	KindMismatchError,
@@ -25,6 +26,7 @@ import {
 	type PreviewPart,
 	type ValidationResult,
 } from "./index.js";
+import { DEMO } from "./demo.js";
 
 /** Stable exit codes; documented in --help, the README and SKILL.md. */
 export const EXIT = {
@@ -39,6 +41,7 @@ export const EXIT = {
 const HELP = `previewcord ${pkg.version}: preview and validate Discord bot messages and modals.
 
 Usage:
+  previewcord demo                         Draw a built-in example to preview.png
   previewcord render [input] [options]     Render a message or modal to PNG, HTML or JSON
   previewcord compare <before> <after>     Show what a change did, side by side
   previewcord validate [input] [options]   Check a payload against Discord's documented limits
@@ -236,12 +239,13 @@ async function main(argv: string[]): Promise<number> {
 					);
 			return EXIT.ok;
 		}
-		if (command !== "render" && command !== "validate" && command !== "compare")
+		const demo = command === "demo";
+		if (!demo && command !== "render" && command !== "validate" && command !== "compare")
 			throw new CliError(
 				"UNKNOWN_COMMAND",
 				/^-$|\/|\.([cm]?[jt]sx?|json)$/i.test(command)
 					? `Missing a command before "${command}". Try: previewcord ${rest.length === 1 ? "compare" : "render"} ${[command, ...rest].join(" ")}`
-					: `Unknown command "${command}". Use render, compare, validate or rules.`,
+					: `Unknown command "${command}". Use demo, render, compare, validate or rules.`,
 				EXIT.usage,
 			);
 		if (command === "compare" && rest.length !== 2)
@@ -256,6 +260,9 @@ async function main(argv: string[]): Promise<number> {
 				`Expected one input, got ${rest.length}: ${rest.join(" ")}. Use -o for the output path.`,
 				EXIT.usage,
 			);
+
+		if (demo && rest.length > 0)
+			throw new CliError("BAD_OPTION", "demo takes no input.", EXIT.usage);
 
 		const input = rest[0];
 		const kind = oneOf<PayloadKind>("kind", values.kind, ["message", "modal"]);
@@ -383,7 +390,9 @@ async function main(argv: string[]): Promise<number> {
 			return exitCode;
 		}
 
-		const { payload, attachments } = await loadInput(input, values.export, values.file);
+		const { payload, attachments } = demo
+			? { payload: DEMO, attachments: {} }
+			: await loadInput(input, values.export, values.file);
 		Object.assign(renderOptions, attachments);
 		if (layout === "isolated") {
 			if (values.out === "-")
@@ -478,6 +487,8 @@ async function main(argv: string[]): Promise<number> {
 				);
 			for (const note of result.notes) console.error(`note: ${note}`);
 			if (result.validation.issues.length > 0) console.error(summarize(result.validation));
+			if (demo)
+				log("Next, draw your own: npx -y previewcord render message.json (--help lists the rest)");
 		}
 		return exitCode;
 	} catch (error) {
@@ -566,7 +577,7 @@ async function guardRender<T>(run: () => Promise<T>): Promise<T> {
 		return await guardInput(run);
 	} catch (error) {
 		if (error instanceof CliError) throw error;
-		if (error instanceof BrowserNotFoundError)
+		if (error instanceof BrowserNotFoundError || error instanceof BrowserDepsMissingError)
 			throw new CliError(error.code, error.message, EXIT.render);
 		throw new CliError(
 			"RENDER_FAILED",
