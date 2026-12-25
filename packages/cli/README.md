@@ -29,7 +29,7 @@ npx -y skills add fearandesire/previewcord -y
 npx -y previewcord demo
 ```
 
-To keep the `previewcord` command, run `npm install -g previewcord`. Run `npx -y previewcord doctor` to check Node, the browser and Discord's font cache; it prints the exact fix command for anything missing.
+To keep the `previewcord` command, run `npm install -g previewcord`. With previewcord newer than 0.1.0, run `npx -y previewcord doctor` to check Node, the browser and Discord's font cache; it prints the exact fix command for anything missing.
 
 The look is matched to Discord by eye, with no measured match score. The picture above was drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font. Run `previewcord fonts` once to download Discord's current faces into your user cache. See [known limitations](https://github.com/fearandesire/previewcord/blob/main/KNOWN-LIMITATIONS.md) and [every preview](https://github.com/fearandesire/previewcord/blob/main/docs/previews/README.md).
 
