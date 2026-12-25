@@ -53,7 +53,7 @@ export function Thumbnail({
 			style={{ flexShrink: 0, width: size, height: size, borderRadius: 8, overflow: "hidden" }}
 		>
 			{component.spoiler ? (
-				<Spoiler theme={theme} size={size} style={{ width: size, height: size }}>
+				<Spoiler theme={theme} style={{ width: size, height: size }}>
 					<div style={{ width: size, height: size }}>{image}</div>
 				</Spoiler>
 			) : (
