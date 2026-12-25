@@ -6,6 +6,7 @@
  */
 /* eslint-disable no-console -- script output is the interface */
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -54,11 +55,21 @@ function payload(input) {
 	};
 }
 
-async function draw(name) {
+/** render() screenshots even when an image never arrived, so load the same page and look. */
+async function failedImages(page, html) {
+	await page.setContent(html, { waitUntil: "load", timeout: 15_000 }).catch(() => undefined);
+	return page.evaluate(() =>
+		Array.from(document.images)
+			.filter((image) => !image.complete || image.naturalWidth === 0)
+			.map((image) => image.src.slice(0, 200)),
+	);
+}
+
+async function draw(name, format = "png") {
 	const input = JSON.parse(await readFile(join(out, "inputs", `${name}.json`), "utf8"));
 	const { body, files } = payload(input);
 	return render(body, {
-		format: "png",
+		format,
 		theme,
 		scale: 1,
 		width: 1264,
@@ -80,6 +91,12 @@ try {
 		console.log(JSON.stringify({ warm }));
 	} else {
 		const notes = {};
+		const broken = {};
+		const { chromium } = createRequire(new URL("../../packages/png/package.json", import.meta.url))(
+			"playwright-core",
+		);
+		const browser = await chromium.launch({ executablePath: process.env.PREVIEWCORD_CHROME });
+		const page = await browser.newPage();
 		for (const file of (await readdir(join(out, "inputs"))).sort()) {
 			const name = file.slice(0, -5);
 			try {
@@ -90,11 +107,15 @@ try {
 					...result.validation.issues.map((i) => `${i.path} ${i.code}`),
 				];
 				if (all.length) notes[name] = all;
+				const failed = await failedImages(page, (await draw(name, "html")).data);
+				if (failed.length) broken[name] = failed;
 			} catch (error) {
 				console.error(`ours ${name}: ${error.message}`);
 			}
 		}
+		await browser.close();
 		await writeFile(join(out, "ours-notes.json"), JSON.stringify(notes, null, 2));
+		await writeFile(join(out, "ours-broken.json"), JSON.stringify(broken, null, 2));
 	}
 } finally {
 	await closeBrowser();

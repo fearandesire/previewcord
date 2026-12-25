@@ -67,8 +67,12 @@ function chrome(): string {
 }
 
 const browser = chrome();
+/** The other tool's install, build and renderer need no Discord credential. */
+const inherited = Object.fromEntries(
+	Object.entries(process.env).filter(([name]) => !name.startsWith("DISCORD_")),
+);
 const env = {
-	...process.env,
+	...inherited,
 	PREVIEWCORD_CHROME: browser,
 	DISCORD_UI_CHROME: browser,
 	PREVIEWCORD_FONT_DIR: join(work, "fonts", "previewcord"),
@@ -98,6 +102,11 @@ async function setUp() {
 	}
 	const head = run("git", ["rev-parse", "HEAD"], theirs);
 	if (head !== COMMIT) throw new Error(`${theirs} is at ${head}, expected ${COMMIT}.`);
+	// Deleted fixtures are left for the count to name; an edited or added one would not be noticed.
+	const changed = run("git", ["status", "--porcelain", "--untracked-files=all"], theirs)
+		.split("\n")
+		.filter((line) => line && !/^ ?D /.test(line.trim()));
+	if (changed.length) throw new Error(`${theirs} has local changes:\n${changed.join("\n")}`);
 	if (!existsSync(join(theirs, "node_modules")))
 		run("npm", ["ci", "--no-audit", "--no-fund"], theirs);
 	run("npm", ["run", "build"], theirs);
@@ -124,16 +133,34 @@ async function checkRemoteImages() {
 const pngNames = async (dir: string) =>
 	(await readdir(dir)).filter((f) => f.endsWith(".png")).map((f) => f.slice(0, -4));
 
+/** Fixtures where an image did not load or gg sans was not used, on either side. */
+async function brokenPictures(): Promise<Set<string>> {
+	const read = async (file: string): Promise<Record<string, string[]>> =>
+		JSON.parse(await readFile(join(out, file), "utf8"));
+	const broken = new Set<string>();
+	for (const [name, warnings] of Object.entries(await read("theirs-warnings.json")))
+		for (const warning of warnings)
+			if (/failed to load|fonts .*not found/i.test(warning)) {
+				broken.add(name);
+				console.error(`theirs ${name}: ${warning}`);
+			}
+	for (const [name, urls] of Object.entries(await read("ours-broken.json"))) {
+		broken.add(name);
+		console.error(`ours ${name}: images failed to load: ${urls.join(", ")}`);
+	}
+	return broken;
+}
+
 async function pictures(): Promise<number> {
 	await rm(out, { recursive: true, force: true });
 	await mkdir(out, { recursive: true });
 	await checkRemoteImages();
 	run(tsx, [join(helpers, "theirs.mts"), "all", theirs, out, theirTheme]);
 	run("node", [join(helpers, "ours.mjs"), "all", join(cli, "dist", "index.js"), out, values.theme]);
-	const missing = missingFixtures(
-		await pngNames(join(out, "theirs")),
-		await pngNames(join(out, "ours")),
-	);
+	const broken = await brokenPictures();
+	const drawn = async (side: "theirs" | "ours") =>
+		(await pngNames(join(out, side))).filter((name) => !broken.has(name));
+	const missing = missingFixtures(await drawn("theirs"), await drawn("ours"));
 	const ran = EXPECTED.length - missing.length;
 	console.log(`Fixtures drawn by both tools: ${ran} of ${EXPECTED.length} expected.`);
 	if (missing.length) console.error(`Missing: ${missing.join(", ")}`);
@@ -158,15 +185,7 @@ const median = (all: number[]) => {
 function draw(tool: "theirs" | "ours", fixture: string, warm: number): { warm: number[] } {
 	const stdout =
 		tool === "theirs"
-			? run(tsx, [
-					join(helpers, "theirs.mts"),
-					"time",
-					theirs,
-					out,
-					values.theme,
-					fixture,
-					`${warm}`,
-				])
+			? run(tsx, [join(helpers, "theirs.mts"), "time", theirs, out, theirTheme, fixture, `${warm}`])
 			: run("node", [
 					join(helpers, "ours.mjs"),
 					"time",
