@@ -1,0 +1,43 @@
+{
+	"author": {
+		"name": "Ticket Bot",
+		"avatar": "asset:avatar.png",
+		"bot": true,
+		"verified": true,
+		"color": 5793266
+	},
+	"timestamp": "2026-01-15T18:30:00.000Z",
+	"now": "2026-01-15T19:00:00.000Z",
+	"timeZone": "UTC",
+	"referenced_message": {
+		"author": { "name": "nova", "avatar": "asset:member-mira.png" },
+		"content": "can you check the **schedule** for tonight? <:lantern:100000000000000004>"
+	},
+	"content": "Here is the plan for tonight.",
+	"embeds": [
+		{
+			"color": 5793266,
+			"author": {
+				"name": "Lantern Bay Council",
+				"icon_url": "asset:icon.png",
+				"url": "https://example.com/lantern-bay"
+			},
+			"title": "Harbor market this Sunday",
+			"url": "https://example.com/lantern-bay/market",
+			"description": "Fresh bread, **live music** and *very fluffy* pancakes on the pier <:lantern:100000000000000004>. Run `/remind market` for a ping, or read the [full offer](https://example.com/lantern-bay/market) first. AVA Towers opens the ***waffle office*** at noon 🎉",
+			"fields": [
+				{ "name": "Opens", "value": "9:00", "inline": true },
+				{ "name": "Closes", "value": "14:00", "inline": true },
+				{ "name": "Crew", "value": "Trivia\nDrawing", "inline": true },
+				{
+					"name": "Stalls",
+					"value": "24 growers and makers, rain or shine. Bring a bag, some change and a friend who can carry `heavy` things."
+				}
+			],
+			"thumbnail": { "url": "asset:square.png", "width": 512, "height": 512 },
+			"image": { "url": "asset:wide.png", "width": 1200, "height": 300 },
+			"footer": { "text": "Free entry", "icon_url": "asset:icon.png" },
+			"timestamp": "2026-01-01T00:00:00.000Z"
+		}
+	]
+}

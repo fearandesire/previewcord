@@ -1,0 +1,440 @@
+/// Inline formatting: white space, shaping, line breaking and line boxes.
+namespace er
+
+/// Stands for an image or inline block in the text the line breaker sees.
+const OBJECT: u32 = 0xFFFC
+
+@derive(Copy, Eq)
+enum ItemKind { Text, Open, Close, Atom, Break }
+
+struct Item {
+    kind: ItemKind
+    node: u32
+    /// Characters `from..to` of the paragraph.
+    from: u64
+    to: u64
+    glyphs: Vec<Glyph>
+    /// The laid-out box of an atom.
+    frag: u32
+}
+
+/// The smallest thing that can move to the next line on its own, or a tag edge.
+@derive(Copy)
+struct Piece {
+    item: u64
+    from: u64
+    to: u64
+    /// A line may end before this piece.
+    breaks: bool
+}
+
+pub struct Lines {
+    lines: Vec<u32>
+    height: i32
+    first: i32
+    last: i32
+    widest: i32
+}
+
+struct Paragraph {
+    text: Vec<u32>
+    /// Whether a line may break before each character.
+    stops: Vec<bool>
+    /// Advance of each character in CSS pixels; a ligature's sits on its first character.
+    advances: Vec<f32>
+    items: Vec<Item>
+}
+
+fn keeps_spaces(s: Space) -> bool { s == .Pre || s == .PreWrap || s == .BreakSpaces }
+
+fn wraps(s: Space) -> bool { s != .Pre && s != .Nowrap }
+
+fn Layout.gather(mut l: Layout, id: u32, mut p: Paragraph, mut spaced: bool) {
+    let node = id.to_u64()
+    let s = l.style(id)
+    let here = p.text.len()
+    if l.doc.nodes[node].is_text {
+        let from = here
+        let text = l.doc.nodes[node].text.clone()
+        for ch in text.chars() {
+            let c: u32 = ch
+            let newline = c == '\n'
+            if newline && s.space != .Normal && s.space != .Nowrap {
+                // Spaces before a kept newline collapse away.
+                if s.space == .PreLine { while p.text.len() > from && p.text[p.text.len() - 1] == ' ' { p.text.truncate(p.text.len() - 1) } }
+                add_text(mut p, id, from)
+                p.items.push(Item { kind: .Break, node: id, from: p.text.len(), to: p.text.len(), glyphs: [], frag: 0 })
+                from = p.text.len()
+                spaced = true
+                continue
+            }
+            let blank = c == ' ' || c == '\t' || newline
+            if blank && !keeps_spaces(s.space) {
+                if spaced { continue }
+                spaced = true
+                p.text.push(' ')
+                continue
+            }
+            spaced = false
+            p.text.push(c)
+        }
+        add_text(mut p, id, from)
+        return
+    }
+    if l.doc.nodes[node].tag == "br" {
+        p.items.push(Item { kind: .Break, node: id, from: here, to: here, glyphs: [], frag: 0 })
+        spaced = true
+        return
+    }
+    if l.is_replaced(id) || s.display == .InlineBlock || s.display == .InlineFlex {
+        // The line's width is not known yet, so a percentage falls back to the content's own width.
+        let width = if s.width is .Pct(_) { l.intrinsic(id).1 } else { l.fit_width(id, FAR) }
+        let frag = l.box(id, width, .None)
+        p.text.push(OBJECT)
+        p.items.push(Item { kind: .Atom, node: id, from: here, to: here + 1, glyphs: [], frag })
+        spaced = false
+        return
+    }
+    p.items.push(Item { kind: .Open, node: id, from: here, to: here, glyphs: [], frag: 0 })
+    for k in l.doc.nodes[node].kids.clone() { l.gather(k, mut p, mut spaced) }
+    p.items.push(Item { kind: .Close, node: id, from: p.text.len(), to: p.text.len(), glyphs: [], frag: 0 })
+}
+
+fn add_text(mut p: Paragraph, id: u32, from: u64) {
+    let to = p.text.len()
+    if to > from { p.items.push(Item { kind: .Text, node: id, from, to, glyphs: [], frag: 0 }) }
+}
+
+fn is_letter(c: u32) -> bool { (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= 0xC0 && c < 0x2000) }
+
+fn is_wide(c: u32) -> bool { (c >= 0x2E80 && c < 0xA000) || (c >= 0xAC00 && c < 0xD7B0) || (c >= 0xF900 && c < 0xFB00) }
+
+fn closes(c: u32) -> bool {
+    c == '.' || c == ',' || c == ';' || c == ':' || c == '!' || c == '?' || c == ')' || c == ']' || c == '}' || c == '/' || c == '"' || c == '\'' || c == '%' || c == 0x2019 || c == 0x201D || c == 0x2026
+}
+
+fn opens(c: u32) -> bool { c == '(' || c == '[' || c == '{' || c == '"' || c == '\'' || c == 0x2018 || c == 0x201C }
+
+/// A subset of Unicode line breaking (UAX 14) that covers Latin text, CJK and inline images.
+fn may_break(before: u32, after: u32) -> bool {
+    if after == ' ' || after == 0xA0 || before == 0xA0 { return false }
+    if before == ' ' { return true }
+    if closes(after) || opens(before) { return false }
+    if before == OBJECT || after == OBJECT { return true }
+    if (before == '-' || before == 0x2010 || before == 0x2013) && is_letter(after) { return true }
+    if before == 0x2014 || after == 0x2014 { return true }
+    is_wide(before) || is_wide(after)
+}
+
+fn Layout.prepare(mut l: Layout, kids: Vec<u32>) -> Paragraph {
+    let p = Paragraph { text: [], stops: [], advances: [], items: [] }
+    let spaced = true
+    for k in kids { l.gather(k, mut p, mut spaced) }
+    for i in 0..p.text.len() {
+        p.advances.push(0.0)
+        p.stops.push(i > 0 && may_break(p.text[i - 1], p.text[i]))
+    }
+    for i in 0..p.items.len() {
+        let from = p.items[i].from
+        let s = l.style(p.items[i].node)
+        if p.items[i].kind != .Text { continue }
+        for c in from..p.items[i].to {
+            if !wraps(s.space) { p.stops[c] = false }
+            if s.space == .BreakSpaces && c > 0 && p.text[c - 1] == ' ' { p.stops[c] = true }
+        }
+        if l.doc.fonts[l.doc.nodes[p.items[i].node.to_u64()].font.to_u64()].face is .Some(face) {
+            let glyphs = face.shape(p.text[from..p.items[i].to])
+            let scale = s.font_size / face.upem
+            for g in glyphs { p.advances[from + g.cluster.to_u64()] = g.advance.to_f32() * scale }
+            p.items[i].glyphs = glyphs
+        }
+    }
+    p
+}
+
+fn Paragraph.pieces(p: Paragraph) -> Vec<Piece> {
+    let out: Vec<Piece> = []
+    for i in 0..p.items.len() {
+        let item = p.items[i].from
+        let kind = p.items[i].kind
+        if kind != .Text && kind != .Atom {
+            out.push(Piece { item: i, from: item, to: item, breaks: false })
+            continue
+        }
+        let from = item
+        for c in item + 1..=p.items[i].to {
+            if c < p.items[i].to && !p.stops[c] { continue }
+            out.push(Piece { item: i, from, to: c, breaks: p.stops[from] })
+            from = c
+        }
+    }
+    // A break before a box's first word happens outside the box.
+    let i = out.len()
+    while i > 1 {
+        i -= 1
+        if out[i].breaks && p.items[out[i - 1].item].kind == .Open {
+            out[i].breaks = false
+            out[i - 1].breaks = true
+        }
+    }
+    out
+}
+
+fn Paragraph.width(p: Paragraph, from: u64, to: u64) -> f32 {
+    let sum: f32 = 0.0
+    for c in from..to { sum += p.advances[c] }
+    sum
+}
+
+/// Rounds a text width up to a layout unit, as Blink's `SnappedWidth` does.
+fn snap(w: f32) -> i32 { (w * UNIT.to_f32()).ceil().to_i32() }
+
+/// Width of consecutive pieces on one line. Pieces of one text item are measured together, and
+/// `trim` leaves out a collapsible space at the end.
+fn Layout.pieces_width(l: Layout, p: Paragraph, pieces: Vec<Piece>, from: u64, to: u64, trim: bool) -> i32 {
+    let x: i32 = 0
+    let last = to
+    while last > from && p.items[pieces[last - 1].item].kind == .Close { last -= 1 }
+    let i = from
+    while i < to {
+        let piece = pieces[i]
+        let s = l.style(p.items[piece.item].node)
+        match p.items[piece.item].kind {
+            .Text => {
+                while i + 1 < to && pieces[i + 1].item == piece.item { i += 1 }
+                let end = pieces[i].to
+                if trim && i + 1 == last && s.space != .BreakSpaces { while end > piece.from && p.text[end - 1] == ' ' { end -= 1 } }
+                x += snap(p.width(piece.from, end))
+            }
+            .Atom => {
+                let m = margins(s, 0)
+                x += l.frags[p.items[piece.item].frag.to_u64()].w + m.left + m.right
+            }
+            .Open => x += edges(s, 0).left + margins(s, 0).left
+            .Close => x += edges(s, 0).right + margins(s, 0).right
+            .Break => {}
+        }
+        i += 1
+    }
+    x
+}
+
+/// Breaks inline children into lines and places them. `measure` skips building fragments.
+fn Layout.inline(mut l: Layout, id: u32, kids: Vec<u32>, avail: i32, measure: bool) -> Lines {
+    let p = l.prepare(kids)
+    let out = Lines { lines: [], height: 0, first: 0, last: 0, widest: 0 }
+    if p.items.is_empty() { return out }
+    let pieces = p.pieces()
+    let open: Vec<u32> = []
+    let at: u64 = 0
+    let any_text = false
+    for i in p.items { if i.kind != .Open && i.kind != .Close { any_text = true } }
+    if !any_text { return out }
+    while at < pieces.len() {
+        let end = at
+        let forced = false
+        while end < pieces.len() {
+            // A word runs to the next piece that may start a line.
+            let next = end + 1
+            while next < pieces.len() && !pieces[next].breaks && p.items[pieces[next - 1].item].kind != .Break { next += 1 }
+            if l.pieces_width(p, pieces, at, next, true) > avail {
+                if end > at { break }
+                if !measure && l.style(p.items[pieces[end].item].node).break_word && l.split_word(p, mut pieces, end, next, avail) { next = end + 1 }
+            }
+            end = next
+            if p.items[pieces[end - 1].item].kind == .Break {
+                forced = true
+                break
+            }
+        }
+        let width = l.line(id, p, pieces[at..end], mut open, out.height, measure, mut out)
+        out.widest = std.num.max(out.widest, width)
+        at = end
+        if forced && at == pieces.len() { break }
+    }
+    out
+}
+
+/// Splits an overlong word so its head fits `avail`. False when it has nothing to split.
+fn Layout.split_word(l: Layout, p: Paragraph, mut pieces: Vec<Piece>, from: u64, to: u64, avail: i32) -> bool {
+    let x: i32 = 0
+    for k in from..to {
+        let piece = pieces[k]
+        let w = l.pieces_width(p, pieces, k, k + 1, true)
+        if x + w <= avail || p.items[piece.item].kind != .Text {
+            x += w
+            continue
+        }
+        let cut = piece.from + 1
+        while cut < piece.to && x + snap(p.width(piece.from, cut + 1)) <= avail { cut += 1 }
+        if cut >= piece.to { return false }
+        pieces[k].to = cut
+        pieces.insert(k + 1, Piece { item: piece.item, from: cut, to: piece.to, breaks: true }) ?? {}
+        return k == from
+    }
+    false
+}
+
+/// An inline box that is open while a line is built.
+@derive(Copy)
+struct OpenBox {
+    node: u32
+    frag: u32
+    x: i32
+    first: bool
+}
+
+/// Builds one line box and appends it to `out`. Returns the line's content width.
+fn Layout.line(mut l: Layout, id: u32, p: Paragraph, pieces: [Piece], mut open: Vec<u32>, y: i32, measure: bool, mut out: Lines) -> i32 {
+    // Collapsible spaces at the end of a line take no room.
+    let last = pieces.len()
+    let trim_to: u64 = 0xFFFFFFFFFFFF
+    while last > 0 {
+        let piece = pieces[last - 1]
+        let kind = p.items[piece.item].kind
+        if kind == .Close || kind == .Break || kind == .Open {
+            last -= 1
+            continue
+        }
+        if kind == .Text && l.style(p.items[piece.item].node).space != .BreakSpaces {
+            trim_to = piece.to
+            while trim_to > piece.from && p.text[trim_to - 1] == ' ' { trim_to -= 1 }
+        }
+        break
+    }
+    let line = l.push(Frag { node: id, part: .Box, x: 0, y, w: 0, h: 0, first: 0, last: 0, kids: [] })
+    let _ = l.lines.insert(line)
+    let (above, under) = l.strut(id)
+    let x: i32 = 0
+    let boxes: Vec<OpenBox> = []
+    let edge: Vec<(u32, bool, i32)> = []
+    for node in open {
+        let f = l.push(Frag { node, part: .Inline { first: false, last: false }, x: 0, y: 0, w: 0, h: 0, first: 0, last: 0, kids: [] })
+        l.frags[line.to_u64()].kids.push(f)
+        boxes.push(OpenBox { node, frag: f, x: 0, first: false })
+        let (a, u) = l.strut(node)
+        above = std.num.max(above, a)
+        under = std.num.max(under, u)
+    }
+    let i: u64 = 0
+    while i < pieces.len() {
+        let piece = pieces[i]
+        let node = p.items[piece.item].node
+        let s = l.style(node)
+        match p.items[piece.item].kind {
+            .Text => {
+                let to = piece.to
+                while i + 1 < pieces.len() && pieces[i + 1].item == piece.item {
+                    i += 1
+                    to = pieces[i].to
+                }
+                to = std.num.min(to, trim_to)
+                if to > piece.from {
+                    let w = snap(p.width(piece.from, to))
+                    if !measure {
+                        let base = p.items[piece.item].from
+                        let run: Vec<Glyph> = []
+                        for g in p.items[piece.item].glyphs {
+                            let c = base + g.cluster.to_u64()
+                            if c >= piece.from && c < to { run.push(g) }
+                        }
+                        l.runs.push(Run { node, glyphs: run })
+                        let (a, d) = l.metrics(node)
+                        let f = l.push(Frag { node, part: .Text((l.runs.len() - 1).to_u32()), x, y: -a * UNIT, w, h: (a + d) * UNIT, first: 0, last: 0, kids: [] })
+                        l.frags[line.to_u64()].kids.push(f)
+                    }
+                    x += w
+                }
+            }
+            .Open => {
+                x += margins(s, 0).left
+                let f = l.push(Frag { node, part: .Inline { first: true, last: false }, x, y: 0, w: 0, h: 0, first: 0, last: 0, kids: [] })
+                l.frags[line.to_u64()].kids.push(f)
+                boxes.push(OpenBox { node, frag: f, x, first: true })
+                open.push(node)
+                x += edges(s, 0).left
+                let (a, u) = l.strut(node)
+                above = std.num.max(above, a)
+                under = std.num.max(under, u)
+            }
+            .Close => {
+                x += edges(s, 0).right
+                let b = boxes[boxes.len() - 1]
+                boxes.truncate(boxes.len() - 1)
+                open.truncate(open.len() - 1)
+                l.frags[b.frag.to_u64()].part = .Inline { first: b.first, last: true }
+                l.frags[b.frag.to_u64()].w = x - b.x
+                x += margins(s, 0).right
+            }
+            .Atom => {
+                let f = p.items[piece.item].frag
+                let m = margins(s, 0)
+                let h = l.frags[f.to_u64()].h + m.top + m.bottom
+                let base = l.baseline(f, false) + m.top
+                let top: i32 = -base
+                if s.vertical == .Middle {
+                    let parent = if boxes.is_empty() { id } else { boxes[boxes.len() - 1].node }
+                    top = -(h / 2) - l.x_height(parent) / 2
+                }
+                if s.vertical == .Top || s.vertical == .Bottom {
+                    edge.push((f, s.vertical == .Top, h))
+                } else {
+                    above = std.num.max(above, -top)
+                    under = std.num.max(under, top + h)
+                }
+                l.place(f, x + m.left, top + m.top)
+                l.frags[line.to_u64()].kids.push(f)
+                x += l.frags[f.to_u64()].w + m.left + m.right
+            }
+            .Break => {}
+        }
+        i += 1
+    }
+    for b in boxes { l.frags[b.frag.to_u64()].w = x - b.x }
+    // Boxes aligned to the line's edges can only make it taller.
+    for e in edge {
+        if e.2 <= above + under { continue }
+        if e.1 { under = e.2 - above } else { above = e.2 - under }
+    }
+    for k in l.frags[line.to_u64()].kids.clone() {
+        let f = k.to_u64()
+        if l.frags[f].part is .Inline { .. } {
+            let node = l.frags[f].node
+            let (a, d) = l.metrics(node)
+            let e = edges(l.style(node), 0)
+            l.frags[f].y = above - a * UNIT - e.top
+            l.frags[f].h = (a + d) * UNIT + e.top + e.bottom
+            continue
+        }
+        let done = false
+        for e in edge {
+            if e.0 != k { continue }
+            let s = l.style(l.frags[f].node)
+            let top = or_zero(s.margin.top, 0)
+            l.place(k, l.frags[f].x - offset_x(s), (if e.1 { 0 } else { above + under - e.2 }) + top)
+            done = true
+        }
+        if !done { l.frags[f].y += above }
+    }
+    l.frags[line.to_u64()].w = x
+    l.frags[line.to_u64()].h = above + under
+    if out.lines.is_empty() { out.first = y + above }
+    out.last = y + above
+    out.lines.push(line)
+    out.height = y + above + under
+    x
+}
+
+/// The horizontal shift `place` adds for `position: relative`.
+fn offset_x(s: Style) -> i32 {
+    if !s.relative { return 0 }
+    if s.inset.left != .Auto { or_zero(s.inset.left, 0) } else { -or_zero(s.inset.right, 0) }
+}
+
+fn Layout.x_height(l: Layout, id: u32) -> i32 {
+    let node = id.to_u64()
+    match l.doc.fonts[l.doc.nodes[node].font.to_u64()].face {
+        .Some(f) => units(f.x_height * l.doc.nodes[node].style.font_size / f.upem)
+        .None => 0
+    }
+}

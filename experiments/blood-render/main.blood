@@ -1,0 +1,33 @@
+/// `embed_render IN.html OUT.png`: the native program.
+namespace er
+
+fn describe(e: Error) -> str {
+    match e {
+        .Font(what) => "font: $what"
+        .Html(what) => "html: $what"
+        .Image(what) => "image: $what"
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } {
+    let args = std.os.args()
+    if args.len() != 2 {
+        std.sys.Stdio.eprintln("usage: embed_render IN.html OUT.png")
+        return 2
+    }
+    try {
+        let html = std.sys.Fs.read(args[0])?
+        let png = render(html)?
+        std.sys.Fs.write(args[1], png)?
+        0
+    } catch {
+        std.sys.IoError { .. } => {
+            std.sys.Stdio.eprintln("cannot read or write a file")
+            1
+        }
+        e => {
+            std.sys.Stdio.eprintln(describe(e))
+            1
+        }
+    }
+}

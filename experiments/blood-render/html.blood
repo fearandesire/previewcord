@@ -1,0 +1,780 @@
+/// Reads the document `renderMessageToHtml` writes: `@font-face` rules, elements and inline styles.
+/// Only the CSS that `core` puts on a message is understood; anything else is recorded as unknown.
+namespace er
+
+/// Layout units: 1/64 of a CSS pixel, as in Chromium.
+const UNIT: i32 = 64
+
+@derive(Copy, Eq)
+pub enum Len {
+    Auto
+    Px(i32)
+    Pct(f32)
+}
+
+@derive(Copy, Eq)
+pub enum Display { Block, Inline, InlineBlock, Flex, InlineFlex, Grid, None }
+
+@derive(Copy, Eq)
+pub enum Space { Normal, Nowrap, Pre, PreWrap, PreLine, BreakSpaces }
+
+@derive(Copy, Eq)
+pub enum Align { Auto, Start, Center, End, Stretch, Baseline, Between }
+
+@derive(Copy, Eq)
+pub enum Vertical { Baseline, Top, Middle, Bottom }
+
+@derive(Copy, Eq)
+pub enum Fit { Fill, Contain, Cover }
+
+@derive(Copy, Eq)
+pub enum LineHeight {
+    Normal
+    Times(f32)
+    Px(i32)
+}
+
+/// Four sides, clockwise from the top.
+@derive(Copy)
+pub struct Sides {
+    top: Len
+    right: Len
+    bottom: Len
+    left: Len
+}
+
+/// One grid track: a flexible share, or sized by its content.
+@derive(Copy, Eq)
+pub enum Track { Auto, MinContent, Flex(f32), Px(i32) }
+
+@derive(Copy)
+pub struct Style {
+    display: Display
+    color: Color
+    background: Color
+    opacity: f32
+    font_size: f32
+    weight: u32
+    italic: bool
+    family: u32
+    line_height: LineHeight
+    space: Space
+    break_word: bool
+    upper: bool
+    underline: bool
+    strike: bool
+    margin: Sides
+    padding: Sides
+    border: [i32; 4]
+    border_solid: bool
+    border_color: [Color; 4]
+    radius: [Len; 4]
+    width: Len
+    height: Len
+    min_width: Len
+    min_height: Len
+    max_width: Len
+    max_height: Len
+    absolute: bool
+    relative: bool
+    inset: Sides
+    clip: bool
+    grow: f32
+    shrink: f32
+    basis: Len
+    align_items: Align
+    align_self: Align
+    justify_content: Align
+    justify_self: Align
+    row_gap: i32
+    column_gap: i32
+    tracks: [Track; 4]
+    track_count: u32
+    /// Rows share the box's height equally.
+    rows_fill: bool = false
+    column: (u32, u32)
+    row: (u32, u32)
+    vertical: Vertical
+    fit: Fit
+}
+
+const AUTO: Sides = Sides { top: Len.Auto, right: Len.Auto, bottom: Len.Auto, left: Len.Auto }
+const ZERO: Sides = Sides { top: Len.Px(0), right: Len.Px(0), bottom: Len.Px(0), left: Len.Px(0) }
+const CLEAR: Color = Color { r: 0, g: 0, b: 0, a: 0 }
+
+fn root_style() -> Style {
+    Style {
+        display: .Block
+        color: Color { r: 0, g: 0, b: 0, a: 255 }
+        background: CLEAR
+        opacity: 1.0
+        font_size: 16.0
+        weight: 400
+        italic: false
+        family: 0
+        line_height: .Normal
+        space: .Normal
+        break_word: false
+        upper: false
+        underline: false
+        strike: false
+        margin: ZERO
+        padding: ZERO
+        border: [0; 4]
+        border_solid: false
+        border_color: [CLEAR; 4]
+        radius: [Len.Px(0); 4]
+        width: .Auto
+        height: .Auto
+        min_width: .Auto
+        min_height: .Auto
+        max_width: .Auto
+        max_height: .Auto
+        absolute: false
+        relative: false
+        inset: AUTO
+        clip: false
+        grow: 0.0
+        shrink: 1.0
+        basis: .Auto
+        align_items: .Stretch
+        align_self: .Auto
+        justify_content: .Start
+        justify_self: .Stretch
+        row_gap: 0
+        column_gap: 0
+        tracks: [Track.Auto; 4]
+        track_count: 0
+        column: (0, 0)
+        row: (0, 0)
+        vertical: .Baseline
+        fit: .Fill
+    }
+}
+
+/// The inherited half of `parent`, with every other property at its initial value.
+fn Style.inherit(parent: Style) -> Style {
+    Style {
+        display: .Inline
+        color: parent.color
+        font_size: parent.font_size
+        weight: parent.weight
+        italic: parent.italic
+        family: parent.family
+        line_height: parent.line_height
+        space: parent.space
+        break_word: parent.break_word
+        upper: parent.upper
+        underline: parent.underline
+        strike: parent.strike
+        border_color: [parent.color; 4]
+        ..root_style()
+    }
+}
+
+pub struct Node {
+    tag: str
+    style: Style
+    kids: Vec<u32>
+    /// Text of a text node.
+    text: str
+    is_text: bool
+    font: u32 = 0
+    /// Byte range of an `<img>` source, or of a whole `<svg>` element.
+    src: (u64, u64)
+    /// Width and height an image has on its own, in layout units, or zero when unknown.
+    natural: (i32, i32)
+}
+
+pub struct FontFace {
+    family: str
+    weight: u32
+    italic: bool
+    src: (u64, u64)
+    face: Option<Face>
+}
+
+pub struct Doc {
+    nodes: Vec<Node>
+    fonts: Vec<FontFace>
+    families: Vec<str>
+    root: u32
+    /// CSS declarations the engine skipped.
+    unknown: Vec<str>
+}
+
+fn str_of(b: [u8]) -> str { std.text.from_utf8_slice(b) ?? "" }
+
+fn find(d: [u8], needle: str, from: u64) -> Option<u64> {
+    let n = std.bytes.of_str(needle)
+    let i = from
+    while i + n.len() <= d.len() {
+        if d[i] == n[0] {
+            let same = true
+            for k in 1..n.len() {
+                if d[i + k] != n[k] {
+                    same = false
+                    break
+                }
+            }
+            if same { return .Some(i) }
+        }
+        i += 1
+    }
+    .None
+}
+
+fn between(d: [u8], open: str, close: str, from: u64) -> (u64, u64) fails { Error } {
+    let .Some(a) = find(d, open, from) else { fail .Html("missing $open") }
+    let start = a + open.len()
+    let .Some(b) = find(d, close, start) else { fail .Html("missing $close") }
+    (start, b)
+}
+
+pub fn parse_document(d: [u8]) -> Doc fails { Error } {
+    let doc = Doc { nodes: [], fonts: [], families: [], root: 0, unknown: [] }
+    let at: u64 = 0
+    while find(d, "@font-face", at) is .Some(rule) {
+        let family = between(d, "font-family:\"", "\"", rule)?
+        let style = between(d, "font-style:", ";", rule)?
+        let weight = between(d, "font-weight:", ";", rule)?
+        let src = between(d, "base64,", ")", rule)?
+        let name = str_of(d[family.0..family.1])
+        if !doc.families.contains(name) { doc.families.push(name.clone()) }
+        doc.fonts.push(FontFace {
+            family: name
+            weight: (std.num.parse_u64(str_of(d[weight.0..weight.1])) ?? 400).to_u32()
+            italic: str_of(d[style.0..style.1]) == "italic"
+            src
+            face: .None
+        })
+        at = src.1
+    }
+    if doc.fonts.is_empty() { fail .Font("the document embeds no fonts") }
+    let .Some(body) = find(d, "<div id=\"root\">", at) else { fail .Html("no #root") }
+    parse_nodes(d, body, mut doc)?
+    size_images(d, mut doc)
+    fix_boxes(mut doc)
+    load_fonts(d, mut doc)?
+    doc
+}
+
+/// Gives an image without a size its own size, scaled down to fit its maximums.
+fn size_images(d: [u8], mut doc: Doc) {
+    for i in 0..doc.nodes.len() {
+        if doc.nodes[i].tag != "img" { continue }
+        let (w, h) = png_size(d[doc.nodes[i].src.0..doc.nodes[i].src.1])
+        if w == 0 || h == 0 { continue }
+        doc.nodes[i].natural = (w * UNIT, h * UNIT)
+        if doc.nodes[i].style.width != .Auto || doc.nodes[i].style.height != .Auto { continue }
+        let scale: f32 = 1.0
+        if doc.nodes[i].style.max_width is .Px(m) { scale = std.f32.min(scale, m.to_f32() / (w * UNIT).to_f32()) }
+        if doc.nodes[i].style.max_height is .Px(m) { scale = std.f32.min(scale, m.to_f32() / (h * UNIT).to_f32()) }
+        doc.nodes[i].style.width = .Px(((w * UNIT).to_f32() * scale).to_i32())
+        doc.nodes[i].style.height = .Px(((h * UNIT).to_f32() * scale).to_i32())
+    }
+}
+
+fn big_endian(b: [u8], i: u64) -> i32 {
+    let v: u32 = 0
+    for k in 0..4u64 { v = v * 256 + b[i + k].to_u32() }
+    v.to_i32()
+}
+
+/// Pixel size from the header of a PNG data URL, or zeros for any other source.
+fn png_size(src: [u8]) -> (i32, i32) {
+    let head = "data:image/png;base64,"
+    if src.len() < head.len() + 32 || str_of(src[0..head.len()]) != head { return (0, 0) }
+    let b = decode_base64(src[head.len()..head.len() + 32]) catch { _ => return (0, 0) }
+    (big_endian(b, 16), big_endian(b, 20))
+}
+
+/// Children of flex and grid boxes become blocks; bare text in them gets a box of its own.
+fn fix_boxes(mut doc: Doc) {
+    let count = doc.nodes.len()
+    for i in 0..count {
+        let display = doc.nodes[i].style.display
+        let container = display == .Flex || display == .InlineFlex || display == .Grid
+        let kids = doc.nodes[i].kids.clone()
+        let fixed: Vec<u32> = []
+        for k in kids {
+            let kid = k.to_u64()
+            if container && doc.nodes[kid].is_text {
+                let style = Style.inherit(doc.nodes[i].style)
+                style.display = .Block
+                fixed.push(doc.nodes.len().to_u32())
+                doc.nodes.push(Node { tag: "", style, kids: [k], text: "", is_text: false, src: (0, 0), natural: (0, 0) })
+                continue
+            }
+            if container || doc.nodes[kid].style.absolute {
+                doc.nodes[kid].style.display = match doc.nodes[kid].style.display {
+                    .Inline => .Block
+                    .InlineBlock => .Block
+                    .InlineFlex => .Flex
+                    other => other
+                }
+            }
+            fixed.push(k)
+        }
+        doc.nodes[i].kids = fixed
+    }
+}
+
+/// Decodes only the faces the document uses.
+fn load_fonts(d: [u8], mut doc: Doc) fails { Error } {
+    for i in 0..doc.nodes.len() {
+        let tag = doc.nodes[i].tag.clone()
+        if tag == "img" || tag == "svg" || tag == "br" { continue }
+        let f = pick_font(doc, doc.nodes[i].style)
+        doc.nodes[i].font = f.to_u32()
+        if doc.fonts[f].face.is_some() { continue }
+        let src = doc.fonts[f].src
+        let bytes = decode_base64(d[src.0..src.1])?
+        doc.fonts[f].face = .Some(load_woff2(bytes)?)
+    }
+}
+
+fn decode_base64(b: [u8]) -> Vec<u8> fails { Error } {
+    std.enc.base64_decode_vec_with(b, .Standard, .Lenient) catch { _ => fail .Html("bad base64") }
+}
+
+fn is_void(tag: str) -> bool { tag == "img" || tag == "br" || tag == "hr" || tag == "wbr" }
+
+fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
+    let stack: Vec<u32> = []
+    let at = from
+    while at < d.len() {
+        if d[at] != '<' {
+            let end = find(d, "<", at) ?? d.len()
+            let parent = stack[stack.len() - 1].to_u64()
+            let style = Style.inherit(doc.nodes[parent].style)
+            let text = unescape(str_of(d[at..end]))
+            if style.upper { text = text.upper() }
+            add(mut doc, stack, Node { tag: "", style, kids: [], text, is_text: true, src: (0, 0), natural: (0, 0) })
+            at = end
+            continue
+        }
+        if d[at + 1] == '/' {
+            stack.truncate(stack.len() - 1)
+            at = (find(d, ">", at) ?? d.len()) + 1
+            if stack.is_empty() { return }
+            continue
+        }
+        let name_end = at + 1
+        while d[name_end] != ' ' && d[name_end] != '>' && d[name_end] != '/' { name_end += 1 }
+        let tag = str_of(d[at + 1..name_end])
+        let style = if stack.is_empty() { root_style() } else { Style.inherit(doc.nodes[stack[stack.len() - 1].to_u64()].style) }
+        element_defaults(tag, mut style)
+        let src = (0u64, 0u64)
+        let i = name_end
+        let closed = false
+        while d[i] != '>' {
+            if d[i] == '/' {
+                closed = true
+                i += 1
+                continue
+            }
+            if d[i] == ' ' {
+                i += 1
+                continue
+            }
+            let eq = i
+            while d[eq] != '=' && d[eq] != '>' && d[eq] != ' ' { eq += 1 }
+            if d[eq] != '=' {
+                i = eq
+                continue
+            }
+            let name = str_of(d[i..eq])
+            let end = find(d, "\"", eq + 2) ?? d.len()
+            if name == "style" { apply_styles(unescape(str_of(d[eq + 2..end])), mut style, mut doc) }
+            if name == "src" { src = (eq + 2, end) }
+            i = end + 1
+        }
+        if tag == "svg" {
+            let end = (find(d, "</svg>", at) ?? d.len()) + 6
+            add(mut doc, stack, Node { tag, style, kids: [], text: "", is_text: false, src: (at, end), natural: (0, 0) })
+            at = end
+            continue
+        }
+        let void = closed || is_void(tag)
+        let id = add(mut doc, stack, Node { tag, style, kids: [], text: "", is_text: false, src, natural: (0, 0) })
+        if !void { stack.push(id) }
+        at = i + 1
+    }
+}
+
+fn add(mut doc: Doc, stack: Vec<u32>, move node: Node) -> u32 {
+    let id = doc.nodes.len().to_u32()
+    doc.nodes.push(node)
+    if !stack.is_empty() { doc.nodes[stack[stack.len() - 1].to_u64()].kids.push(id) }
+    id
+}
+
+fn unescape(s: str) -> str {
+    if !s.contains("&") { return s.clone() }
+    s.replace("&quot;", "\"").replace("&lt;", "<").replace("&gt;", ">").replace("&#x27;", "'").replace("&amp;", "&")
+}
+
+/// Browser defaults that survive the document's `* { margin: 0; padding: 0 }` reset.
+fn element_defaults(tag: str, mut s: Style) {
+    let blocks: Vec<str> = ["div", "article", "section", "p", "h1", "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "pre", "hr"]
+    if blocks.contains(tag) { s.display = .Block }
+    if tag == "strong" || tag == "b" || tag == "h1" || tag == "h2" || tag == "h3" || tag == "h4" { s.weight = 700 }
+    if tag == "em" || tag == "i" { s.italic = true }
+    if tag == "s" { s.strike = true }
+    if tag == "img" { s.clip = true }
+}
+
+/// Splits on `sep` outside quotes and parentheses.
+fn split_top(s: str, sep: u8) -> Vec<str> {
+    let out: Vec<str> = []
+    let depth: i32 = 0
+    let quote: u8 = 0
+    let from: u64 = 0
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if quote != 0 {
+            if c == quote { quote = 0 }
+        } else if c == '"' || c == '\'' {
+            quote = c
+        } else if c == '(' {
+            depth += 1
+        } else if c == ')' {
+            depth -= 1
+        } else if c == sep && depth == 0 {
+            if i > from { out.push(s[from..i].trim()) }
+            from = i + 1
+        }
+    }
+    if from < s.len() { out.push(s[from..s.len()].trim()) }
+    out
+}
+
+fn number(s: str) -> f32 { (std.num.parse_f64(s) ?? 0.0).to_f32() }
+
+/// A CSS length in pixels, or a percentage.
+fn parse_size(s: str, em: f32) -> Option<(f32, bool)> {
+    if s.ends_with("rem") { return .Some((number(s[0..s.len() - 3]) * 16.0, false)) }
+    if s.ends_with("em") { return .Some((number(s[0..s.len() - 2]) * em, false)) }
+    if s.ends_with("px") { return .Some((number(s[0..s.len() - 2]), false)) }
+    if s.ends_with("%") { return .Some((number(s[0..s.len() - 1]) / 100.0, true)) }
+    if s == "0" { return .Some((0.0, false)) }
+    .None
+}
+
+fn units(px: f32) -> i32 { (px * UNIT.to_f32()).to_i32() }
+
+fn parse_len(s: str, em: f32) -> Len {
+    if parse_size(s, em) is .Some(v) { if v.1 { .Pct(v.0) } else { .Px(units(v.0)) } } else { .Auto }
+}
+
+fn px_of(l: Len) -> i32 { if l is .Px(v) { v } else { 0 } }
+
+fn parse_sides(s: str, em: f32) -> Sides {
+    let v: Vec<Len> = [parse_len(p, em) for p in split_top(s, ' ')]
+    let n = v.len()
+    let top = v[0]
+    let right = if n > 1 { v[1] } else { top }
+    let bottom = if n > 2 { v[2] } else { top }
+    let left = if n > 3 { v[3] } else { right }
+    Sides { top, right, bottom, left }
+}
+
+fn hex(c: u8) -> u32 {
+    if c >= 'a' { (c - 'a').to_u32() + 10 } else if c >= 'A' { (c - 'A').to_u32() + 10 } else { (c - '0').to_u32() }
+}
+
+fn parse_color(s: str, current: Color) -> Option<Color> {
+    if s == "transparent" { return .Some(CLEAR) }
+    if s == "currentColor" || s == "currentcolor" { return .Some(current) }
+    if s.starts_with("#") && s.len() >= 7 {
+        let a: u32 = if s.len() == 9 { hex(s.byte(7)) * 16 + hex(s.byte(8)) } else { 255 }
+        return .Some(Color {
+            r: hex(s.byte(1)) * 16 + hex(s.byte(2))
+            g: hex(s.byte(3)) * 16 + hex(s.byte(4))
+            b: hex(s.byte(5)) * 16 + hex(s.byte(6))
+            a
+        })
+    }
+    if s.starts_with("rgb") {
+        let v = split_top(s.replace(",", " ").replace("/", " ").replace("(", " ").replace(")", " "), ' ')
+        if v.len() < 4 { return .None }
+        let a: f32 = 1.0
+        if v.len() > 4 {
+            let last = v[4].clone()
+            a = if last.ends_with("%") { number(last[0..last.len() - 1]) / 100.0 } else { number(last) }
+        }
+        return .Some(Color {
+            r: number(v[1]).to_u32()
+            g: number(v[2]).to_u32()
+            b: number(v[3]).to_u32()
+            a: (a * 255.0 + 0.5).to_u32()
+        })
+    }
+    .None
+}
+
+fn parse_align(s: str) -> Align {
+    match s {
+        "center" => .Center
+        "start" => .Start
+        "flex-start" => .Start
+        "end" => .End
+        "flex-end" => .End
+        "stretch" => .Stretch
+        "baseline" => .Baseline
+        "space-between" => .Between
+        _ => .Auto
+    }
+}
+
+/// `a / b` grid lines. An end line that does not follow the start is dropped, as CSS says.
+fn parse_lines(s: str) -> (u32, u32) {
+    let v = split_top(s, '/')
+    let a = number(v[0]).to_u32()
+    let b = if v.len() > 1 { number(v[1]).to_u32() } else { a + 1 }
+    if b <= a { (a, a + 1) } else { (a, b) }
+}
+
+fn apply_styles(css: str, mut s: Style, mut doc: Doc) {
+    let list = split_top(css, ';')
+    // Font size first: `em` lengths in the same rule use it.
+    for item in list {
+        if item.starts_with("font-size:") {
+            if parse_size(item[10..item.len()].trim(), s.font_size) is .Some(v) { s.font_size = if v.1 { v.0 * s.font_size } else { v.0 } }
+        }
+        if item.starts_with("color:") {
+            if parse_color(item[6..item.len()].trim(), s.color) is .Some(c) {
+                s.color = c
+                s.border_color = [c; 4]
+            }
+        }
+    }
+    for item in list {
+        let colon = item.find(":") ?? 0
+        if colon == 0 { continue }
+        let name = item[0..colon].trim()
+        let value = item[colon + 1..item.len()].trim()
+        if !apply(name, value, mut s, doc.families) && !doc.unknown.contains(item) { doc.unknown.push(item.clone()) }
+    }
+    for i in 0..4u64 { if !s.border_solid { s.border[i] = 0 } }
+}
+
+/// Applies one declaration; false when the engine does not know it.
+fn apply(name: str, value: str, mut s: Style, families: Vec<str>) -> bool {
+    let em = s.font_size
+    match name {
+        "color" => {}
+        "font-size" => {}
+        "background-color" => s.background = parse_color(value, s.color) ?? s.background
+        "background" => s.background = parse_color(value, s.color) ?? s.background
+        "opacity" => s.opacity = number(value)
+        "font-weight" => s.weight = number(value).to_u32()
+        "font-style" => s.italic = value == "italic"
+        "font-family" => {
+            for f in split_top(value, ',') {
+                let plain = f.replace("\"", "")
+                let hit = false
+                for i in 0..families.len() {
+                    if families[i] == plain {
+                        s.family = i.to_u32()
+                        hit = true
+                    }
+                }
+                if hit { break }
+            }
+        }
+        "line-height" => {
+            if parse_size(value, em) is .Some(v) {
+                s.line_height = if v.1 { .Px(units(v.0 * em)) } else { .Px(units(v.0)) }
+            } else {
+                s.line_height = .Times(number(value))
+            }
+        }
+        "white-space" => {
+            s.space = match value {
+                "nowrap" => .Nowrap
+                "pre" => .Pre
+                "pre-wrap" => .PreWrap
+                "pre-line" => .PreLine
+                "break-spaces" => .BreakSpaces
+                _ => .Normal
+            }
+        }
+        "word-wrap" => s.break_word = value == "break-word" || value == "anywhere"
+        "overflow-wrap" => s.break_word = value == "break-word" || value == "anywhere"
+        "word-break" => s.break_word = s.break_word || value == "break-word" || value == "break-all"
+        "text-transform" => s.upper = value == "uppercase"
+        "text-decoration" => {
+            if value.contains("underline") { s.underline = true }
+            if value.contains("line-through") { s.strike = true }
+        }
+        "margin" => s.margin = parse_sides(value, em)
+        "margin-top" => s.margin.top = parse_len(value, em)
+        "margin-right" => s.margin.right = parse_len(value, em)
+        "margin-bottom" => s.margin.bottom = parse_len(value, em)
+        "margin-left" => s.margin.left = parse_len(value, em)
+        "padding" => s.padding = parse_sides(value, em)
+        "padding-top" => s.padding.top = parse_len(value, em)
+        "padding-right" => s.padding.right = parse_len(value, em)
+        "padding-bottom" => s.padding.bottom = parse_len(value, em)
+        "padding-left" => s.padding.left = parse_len(value, em)
+        "border" => { for i in 0..4u64 { border_side(value, em, i, mut s) } }
+        "border-top" => border_side(value, em, 0, mut s)
+        "border-right" => border_side(value, em, 1, mut s)
+        "border-bottom" => border_side(value, em, 2, mut s)
+        "border-left" => border_side(value, em, 3, mut s)
+        "border-style" => s.border_solid = value == "solid"
+        "border-color" => s.border_color = [parse_color(value, s.color) ?? s.color; 4]
+        "border-width" => {
+            let v = parse_sides(value, em)
+            s.border = [px_of(v.top), px_of(v.right), px_of(v.bottom), px_of(v.left)]
+        }
+        "border-radius" => {
+            let v = parse_sides(value, em)
+            s.radius = [v.top, v.right, v.bottom, v.left]
+        }
+        "border-top-left-radius" => s.radius[0] = parse_len(value, em)
+        "border-top-right-radius" => s.radius[1] = parse_len(value, em)
+        "border-bottom-right-radius" => s.radius[2] = parse_len(value, em)
+        "border-bottom-left-radius" => s.radius[3] = parse_len(value, em)
+        "width" => s.width = parse_len(value, em)
+        "height" => s.height = parse_len(value, em)
+        "min-width" => s.min_width = parse_len(value, em)
+        "min-height" => s.min_height = parse_len(value, em)
+        // `max-content` as a maximum never binds a shrink-to-fit box, so it reads as no maximum.
+        "max-width" => s.max_width = parse_len(value, em)
+        "max-height" => s.max_height = parse_len(value, em)
+        "position" => {
+            s.absolute = value == "absolute"
+            s.relative = value == "relative"
+        }
+        "top" => s.inset.top = parse_len(value, em)
+        "right" => s.inset.right = parse_len(value, em)
+        "bottom" => s.inset.bottom = parse_len(value, em)
+        "left" => s.inset.left = parse_len(value, em)
+        "inset" => s.inset = parse_sides(value, em)
+        "overflow" => s.clip = value != "visible"
+        "contain" => s.clip = s.clip || value == "paint"
+        "display" => {
+            s.display = match value {
+                "block" => .Block
+                "flow-root" => .Block
+                "inline-block" => .InlineBlock
+                "flex" => .Flex
+                "inline-flex" => .InlineFlex
+                "grid" => .Grid
+                "none" => .None
+                _ => .Inline
+            }
+        }
+        "flex" => {
+            let v = split_top(value, ' ')
+            if value == "none" {
+                s.grow = 0.0
+                s.shrink = 0.0
+                s.basis = .Auto
+            } else {
+                s.grow = number(v[0])
+                s.shrink = if v.len() > 1 { number(v[1]) } else { 1.0 }
+                s.basis = if v.len() > 2 { parse_len(v[2], em) } else { .Px(0) }
+            }
+        }
+        "flex-grow" => s.grow = number(value)
+        "flex-shrink" => s.shrink = number(value)
+        "flex-basis" => s.basis = parse_len(value, em)
+        "align-items" => s.align_items = parse_align(value)
+        "align-self" => s.align_self = parse_align(value)
+        "justify-content" => s.justify_content = parse_align(value)
+        "justify-self" => s.justify_self = parse_align(value)
+        "gap" => {
+            s.row_gap = px_of(parse_len(value, em))
+            s.column_gap = s.row_gap
+        }
+        "row-gap" => s.row_gap = px_of(parse_len(value, em))
+        "column-gap" => s.column_gap = px_of(parse_len(value, em))
+        "grid-template-columns" => {
+            let v = split_top(value, ' ')
+            if v.len() > 4 { return false }
+            s.track_count = v.len().to_u32()
+            for i in 0..v.len() {
+                s.tracks[i] = if v[i].starts_with("minmax(0") || v[i].starts_with("repeat(auto-fill") || v[i].ends_with("fr") {
+                    Track.Flex(1.0)
+                } else if v[i] == "min-content" {
+                    Track.MinContent
+                } else if parse_len(v[i], em) is .Px(w) {
+                    Track.Px(w)
+                } else {
+                    Track.Auto
+                }
+            }
+        }
+        "grid-column" => s.column = parse_lines(value)
+        "grid-row" => s.row = parse_lines(value)
+        "vertical-align" => {
+            s.vertical = match value {
+                "top" => .Top
+                "bottom" => .Bottom
+                "middle" => .Middle
+                _ => .Baseline
+            }
+        }
+        "object-fit" => {
+            s.fit = match value {
+                "contain" => .Contain
+                "cover" => .Cover
+                _ => .Fill
+            }
+        }
+        // Defaults here already, or without effect on a still image.
+        "box-sizing" => {}
+        "text-indent" => {}
+        "text-rendering" => {}
+        "text-overflow" => {}
+        "user-select" => {}
+        "z-index" => {}
+        "grid-auto-flow" => {}
+        "grid-template-rows" => s.rows_fill = value.contains("fr")
+        "background-clip" => {}
+        _ => return false
+    }
+    true
+}
+
+fn border_side(value: str, em: f32, side: u64, mut s: Style) {
+    for part in split_top(value, ' ') {
+        if part == "solid" { s.border_solid = true }
+        if parse_size(part, em) is .Some(v) { s.border[side] = units(v.0) }
+        if parse_color(part, s.color) is .Some(c) { s.border_color[side] = c }
+    }
+}
+
+/// The CSS font matching order for weight, within one family and style.
+fn weight_rank(want: u32, have: u32) -> u32 {
+    if want == have { return 0 }
+    if want >= 400 && want <= 500 {
+        if have > want && have <= 500 { return have - want }
+        if have < want { return 1000 + want - have }
+        return 2000 + have - want
+    }
+    if want < 400 {
+        if have < want { return want - have }
+        return 1000 + have - want
+    }
+    if have > want { have - want } else { 1000 + want - have }
+}
+
+fn pick_font(doc: Doc, s: Style) -> u64 {
+    let best: u64 = 0
+    let score: u32 = 0xFFFFFFFF
+    for i in 0..doc.fonts.len() {
+        if doc.fonts[i].family != doc.families[s.family.to_u64()] { continue }
+        let slant: u32 = if doc.fonts[i].italic == s.italic { 0 } else { 10000 }
+        let rank = slant + weight_rank(s.weight, doc.fonts[i].weight)
+        if rank < score {
+            score = rank
+            best = i
+        }
+    }
+    best
+}

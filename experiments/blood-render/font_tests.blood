@@ -1,0 +1,11 @@
+namespace er
+
+test "255UInt16 covers its four forms" {
+    let d: [u8; 8] = [252, 253, 1, 2, 255, 4, 254, 4]
+    let at: u64 = 0
+    assert short255(d, mut at) == 252
+    assert short255(d, mut at) == 258
+    assert short255(d, mut at) == 257
+    assert short255(d, mut at) == 510
+    assert at == 8
+}

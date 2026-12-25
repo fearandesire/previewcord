@@ -1,0 +1,241 @@
+/// Draws laid-out fragments in document order.
+namespace er
+
+struct Painter {
+    canvas: Canvas
+    images: Vec<Loaded>
+}
+
+/// A decoded image, kept because icons repeat.
+struct Loaded {
+    src: (u64, u64)
+    pixels: image.Image
+}
+
+/// Device pixels per CSS pixel: the screenshot's `deviceScaleFactor`.
+const ZOOM: i32 = 2
+
+/// Boxes snap to whole CSS pixels before they are scaled, as they do in Chromium.
+fn to_px(v: i32) -> i32 { ((v + UNIT / 2) >> 6) * ZOOM }
+
+fn device(v: i32) -> f32 { v.to_f32() * ZOOM.to_f32() / UNIT.to_f32() }
+
+fn snapped(x: i32, y: i32, w: i32, h: i32) -> Rect {
+    Rect { x0: to_px(x), y0: to_px(y), x1: to_px(x + w), y1: to_px(y + h) }
+}
+
+fn radius(l: Len, w: i32, h: i32) -> (f32, f32) {
+    match l {
+        .Px(v) => {
+            let r = device(std.num.min(v, std.num.min(w, h) / 2))
+            (r, r)
+        }
+        .Pct(p) => (device(w) * p, device(h) * p)
+        .Auto => (0.0, 0.0)
+    }
+}
+
+fn round_of(s: Style, x: i32, y: i32, w: i32, h: i32) -> Round {
+    Round {
+        at: snapped(x, y, w, h)
+        tl: radius(s.radius[0], w, h)
+        tr: radius(s.radius[1], w, h)
+        br: radius(s.radius[2], w, h)
+        bl: radius(s.radius[3], w, h)
+    }
+}
+
+fn fade(c: Color, opacity: f32) -> Color { Color { a: (c.a.to_f32() * opacity + 0.5).to_u32(), ..c } }
+
+/// Renders a document to PNG bytes.
+pub fn render(d: [u8]) -> Vec<u8> fails { Error } {
+    let l = layout_document(parse_document(d)?, 1280)
+    let top = l.top.to_u64()
+    let w = css_ceil(l.frags[top].w)
+    let h = css_ceil(l.frags[top].h)
+    if l.frags[top].kids.is_empty() { fail .Html("nothing to draw") }
+    let root = l.frags[top].kids[0].to_u64()
+    if w <= 0 || h <= 0 || w > 16384 || h > 32768 { fail .Html("unusable page size") }
+    let page = l.style(l.frags[root].node).background
+    let p = Painter { canvas: Canvas.new(w, h, page), images: [] }
+    let clip = Rect { x0: 0, y0: 0, x1: w, y1: h }
+    p.draw(d, l, l.top, 0, 0, 1.0, clip, [])?
+    let img = image.Image { w: w.to_u32(), h: h.to_u32(), pixels: std.mem.take(mut p.canvas.px) }
+    image.png_encode(img) catch { _ => fail .Image("PNG encoding failed") }
+}
+
+/// The screenshot page rounds `#root` up to whole CSS pixels.
+fn css_ceil(v: i32) -> i32 { ((v + UNIT - 1) >> 6) * ZOOM }
+
+fn Painter.draw(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, oy: i32, opacity: f32, clip: Rect, rounds: Vec<Round>) fails { Error } {
+    let i = frag.to_u64()
+    let x = ox + l.frags[i].x
+    let y = oy + l.frags[i].y
+    let w = l.frags[i].w
+    let h = l.frags[i].h
+    let node = l.frags[i].node
+    let s = l.style(node)
+    match l.frags[i].part {
+        .Text(run) => {
+            p.text(l, run, s, x, y, w, opacity, clip)
+            return
+        }
+        .Inline { first, last } => {
+            let r = round_of(s, x, y, w, h)
+            let e = border_px(s)
+            if !first {
+                r.tl = (0.0, 0.0)
+                r.bl = (0.0, 0.0)
+                e.left = 0
+            }
+            if !last {
+                r.tr = (0.0, 0.0)
+                r.br = (0.0, 0.0)
+                e.right = 0
+            }
+            p.decorate(s, r, e, opacity, clip)
+            return
+        }
+        .Box => {}
+    }
+    // Line boxes share their container's node and draw nothing themselves.
+    let is_line = l.lines.contains(frag)
+    let inner_clip = clip
+    let inner_rounds = rounds.clone()
+    let see = opacity
+    if !is_line {
+        see = opacity * s.opacity
+        let r = round_of(s, x, y, w, h)
+        p.decorate(s, r, border_px(s), see, clip)
+        if l.is_replaced(node) {
+            p.picture(d, l, node, r, see, clip, rounds)?
+            return
+        }
+        if s.clip {
+            let inside = r.inner(border_px(s))
+            inner_clip = clip.meet(inside.at)
+            if !inside.plain() { inner_rounds.push(inside) }
+        }
+    }
+    for k in l.frags[i].kids { p.draw(d, l, k, x, y, see, inner_clip, inner_rounds)? }
+}
+
+fn border_px(s: Style) -> Edges {
+    Edges { top: s.border[0] / UNIT * ZOOM, right: s.border[1] / UNIT * ZOOM, bottom: s.border[2] / UNIT * ZOOM, left: s.border[3] / UNIT * ZOOM }
+}
+
+fn Painter.decorate(mut p: Painter, s: Style, r: Round, e: Edges, opacity: f32, clip: Rect) {
+    p.canvas.fill_round(r, fade(s.background, opacity), clip)
+    if e.top + e.right + e.bottom + e.left > 0 {
+        let colors: [Color; 4] = [fade(s.border_color[0], opacity), fade(s.border_color[1], opacity), fade(s.border_color[2], opacity), fade(s.border_color[3], opacity)]
+        p.canvas.border(r, e, colors, clip)
+    }
+}
+
+fn Painter.text(mut p: Painter, l: Layout, run: u32, s: Style, x: i32, y: i32, w: i32, opacity: f32, clip: Rect) {
+    let r = run.to_u64()
+    let node = l.runs[r].node
+    let (ascent, _) = l.metrics(node)
+    let color = fade(s.color, opacity)
+    let table = text_table(color)
+    let base = device(y + ascent * UNIT)
+    let pen = device(x)
+    let size = s.font_size * ZOOM.to_f32()
+    if l.doc.fonts[l.doc.nodes[node.to_u64()].font.to_u64()].face is .Some(face) {
+        let scale = size / face.upem
+        for g in l.runs[r].glyphs {
+            p.canvas.glyph(face, g.id, size, pen, base, color, table, clip)
+            pen += g.advance.to_f32() * scale
+        }
+    }
+    if s.underline || s.strike {
+        let thick = std.num.max((size / 16.0).round().to_i32(), 1)
+        let up = if s.strike { -(size * 0.28) } else { size * 0.1 }
+        let top = (base + up).round().to_i32()
+        let bar = Rect { x0: to_px(x), y0: top, x1: to_px(x + w), y1: top + thick }
+        let square = (0.0f32, 0.0f32)
+        p.canvas.fill_round(Round { at: bar, tl: square, tr: square, br: square, bl: square }, color, clip)
+    }
+}
+
+fn Painter.picture(mut p: Painter, d: [u8], l: Layout, node: u32, r: Round, opacity: f32, clip: Rect, rounds: Vec<Round>) fails { Error } {
+    let n = node.to_u64()
+    let src = l.doc.nodes[n].src
+    let w = r.at.x1 - r.at.x0
+    let h = r.at.y1 - r.at.y0
+    if w <= 0 || h <= 0 || src.1 <= src.0 { return }
+    let cover = if r.plain() { Vec.filled<u8>(w.to_u64() * h.to_u64(), 255) } else { round_cover(r.at, r) }
+    for outer in rounds {
+        let mask = round_cover(r.at, outer)
+        for i in 0..cover.len() { cover[i] = (cover[i].to_u32() * mask[i].to_u32() / 255).to_u8() }
+    }
+    let alpha = (opacity * 255.0 + 0.5).to_u32()
+    let index = p.load(d, l, node, w, h, src)?
+    let shown = r.at
+    let s = l.style(node)
+    let iw = p.images[index].pixels.w.to_f32()
+    let ih = p.images[index].pixels.h.to_f32()
+    if s.fit != .Fill && (iw * h.to_f32() - ih * w.to_f32()).abs() > 1.0 {
+        let kx = w.to_f32() / iw
+        let ky = h.to_f32() / ih
+        let k = if s.fit == .Contain { std.f32.min(kx, ky) } else { std.f32.max(kx, ky) }
+        let fw = (iw * k).round().to_i32()
+        let fh = (ih * k).round().to_i32()
+        // Where the scaled image starts inside the box; negative when `cover` crops it.
+        let left = (w - fw) >> 1
+        let top = (h - fh) >> 1
+        shown = Rect { x0: r.at.x0 + left, y0: r.at.y0 + top, x1: r.at.x0 + left + fw, y1: r.at.y0 + top + fh }
+        let moved = Vec.filled<u8>(fw.to_u64() * fh.to_u64(), 0)
+        for y in std.num.max(top, 0)..std.num.min(top + fh, h) {
+            for x in std.num.max(left, 0)..std.num.min(left + fw, w) {
+                moved[(y - top).to_u64() * fw.to_u64() + (x - left).to_u64()] = cover[y.to_u64() * w.to_u64() + x.to_u64()]
+            }
+        }
+        cover = moved
+    }
+    p.canvas.image(p.images[index].pixels, shown, alpha, cover, clip)
+}
+
+/// Decodes an image once per source; SVG is drawn at its final size.
+fn Painter.load(mut p: Painter, d: [u8], l: Layout, node: u32, w: i32, h: i32, src: (u64, u64)) -> u64 fails { Error } {
+    let vector = l.doc.nodes[node.to_u64()].tag == "svg"
+    let raw = d[src.0..src.1]
+    for i in 0..p.images.len() {
+        let old = p.images[i].src
+        let same_size = p.images[i].pixels.w == w.to_u32() && p.images[i].pixels.h == h.to_u32()
+        let is_svg = vector || starts(raw, "data:image/svg")
+        if old.1 - old.0 == src.1 - src.0 && (same_size || !is_svg) && d[old.0..old.1].eq(raw) { return i }
+    }
+    let pixels = if vector {
+        draw_svg(own_svg(raw, l.style(node).color), w, h)?
+    } else {
+        let .Some(comma) = find(raw, ";base64,", 0) else { fail .Image("only base64 data URLs are drawn") }
+        let bytes = decode_base64(raw[comma + 8..raw.len()])?
+        if starts(raw, "data:image/svg") {
+            draw_svg(bytes, w, h)?
+        } else {
+            image.decode(bytes, image.Caps {}) catch { _ => fail .Image("undecodable image") }
+        }
+    }
+    p.images.push(Loaded { src, pixels: move pixels })
+    p.images.len() - 1
+}
+
+fn starts(d: [u8], s: str) -> bool { find(d[0..std.num.min(d.len(), s.len())], s, 0).is_some() }
+
+fn draw_svg(bytes: Vec<u8>, w: i32, h: i32) -> image.Image fails { Error } {
+    let drawn = svg.render(bytes, w.to_u64(), h.to_u64()) catch { _ => fail .Image("undrawable SVG") }
+    image.Image { w: drawn.width.to_u32(), h: drawn.height.to_u32(), pixels: move drawn.pixels }
+}
+
+/// An inline `<svg>` as a document of its own, with `currentColor` filled in.
+fn own_svg(raw: [u8], c: Color) -> Vec<u8> {
+    let text = str_of(raw).replace("currentColor", "rgb(${c.r},${c.g},${c.b})")
+    let at = text.find(" style=\"") ?? text.len()
+    let open = text.find(">") ?? 0
+    if at < open {
+        let end = text.find_from("\"", at + 8) ?? at
+        text = "${text[0..at]}${text[end + 1..text.len()]}"
+    }
+    std.bytes.of_str(text.replace("<svg ", "<svg xmlns=\"http://www.w3.org/2000/svg\" "))
+}
