@@ -70,7 +70,7 @@ async function messageHtml(sourceCase: SourceCase): Promise<string> {
 	const previous = {
 		author: data.author!,
 		...(data.flags === undefined ? {} : { flags: data.flags }),
-		theme: "dark",
+		theme: "ash",
 		width: MESSAGE_WIDTH,
 		timestamp: SENT_AT,
 		now: MEASURED_AT,
@@ -156,7 +156,7 @@ function reportMarkdown(
 		"",
 		`Source: jamie5w/discord-ui-mcp at \`${commit}\`. Its expected rectangles were measured from the live Discord web client; this is not previewcord's own capture.`,
 		"",
-		"Conditions: Ash theme and 1264 px message list, en-GB, UTC, gg sans. This run matched the width, UTC clock and cached gg sans/gg mono fonts. previewcord does not support Ash or en-GB, so it rendered Dark with its en-US timestamp formatting. Modal upload hints are 10 MB in previewcord rather than the source's 20 MB. Rectangle error is the largest absolute difference among x, y, width and height; the bar is 0.55 px.",
+		"Conditions: Ash theme and 1264 px message list, en-GB, UTC, gg sans. This run matched the theme, width, UTC clock and cached gg sans/gg mono fonts. previewcord has no en-GB formatting, so timestamps are en-US. Modal upload hints are 10 MB in previewcord rather than the source's 20 MB. Rectangle error is the largest absolute difference among x, y, width and height; the bar is 0.55 px.",
 		"",
 		`| Cases | Rectangles compared | Passed | Failed over 0.55 px | Excluded | Missing targets | Worst error px | Median error px |`,
 		`| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |`,
@@ -347,7 +347,7 @@ const summary = geometrySummary(results);
 await mkdir(outDir, { recursive: true });
 await writeFile(
 	join(outDir, "results.json"),
-	`${JSON.stringify({ source: { repository: "jamie5w/discord-ui-mcp", commit }, conditions: { sourceTheme: "Ash", renderedTheme: "dark", width: MESSAGE_WIDTH, sourceLocale: "en-GB", renderedLocale: "en-US", timeZone: "UTC", fonts: "cached gg sans and gg mono", modalUploadHint: "10 MB (source: 20 MB)" }, summary, assetFailures, fixtures: results }, null, "\t")}\n`,
+	`${JSON.stringify({ source: { repository: "jamie5w/discord-ui-mcp", commit }, conditions: { sourceTheme: "Ash", renderedTheme: "ash", width: MESSAGE_WIDTH, sourceLocale: "en-GB", renderedLocale: "en-US", timeZone: "UTC", fonts: "cached gg sans and gg mono", modalUploadHint: "10 MB (source: 20 MB)" }, summary, assetFailures, fixtures: results }, null, "\t")}\n`,
 );
 const report = reportMarkdown(results, summary);
 const mappings = mappingsMarkdown(results);

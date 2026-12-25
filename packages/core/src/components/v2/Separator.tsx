@@ -23,8 +23,7 @@ export function Separator({ component, theme = "dark", path }: SeparatorProps) {
 			{...dpPath(path)}
 			role={divider ? "separator" : undefined}
 			style={{
-				margin: large && divider ? "8px 0" : 0,
-				height: large && !divider ? 16 : undefined,
+				margin: large ? "8px 0" : 0,
 				borderBottom: divider ? `1px solid ${tokens["background-mod-strong"]}` : undefined,
 			}}
 		/>

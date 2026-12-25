@@ -1,4 +1,5 @@
 import type { APIFileComponent } from "discord-api-types/v10";
+import type { RenderContext } from "../../lib/context.js";
 import type { DraftFile } from "../../types.js";
 import { resolveAttachmentUri } from "../../lib/attachmentUri.js";
 import { dpPath } from "../../lib/dpPath.js";
@@ -12,6 +13,7 @@ interface FileProps {
 	component: APIFileComponent;
 	files?: DraftFile[];
 	theme?: DiscordTheme;
+	message?: RenderContext | undefined;
 	path?: string | undefined;
 }
 
@@ -37,7 +39,7 @@ function FileIcon({ theme, tokens }: { theme: DiscordTheme; tokens: DiscordToken
 	);
 }
 
-export function File({ component, files = [], theme = "dark", path }: FileProps) {
+export function File({ component, files = [], theme = "dark", message, path }: FileProps) {
 	const tokens = getDiscordTokens(theme);
 	const file: APIFileComponent["file"] | undefined = component.file;
 	const raw = file?.url ?? "";
@@ -48,7 +50,8 @@ export function File({ component, files = [], theme = "dark", path }: FileProps)
 		(raw.startsWith("attachment://")
 			? raw.slice("attachment://".length)
 			: (resolved.split("/").pop() ?? "file"));
-	const size = component.size;
+	const attachment = message?.message.attachments?.find((a) => a.filename === filename);
+	const size = component.size ?? attachment?.size;
 
 	const card = (
 		<div

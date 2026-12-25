@@ -211,7 +211,7 @@ export async function rivalMessage(
 		timestamp: SENT_AT,
 		now: MEASURED_AT,
 		timeZone: "UTC",
-		theme: "dark",
+		theme: "ash",
 		width: MESSAGE_WIDTH,
 		...(fixture.edit ? { edited_timestamp: SENT_AT } : {}),
 		...(fixture.reactions ? { reactions: fixture.reactions.map(reaction) } : {}),
@@ -250,7 +250,7 @@ export async function rivalModal(rivalDir: string, sourceCase: SourceCase): Prom
 	);
 	return {
 		modal,
-		theme: "dark",
+		theme: "ash",
 		application: { name: "Testing Application" },
 		...(Object.keys(errors).length ? { state: { errors } } : {}),
 	};
