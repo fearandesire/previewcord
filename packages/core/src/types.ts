@@ -7,6 +7,7 @@ import type {
 	APIPoll,
 	APIReaction,
 } from "discord-api-types/v10";
+import type { DiscordTheme } from "./lib/theme.js";
 
 export interface DraftFile {
 	name: string;
@@ -99,7 +100,7 @@ export interface RenderMessage {
 	now?: string;
 	/** IANA time zone for every rendered time. Defaults to UTC. */
 	timeZone?: string;
-	theme?: "dark" | "light";
+	theme?: DiscordTheme;
 	/** Screenshot-calibrated refreshed Discord controls; default preserves legacy styling. */
 	appearance?: "legacy" | "refresh";
 	/** Message width in CSS pixels; shrinks to fit its parent. */

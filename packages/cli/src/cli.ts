@@ -14,6 +14,7 @@ import {
 	RULES,
 	closeBrowser,
 	compare,
+	discordThemes,
 	downloadFonts,
 	FONT_FAMILIES,
 	FontDownloadError,
@@ -65,7 +66,7 @@ Render options:
   -o, --out <path>         Output file ("-" for stdout). Default: <input>.png, or
                            preview.png for stdin; html and json default to stdout
   -f, --format <fmt>       png (default), html or json (the resolved Discord API body)
-      --theme <name>       dark (default) or light
+      --theme <name>       ${discordThemes.map((theme) => (theme === "dark" ? "dark (default)" : theme)).join(", ")}
       --width <px>         Message width in CSS pixels
       --mobile             390px phone viewport
       --scale <n>          PNG device scale factor, 1-4 (default 2)
@@ -368,7 +369,7 @@ async function main(argv: string[]): Promise<number> {
 		}
 
 		const format = oneOf<OutputFormat>("format", values.format, ["png", "html", "json"]) ?? "png";
-		const theme = oneOf("theme", values.theme, ["dark", "light"] as const);
+		const theme = oneOf("theme", values.theme, discordThemes);
 		const appearance = oneOf("appearance", values.appearance, ["legacy", "refresh"] as const);
 		const width = number("width", values.width, 64, 4096);
 		const scale = number("scale", values.scale, 1, 4);

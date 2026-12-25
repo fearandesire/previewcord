@@ -23,8 +23,16 @@ const LIGHT = new Set([
 	"buttons-styles",
 ]);
 
+// One snapshot per extra base theme, on a message that shows the message and embed surfaces.
+const EXTRA_THEMES: Record<string, readonly ("ash" | "onyx")[]> = {
+	"embed-full": ["ash", "onyx"],
+};
+
 for (const name of names) {
-	const themes = LIGHT.has(name) ? (["dark", "light"] as const) : (["dark"] as const);
+	const themes = [
+		...(LIGHT.has(name) ? (["dark", "light"] as const) : (["dark"] as const)),
+		...(EXTRA_THEMES[name] ?? []),
+	];
 	for (const theme of themes) {
 		test(`classic ${name} ${theme}`, async ({ page }) => {
 			const raw = JSON.parse(await readFile(new URL(`${name}.json`, dir), "utf8")) as

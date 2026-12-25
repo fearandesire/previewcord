@@ -8,6 +8,7 @@ import {
 	type APIThumbnailComponent,
 } from "discord-api-types/v10";
 import type { RenderContext } from "../../lib/context.js";
+import type { DiscordTheme } from "../../lib/theme.js";
 import type { DraftFile } from "../../types.js";
 import type { ReactNode } from "react";
 import { childPath, dpPath } from "../../lib/dpPath.js";
@@ -20,7 +21,7 @@ import { Thumbnail, thumbnailPixels } from "./Thumbnail.js";
 interface SectionProps {
 	component: APISectionComponent;
 	files?: DraftFile[];
-	theme?: "dark" | "light";
+	theme?: DiscordTheme;
 	cdnBase?: string | undefined;
 	/** The message's names, times, SKUs and preview state. */
 	message?: RenderContext | undefined;

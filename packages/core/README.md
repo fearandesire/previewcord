@@ -51,7 +51,7 @@ The package also exports the individual components: `Embed`, `Button`, `ActionRo
 
 The keys that need explaining:
 
-- `theme` is `"dark"` (the default) or `"light"`.
+- `theme` is `"dark"` (the default), `"light"`, `"ash"` or `"onyx"`.
 - `flags` is the message flags bitfield. Set bit 15 (`1 << 15`, `IS_COMPONENTS_V2`) to render `components` as a Components V2 tree.
 - `files` is a list of `{ name, url }` entries. They resolve `attachment://name` URIs in the payload. An image with no matching file draws the client's "Image failed to load." tile.
 - `preview.openOverflow` draws one Components V2 overflow menu open. Name the menu by its JSON path, such as `$.components[1].components[2]`.

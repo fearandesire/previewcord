@@ -17,7 +17,7 @@
 ## Rendering-fidelity rules
 
 1. Discord's own design tokens, extracted from the live web client CSS, live in
-   `packages/core/src/tokens/discord.generated.ts` (`getDiscordTokens("dark" | "light")`, keyed by
+   `packages/core/src/tokens/discord.generated.ts` (`getDiscordTokens("dark" | "light" | "ash" | "onyx")`, keyed by
    Discord's CSS variable names). Regenerate with `bun run tokens:extract`; never edit by hand.
    The same run writes the client's component rules (embeds, message chrome, buttons, markdown,
    reactions, polls, modal inputs) to the git-ignored `.discord-css/reference/components.css`.
