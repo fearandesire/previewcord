@@ -25,6 +25,10 @@ export interface LoadedPayload {
 const MODULE_EXTENSIONS = new Set([".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".jsx", ".tsx"]);
 const GIT_PREFIX = "git:";
 
+/** Whether `source` is a module on disk, which loading runs. */
+export const isModulePath = (source: string): boolean =>
+	!source.startsWith(GIT_PREFIX) && MODULE_EXTENSIONS.has(extname(source));
+
 const messageOf = (error: unknown): string =>
 	error instanceof Error ? error.message : String(error);
 
@@ -39,7 +43,7 @@ async function readStdin(): Promise<string> {
 	return Buffer.concat(chunks).toString("utf8");
 }
 
-function parseJson(text: string, source: string): unknown {
+export function parseJson(text: string, source: string): unknown {
 	try {
 		return JSON.parse(text.replace(/^\uFEFF/, ""));
 	} catch (error) {

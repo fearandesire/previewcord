@@ -15,9 +15,11 @@ Find the command, in this order. The rest of this guide writes `previewcord` for
 2. In the project's dependencies, when `node_modules/.bin/previewcord` exists: `npx --no-install previewcord`.
 3. Neither: `npx -y previewcord`. It needs only Node 20.19+ and leaves the project alone.
 
-Asked to set previewcord up in a project, add this skill to it (skip this if it is already there): run `npx -y skills add fearandesire/previewcord -y` in the project folder.
+If the MCP tools `render_preview`, `validate_payload` and `compare_payloads` are available, you can call them instead; they do the same work.
 
-It comes from npm, so there is nothing to clone or build. Run `npm install -g previewcord` or add it to the project's dependencies only when the user asks.
+Asked to set previewcord up in a project, add this skill to it (skip if already there): run `npx -y skills add fearandesire/previewcord -y` in the project folder.
+
+Run `npm install -g previewcord` or add it to the project's dependencies only when the user asks.
 
 | Goal                                | Command                                                            |
 | ----------------------------------- | ------------------------------------------------------------------ |
@@ -72,7 +74,7 @@ previewcord compare git:main:src/panel.mjs src/panel.mjs -o change.png       # b
 previewcord compare old.json new.json --layout isolated -o change/ --json    # one image per part
 ```
 
-Use this after editing a bot's UI, to show the user the result in one image. Each side is a file, a module, `-` for stdin, or `git:<rev>:<path>`. `--json` lists every part with `path` and `status` (`added`, `removed`, `changed`, `unchanged`); `changedPixels` is a fraction, and 0 on a changed part means the edit is invisible, such as a new `custom_id`. Isolated output is one side-by-side image per part, unchanged parts included, with the status in the file name and in `manifest.json`. It outlines the changed regions; add `--highlight` for the same in the joined image. The image has no heading by default: `--title "Ticket panel"` adds one, `--labels "Old,New"` renames the sides, `--no-labels` hides them. Pass them to each command: both layouts take the same options.
+Use this after editing a bot's UI, to show the user the result in one image. Each side is a file, a module, `-` for stdin, or `git:<rev>:<path>`. `--json` lists every part with `path` and `status` (`added`, `removed`, `changed`, `unchanged`); `changedPixels` is a fraction, and 0 on a changed part means the edit is invisible, such as a new `custom_id`. Isolated output is one side-by-side image per part, unchanged parts included, with the status in the file name and in `manifest.json`. It outlines the changed regions; add `--highlight` for the same in the joined image. The image has no heading by default: `--title "Ticket panel"` adds one, `--labels "Old,New"` renames the sides, `--no-labels` hides them. Both layouts take the same options.
 
 ## Workflow
 

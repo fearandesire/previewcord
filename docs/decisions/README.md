@@ -13,3 +13,4 @@
 | [0009](./0009-component-dispatch-keyed-on-type.md)        | One dispatch keyed on ComponentType/IS_COMPONENTS_V2 | accepted |
 | [0010](./0010-render-backend-measured.md)                 | Keep Chromium for PNG, measured; cut install cost    | accepted |
 | [0011](./0011-fonts-fetched-at-user-request.md)           | Fetch Discord's fonts at the user's request          | accepted |
+| [0012](./0012-mcp-without-the-sdk.md)                     | Serve MCP from the CLI, without the SDK at runtime   | accepted |
