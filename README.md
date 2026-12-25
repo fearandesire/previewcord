@@ -38,7 +38,7 @@ npx -y previewcord demo
 
 To keep the `previewcord` command, run `npm install -g previewcord`.
 
-Pictures are drawn in Chrome, Chromium or Edge. If you have none, the first one downloads Chromium once, about 270 MB. On a bare Linux server, run `npx -y playwright install-deps chromium` first.
+Pictures are drawn in Chrome, Chromium or Edge. If you have none, the first one downloads Chromium once, about 270 MB. On a bare Linux server, run `npx -y playwright install-deps chromium` first. Run `npx -y previewcord doctor` to check Node, the browser and the font cache; it prints the exact fix command for anything missing.
 
 ### Add Discord's fonts (optional)
 

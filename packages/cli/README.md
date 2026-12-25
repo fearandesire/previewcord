@@ -29,7 +29,7 @@ npx -y skills add fearandesire/previewcord -y
 npx -y previewcord demo
 ```
 
-To keep the `previewcord` command, run `npm install -g previewcord`.
+To keep the `previewcord` command, run `npm install -g previewcord`. Run `npx -y previewcord doctor` to check Node, the browser and Discord's font cache; it prints the exact fix command for anything missing.
 
 The look is matched to Discord by eye, with no measured match score. The picture above was drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font. Run `previewcord fonts` once to download Discord's current faces into your user cache. See [known limitations](https://github.com/fearandesire/previewcord/blob/main/KNOWN-LIMITATIONS.md) and [every preview](https://github.com/fearandesire/previewcord/blob/main/docs/previews/README.md).
 
@@ -37,6 +37,7 @@ The look is matched to Discord by eye, with no measured match score. The picture
 
 ```bash
 previewcord demo                             # draw a built-in example to preview.png
+previewcord doctor                           # check Node, browser and font cache; print fixes
 previewcord fonts                            # download Discord's gg sans and gg mono (optional)
 previewcord validate payload.json --json
 previewcord render payload.json -o preview.png
@@ -47,12 +48,12 @@ Installs one dependency, `playwright-core` (no browser download). PNG output lau
 
 ## CLI
 
-`previewcord --help` prints the full reference. Commands: `demo`, `render`, `compare`, `validate`, `fonts`, `rules`. Every command takes `--json` and then prints exactly one JSON object on stdout, errors included.
+`previewcord --help` prints the full reference. Commands: `demo`, `render`, `compare`, `validate`, `fonts`, `rules`, `doctor`. Every command takes `--json` and then prints exactly one JSON object on stdout, errors included.
 
 | Exit | Meaning                                                                    |
 | ---- | -------------------------------------------------------------------------- |
 | 0    | success (validate: no errors)                                              |
-| 1    | validation errors (`validate`, or `render --strict`)                       |
+| 1    | validation errors, or `doctor` found a missing requirement                 |
 | 2    | bad command line                                                           |
 | 3    | input problem: missing file, bad JSON, module failed, unrecognized payload |
 | 4    | no browser could launch, or the page failed                                |
@@ -60,6 +61,10 @@ Installs one dependency, `playwright-core` (no browser download). PNG output lau
 | 6    | font download failed (offline, HTTP error, wrong content type or bad font) |
 
 On a Linux machine without Chromium's system libraries, a picture fails with exit 4 and the error code `BROWSER_DEPS_MISSING`; the message names the command that installs them. Nothing is installed for you.
+
+### Doctor
+
+`previewcord doctor` checks the three things a preview needs: Node.js (`>=20.19`), a Chromium-family browser that can launch, and whether Discord's gg sans and gg mono fonts are cached. It prints one line per check and the exact fix command for anything missing. Exit 0 means Node and a usable browser are ready; missing or uncached fonts are optional (the preview uses fallback fonts) and do not fail, while an old Node or an unusable browser exits 1. `--json` prints one object with `ok`, `command`, `node` (`version`, `required`, `ok`, `fix`), `browser` (`found`, `path`, `error`, `fix`), `fonts` (`cached`, `dir`, `faces`, `bytes`, `fetchedAt`, `fix`), `missing` and `durationMs`.
 
 ### Fonts
 

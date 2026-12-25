@@ -413,6 +413,63 @@ export async function downloadFonts(
 	}
 }
 
+export interface FontCacheStatus {
+	dir: string;
+	manifest: string;
+	cached: boolean;
+	faces: number;
+	bytes: number;
+	families: FontFamily[];
+	fetchedAt: string | null;
+}
+
+/**
+ * What is in the per-user font cache: whether gg sans is usable, how many faces and bytes
+ * are present, and when the cache was fetched. Rendering calls loadCachedFontCss() instead.
+ */
+export async function fontCacheStatus(dir = fontCacheDir()): Promise<FontCacheStatus> {
+	const root = resolve(dir);
+	const manifestPath = join(root, MANIFEST);
+	const manifest = await readManifest(root);
+	if (!manifest) {
+		return {
+			dir: root,
+			manifest: manifestPath,
+			cached: false,
+			faces: 0,
+			bytes: 0,
+			families: [],
+			fetchedAt: null,
+		};
+	}
+	const families = new Set<FontFamily>();
+	let faces = 0;
+	let bytes = 0;
+	for (const face of manifest.faces) {
+		if (!face || typeof face.file !== "string" || !/^[\w.-]+\.woff2$/.test(face.file)) continue;
+		if (!WANTED.has(face.family)) continue;
+		let data: Buffer;
+		try {
+			data = await readFile(join(root, face.file));
+		} catch {
+			continue;
+		}
+		if (data.length < 4 || data.subarray(0, 4).toString("latin1") !== WOFF2_MAGIC) continue;
+		faces += 1;
+		bytes += data.length;
+		families.add(face.family);
+	}
+	return {
+		dir: root,
+		manifest: manifestPath,
+		cached: families.has("gg sans"),
+		faces,
+		bytes,
+		families: FONT_FAMILIES.filter((family) => families.has(family)),
+		fetchedAt: typeof manifest.fetchedAt === "string" ? manifest.fetchedAt : null,
+	};
+}
+
 /**
  * @font-face CSS for the cached gg sans and gg mono faces, or undefined when the cache is
  * missing, unreadable or has no gg sans face. Rendering calls this automatically.
