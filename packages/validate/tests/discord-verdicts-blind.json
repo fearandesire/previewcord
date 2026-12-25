@@ -1,0 +1,6510 @@
+[
+	{
+		"name": "message: valid baseline",
+		"payload": {
+			"content": "Ticket update for the support queue.",
+			"embeds": [
+				{
+					"title": "Ticket update",
+					"description": "A support agent replied to your request.",
+					"color": 5793266,
+					"fields": [
+						{
+							"name": "Status",
+							"value": "Waiting on you",
+							"inline": true
+						}
+					]
+				}
+			],
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Open ticket",
+							"custom_id": "ticket:open"
+						},
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Guide",
+							"url": "https://example.com/guide"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "ticket:priority",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": "option_2"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: content empty string",
+		"payload": {
+			"content": ""
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "message: content whitespace only",
+		"payload": {
+			"content": "   \t\n"
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "message: content zero width space",
+		"payload": {
+			"content": "​"
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: content 1999 chars",
+		"payload": {
+			"content": "z31gxdhbinzd48n455b5a5p4aq86bdslbkmz9utdahre4nymk8e4dcubw706nmmhruzv8o33iz9txlw9ivel9291umbfl6n653mh923j1ooabvw1xq0ipehvvypayfd9bn1j8jj7fc8xkoe2uwisrx519rgqsjhzdsw2ddknxc1ytmm3pbx6wy383wie8zph0ultw5eqk39067fz06pkv59be1z3o2yu756uehju9n5fy0yhmzscnat45cqgnv6u3uk9pu5m07fss6safe57v3nvvhwdb7xu7n3mghpkdaqv63tj13ntncimlsnr4811dgsf5vw92rnkixw8wsxnm3p5i1bcohso41y5o7672mkmqq1fo2tgrnmxp1ekvxkk12laulvu54o7i0y6tx6bkwyst2rpfaokwqz0937clfalg50at4ogspz3rzle9t8pqivhksved45wjl1lcswpt7m0eulk69u1n4lczaz2zsk505fdugat5q9kuu26vguy74r6cniwb9h4ch5n88i8fvwxxf3u7184i9kuqakvhn9p1kjlkglpukra9kz6ctdpalq068d0v8qfwvvx27kus3izebs7nq9uia6qem34h07knt5kmt0gdb7nfrraprwuykmx7xyqz7yp6c52db5snt2o8k3mopgwn2tl9ywzp28qwlrqegwcih23pyrmgnleou0v4fudnl5gcpous93ehhvjznu74p7ih4xwzf6np0fpvw23b6n4pwagoju5moxvgmya62a4glvn0q1wlh2b9s8w3q2f85hg4or6fng0r94sim0lm9d2lyzkk452gycl63ri3eg5dy6tscz3dx5y63rn89652yc1kucun82wn6ndyj1vbidid7n4ec8wmgtk4d9ilq5yihir7clxh79m8ciuvd0uhwigm9gve8penkdj2i5w93fxkspt22sb6lud9kfknpeuquvwoy8mu1vn56gg7ogtxqzkef4xsnnbbrhxr9s7vdav5xkhssay4gv6ufhuagfuhkz9swvdya94b1h7amnocjh0zvw04ummgpx8beqm9kkni51vqyhf7l91plwbkr2c5p1uze85x86b2cvzqcw7sxeh593nvvdcu8inoivmuf31kio3ib2rrjwfn12uz05z0gfjbed6ygc07n8gu4hy0g6kawe349n2cih3ux4q4t3jdnbxey0kfdwhltl3z8nyhrpj5u0i8q6av5qhv8ia6ysnge71v8uvi6sql1j0yivawpw236n9y57lpp8hjnlmf2uxyboulwl5ctm1kupaaukvk39vzwbfuszamrwcdsit74u0z7qythduwbj9kcm7jwftdoosmimuash4hmc1la3fu2uflsq0a9ef5pm2t8kti2aa4yr41y5ifc6q49e62ng5u7l88jml38ane7nhsf0k4skflxfdpsf1ym212ufxefmg9o9yc84yosy89ck6brj4344hfymle4qm2sl5pbj44n1cxyh4xm3klkl0ebc5gxdsm388w977q254cb7bjq0ws0edkblqtzqog0lvsdtj043rptqr5jt8x3yda8xwwyk1sb653oc0x2gvrojynz1do4cj38sbh60bwm21fdwo62rrddxkof5afsvupw800oa3ndycdaqisoq0cyj2cizblwxee5fm8i2m9ds97si06pfnk4r8nzqu85yw2d5wwegj7nhxiy5vw1t9nfduhetfio7cfd4uda5d7fg4k8depay5xzu7qopciaeywni1mnon682djb3hqwbv426jlh6evvc5uag9uy71ozgc3hpp1s7j26ya5u3ojx14gmsklv5qbxgehrlvq0hpelr7klmbca0wm2eb98zvg47d7ov4k1vw7mfsqbgj13eroi2my8ep3g9i4nz6gax61eok41nqnerw9t4ic678t0bzrlenyiwrg1mkf8ltj6aixj7gu61ckokpqwutvl4dh7ql2lpisqb"
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: content 2000 chars",
+		"payload": {
+			"content": "hsmdo6hu7xxdru1s0uhue8h068mlmtqeju11m20b9r55zep57wvztqfh9043iknvtv91lp0q4545gyqg6zhvcvgtqi2258pa8e1uvymgysw8xvr16hvvwsxs804j27blbg2v968ncxgie0j1dxhpzkxv86u4fz8qf28vah0dayqqulmwaduq5gmi6tngvfct1iwy269o60y735b21jepxzfu9mjk3gxuomaieqxix8qv31k67u70h2d2ixy7x8howbtw3xozvw8k89kmtdicgzd83n8wwnqae7irzupqleax8brbijbw6auz7d1iczj13omthywn28fbbml9cm9spia9skd2faqbtftqm4c5yndccv5q9zwpwcc3ptobh8nxl381l8nneu4pjzqd3m837ncyfmy1cs482pb9aw1q8kmkyxx493uqkypz32xpqa0jbvtmxbg934iexizpxete6p6u5yg1vrkoxxziu3t8qzbuvxegjf9lunqopghwc84a7ch07r2e1lp6hg1qfvt9wjyjy4xntdhgtptdypl6fddbyhim0shqvea3kwknai0jm5tbcrgu6g1a0594jqdeqgwo0m4ly64dkmythfp22mxt3m903zumlrx8egvf73pp82w9cli5t9vkoz5ol4bfkvvqw1allp0sfsv8hewu9k314r5radu4agdelk3dyl1w5ylwwsiksqgwj3b02u4hciytwscw7zt00y5whkt2d5r6b7rkvs5ptgwzre0omlhollbmuqo8gi3jojg0glvj535ygg2kd4etyatyhdm1z2d3r6bh6k8s65xhmlyq2ics535w5bfhtdqlofg6rlbjrslfstmnsxsan67rr7yiv84zq3fnt484906ortcx8u5y66yte3oscoq0elic5kmnje5rhyfaojnz468tdwxji31h4c54fr6jzhjypgl7w4k4pp06rtmidh4gd7zml6r6m1wc82fe283a8xg4opw29pddlrduf3jkvzigcic8t863d713q5mrexacl9t98f3qqsrr21angyvn95uukkx91a10fgda9dhf3b0b083uz8bx7kmom81rt2gpw0alrls3j2y7feaq78m061rh9utxtqrsqzw4a5vc04gihtut9wlrcd5srl3gre960chts1p95fd0t75d58frq61qex0ww8msjj21phc7ivrhxhk7pj1kalzc5pbdmgvd5r1wqumr0sqktn13akqnd8u5sljt9zwsoy4jrxz5jmybpduvg4wsyqihpygd8bdogtxu2bqtr4n4qcskkff4y725yq75joe8yqtkxt7514et062u950eru8tzocvu8kdqb9jszsyfgqrxdhygao7rz14suvsipxgunlb6rewbvl9gpdbk72o3b3kh03kmr13g5oen19nw9aw9100gr52rj4em42m460m9o17x5xr9cyon59atswajcq3vzzqtu1jem5rnlpx8jm4hhrsbm3y7dq0far4ef4zcbft8vuzgyapxk6qqg719sh1vdlq0lxg4ek1tlsb7552wguhs57l54slnjsj8jxoppj28rye8k52sgt32hwlk8hzrb3q3tsn5775bnbo1acxqqurgkalasf20pboxeoxuyrp49ku7ip26nlwr29yi55hrlfc0jdest63jne9c706nqxxqly3k3g0paf0d8wfxm35q70zvbq58t9noaje28sqvscnbqnk43iskyo0du16lqrkidfc15szw34h7zsm6kxbobuh4ydp8qozbjlepa5w3a06rsahwhpmntysz6ssva1s3umydn0q9v7x4iwwgrwcuic9npkdgy4us5sgoxob5okbaorpvyjc7mm11u4heslilf5hz1apkgu7aroiy0lnxq02z4sj4as4n64e3eiwhvaig99mv16fgap746fgk0dxkhjixbb7m49yhwww51z7rugcu7vci7o39mzjwplseyperx8071oe"
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: content 2001 chars",
+		"payload": {
+			"content": "sxlix8gtbsjviytqph5qjijf2qg56dfokh5yko3426tvnemqcx3fgmfkytn5zcrjsj906sjppzp6s6cwoavb4rnyi5yeqzesxrb0u1tttn8mchmf96ax43dgmdkcwr07tu8g1lstbhtwvzxj81mbjjh4oyi2uh08qc1vjzp19f0i5evqu5ie0i7o3gdwks1v0ectxzcc7uwixixaa6kpg92bu3q41jgiafbb4ayefsia2bnftufl0bbkbub4st2if785zxwyzcsyfuzlpqsksuynoxagqqvouf3hce8dyn0gbvgxrjh3qjitgqb10j8lzaunxejp7rpxd4jl2iyvyi42quh8junqrral0l40cvmt3plfziw5bv9otbr243xdcep97ng3ylsfhfmotc23vef6rm266dii8q6jde8ugb8rtpqplmd304xquebeh113ifnrkfn476uz12wcam5jly3rjorg5ajbpusjnx6itvj0vc2rk5xvx43edrte89gml4u4fmxt3wt5z2ptexvlrn6gvk5t04crscewcn2ihrwka91k7fky0911yh4wvh3h4wpuned7vlc2xn7in6t09vt8gbrwqueepzp22do7i89o8ycgbwx64oivb4nd171p7w2blr1hql8ekqmttitvsdun3fs2vm86m9hnblavcs0xo63r8poryvzsrb40f1dglktrpuxegaed99gnrj2zldsafkmtil882ijw8i9emsrj3axajxuymif2kndiikgmzjofadrmehqgii8lshu8daih9wpwrq5lbwuqjrn8r5hewwdyfuaaitejzo5ypgwleylpaftwqda3bswffomjwg5ojgpisi8u7xm4ppnp409b6w608tafbs5ceef1761ntni8vad6tbuo11ygbawv52shhipi54cg1s5yl7x53uebd7x7ykrhqza90hbltvl7456xo14ur1gdg249431reaj8vclro8bavbyx0nfuklmbr168pyh35zqwjy7wzqvnilcpdaj2dy3zldpw94dc5cpxelx5otv83rv34l68zytdq7tdvya5kap38g8wzk6ef2dz0wdamk4rimkqs4tmz32489wq8t6ivl56724l3vk670zih386b2l3koxqk9n7s2iuwdliafcv3xe2cqvssha8vcaloesbb4lh7hd6a2w8orana16pwzckx3wnqz96cmmtdju0xo4kyah2znfxeakernww0uo8se4dk7i1lnaelg06bn6ytpjtphrelpzhaj2vrq9208il11bhrgzt66pan6ktlqaydnvkz2ifqtz8ygj10lekc8c2azu2nz7t8yujvs0rfdu2gs6nt88lqn2xl8089a9sby58td3q4zl7p2a9j9bo9h2x9m1t8f255a7xzjfexpv8cevl5qr0p3wnqi4tiobjtytwpu8sfdj32rva04b3z9gvadndvm1xft76yndpw57p7klf1x9dto235oybo03xhbii2g0b2112rycfi4kwkebu9jfeblcpu6i80uubuq0bwiwjpgrhbi9fqwpvrea8r8bai9yun0bf1yhd21044gxoy0f31yugwolj0wpnto5hl9bcce4pkmzenopsbnkkpi5yq6f2tkd8yegd887mgyjfb39zrmnt4dkkm21skkj3chvecs4pyan9qrpeue7czybv55llwpokygqupl2nl1iump2t1g0r3zimt0yft7v5l1k4opk7y0b69lzqov6qesd3m8mzrcck1oejz3wh1rl1o753ya01k2kpzsn13cicootvt16twz4sxjprasztcln2mkfu01kvyue205d56gpyqra819wdp0it6qkh9npo6ojevafpwltmqhq8q8lc2gfh5o6mkygtf4djr1p8mgy0tdhk56irneh6d8j6onnytts2z7x99cvb7q0rbxluxo8l7sgbkvsx8gus7xwas670b5mny0gnkhb2uwep3xp1fy297"
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["CONTENT_TOO_LONG"]
+		}
+	},
+	{
+		"name": "message: content 2000 padded",
+		"payload": {
+			"content": "  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  "
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: content 1000 fire emoji",
+		"payload": {
+			"content": "🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥"
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: content 1001 fire emoji",
+		"payload": {
+			"content": "🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥"
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["CONTENT_TOO_LONG"]
+		}
+	},
+	{
+		"name": "message: content number",
+		"payload": {
+			"content": 42
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["INVALID_TYPE"]
+		}
+	},
+	{
+		"name": "message: empty object",
+		"payload": {},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "message: null payload",
+		"payload": null,
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["PAYLOAD_NOT_OBJECT"]
+		}
+	},
+	{
+		"name": "message: unknown top field",
+		"payload": {
+			"content": "Hello",
+			"made_up_field": true
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: message_reference empty object",
+		"payload": {
+			"content": "Replying to something.",
+			"message_reference": {}
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: nonce 25",
+		"payload": {
+			"content": "Nonce test",
+			"nonce": "hlkeo6erhxfate3726te9kpfb"
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: nonce 26",
+		"payload": {
+			"content": "Nonce test",
+			"nonce": "j3s15x0lyjlvydfar5cn2ltjrj"
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["NONCE_TOO_LONG"]
+		}
+	},
+	{
+		"name": "message: tts true",
+		"payload": {
+			"content": "Spoken update.",
+			"tts": true
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: flags unknown bit",
+		"payload": {
+			"content": "Flags test",
+			"flags": 1
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["FLAG_NOT_ALLOWED"]
+		}
+	},
+	{
+		"name": "message: flags ephemeral",
+		"payload": {
+			"content": "Flags test",
+			"flags": 64
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: flags v2 bit with content",
+		"payload": {
+			"content": "Flags test",
+			"flags": 32768
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENTS_V2_FORBIDDEN_FIELD"]
+		}
+	},
+	{
+		"name": "message: sticker_ids wrong type",
+		"payload": {
+			"content": "Sticker test",
+			"sticker_ids": "1"
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["INVALID_TYPE"]
+		}
+	},
+	{
+		"name": "message: attachment description 1024",
+		"payload": {
+			"content": "Attachment test",
+			"attachments": [
+				{
+					"id": 0,
+					"filename": "notes.txt",
+					"description": "1mwihe11q0j8f7yqt4ufmfw1f50zld9pnw1onnt01ckrz8hy22coc0f6sg9p06xetgj3fd2vzad42tqnij980wov17jcxz31e2nmqkjp4ks0ufoj31yx6jnipy0pj8nzl7jefq96md3c6yluyvtgnt70hffg8to2mqkwmh5j9mftmoc33cihfdypovlma3pocg8ajxm1dqz3915zr8h4ekznacrjxhr2ij3kw2ht7w8ggjw66f8ytm4b6im6tqirm0rj2yn2ba9pykuhu4parzwe7ogluhlsyvjjicw0airqq2fev0ybfbo4gad40f0a7o42iog19lqqpjrs6fu2vu21gn20bqluipgvi861hndrfjnj7bdgk9apv08wlo53mdcbrkrtv2sxzcnhog0zi5y2zbgoyl29ca5a1u2copz9hw1tpo9qqmr1s1iac938i9gicaaeiily3ohi614vb9v8oi49ead16lfy6acoasfqmj74ccymtcwjfs7r9zdfw2vzl3tr203aajzwg19kk1rnms3v48xg3vunwubgzxxbjq0xwyni4e0kyudjaou01zms1ll34sjniq4wncvoqenbo25njzt3atpnpu335mgvfduf1fhnofxkwleyezbsdtw02h27qh85treattfhnomowqbisghuqt22r9pspn5z92k7wfut0j7f4wuivxiah8491owmfvwk1gljljqvavofeyf3tvw1l5khoxnicgryfbs4f5dipfqljtir808ybrene9cj1rmeh8b0pyzquijg0ht5vtm3dsa4niowq2pkfgjftwr8z1m9emosu7r8xzhtr4hyk9uc791uhecf4x202g5q3uxyjr4dk856w0mu871qicmyp7i3o6oho0skc6zit9p1ehlfdzazfwpr6tzlewszrvcht66v9f5f6nbuu8g2u8bq8b3c74ykjp367q4s4z2gkyy9v86b7cxmrhfmedj0wylye6fpj9zhi5mzmc45wjrfhxt1127esb3u"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "message: attachment description 1025",
+		"payload": {
+			"content": "Attachment test",
+			"attachments": [
+				{
+					"id": 0,
+					"filename": "notes.txt",
+					"description": "fs4lrp9676wsgfr9hnh2ggps9ovbrm4bsu6z3kw9omsc88gqrwsb6z6sgi2gg7txcbro4a2okp7te65fim6z0qbp26h2a5f5henhwaurk5tngig4zwqma7v74zzl5kldr84bp225ndepuk6vs9dyvdf4tw1nlrz1b46rm858s7jixcj48rfftzoa7ozsj9zyrc5punhsqtgnqcecxt2r39y37cgmkw05sul9qrr5sysdtkpqho526jbx8vp9tkmyh0lmoiev83ofwufmdp8dg4gsx6x92y736o9kvsftlv4y2in7sqpntepgc3uq457pnko8qefl6a69xzw68hkvrpv3nflms7wfs7x5y5rr6typstw1ca2nmbxsmgobu4emwr8rpea2n989fo9jswizt7vbig6gck24qm3pmb48sbwsv9ys8pfvdst5kcehyp1n5n3qf2orf1yhfipuasr392yg53o806qnxdgu3jfazlmqz4vodp94kgysqd3op7fy21720j1m21s483tx8k33a0wkt7krbwb9iqd9lk4fbghvu1tky6c4lfz722jvvst9pdsxiiqzv059bwdqxj72riv4x195d6a9kjuq23stppsmmu1q2dh1oln2mo4g4xryx4pzph1vzwmdqydagux79i1ou8iqq0y7mwlf6v1j46n515nyt4a3ng69iuqrjhqni9obnzklxmams5l39gwroz003kaf8htosmowxxor46f59unyaii5zhavkdclbt2pn3ye8n8fe032if5oz5z0f9nl7jlvpaagxy22fnknd8okuda6gaduaz2157jy7giwpso3acemglwbynfszr6rgted9cesinudc9c0vqz530y0ets153z0sfflsar1bkoalg1j599q9ttdmlutevk69uglhsxwn2un3cylie0v359fworiemwqweuok2m5j0ws8rrxqo2s0sespqmz96w480j5rtvsgsd3ztasymfzsqpj5210ij2p4f8dsxq7uewdy"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["ATTACHMENT_DESCRIPTION_TOO_LONG"]
+		}
+	},
+	{
+		"name": "embed: title 256",
+		"payload": {
+			"embeds": [
+				{
+					"title": "oslzkw603bgqyhznu3esop9np2h1f2baqmufd5rgcgnjnhxj4p10uypp42wdew884rwuvy3x4r2v5tjgccm1pr6phyif90vu05c9xmnebxl53h7dy52wsumpqvhp970lu333pllgk2memmddvb1wi9l6xp67pku1tb32bsteiufd1j0hdezj8kbaleol7x6o1gr2gtlyoo14ez5yb816swhs2ikdlgw5hief82fno33o18e79a1wnfl6ibotdch4"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: title 257",
+		"payload": {
+			"embeds": [
+				{
+					"title": "stt1w4cue0tqewjn74qay7g0989yb3okeia21e6g7b76emv045dkjav8mp6nr4p0vvik4xrdcatsqssatblltuxyajtye56kdiqq1t3yhuv80pzie4o80x1a5fq02pkxw17h0l89rfty6nytyf74q9w4rqebh9f9elt7wghij06ha4su257ju4pvr8kfkfznp0djl2ykd6qr7l2hmk6y296k1ttk9zunqcxeo7j1no2olez0x49ji98no3u7jn5ac"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_TITLE_TOO_LONG"]
+		}
+	},
+	{
+		"name": "embed: description 4096",
+		"payload": {
+			"embeds": [
+				{
+					"description": "0us5anr3wkelbqr1v05uut4w2l4gwa3fe2yqm00vomr14bmtk0vnxwka86uv1ppvvgyzkbyuwbuszsj9mhgabxwan40u8qledgyp7bsv96ous5bsefr3nohai00nzizfxiw82muy1pigdq2pwel6ggsqffneed56jta6aw15sppduw5rssj1smimxjjlet3oowwi1dkc13q72y8r2i0sd7t7zqdhtipefg1zu6jxncemxoenfn0irivrr3dw4zw4qv97khvdr2gf4hhsri558w4h5n5hz5pn19ukudqfz4cmros36kiizr4ddeo8g0l5k9w8qdp9yjmjrvn7n45i878vlgk0utlrjq48kmi2g4ps93jghc9jxw2wx425pylwoitbj2d7jbq5ojrq1fgahxnza2gskb414uxghvihd0le8is6f6rf1pwo32whtly5j53uh59weyez4q53qetvimzua9vlg7qb7bi0yy7q41lnxoozlat35f4jkxtjofhq2h0t45fuh3c59pidildthtc0upuvui4fnk1asncupiqmzm7h9g5wp2ukx47rkzfr3ncp3joqshgg9osr0s997lgt4zo7vr17cz4poas44e6ru7ppfqih8yqk5imitgyyzm9vpc5iu0h5cs4ewjtemdcwhcieebs4jav8gjjjn0e7diugekhecpbyel94oi92kd4vs903wjrhr8ui4x959jj228voocqvqbb63p9o0r3dz1hu3j4m6g8bcju4hll5hr1bf89moybiqnsirk2zlg4d6kbejcm13lln8map2tsoati6axn7egpdn01rxcga5hy7xkltcts8hntvx4qbqk6fll9xi4r9rxz58lohdoemrg7j9xy4axx41l4xagc9p9qxzsam30w02uf4fpj0idujtp5c8vj89ze2mlmy600ydfq7y77avk7iedjgsg4u6tcji3k7sxnwiz9os09n8v3tloh7bazrfdywyz4qgxvr5z97ry9r467xrg6a07xuvzoxm1vyr3tbz0qzt63b9f5m4iv75ah4n5rmsu9werz928jm4xd1hg0ohfqe390duijae5xy82jzhffm6ot5q2pujbxjvdvtdlmpjy8s2xn4m2m4e25z2s4pelcm6auqq9clig670trgc3n1iu6396q6487n76nykehn1ifpqr1o71diy8uzkkkdeidptasro1xe1zxwxrjhhi3eug3c4pwle4o1cnsxqf1qyq9v1e0tkwt9r86uapwa5sigwdc6v4mghktx071azj74ocoz7a0ft7e6fmb4khty8jkyrw7j6pbnvfq2qgajesr7ve52ebm1gtmdhacb4jlfdeo888cv7vbti7850kx7po3xtyjtfolww0ct6o3uswtorj1iwvhmepa6ox40lljft22kuwt6mfqne6bye28g8i6k1urp23xgyjxli66zxvobjez6lh74ydfzdyj5joutxbmeptjqdgibcqk8l94pp6ziwhngxgel10czq55g6qpnhzadh9vzcdj84vxmtlab6p1cqm5p2cpp6h8rybva8c3hsoijgh26dwvy842hahoy51zj0dwu6r18ihm1xepg4n1xb5h6kkdg817k9egdheeje79nyp0yof4af45djctifyah0bftvivg9897bzbdc3hxsafdi7s0gxvksiesnv7asb1g92gbj3tef88gczsd030bwo7sb1xctb5k2t4me51q3i4a0v6nx8of0iue3fclmkqigmitb6soy7ucg82k9ixxd7w23h6152x0irkyqtr8vvdz8vyrk6dh60pc17dp4t2jwjr139eno3tm2s4nw0ed72p4v2dyxdo1azkjtupipb8qgllycyiisv0aja9ew8ttpvq1b88mxo7mq4dx8sktsms5upbqt59u17qhfzdejy1bl9sacba19r6pal2lv18h97nwqycnqgl9jtyv6dxokryv3eyjxr8c2pjcn8qr7xz1oe9q3isrg0704ti1wgwx1vgu40g239gf50p3lmz4bj293yuc4q7cx93kja6cue7l3fmif6abdla23bn9b8supsfyqb1bxaay38eqcchw5mwadys5gwo815yn70p27jbjqvfs6rkmtp5277vr6h0aq7lmdspcdmsorkkbff35hycd675pmagyo4c1rj8puaupjb4yz8evly5qxgtlcphwl2sadms6nd47ts2w06hvxd8jxe544em0rtg9mkk2vhm50hhiihiaxmlajy2ann7p01kgrn45mnb7pekl5edjr8i9qwlj0j04544mp6xdvuncfnlwmx82dr2zh6z9eo0dx9q69tr599shy1tw7et7pkbcbjpt2v4fz4nmz92t4hc22af1ez7gfapildjecw3b28dt9lvuq7g4hq0u447y42mm7xi7vliecp26ny6dxwk8ncwqxlx5shsvt95l71r23jbu5wryp4xcqt39o614siltob1iiihp0fuzqbhxar67tn49bqag9ztjusgajsqq5yztgz9x5oejcbm7xr6us4rxws9kx4z0d1uhyojmg9dtaos9m0x0f1t0c4gylzzy317b8htrrvj77r8e4q9eimolgwouoz0368yzjjldt0ncavna207q9re4xfwjz6vvawyb8wgm8mwak3hhy42i5pnzuwqxyghlwr6b9s0c9j3ny0zjsph289ft76nzxdw2jlimvvw8cq6yrspb4px5hlxa1t242aw6azdbo8ydcatu9y2ly75idj3lwebgrd3sa9tso92f62bbpjv8hbeany7my74v18spg3z1lv6lk62ac8836mbmij64fdmr0mdxcp6k8z4xf90de7tncozaok9p3a47ciql9al5y07njv0917c9btsscmx62er1nhk839fkpm36d9s1e936lkpaopan2i2ppcsvck7c67dp8mdn0mooosvzsw8237rldessstdb7cw3o8adb29i8tyff6wyd6se2pfsoc9wbv264xag2ol02fjbcqk0iljh18q1b6q3ahs61zaufmt2qo11if5lpgqgxxxvt43dcyjhmoxlswlf3e26wdnvjik6olsti6utrzc7bmhhci7chz4o50xcoehnagyy1tnk0w75uccdayr3iaj266utifv0iftuwuz6vttj0sn3pl50u6lltaa7t24jt5pmvylg4b0fckp1w0rjos7tfuusbql56mdj4zcooxsjalb4y2pgz46pifhb9godvuzmiqsigwmlad7m22xs8a84ia8w0g6hyhenngqhm17rmpdnk3jrm7d1tgwcvftvliyk6o1tazxhepo8c8ozt6rjmfo8kyqdtlsxwczak5x4eo1xatah4pmzoehl8tixlxxi7jtc6lmew8c7rbvv2awogmdq7fka632824v0mdsepzj5bmyt3bmgshajor1lp0u53zgqzhma8ilij2m42a1pv860e7g5zhs7g9ef7gqw5wlhqln2gvnv51ief900ofx8mi8q66xclvsp3qo2zafzumi2qz3t89i8aynj156ja36n1byxfeikprtojh15uawasdum9iq0ujjg7a4g5wayopsnwjeeubac6u3c59jskd1dn0lhmmxgyl47665g2b3brgxz40l7g8nv8ma4ik7cizxb1200ub2ondbobm99g0gq0t1l3ybk3ejtha0xfigeqfal31plnlynjfa499obcm06kchiv5zvcoh3tjg6096r7x5gj1vu6ad01xguqm9rvbfn7s9khi76c6cyuzka6scgeea7t1phirhjmfc83ltbtbplm4k65af5xsnoq87vlvm693ek02js2izymm6vbeixllibgu8rlf4y92cy51ndzcjct5tz8vwnen2d3su9dfzqbhfol4ncem8fa43mkt7a0x8z12d2tlgm7tle74wevgkuicjmd3rrcqg36n9ut7ynml0q143eita0jgl8wr2s49v0hr3h0qer3nr26y1pz1jho1wq6y4nrks6rfoo91z7a5u4y7pqwt1edjmn1o1t3zlwxo546hkeyk5zrllr6sk8emwi"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: description 4097",
+		"payload": {
+			"embeds": [
+				{
+					"description": "ustnr5d4uhwq1njboukqu0m8ra5df74wllm2vv9cy3bq1vhykxej8jnr5kh91jego3vims681s0wtc1e0zwbrfybfn5doluqnit91xgsyncsti8eaoy14z800wxim3g8irxqb1cbymqms2vdnvf3nden80pzcl6jm0gr63b6xam14jb818edf3m9kchf3pujlwnvaynby6wxrs0swgzfbgtcpjklb2in98t92ljp9q4vnih5kdu7wvbs8cnkw77dq4s6u5jbmxq59sefvoij2p2uw6yoqwo6s0eogny5itzzbjxbi810h72zapc0jy4q5hp4q6hd5ptkisbhe3mcs14fgyrqk6n3yutqc8n1343qr0v4nlk7xgawnlxwcfa7bc39ohftjk9h3a3k2jzd2o3q4p6je90rdpg56b6lz0h20nfl5sqs5o6bfu78ya2jrxgbs3elre2j6yk4l4hjbxn7zikw6clzf7jm99956b7021bya252hz091b02fvxuat6fikqr6b8cev4d8kqcwbhyun367c4qridrh9r41gltzxjjm38nfu1ji7jb3i32ja3wa2zlnlrew8qjse15f5mucxcuz89z7p3209yzl8gfofa70pny2j9ssvgjmkgm4nq4m5os0l9b19fift3szsllmydfyed080sjwn6ftx6o80jk1nya3htn24jk9lggz31fpnj33lnt68g916zowvsaf6z3jh5ozlvhxnqvh906yvevz8iv7mweeg1be74yjud0jr4be6k4qea7dqffrlg22lstclgnzvuj5amlsbhihflfj4nsy77zw4pqx2tbptqx2wrhc4u7y1s7jtnjx6qvqqpgpo6tbbfyimvo165dk3vg9ftp6ur1bcgoolbpl5vsbuqgdgkyr5ue1ceepz4svm3z23u08d39pw2egp2ti9a59yw9mgdprlwlei9espvn5urzayob5lc6tbxmw1fun1i5wxgfln9sh0ovz72ez2zjokg62679vj5wrqd6r0i8q4ew0mge167hd52iyetk6gw28wffvitk118rzqa2qsmo2ycad6fi4ok37opq4cjosh7zbhj9hoe3ztzy3hlzlsprdf4mkpqwl729rkmndnrk08v00w464awp8hrwqzap07yppbryp5jhns9pg7yzgyfuwx9irjiwslnfkqpge2vp3jr0ybcnu43wzdcksm0qb3vlk5f87t4nnkgy324r121ofbq5wrculgrtymfiv3zjbl5sti0wpa5z7co3fyvzk4c16xjiod4dilmk0tfsrvni1v41a3v9xgjmi0vx0392t8698odf4vsckw1oqb4c9ul866k62w5ewnw12blnqqpiry0ugtu2hwxo6qb45cdflu9ztekyndw0l16rxdfv8dkgjh1ujv2cie2ajv5oy04rqthtcrern07aw6jbcnjkxk27qqgb39r8kif0bgoulwjsnx5ksein1f0suofygjqvrecmvkudzd8o0ye1unelk4qfnvf9s1xpxa1eajoerbnb789l5775ouo9v9m7zztza8gnp5froao6uqw4z0cquxmm5kjas5tifl34svssf9ivq5u23yemoyzqvrtsz448wk5a8y0cfb1rjgharhk0i43gqbvb0gjofkfsmgmx5w4g5t95sy4qaz9a8q09g2a7pb8jxu0e32z9koxsplog3dhyuiytcp4fjy3jfrowotn8jmghdfebxqhlfd8bllukpwv7t79n0k7blbhf9iihd3p7bu9cq2n2a7qdjec64w38ghxohjqktu97xltkiv8elp361jrpph92wsoysrf2u4i8ec6au6ktaj88idarnposwmhhiaq6wzopvwwj2zespl4vkd136ur01p4iaqrmj6na05az79f13iwl65ew2985odlfluj61qrsj7rf6fhyo6y1wqvmxq6x94liz2bw4aqjsufgtsb77czi68k0udzhxx9ysebqd3ptdc2qls7gdguhuk57eywrk55yyndyzm0z1let0u55738fupvvvhc4sdv82rvmf7rndgbgfrwhekr0hhhm0hhe8aiu35zz7lvc7ex9fo01nqozirt201vno2ku1toxkmfk2p2mb1l0o6k9ryj69qs0husf57s1kavm26h8q153v88m55f9ef1v2eju129xig35tovgzgtfob523509ijmjgu2uuyz7mw2dpgykr9g7mew4p20oc27d0ysb0iy4kdfrd02j0186tltuztcgw9rtysu018egh7gf41al0qw3w2c0hdbclpj1z3b2d3yi61fsxpixe0c4x722rh1tl6anzotvj0jh3wscvo8sgtjh0j8lffki63g0hqwt0jvck305sf73dyddz43011cbuu35stkm771eb4tqbamjzbns6iyfddkf5uvos0nq3zx388vhkov470rkbf1g2oxl5nuae0r4oykjnh7iotvif2ndts2wtfjrrjjwuydh9flaj8bqfen9l1e3mpqhgc9yrchber5dhmdwnlq2zknd79nvhakntx808c0hescn6v3y2svlpiska1uqlz7w9fhbufyluqdlaie1xtd1tte0uzy4o3nvw5nvc1k0wsyd086gwke7gc3xduic9wljz1388f0kj3bu04k9jih5m6c52hfv3vt2lnmszh74ycvhfnlwtskvyfs5ao0jlrlwl44ypgg2ok9ierikevuj66bh8ck68n6i2y9rzdlmr6un3azh43ee4dns7wzgyg7xn9pi0pprsl5yccbk3gf03vl9bwdjo98sm5n3ns8m24xd8p6706u9zhm7k68bn7tfa4lsb2gnrlkv8apyczfubgubcunqu88r8jk5ddb2wx3kuazfok667nvirb9e2garlyu7ofptgndr2vmohdxxogrvisxdmgxyrq9s6c7o6firfebdmo5qssr01vi50wr361dzapush8auk79iz4o9qbgba6jvu3kr2dwk9i8d1e981et7thv9p8mca75vk40oyrp6guitd5qzfzkvrg3ch44hgjxx5gc1crog3rtb6j1d7sje2p05ulzvza1mknrsak3lmv9m8x8t914n712ordzr2ibafhvfh036hd2oik1ield324kokh8tvihr25yvl590kwf72juljz6cd2bxa9u9pgmcnrfka2q53qf7p4rg51abjmzkr9tyanqzgip9k4hgs4m6y5brp7ydin60qo3dl6a6x4c1dkej5cyqh4pmgy80a0btdhlpzz68zvgn4gn4opo8mkrntmji2khtbb2rxx3629hfmv1l8mxu7cy6qit0mz3k60c41u4kbwsimnse0wwe01birw0kasv2xu4yupc9525xye7s95z9ia9o8iq8tjbce2czctyxr4kn6fubrnca9hrjjt92nv6fjf9b1fwiu81xuv9xqvs1qid4ph9242bklfwhpy6xgpqjtteuk0bx8k5dq3u6a6iaui1bzavah7c5r9xx5h5p053h85un77ujaj4kfmy5ci9p49wwnav9g4gkf171126w403s1ydcwv0sthzy83ze6kb7upn90vg1erk9sjui73wy3kcf60sruzsfcjtzfoubo6kre3olf3vp4ogt8oulbrav8rehjs48pwyuvwfugxo6d587z5lrw24uz9mzvh6cq757ppmdjbprrmv8myrx5vpcspugo2nvw0c3a1ufpnitsjuw0lg2opm522wbi2at8a3g4xkvu3dqpjo1oa5s217ms8hefysq2oe0mrj68bpy76hqfeueo2f38vvlimdfpc382ayoprudunp4rf16tnl4v53zqqxlq30a7gmdxpmowjklwvfwoyuex7q743h14ezixwp487czz5ly5kfktrzm3y035b4dtfsjbg6g2dk4h5e36w57flizbdpf0iyokg7a28zswuegx46qcp7dcmsekf5r21d6h6gichn08f3hunya4hpumh5dgurvdo06zuld5n6jxooh8bv38pq8q1w29s2uh1g0862pcdwpbx6vhpqc3jgxvkq41oj5f0mrfrv582jfu40f7"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_DESCRIPTION_TOO_LONG"]
+		}
+	},
+	{
+		"name": "embed: fields 25",
+		"payload": {
+			"embeds": [
+				{
+					"fields": [
+						{
+							"name": "Field 1",
+							"value": "Value"
+						},
+						{
+							"name": "Field 2",
+							"value": "Value"
+						},
+						{
+							"name": "Field 3",
+							"value": "Value"
+						},
+						{
+							"name": "Field 4",
+							"value": "Value"
+						},
+						{
+							"name": "Field 5",
+							"value": "Value"
+						},
+						{
+							"name": "Field 6",
+							"value": "Value"
+						},
+						{
+							"name": "Field 7",
+							"value": "Value"
+						},
+						{
+							"name": "Field 8",
+							"value": "Value"
+						},
+						{
+							"name": "Field 9",
+							"value": "Value"
+						},
+						{
+							"name": "Field 10",
+							"value": "Value"
+						},
+						{
+							"name": "Field 11",
+							"value": "Value"
+						},
+						{
+							"name": "Field 12",
+							"value": "Value"
+						},
+						{
+							"name": "Field 13",
+							"value": "Value"
+						},
+						{
+							"name": "Field 14",
+							"value": "Value"
+						},
+						{
+							"name": "Field 15",
+							"value": "Value"
+						},
+						{
+							"name": "Field 16",
+							"value": "Value"
+						},
+						{
+							"name": "Field 17",
+							"value": "Value"
+						},
+						{
+							"name": "Field 18",
+							"value": "Value"
+						},
+						{
+							"name": "Field 19",
+							"value": "Value"
+						},
+						{
+							"name": "Field 20",
+							"value": "Value"
+						},
+						{
+							"name": "Field 21",
+							"value": "Value"
+						},
+						{
+							"name": "Field 22",
+							"value": "Value"
+						},
+						{
+							"name": "Field 23",
+							"value": "Value"
+						},
+						{
+							"name": "Field 24",
+							"value": "Value"
+						},
+						{
+							"name": "Field 25",
+							"value": "Value"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: fields 26",
+		"payload": {
+			"embeds": [
+				{
+					"fields": [
+						{
+							"name": "Field 1",
+							"value": "Value"
+						},
+						{
+							"name": "Field 2",
+							"value": "Value"
+						},
+						{
+							"name": "Field 3",
+							"value": "Value"
+						},
+						{
+							"name": "Field 4",
+							"value": "Value"
+						},
+						{
+							"name": "Field 5",
+							"value": "Value"
+						},
+						{
+							"name": "Field 6",
+							"value": "Value"
+						},
+						{
+							"name": "Field 7",
+							"value": "Value"
+						},
+						{
+							"name": "Field 8",
+							"value": "Value"
+						},
+						{
+							"name": "Field 9",
+							"value": "Value"
+						},
+						{
+							"name": "Field 10",
+							"value": "Value"
+						},
+						{
+							"name": "Field 11",
+							"value": "Value"
+						},
+						{
+							"name": "Field 12",
+							"value": "Value"
+						},
+						{
+							"name": "Field 13",
+							"value": "Value"
+						},
+						{
+							"name": "Field 14",
+							"value": "Value"
+						},
+						{
+							"name": "Field 15",
+							"value": "Value"
+						},
+						{
+							"name": "Field 16",
+							"value": "Value"
+						},
+						{
+							"name": "Field 17",
+							"value": "Value"
+						},
+						{
+							"name": "Field 18",
+							"value": "Value"
+						},
+						{
+							"name": "Field 19",
+							"value": "Value"
+						},
+						{
+							"name": "Field 20",
+							"value": "Value"
+						},
+						{
+							"name": "Field 21",
+							"value": "Value"
+						},
+						{
+							"name": "Field 22",
+							"value": "Value"
+						},
+						{
+							"name": "Field 23",
+							"value": "Value"
+						},
+						{
+							"name": "Field 24",
+							"value": "Value"
+						},
+						{
+							"name": "Field 25",
+							"value": "Value"
+						},
+						{
+							"name": "Field 26",
+							"value": "Value"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_TOO_MANY_FIELDS"]
+		}
+	},
+	{
+		"name": "embed: field name 256",
+		"payload": {
+			"embeds": [
+				{
+					"fields": [
+						{
+							"name": "jhys04gjpcytaymb7r3gg8slafzab3htofe055hlp5g1jxfjjtjivr6iiczdsgbivocaqwr1jthpzv25qwqrdnjmj4593cfabl9zspvbklaoiz6t7ai8bcd8quzedlhwpp7518lh2yjk7ohqc1ae94xqvt98fobpgoeeth9fynb50j3jn368t5zemsq0cdrh1g5zekwtk7sfow7pd0gj9k8rqgcp113b9b5whtbqbn0x253cvfeigle5fs3fbkwn",
+							"value": "Value"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: field name 257",
+		"payload": {
+			"embeds": [
+				{
+					"fields": [
+						{
+							"name": "5a4b7y8x66wjg0zl87sa54l9emdwqzevjva5f43sqgvsd8xp9wsf14x4r7z9fpgqlubykn5eouts1edrfgti12zuviwu7mzhstphsp00x1znl3hmf151lv51gu4yizxjim0sorulrrqepngx8wf36jm2lwiktg5qhbyyotpj9uz50lyonoq8hs7r6f4fse9k9dp2ldzdkk3d6dt1zqfnbhjlyav41159pwwenn6h8ffc1wlwgoa1yivlwnadlmyj0",
+							"value": "Value"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_FIELD_NAME_TOO_LONG"]
+		}
+	},
+	{
+		"name": "embed: field value 1024",
+		"payload": {
+			"embeds": [
+				{
+					"fields": [
+						{
+							"name": "Field",
+							"value": "65w6l5kd5vh3abrgzws69w2h373vvl5h44dpoxidejr9nl1aa6jjeek9gxt0ezrfwfovof0523aoc4m86gx54m52k8i8fv7v896c5yxjarbmdjvzkrccyovsqxuv2vl5od7dpvbz2impgwqyp4xl99hrhjvc1g8cylzn74prgrrolkxg752wraog5k1hv8wzujjrrnq2zf6c4gargyyoi8cr2gzc7vja4wdwb1fup3c6pw4droix5rl21jx8zmwfbc9mixdl35xsz8klqai5zqx5v7ppo47l0azx5hj39k9hy6gs5tp76kp4n5yhs3esx0wayd37br4xx0s5eyx18166jgu1stzjr37it2mf4vpz9yo01rs2xj5oczmryd8o42ojlc8gt0vznobpfbmsfpu2i9jcvgh3k2w2kd090w8m05d01mkeh7d6gokz2cz3z4udhv835d81rpx1r7s5wo18w8uor45bvoysdh6otaqynwar6u3w5jlau0vo9tr199iwka1xujfxdab3kbir25579and4zst5wr4t7qiyj31tfy51hddzjdrkd3wa8qgj1u0621sr8ae40m7ko00413gv2ogyuppq04znqln8l8alxyidw1v3jrt0245y9a1rw2nb2g092bkb8qe0m2ttf99y8wdw2r4d79wff2rutnuxjrc3gaqr3q11i421pbvx7jn0124q3vapn7wsfle85268efd9jtz77uktukb2qx1z7dyeb6zfdkr3zi3t91ngzzhveg40nhtvmtvblt4ymg8vquj1pvvkza118coxffop84wxby9hvfz1fmontzba5rvjzi9nn5wap4crkql1bhovy3rz0m2h5p0fcehr5j3q3vzx0pdpr74csfawnuygn9lzidmoze80jm4mg0tbuqkas37mmu21o4mhb8ftpqvgojf2b8u4podqm65e5y03d2v6w6im8r62qxmic2cen1gwozxs0sa1tfr7sdaf0x0635zya3pg60bbmg2srh1"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: field value 1025",
+		"payload": {
+			"embeds": [
+				{
+					"fields": [
+						{
+							"name": "Field",
+							"value": "z0zzqsru9gj3r9jim61nq7g43uhcfhues5xoklv39nf7oyj1wecnh10jqe86592qewk6s9hg9yatbvwfzxsq73lx00prm7jkbnq056sda2g6mqt6tw1lmwilp1z23x2rmxnapb8058a6gnvmfqmg36zrrmrodon7gcydqupxm8q4zweay6zz0ft4thedu1gh1d7my18eq1wiivhsofxu1mnc7j2zhjrk29bxfrsf3vpjx1y755lni9v4532v2mqh4b422wp98x62u5z2vldtljykhter39ek05fkri3deo2pfmfv0yz8qvr0encbnqizzhth1cvdaxlf9jvy5kzq0ppe8hfs22q4ifp4oz7csjohw329n97awt0tzypyh3z95rm37gi6inh4lf29ol2nr32gp39zyei8lvqpacscfulw5m7hubyzjm7n3mb1slxjil4wos18diejdvr42s1plhankqrhp74s0udin3bukwgx5dbyc37e25g1ylscc73fxi84qg24729l3ufwxoxh3g6tu73jc8behcipbplrq15ea5yx50adaav8c1ze1ib0chjxnvnedboo9aaxbcrwl1j5hn7ks52s06wpm227vmirjwhfh427lt5f4q6o58js9qv0izma0vt6b2vpux6bkgq7aiwnir4pr4lgpprpo758gowimqb901ao8myrjijo4npl4aaflx788jljilu0q6qqxs20luhapu65tff2mxo92ibhox47etxxdi1xjtshlgli6xipp2q1p5zxzf962va4bktkmh1b7vsopsq89tswugue8fqavtlery3osa27rvk1pseh3cioyrsewm3vsiv3auyaj4mgqgtd4mydjo9pkgxrqlcaqu7cz6synpjuss2zrwvrxe0u690k8e2zla7wcuixkum2kwfc0gdu7wp4ivw2akoyox26ka4wwb79wpv8bm92qx9alxz1i2b78vn6b3oymt6zcoriq2z5sc220ghtc62ei1rpmhr905r91"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_FIELD_VALUE_TOO_LONG"]
+		}
+	},
+	{
+		"name": "embed: footer text 2048",
+		"payload": {
+			"embeds": [
+				{
+					"footer": {
+						"text": "qdzalnb0m0tqlqvyo9mzldc5bibfp4fo193mgnoq2960znffefl11jvajzwfdgjgsrw4gbfqmayfud6eh4gymu0xy4unatnrqsf803lzcvkacrkn7lshsbjrz2b2bwopzfsm9wx75dlmw9s6ozhvie8a54e6bz9b5nnzkp339s6mb1v6dg6y5p3b54tkerlfhqrc3mn4ip5d3wlp7rbp6b8olherbeea39xjoz3pvi3k54kk63h15lnap6vw8wqk4y6pdk94mmtwtob3t1zhi5dr7yevf5blqwlb9eosnaalky4cvhqrk5lqk9b5lgyj62qk0gjvtore6lk5jabeen6sc4hnrn23avpz95kbg0g62pd4y3tun7qvygg1mvllp8xf4i76tl3amfrrz4ho02t3p7t6rlfo6oe4eczevpryq4rhf58h95yt5eulzx458umq8y7rq72yxnlh1kn5025hf698v97t8uuu5k50onf639d4c199f7kwghybaozn3bufxkb0r7gb58mmn4xf1w4hy4806m4r3oe8i9ejjtlpung7u6fr0phb09jarr8u8jb9uk86ualu2bo6gf9vphnh4d4pwi05d9yaanufh5sy6ry1f9w91zq7lklwwxdghnuh4jx7y8bsasfq28h8r9mx9wdbnov3bsg0lip7pvbd86soiwfy4zk47ke4084wsur9meh94rxygn65qegmqs2exhl6dshlt0mgivlqpm8dvgktixiyg34gc6fpifjnitc9id245re18vbvsqtig8uns665mca6xih5vxilezyw9wd3nklv4x933r343dcofd1pe6g0iaqrxzp9z4pr15djf98don0lcni39pilxn3w9c1fvyh8on0vl95en37cupcndsuzrz7sguxxprx16rbegifm5cznd2xx7uwm4ra8y7zx9ujhs35fm5wkdzfx1e41hbtqtph469vo2hyf8cx1ncbw2cje3a7nhu1y002m485pl4tlzyj9prr7wiinea1b8b4d92fgwjhiwywsms0lzw383w2s8rjdgddn88ai8edymcfmg77ie0zynpk8au6w4zcz6owcypaf6l040gaxhrhdd3tdpvwo6yxhufwszcnfaa8c09tdijkpdjw2r0b3mzyxtoi5izv2j9q4x1twhd0owsktkxblxvu1pngi6uwbe74ymerldmmsadw2ua14nsgp1n8ju6y8j2rrq6t7v5wivg4oqjvatfnlpb1dtwvl4a4zz0necwpx651gq944c77amzbw9to6ws2myx5zf6fzgkm0qc295hifms4zbah4flzajy9fcukqidwktvjbef2l0cmhbcgxtzskw6r8u9t73w7g1bou4st90648p6v81u6k0yzexnynqrgv7siubhxau9z2mdu251572cggdgck1w1jpfeylbkgz7buqcgakeohdvmgrjupl91txi7eeb1ya8pn771cka9tvhi3j67ujuqf3kuiwk42spzq9z2p5d7a0w6kkrwoosf867hvimtygt7vflmqfntcnc3w93v2gqj9n8wcgrv5g1vw8udl2sd5nz6edox72jcc9gjs8fi3w89ehvg7nagxs9q77a9y6l43xlk4gxmowmo5xg9lv9fjbigs86ycurwhm6jijjmwypiof72i9lrvyo2kqauu9l7hdvvqww63ouyebhra942t712sn512e8698aflfg8qm0nb8cu32dowkdmy5hyoiz1hgua355tfv21vo05zo1unq95n4pe19clkj51ek9v9b5gicfz1eeuas5028y93xfygel2jy5b0m17vdtnhdsbeiamdavsqk74r842p96uv4nzaeybvilmmnjxsekbp60q8h945dopj0hl3yl2a0s6v34n9jw1qu9fcmygi7nath7r6ctqps61hvmu9as81sviv01nvdnodltnnlj3nqvxyzqljx3rkemkb0n823trjlmnbo4ezvlfvc5aodqa1uio6qplrmtuppj4rbx5cj4v5d45gugib5fmq"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: footer text 2049",
+		"payload": {
+			"embeds": [
+				{
+					"footer": {
+						"text": "x7444kwn74aydwd5lbjqmxbsgeiisfberyuyfco5eytv6niob4nwx9c1xyigf91iweicn7yqg2170wrc95zxtywip99b5gcdtob6lmvtkolak40avuvoqydf281sd8tpm5wya3f7nn39esj4xt1l8g09o7g9pbrbp1fy0m897yz8890bhqypskkb7sbokpl5c8c81vdeivbwt8v8jtf8c4kyaf7qzm4r1z4e1zq92k7qvdmcdxoirak3u9w4vvv5q1a1285evbq2d4vkfgpzy3o807so9lqo7gom0z39t4a3k6ko7t0yr46hyng6hxh7a0r8galx251uz1hssh3886d744z0kpr550j6qnineas6870ob702z8o09dl9vvvdghq214bu7qjawp54ilmskh52ohdc82jbtild3eyrlfv3vmoifnk8wvtuxxq12dk7zh4hdndhl0reke5uxuxug0durnb11w6mx3ehbrielhypzvietq4i6ae5pwrsetpojs57hj0oidhnq85ucsymowrn1zf9x41qsozhbuk7gf2r7acqfquqj5bzoeqq0aea4lg9exu9gg8bx0gf7nf3ka64pkb48vulzjusuzm7jql68rjisrrcxuqt98ywrbffhbj7q0tpfiz5ud5ht8w5snjjppk3mwbv8thyjsfa2k02qyezeve8qtfrg3s1hcc9nllusv1z6335vjp8nal8co6gw4bvagb3s7fqs5v47842va4a8qu4yc44rrgls0dwhu1675kxr294hr50100731emde79k55noajn3rb8buv1864mxcz9cxnfmm94nl62a0e3ihwwvmlnk1w7279ouqdfolg5dnohwmlhu27vpjgl97rfq0malg4zqb3vfa2on37ooittcb5qoebbou51a74eiecoyaxr93d5471jcejg7k5cjesdpdnby5rw89y6h7w6njw659hmd1qfrnxckh54mi7tzv5z6hpgwaku2r318mv9115v52piia4er1vilzxnuy81we5b2ex3tv66l0bdj2gg90cfl2qyx6s05g9svffwzh36yyy6bey2873bp1t33rgkrwwc0zm4varzroaydqgqvetsl655tdqxe4rjv76a0e89adqx5f0vues4nivwuq0yl4plgylz6in6na2uyhka4fbg46rhe406eycl8bmn8i7ntmd0lc1fj3p1xv2orkf7b8we4rwltar8n2y7acf4cn4hgwcqmivm5tfv8s2ei7dgljr4vwleiywhkd6je4l7mjrjqi2d0h7s28h5q8xuuks6cs01cvrl4v5onf32m61vxu9xzuwwyjg2smilyo21fn7yo858i5yqnpbirzm8ktgya344n92mkgilpqqs660hhbjjk8gmeky5p6l4al2y2faea2ucbvq91jdppzup6s8g54qxjq8j9k5skglmvmv8vbvkze3gj2lmtl61scowtjy7iuypl0od2l3la4prub5d10pb6bskcs5yp9iy8j7lyj3sewvt90kthoxlz1dz97043fchivq2d2n5p6lbwdjuac66gr16jexez2saf3rkdgesrjqzs30s99mzxjv931bcdc8gfahdojptug5g4b285igiwrkln3ddspv1t3k2pxhgstr4rt4eel33in8mlbd84vkwpu7ozou8meqn5fss6uwcldhbopbg7j32l6pdk77su1l28md4mktq2jh7wmfwawxdbxams7tzstseg73by8quhyerm4v7e0v75owaxxn4br5tomtrxt9px3634fcppx0b6rlb81y1jtotzsif2qmy1bvnd0iy6i3lk3r4u2l6nthqev9hr93encf0cb1j5obxnhsrzs343jwn2z4fbsujb5dsyhno5kcnobsz2yg7k5myl7398n335tgctr8do6e37c8umpqczucd6aa8yj4cg7o56ccphna8c0lmpl6fhp2g4xvq4xq6s79sxzp1b4ssl4yt1l1ftzwuyxsnzd3ut0baqxto56eng6zci6362wn3pifqz"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_FOOTER_TEXT_TOO_LONG"]
+		}
+	},
+	{
+		"name": "embed: author name 256",
+		"payload": {
+			"embeds": [
+				{
+					"author": {
+						"name": "buru9rajz4yzku8r4vm93zmn90paudatmnyn8yz5gndaoeb029rt42tn30w93kjgbsp89vypnsgrelbz0b288yh74520j994bqayiu3u4bt4y7i39czkpwt15rk9jf6ri61x3z92lka3wjynz5vpxaqrbp0slroef078hn0afwd7q32m0yg7us201qlo5i4qeyrn9aynx90mlunbkr90jgto7ifoo4furiu7oidao8c2nfy6101ck1d1fy3grs50"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: author name 257",
+		"payload": {
+			"embeds": [
+				{
+					"author": {
+						"name": "8otcdm2fen4qwmhifxn0b5wm84vc8m7r7cn6514ys5r33ko5gn3v4l1i5nvr2wg2ri79bmc2kzip3vyk04ivxcveq2uk8jvorabgiltney2jpuugogowt4cb5pk2saie7jwtrja6r0b2nget8fz37jion7fmsx1rlxsac0mjmlwvni1chkdp9ginsn0xn79b6a2qcxseddx77kddpn3v64no27mjabpvmx5kgn9idtxfgy736ep13cd2893dcqqor"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_AUTHOR_NAME_TOO_LONG"]
+		}
+	},
+	{
+		"name": "embed: total 6000",
+		"payload": {
+			"embeds": [
+				{
+					"title": "rps3r820fw73cc4uqpufj3hiio7blp7nb8uhf72kn2dm6wvyflb9d9znmm0x1bjmcf5hvk6e7qeeqivtxpwre443p59bwwk4z05takt6t8csgb20y5l4nkzm7adokga11us1v6vajw5apsm37ywkqsm1tzt6uggy8peqhegbf8e5dwqbztessla5bmly5995kbyfqhlymvuukrkdotaazw9vb5i4ai7rey60xnek82db0red3hkn321sdgiwcnt4",
+					"description": "dblyew5a9u7p39jhwovdlpirxwq6ij1r23tmllblw3nt4qxflscu2q4b8rq1hvi557qb9ncnsak6cwhdp12fs7dn452bc6fyl9e7f6mgzx43b4laoszjvqujzuno5bdt6r6zc6zz3g7jw66cs5sx7aggkl6ae7a68wj0la08asc2yo6kgfwi7ur67yusvilt8nrmy5p5oicyjbh1qn314uxjuhf0hs5lv1ne111dbcetomiuhr1p72xu939x9h7505q7pswdzss1bkjr33i2ekfec13t9damb5q0rn2vy10m5qgzafifui1yt1g3y26xk6741kyrq68slf6tljqspcei5qb9kqz7dttp8zvixy3r0ck2qfiqhwaxhcn6twjcpdglnkz9sjm2o35jrlfbspcv1buust3xw783lg8fpxy62qxtew57l0y75qa8rk310jtd3rmmv5wb6sqv609trsqhg9c5nr1si4fiziej5inn0a23oxtyewrct7kycmb5tojnsfjvedr6tv0guxuhv1g7ge11ssco5kghih12lyi7smxvicff7lcttuffm7ok7pd49z94hkqlvc1cy366auw4n0pm0e575ljz2izdgdt9dnbeebgdge9ejjruu81c67srxpq3pz8mg95myt4usfrjvqfzixjcqzf16qjodvgxjzgqv1eqt3rhiitawrvqnxwxslei0agiwec9qgzfdzaomqz9c2d84l4b2tmoihmaj5ums4qow2g66iywqr33s4ez8wb6xjibqz42vb81xe0gcgps09hruoyvkphokqg8od2z19iun9aeeqtipxqtqv0whbfrn9a7itaxjlngmfmmk2xk255jxlqvyg9w1yqepu5fu8w0fzulmg49cayluy5ei47rc6xca3r2bwnb8qx6djuv31ucyhjj0h9edcbjq5vy9cuil4sk650ak12jwtzn8zsifmg32rb58kp98r3r61sxfjgr2i755kahjhwq46plh31kqm2d1sssnegfe5mrogkjwll72kh3v1999e835mh7dft70li9qy4laqq3nu2xo6xhb6vni943ixukh0vv0z43hkf91gnhzoqnubb81jzh7qgtoxz7dzw71yi1e22keh7xzz9mjwy9vxh4zpy9d7q92kfsqlo1bpsyzz2jgdbv7vkdkmsbi7n5gsnoc55sal1h1biikhit7jjd4nwh0tvdys0wqafrmkubocpe6i4m0v33z6n4k2rcyso19oazboiaej0gziatq2mpbf4x4v15x6j2z5g1kfgup8730dmmhm4ndxpld3f58o7bx20hwsuyiuy24o9t71tn4k2jojf41t03rfghs1aii93nxnzo7hf2bo0ijez7h3bx0bp7vpnd42g79h266u06dviindj2plztqq690v45yn18fnj7p37tgvicyvd4jc4bk6z4xnyg8k8ahctgy8o86b393a9wsu1g0lajv9cuxwcxfvtnmmwj7buccj4ogk8pi7hccg9vrghl1a349q2klhhuxz0t71nknmwpbn4mz5v293zrql4foxqt4uolzypm0n4251ba61uykqxlx86hf4nntzs330d2kn50k1lewvu702cyr28ibpvj6tfcexm2kb7u27va9y6iu8i7cvuwyyefnttoch7qz3jqkf1tdumr5o5s9id7s63hodo706imv3v0ietwvql8ksjv2h8dm5yrhjkzoh2kr29efyvpaf5d3n7sogcxcnvdm4jbhhqsu8gug1rx9jv85ke6w9znn0s3tg6nhqych5s7v11evoe27gxbxbgl0e1oidkabs2saa9cjdcy0rqeutgn3dmqx4aygtardh3c1gb2nf9ppvjanfalml0jgjgi27n9a0rezpyjicvxvy9byqhdk6tyeee1yyb1cu0bmdtavz0j7pfhslhm5q40vxqedr16u4e5cfd566k30zo1jzxd9pr77k1f545mj0q3g469m5wu7s0cy082zcgkop9bxmbf6nj07cdvjxkh61clxmsc9ng6oq3rgl5ut3emt7icgu056wr1u9umz8h3h3zgx312cl6rg8edzim4nnox8b47zw7qjar43w14n19kob0dzhmimfbhnte14tgs9a82yb39hwqus43yqooedxzvlet3gze17xswrfv48ttv54to9axqbqb1ffllnag857b6qw00lmztyfvsne0kcryx9agp1li5aothgdyucfr6cnfdk7kpgtyx9676vcs4kno44gf9555ob5kyeb0ulmiymbslnmvnf26owv629occahkasropyhmpcjp409he2vg803ghshmibfl89emylwx47rgp9zujyygrhlq8hwpa4qs0ietnyeib6sbozs5u3pkp3x58bkv4piym3baoafoo0itteazphwsturlelwsdk1lxzlxvek4ni6ta4prxebgky38donr4rl3io8n0l4f0ygk8sdgyc80of1b8fr3pby53bk33khw16ri89x3i1x23b4gqcci7eu9i142m0k4201lfv2l5a6fwpcloirtpqsi9kgjfjl1npfmh6x0as4q6vikwhs2id5gu1stif0xzblraaip871svdhk0nps6u6bsgntegekuldoivh4pie8gnk16rlvx0f25j0zfrt60i0rahi47zgicllwd0hptv7mce89k5vpbehpxc53jb4a1xvoey7bkwwh0zexd4hzjvwjab4aoc8w77tvqt5yo8h2k0vbkjic2xe5tw2d6zhksymqk4a1d24jv1dg6vbf7ev577p3qvtpxby6y3lxqb41ok1oraqf3xn3xq75vl601kcjf0bppxh59uqs782wkn5f2neyeodxeeqzsns5yxfy99vbvjm3p9s2xry2qs80488amwukiodip0ete9ihfxkuf0s9b8e6giy6g9x14zdhmucxjwt1emn5rhjn2aieznqt9briksx8nzo6977cdguro6dxv44rv8xs0bdl0qe6h3tp7bghknolloxy51b3qng1vqvdyraepv3b9u6h8k4kas9stqaj37hxixu9v1i8q1zqb78y9oqc7d8z5ov78odg12zkuk4t2wldy2dkq3khpdf9awsupnhpzxyx1je7alpwlibnoulbbgoubp0f220agl97mkjo4p4w8v6au5qs9w24vgzx11tazgc1y4qolxd584h6v5kj3u122ce0627mkxyjfwg5zkzpnldvn0zg7zt10sccpor8h5oa6rwumh8pipn0qh3lglia3b9jvf88bp8ctysemgnqob9soupye7o3m224rzh9oi2answ84odicjmr515mg11clcyo2h2r0t9prqxj3fhmfc4m7y85idkczyz5xsenfhrlierc71bjx3tlzo9f3qp22vdtp9m6bqflc1ep3zfk51x6i0f86on8a1ycddv8tjxa2sp430oqut9445as5jzr2npfo0pxqh14ig34n731dnhg6bxev6yovidivj6d3a3hzphl4fh5ucss2borec9lad7mbp4bbp67tzdgceqyz9p7yg2hmp3k4qornc6zfr4wxss9deung5d65bap9a92kq1bqpgywc9r29188i3lugerlttc1nmyefwuuu932o4v9fz4yu9p8k7ffaqnpjjbyh6vwvbnoee7jk57kk20yhcxdnyz2owd1wbt7uap7ndmh2a09ezkh1mfk7zau0p2951ruhhufadv7g25ukmzigwz2i670a9i0hnqjgz69a54cwp5uaefj8t4dy9g2nsy6uiuh0s9luo4opgx42ggrjf70kwi6y626fr7sz6cv9lgqmahkqiz5abxobdszr47pcjh7skdwvhlxuy3m8ef7ipll4mjv3tg7ubq9851y2aer5821bit9s7yj0cnhia2vaqk6pl0uzkf5r5kn7qc26tjkp6s3gfy80vjxjq3tboja8cxekh2yiyto58impexsp5o82558cyq3hzm8br9bgh7ck6chvar0fajtjp6fpqhw6maqsh2537m7o0ce1s3ic8fkc7xblgp0q9ecyzy2ydtjltoc4rq9",
+					"fields": [
+						{
+							"name": "0ef3ie98krjpkqo10phd2m2q3xaawwsietoo2nt1s5mbo8oto9f4cwutfgduba8g7grfg3evfhswf0ish2z9gjvhqlbybsxf7wsv76gt7v21olf97m6amq0fm5afsz9jfgp8d3phxi0s4qo74uz4bj1e9lavmherahgmwjmlduhwt8l2j4rbdrsakejncvu8zl00xg155g3qvm3lvk6o5xv5n7vh0vjsuaqiv4nfhf1of7girb7l6omowxk1p6bi",
+							"value": "9dq5eovrbvejp0wjquurc5vzdq3wpjmaw2m7edfujrozgy4jsijuiaiek3hz0lfws9xzdedtx3hutabdaweop2u6ak3sg1oro7pkd07xepes1ex0liowe5c7rdg1ybfysm1ic9ufw83ptxlkqivfq3o8cc3rwpst2tvg7vjwl8n4v0nh2mki6bi4f5zj8varmd01j0o3mpfugx621se2tz6uuy0veysliqqiie33br92r3a3yslyn33aturka8mal9ty5jc6h0a0t8qdltb8lga5wrmongxge5a0theualstrqda6f15plx07ow27oc5kgt3c3gozf6lvgwncgg9mxhq4jzo10gt53i6ilga7tyzdu6kj5hlm3auzo1op6y0pezjdyzzb4zx9ecv601pzlnn90saca9ykm0ck1vi7t0h9oap8ruk3951p6hebwslfpij0ibf8rqwz7fqkr2u9peumbl1tgoxg0nu6cvncgwpst08w6m684igvztgtqjk7qdooiuvtxdee4ok4uw296fx4fry5nenvsm7gyyt9yi6nru91z1fw4sl00k4wru5m6it85p6vp0shlcn2kwwzmf4xzcunjqyz6usv3cjpqdm76pzkn6yts3evo3465s9yqbw7s9dre8hahhf2sfrtv9o4ij780udsfvwc8tn2y5g88ll6lo3mgg2v3vhn1uc1atex2fs1xx0u0sv2pfuhk82bcsrx6ut616vzj3xphs3d7ck63dh7pl8xszdqwgbsarl7lkwlajbuqko3ves15iaqychj875nkttrrj3sqcmwbi4k6reg0gkzs8ritps9dc1rg7rqcov9p3wn5mxiw2w81h5np2zc30mb99yoewwliore4xjy46m5sd6ms1as41s6tmtm8eq6s25kzu4ooxvhor0p88inq641gplhg0a1m4hgjcb1bwznr6uo9ceyar3q7iak5nifujvtsp9e0k76ezmsfqd4byggv9inv7nkaazgp11af3olr2sf7u0"
+						}
+					],
+					"author": {
+						"name": "rl79u5hec57ydaq1829097bwqaa90ublzrasxbajtmtspdm4la7y2bz2onz1s9adlugpmh6os4jausgdbuz0huqc8i441qzcalvlhhfdnmi3m4p4g2q4aaah2zgvz1p55io4os4hozfp306d137orvuwqg528kdyfno661dgnj2d8qwa5xo6p35soflirbgje3t94kyn0hhis1tl6s1f0kxjh9o9el1rq3knxg39pnbwg88sir0ejhqn1jbbo1v2"
+					},
+					"footer": {
+						"text": "0cercu2k3n9dl0t67v24k636px588agtbye0900xgqidu646xgxv59td2fm23a7yvkb1ssvfz1eh4wb1o2mecjrcus67rvrvjao8nkhmegmuoxxt"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: total 6001",
+		"payload": {
+			"embeds": [
+				{
+					"title": "f21kvjf27pab6c0gfp46tg8pb5m5zk03gxyb980i166og3y2afequ33sn8hl5zmcbk3dssnnw8jov259zoijto147mb2uoh3b670i3zept8akezn73wijkgg067lj6c3623ivxdl5glawvqgvsx6l6lw0lfifgzef9lhbt4wjtf7boaym0dvtn97wa7c572rlmsy05xb9fafqvu3avkidweizjclgiqdmorf7mry3tle4q0shi37ah6o6txy957w",
+					"description": "qiompveypeiv4vnc3j0cftbvrpoegnqh61pveqa4p4iv0c3i836icupsevpem077p5davgdqqzwem7io3pzf2qcuaqh505yy6xvulirxmy6ecpv68ek8p7g6yfkumg841r5c76emia9et9reqvvznsiv1ixream5hz97o3e369vspk6k1o76u9rhfgwlq72a05jt3355ipj6uxr8d6vagy68yxlyokyfxpkfndvkyujzoa9sao2qb4jbpx9cqshdfnaqgl9ntluh58fd8eaft0hptatvtpc1yd6x81wtclm7ayu10p1mb80rrrx9gvbmh1rygl0wmujwwz7ug1hfyinc597z0tc0uv1pks46kfbvdb3jrnksqtvb16dyevj4qmz6g5vph15s2pbn7p7ao0e7zkbujmq483cdw10susttduhvuh92zc987gkviofu06jj658pznz67fwo5d1d0poriwpke9e255isds1tk78syjy84ybvie6jas6egxtc5qjsfil8d0j8etfuv6kt34waajpztfmryneddjhhn3ycrl6p1m1xckbu8gd8hmrjb1549hi9p1fekqxfeq9azqjf1gi61exoug8jasyad0r6ymmqbabx8stqv499kl4q8euoufv8lp5xrody8ugqb54iavt9o9fq3x4k2dtj5gby9fi426ozvr9q7uj255sgv8wpg72hk8wsv6cpli5vgvtaxl1achpx1z3ybezj1wiqiyug8gws5n304p6wordidry23olwapneyxz9ph859ba6zxovsjaickhqyim1vyaooeu8051zp6nbygdrtksribk859st82l03s14edb78j4furyrk7omyoy7vmn511kyanxlfawoqsh1w6tke9k78xdo9yzobgc80lwyk3jhnp012febbrwamjjw9c5gf9dr7bow0138xysq923n6y7tmvtwbupyk58azuxp8kknsvkc09fj1uy5zrxchyusk6hjbzpcvn1cp3s2llna4dweipj1bapicsx4kq4qxzvvspdkdl9azthkzmpx6n20fum3tbsky3ibidc9grvznnp12n6dbc5zg4wi071sglq11k418mbfztjn2viy68wubngx5nds1gglgzwexvpn2yibt2k0i9ccyw0v71nhphd16olurmvg8tgkndrz5jrkrpzjbtgvl12ke8mips6qfmyllbwtjt2sa41drqfbque6urjurevxtmcn7r34v4z7f9s1m4liotvcm18jjnvb8y0ma4idzxso2f4dnvs8hajcfwyezzntosu42bmyq4cw3idurqwurtgyvnp38li7f3epf9xtgz7g70g8a75o1fhemr85r732vpg4lras0ew0x26pdmen8d5ly14dkgwdpuy5w8mqltnftvp5pbx36l6ides7mt1f1e60fe954mw8euke16yxahoi4byb9kk8io3nqayuhegi651c03hh25nonxmyo7tmsq3l4lbducnfgm535wbd5cey78l9g6p1nynerru0199nmkdmo94gix5numxv5hlugrjtfcn7v6avmfxjqlscmoygkc317dnywk4il313fs524qiv4k6844a01img7xuethek6yg8lg9f8npr492fzpajxabnwlfgr0fpyb2z8yhit46ccab2lim65z99k9zhyqy02wrpwy89d9ro62064f646a65e1z20havam18y2p17fiuuwi7txd8iof0qyafkroxpqlyvawfi21qt9ezmcxlv45twmp7p2p183s0ststw0e7foh6vt5vh82v6nmrjshmp8cr4rhe1ru7ic8jqvelek5q4b91fhhvmx9wgfxwe0q43s7uhit3w4oy6qlo9kmibiasakaiqdfckqw1qnohkw045vqzvb5nw3jyeyu2x35x48a48uovewdswa3uny9pi046fn3gfxpyjwk5izhlsjm82n3bxllmzrra6ije8vdv5gv0ctbnxyea5mqqge6a9da4t8sa10p67495vn13y21yavt4uvjs65ds3p05ygu9b569dc36kfne9vc3wbc6ky3918gdn8n4q5ts9swnsxqojru0cl6oh8uer3d20y0qujzixastj58fps6z47hv861tste6r3favsrswb9vlhm88ibyl2kwp4agn9nhj52nk0ays0qu1cw1gljcqpedqltk5svqucseylvn40pafcj4zm0l3v2noy99knsnuov8qg1uxn1pxhlwqski83zcuduywq4x7kb7a2olsu2klr9ytuuz7wjp4pmjyj9nyd3shzq48naonbht170a4idgkr0tn4cpggbtk5x7uuvbpkmm9ua3gxomdflk94j54goscfy1mi07xhdfvfsoh8sux1yhsjsrtd4tpxssmy0bx6ccdyk2yz1folj1b5l4hu8lpd6pmdn89lj3dq7yzjfkawowvs61ft599h0j0bz6ip3t2ux1zbe2yay0vtkpfy28v6y0c1iql93tc2q52xv8kw7poxhblemxrjdcy65ezrbvpc9v9815ks4zd6vfp05xzt2gang989qdrkxqv9ydlq5ogiqm8fo6ogp2xyh4gw7btkhij7jn2cat2s7824aqu62sovqsrsjydxkudkj7xacljj3zor6ucp1ahd4bs4o7b8vev6fka9qlw0x9ns5xwf99omebbcinchkhfb95qrq404p1bgg8wjvaoqu6tdgga1pynlfmmme3hwhs8hrfgsmjderhn2zmef7m3vucorwmwb8hfqt6vaeji9108c8sooei8yyxt38q021ln9z5qe7kmpss15lp92pq1mif02vtbwi98dc9uwhfylvp73m736cyk2r1fba11w59ow5r3k72wv1y6z1v4t4r4li86fw02n1lubbay8nzye5c1v72ipokwulyovr8ziup0bxa0xrxwmvpfxrvoz1picmw7sejkbsz3mpx923kssjnfd3bkk9thwlv20ut335j4y47yh5klqya1hk52jqnd0spz7pb0ca1g0mclhprhw6rdhn0p2u3k2gdv4rpjs3wchbu13umpg7tulkbzlet0b6ci81lmsmh408rhqmfucbc6t1vb8jy015tlge8i2qzsf3ykjeh4zygpy4u6qug55tdi6qdw3amor5jzkp77nih08jq3z2fh400vw2lpnqhpb1k715l2e5yhvv04x4wegjrm0zgglupp00nn9bcf2nk3c8okf5q2r0yc8lad2dsbs3mvwg9wt823v9z6itqp9533u2vg7480jzt2oyhjrcioehkpgiqsi0lcsd2a9a1zi4ye8lhv4znfd0pigvrgaixxt8hxrbv9x1esz0rcxervr30odez7pek9j1wy9o7nuy5yjr8r0645zhko57ofi0wbrtjetcbiv9rujz153qztgmsgbi6l19n8oe7zrpclhugtjzqz0j1yizofuzy06gk5krjam28vinr2pr6562rsuqmwbq34qqzmnpmy9lupmzh7pktotwpj6grcxuwsdy5kowngzv1wjh2ueo28u5gnmbb6v8kadbmedhyfa36bw28ht5mrzb8282cfqmyhpaz6v9s5m0x5ilolf2f3cktsq08woqp4ai5ux4rqt1dczbbl34vt6tfwn0tvu0zmrp6px98npx1hzf6eisxiljh5wkergzyg5ewwxak4a1yea9om01wu2grlxzfxwo6f9k76oppo1ra7htpi4gkrkh5j9dki09lr41ttva3s6hi27l1wxsh1dup4mp2cfxucwc7ahrzcyn5xh7k2310k098d29q3pf1arnljgsi6w2o3nubp1puz04dcugzivsurunzqa2gxa8x5azcytrcmnddddxrxszucip57zgf7fafcnjabzabyf8qc48kaa7e8cgij31hx4qv06gtyywrr6mmny66s5j8vyiuv1qogjralqcvi6v8xbva9esp23fnhn8zckvxqujqlrnhfhql68dfuctigiaxsz88vcsa0jye3sxodc7bdlcbeueyc1in6bjv9xuzzpu0ukyt6m6gh4mvgnu5fy2orods",
+					"fields": [
+						{
+							"name": "x1osku0q4d5367i109r4wolngrigg9aribfigf9kjjsci8e6cwye4fsbyyiwtsdob7ckcl90jvt78on5ommf16olwvlxu5y1zisu4o48j4divj5xkaiqmy3kyusctjh8nen5c5z84p0rexpigtfg3yjclqrhptlliyjgwrirbf6azucwz6lwqs8zaq5efilurvrq8h18vu1xu77wnch6iuio16swfjep8whunv8zokj4saz3lbndbipqpoylbi5j",
+							"value": "tp08odvu9yet72bkeetag7gnkltczzx11gwzhoqd3mmnqctjpjrxcpma2v66iad1v8f318sftq10f4rw919t3sjexldbf9akjuwii40aooobuqf0m41hww86b68t947lohoia3e4u9hbifpuulytowv1bmwdv6nqphc0yvkh0okrhmpncyygenrsxcy1sg60kmp3wx1dgep9obgggzeanlv1n0sfz016vt3u2bwzen8en8rgpib582zahjub2iaty5omjf9u3frrp9brc27dkg03cmsilnp67rydlhq2uv3trh4bh3dpvzz1v5ky8ux07pnuqnm3mfww48wm0kj72brusarpvlul0geddspnrzsvv6zqnwfx8xfflgoezk2b3rsgjd6o0m3oj0s40qxb47mfthkine60kll076fi0mxusb56b1d7e0gl5aaf73ul741vwxxr3kzl37249ri6m33rcnuwqg24qknhojze6drhtxel1vdzyizqn0hu7zdwbbo0bd5o8pnad02rzkiz2y7awio5l4dxujo3b8syjstgf8z56acs05xddmonhkhv0x7nwk14hubunvdhdmz6crwcmf6jv9tuwqxrykhv3p6m82r5q4r6w6sh39zzda3fce3mpnzl6jxgp2pl5hj8uk1iog5kigdxcgb3z8iwzfzdd3a1xea727khviqzlhwmsiy9tfytpii0ndn27i5jy6x40pjpb7pevmvgoo30y23vz2rqfuf1tkab5rcljqdpqmrkjd06kddllzj2kswcjky9m95195rxdvae7g46dmv7o1fxcug0tax57m6yeze750arwekr4dnb4oim2hcp68d6j78i4vtb4fxouwg7vqrtpbexiknzg76h2g6yis338a1gosnygixrkey1emefgtigkw25s5hucp1z0ikax4vmxgrn43slc2jjq926tqgeet2zw9zm1uvbes0k7y086fy8zzlnl33iy1otbsata8v81cku1kgd7uy9fsw4m38j"
+						}
+					],
+					"author": {
+						"name": "e59ops8sn1tng4c58h9muh9y5xen4516tz3zd1mfq8thxdtj95ui94jrcdf1k0oevxlbqed69aw7vojsh36kwlmcdxf0cqrdjdu64gpqbmfizmpp84o5z4959w215rsxbezumh7515o34ckcqlkp9fjbrchl4sso8ixck8ys0omd1uff649kfmxb94auzwaphrgh5mwo2fsltpvzydl2v5dvecl0cy8iha9ck4rps5q85vqms3uih43yo8n4f7nq"
+					},
+					"footer": {
+						"text": "9u2njryrxa47bp7jvyftjwxcxfkefm2rk0ouv3mlo0tlb3btwira6zc49bye7qs9kxwvtgz3w1l8xx4ekp127krxrtfnglzi1f9nhsk10ogm8b8wm"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_TOTAL_TOO_LONG"]
+		}
+	},
+	{
+		"name": "embed: color -1",
+		"payload": {
+			"embeds": [
+				{
+					"color": -1
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_COLOR_OUT_OF_RANGE"]
+		}
+	},
+	{
+		"name": "embed: color 16777215",
+		"payload": {
+			"embeds": [
+				{
+					"color": 16777215
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: color 16777216",
+		"payload": {
+			"embeds": [
+				{
+					"color": 16777216
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_COLOR_OUT_OF_RANGE"]
+		}
+	},
+	{
+		"name": "embed: color string",
+		"payload": {
+			"embeds": [
+				{
+					"color": "red"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["INVALID_TYPE"]
+		}
+	},
+	{
+		"name": "embed: timestamp valid",
+		"payload": {
+			"embeds": [
+				{
+					"timestamp": "2026-12-25T12:00:00.000Z"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: timestamp invalid",
+		"payload": {
+			"embeds": [
+				{
+					"timestamp": "not-a-date"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_TIMESTAMP_INVALID"]
+		}
+	},
+	{
+		"name": "embed: url https path",
+		"payload": {
+			"embeds": [
+				{
+					"url": "https://example.com/path"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: url 2048",
+		"payload": {
+			"embeds": [
+				{
+					"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: url 2049",
+		"payload": {
+			"embeds": [
+				{
+					"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["URL_TOO_LONG"]
+		}
+	},
+	{
+		"name": "embed: url empty",
+		"payload": {
+			"embeds": [
+				{
+					"url": ""
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: url ftp",
+		"payload": {
+			"embeds": [
+				{
+					"url": "ftp://example.com/file"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_URL_SCHEME"]
+		}
+	},
+	{
+		"name": "embed: url javascript",
+		"payload": {
+			"embeds": [
+				{
+					"url": "javascript:alert(1)"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMBED_URL_SCHEME"]
+		}
+	},
+	{
+		"name": "embed: image attachment missing",
+		"payload": {
+			"embeds": [
+				{
+					"image": {
+						"url": "attachment://missing.png"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "embed: field name empty",
+		"payload": {
+			"embeds": [
+				{
+					"fields": [
+						{
+							"name": "",
+							"value": "Value"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": ["EMBED_FIELD_NAME_EMPTY"]
+		}
+	},
+	{
+		"name": "embed: field value empty",
+		"payload": {
+			"embeds": [
+				{
+					"fields": [
+						{
+							"name": "Field",
+							"value": ""
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": ["EMBED_FIELD_VALUE_EMPTY"]
+		}
+	},
+	{
+		"name": "embed: wrong type string",
+		"payload": {
+			"embeds": ["not an embed"]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["INVALID_TYPE"]
+		}
+	},
+	{
+		"name": "poll: valid baseline",
+		"payload": {
+			"question": {
+				"text": "Which day works best?"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Monday"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Tuesday"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "poll: question 300",
+		"payload": {
+			"question": {
+				"text": "ps3u50ct2hwhq281dkju3qqvbictohfgk1f40ago4ci0cfx230ez6sqdoxrt7ypv4yziyddm2zvldo3ts8trzxq6104c5txmbydvw1fpcuzxmwrb7r5j5fhwwvukpf25uux74zo2vzjfxvhivtw61tc53vuh7s8safofj3ptrzoraavqusymytx4o7erzm2qnkcorklvvu40721sqshng9002lj3mg15hi0jq9r86mwlvlm21r4ilx20r36xu6xv0aih0hlh67nf63tv1o493kxhcyjr4ts6qbthofujzm5f"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Monday"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Tuesday"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "poll: question 301",
+		"payload": {
+			"question": {
+				"text": "4jv73a83kxmay7jzy9pg2baq867xudwt9hx1x2emiytszxmtmmubhj2u5z25w18k0j5ddkibkrj2nev3u1c2bnbb76xf7r39apumitc7sp4ksvtygylvw4drdgfrd68o8llpuu3w3qzkt1ciaqovhj9pb9v3ujrqikvbycr97mqpy86rpg16d79e69l9wfvriy88uxu4x4jdk6oct8j8fyidcox2nsvmbv1jtkmq6ahkmu79851z9ztu5ij6bihemxy9f2awejgaiv0cqaks85zz09r8qnfqo6m1vggr7zput"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Monday"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Tuesday"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "poll: answers 10",
+		"payload": {
+			"question": {
+				"text": "Which day works best?"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Day 1"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 2"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 3"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 4"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 5"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 6"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 7"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 8"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 9"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 10"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "poll: answers 11",
+		"payload": {
+			"question": {
+				"text": "Which day works best?"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Day 1"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 2"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 3"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 4"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 5"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 6"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 7"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 8"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 9"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 10"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Day 11"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "poll: answer 55",
+		"payload": {
+			"answers": [
+				{
+					"poll_media": {
+						"text": "17aurh8bmdcua98s9kwlh8g5ueyu1hgerf8gz4d5nx2xib9cr984j43"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "poll: answer 56",
+		"payload": {
+			"answers": [
+				{
+					"poll_media": {
+						"text": "wb4lear0eq6ek6ismp5y5xz7fooiou1nk8nrnkgayocbvwq2l8m87h6c"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "poll: duration 768",
+		"payload": {
+			"question": {
+				"text": "Which day works best?"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Monday"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Tuesday"
+					}
+				}
+			],
+			"duration": 768
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "poll: duration 769",
+		"payload": {
+			"question": {
+				"text": "Which day works best?"
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Monday"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Tuesday"
+					}
+				}
+			],
+			"duration": 769
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "poll: missing question",
+		"payload": {
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Monday"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Tuesday"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "poll: question empty",
+		"payload": {
+			"question": {
+				"text": ""
+			},
+			"answers": [
+				{
+					"poll_media": {
+						"text": "Monday"
+					}
+				},
+				{
+					"poll_media": {
+						"text": "Tuesday"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MESSAGE_EMPTY"]
+		}
+	},
+	{
+		"name": "mentions: parse users roles",
+		"payload": {
+			"content": "Ping <@123456789012345678>",
+			"allowed_mentions": {
+				"parse": ["users", "roles"]
+			}
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "mentions: parse unknown",
+		"payload": {
+			"content": "Ping",
+			"allowed_mentions": {
+				"parse": ["bots"]
+			}
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["ALLOWED_MENTIONS_PARSE_INVALID"]
+		}
+	},
+	{
+		"name": "mentions: parse conflict users",
+		"payload": {
+			"content": "Ping",
+			"allowed_mentions": {
+				"parse": ["users"],
+				"users": ["123456789012345678"]
+			}
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["ALLOWED_MENTIONS_PARSE_CONFLICT"]
+		}
+	},
+	{
+		"name": "mentions: roles 101",
+		"payload": {
+			"content": "Ping",
+			"allowed_mentions": {
+				"roles": [
+					"100000000000000000",
+					"100000000000000000",
+					"100000000000000000",
+					"100000000000000000",
+					"100000000000000000",
+					"100000000000000000",
+					"100000000000000000",
+					"100000000000000000",
+					"100000000000000000",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000020",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000030",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000050",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000060",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000080",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100",
+					"100000000000000100"
+				]
+			}
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["ALLOWED_MENTIONS_TOO_MANY_ROLES"]
+		}
+	},
+	{
+		"name": "mentions: replied_user string",
+		"payload": {
+			"content": "Ping",
+			"allowed_mentions": {
+				"replied_user": "true"
+			}
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["INVALID_TYPE"]
+		}
+	},
+	{
+		"name": "mentions: wrong type array",
+		"payload": {
+			"content": "Ping",
+			"allowed_mentions": []
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["INVALID_TYPE"]
+		}
+	},
+	{
+		"name": "components: 5 action rows",
+		"payload": {
+			"content": "Rows test",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 1",
+							"custom_id": "row:1"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 2",
+							"custom_id": "row:2"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 3",
+							"custom_id": "row:3"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 4",
+							"custom_id": "row:4"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 5",
+							"custom_id": "row:5"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "components: 6 action rows",
+		"payload": {
+			"content": "Rows test",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 1",
+							"custom_id": "row:1"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 2",
+							"custom_id": "row:2"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 3",
+							"custom_id": "row:3"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 4",
+							"custom_id": "row:4"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 5",
+							"custom_id": "row:5"
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Row 6",
+							"custom_id": "row:6"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TOO_MANY_ACTION_ROWS"]
+		}
+	},
+	{
+		"name": "components: row with 5 buttons",
+		"payload": {
+			"content": "Buttons test",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 1",
+							"custom_id": "button:1"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 2",
+							"custom_id": "button:2"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 3",
+							"custom_id": "button:3"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 4",
+							"custom_id": "button:4"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 5",
+							"custom_id": "button:5"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "components: row with 6 buttons",
+		"payload": {
+			"content": "Buttons test",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 1",
+							"custom_id": "button:1"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 2",
+							"custom_id": "button:2"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 3",
+							"custom_id": "button:3"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 4",
+							"custom_id": "button:4"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 5",
+							"custom_id": "button:5"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Button 6",
+							"custom_id": "button:6"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["ACTION_ROW_TOO_MANY_BUTTONS"]
+		}
+	},
+	{
+		"name": "components: row mixing select and button",
+		"payload": {
+			"content": "Mixed row",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": "option_2"
+								}
+							]
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Continue",
+							"custom_id": "mixed:continue"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["ACTION_ROW_SELECT_NOT_ALONE"]
+		}
+	},
+	{
+		"name": "components: button label 81",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "wm1oyiibdepxsfdx4ho83dchud8sndeh4bht7s7ra13s6unln4k25nznykt71kjm7xqzg29dg41xxo5r3",
+							"custom_id": "action:continue"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["BUTTON_LABEL_TOO_LONG"]
+		}
+	},
+	{
+		"name": "components: button blank label",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "",
+							"custom_id": "action:continue"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["BUTTON_BLANK"]
+		}
+	},
+	{
+		"name": "components: button style 7",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 7,
+							"label": "Continue",
+							"custom_id": "action:continue"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["BUTTON_STYLE_INVALID"]
+		}
+	},
+	{
+		"name": "components: button link missing url",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Guide"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["BUTTON_LINK_REQUIRES_URL"]
+		}
+	},
+	{
+		"name": "components: button primary with url",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Continue",
+							"custom_id": "action:continue",
+							"url": "https://example.com"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["BUTTON_FORBIDS_URL_OR_SKU"]
+		}
+	},
+	{
+		"name": "components: button premium without sku",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 6,
+							"label": "Continue",
+							"custom_id": "action:continue"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["BUTTON_PREMIUM_FORBIDDEN_FIELD", "BUTTON_PREMIUM_REQUIRES_SKU"]
+		}
+	},
+	{
+		"name": "components: button url 512",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Guide",
+							"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "components: button url 513",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Guide",
+							"url": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["BUTTON_URL_TOO_LONG"]
+		}
+	},
+	{
+		"name": "components: button emoji unicode",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Continue",
+							"custom_id": "action:continue",
+							"emoji": {
+								"name": "🔥"
+							}
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "components: button emoji nonemoji",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Continue",
+							"custom_id": "action:continue",
+							"emoji": {
+								"name": "abc"
+							}
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["EMOJI_INVALID"]
+		}
+	},
+	{
+		"name": "components: button emoji id number",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Continue",
+							"custom_id": "action:continue",
+							"emoji": {
+								"id": 123,
+								"name": "x"
+							}
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "components: custom_id empty",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Continue",
+							"custom_id": ""
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["CUSTOM_ID_LENGTH"]
+		}
+	},
+	{
+		"name": "components: custom_id 101",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Continue",
+							"custom_id": "2x1prztlwjo71sbsohosnoxoq1c1ghd4drnduam6d94d5kkm8cnbm0iv8ceh3huwl57gd6bjvrkp9l3wx6j5wki36fkhlsg7y7fcv"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["CUSTOM_ID_LENGTH"]
+		}
+	},
+	{
+		"name": "components: duplicate custom_id",
+		"payload": {
+			"content": "Duplicate custom ids",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "One",
+							"custom_id": "same:id"
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Two",
+							"custom_id": "same:id"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["DUPLICATE_CUSTOM_ID"]
+		}
+	},
+	{
+		"name": "components: duplicate component id",
+		"payload": {
+			"content": "Duplicate component ids",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "One",
+							"custom_id": "one:id",
+							"id": 7
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Two",
+							"custom_id": "two:id",
+							"id": 7
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["DUPLICATE_COMPONENT_ID"]
+		}
+	},
+	{
+		"name": "components: component id above int32",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Continue",
+							"custom_id": "action:continue",
+							"id": 2147483648
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_ID_INVALID"]
+		}
+	},
+	{
+		"name": "components: unknown type 99",
+		"payload": {
+			"content": "Unknown type",
+			"components": [
+				{
+					"type": 99
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["UNKNOWN_COMPONENT_TYPE"]
+		}
+	},
+	{
+		"name": "select: 25 options",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": "option_2"
+								},
+								{
+									"label": "Option 3",
+									"value": "option_3"
+								},
+								{
+									"label": "Option 4",
+									"value": "option_4"
+								},
+								{
+									"label": "Option 5",
+									"value": "option_5"
+								},
+								{
+									"label": "Option 6",
+									"value": "option_6"
+								},
+								{
+									"label": "Option 7",
+									"value": "option_7"
+								},
+								{
+									"label": "Option 8",
+									"value": "option_8"
+								},
+								{
+									"label": "Option 9",
+									"value": "option_9"
+								},
+								{
+									"label": "Option 10",
+									"value": "option_10"
+								},
+								{
+									"label": "Option 11",
+									"value": "option_11"
+								},
+								{
+									"label": "Option 12",
+									"value": "option_12"
+								},
+								{
+									"label": "Option 13",
+									"value": "option_13"
+								},
+								{
+									"label": "Option 14",
+									"value": "option_14"
+								},
+								{
+									"label": "Option 15",
+									"value": "option_15"
+								},
+								{
+									"label": "Option 16",
+									"value": "option_16"
+								},
+								{
+									"label": "Option 17",
+									"value": "option_17"
+								},
+								{
+									"label": "Option 18",
+									"value": "option_18"
+								},
+								{
+									"label": "Option 19",
+									"value": "option_19"
+								},
+								{
+									"label": "Option 20",
+									"value": "option_20"
+								},
+								{
+									"label": "Option 21",
+									"value": "option_21"
+								},
+								{
+									"label": "Option 22",
+									"value": "option_22"
+								},
+								{
+									"label": "Option 23",
+									"value": "option_23"
+								},
+								{
+									"label": "Option 24",
+									"value": "option_24"
+								},
+								{
+									"label": "Option 25",
+									"value": "option_25"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "select: 26 options",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": "option_2"
+								},
+								{
+									"label": "Option 3",
+									"value": "option_3"
+								},
+								{
+									"label": "Option 4",
+									"value": "option_4"
+								},
+								{
+									"label": "Option 5",
+									"value": "option_5"
+								},
+								{
+									"label": "Option 6",
+									"value": "option_6"
+								},
+								{
+									"label": "Option 7",
+									"value": "option_7"
+								},
+								{
+									"label": "Option 8",
+									"value": "option_8"
+								},
+								{
+									"label": "Option 9",
+									"value": "option_9"
+								},
+								{
+									"label": "Option 10",
+									"value": "option_10"
+								},
+								{
+									"label": "Option 11",
+									"value": "option_11"
+								},
+								{
+									"label": "Option 12",
+									"value": "option_12"
+								},
+								{
+									"label": "Option 13",
+									"value": "option_13"
+								},
+								{
+									"label": "Option 14",
+									"value": "option_14"
+								},
+								{
+									"label": "Option 15",
+									"value": "option_15"
+								},
+								{
+									"label": "Option 16",
+									"value": "option_16"
+								},
+								{
+									"label": "Option 17",
+									"value": "option_17"
+								},
+								{
+									"label": "Option 18",
+									"value": "option_18"
+								},
+								{
+									"label": "Option 19",
+									"value": "option_19"
+								},
+								{
+									"label": "Option 20",
+									"value": "option_20"
+								},
+								{
+									"label": "Option 21",
+									"value": "option_21"
+								},
+								{
+									"label": "Option 22",
+									"value": "option_22"
+								},
+								{
+									"label": "Option 23",
+									"value": "option_23"
+								},
+								{
+									"label": "Option 24",
+									"value": "option_24"
+								},
+								{
+									"label": "Option 25",
+									"value": "option_25"
+								},
+								{
+									"label": "Option 26",
+									"value": "option_26"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["STRING_SELECT_TOO_MANY_OPTIONS"]
+		}
+	},
+	{
+		"name": "select: duplicate value",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": "option_1"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["STRING_SELECT_DUPLICATE_VALUE"]
+		}
+	},
+	{
+		"name": "select: duplicate padded value",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": " option_1 "
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["STRING_SELECT_DUPLICATE_VALUE"]
+		}
+	},
+	{
+		"name": "select: case different values",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "Normal"
+								},
+								{
+									"label": "Option 2",
+									"value": "normal"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "select: option blank label",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "  ",
+									"value": "option_1"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["SELECT_OPTION_BLANK"]
+		}
+	},
+	{
+		"name": "select: option label 101",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "n94p13ul8g2j9w0x2ydyq57um9ystxbuzy3sl2g7sw9cyiyy8kyhiwwvk2xi4rmzmg9rmz7o0jo7s5485k5ex28nkelnkjsmte580",
+									"value": "option_1"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["SELECT_OPTION_LABEL_TOO_LONG"]
+		}
+	},
+	{
+		"name": "select: option value 101",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "andepj0mpgf1fadgs9bkx1slfviypn41adkle8k3irto3l8ls67n6o5z1pvtnbtskzynwbjxjo8nkhqli1fh85zmbce5wkepgibmh"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["SELECT_OPTION_VALUE_TOO_LONG"]
+		}
+	},
+	{
+		"name": "select: option description 101",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1",
+									"description": "m6azhldiw6byprohvlvszw21i0ll8j8y2b8hn6ypwjlzhrzh0192jash0dnies3zhp5jrqf4u4gd2bzyki84y9xjd5y309t4utdnz"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["SELECT_OPTION_DESCRIPTION_TOO_LONG"]
+		}
+	},
+	{
+		"name": "select: placeholder 151",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": "option_2"
+								}
+							],
+							"placeholder": "qrmwm5fqvcbqkwy2vwhsjmbmcoccny4kxmvau0yq5ctc5rzczs4qdq8yqgkve8ca9s0sycjckn71x12jl3s8e90dzlp5nj2c5wy3wnk1uw749mz2myj2kkwys0ttm7dqurkluutceqafkrrqqedl9hz"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["SELECT_PLACEHOLDER_TOO_LONG"]
+		}
+	},
+	{
+		"name": "select: max_values 26",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": "option_2"
+								}
+							],
+							"max_values": 26
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["SELECT_MAX_VALUES_OUT_OF_RANGE", "STRING_SELECT_MAX_EXCEEDS_OPTIONS"]
+		}
+	},
+	{
+		"name": "select: min greater than max",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": "option_2"
+								}
+							],
+							"min_values": 3,
+							"max_values": 2
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MIN_VALUES_GREATER_THAN_MAX"]
+		}
+	},
+	{
+		"name": "select: max exceeds options",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": "option_2"
+								}
+							],
+							"max_values": 5
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": ["STRING_SELECT_MAX_EXCEEDS_OPTIONS"]
+		}
+	},
+	{
+		"name": "select: defaults exceed max",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"custom_id": "action:pick",
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1",
+									"default": true
+								},
+								{
+									"label": "Option 2",
+									"value": "option_2",
+									"default": true
+								}
+							],
+							"max_values": 1
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": ["STRING_SELECT_TOO_MANY_DEFAULTS"]
+		}
+	},
+	{
+		"name": "select: user default valid",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 5,
+							"custom_id": "user:pick",
+							"default_values": [
+								{
+									"id": "123456789012345678",
+									"type": "user"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "select: channel_types wrong type",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 8,
+							"custom_id": "channel:pick",
+							"channel_types": ["guild"]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "select: disabled in modal",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 3,
+						"custom_id": "action:pick",
+						"options": [
+							{
+								"label": "Option 1",
+								"value": "option_1"
+							},
+							{
+								"label": "Option 2",
+								"value": "option_2"
+							}
+						],
+						"disabled": true
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["DISABLED_IN_MODAL"]
+		}
+	},
+	{
+		"name": "select: missing custom_id",
+		"payload": {
+			"content": "Choose an option.",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 3,
+							"options": [
+								{
+									"label": "Option 1",
+									"value": "option_1"
+								},
+								{
+									"label": "Option 2",
+									"value": "option_2"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MISSING_REQUIRED_FIELD"]
+		}
+	},
+	{
+		"name": "v2: valid baseline",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 5793266,
+					"components": [
+						{
+							"type": 10,
+							"content": "## Support summary\nEverything is on track."
+						},
+						{
+							"type": 14,
+							"divider": true,
+							"spacing": 2
+						},
+						{
+							"type": 9,
+							"components": [
+								{
+									"type": 10,
+									"content": "Your ticket was opened."
+								}
+							],
+							"accessory": {
+								"type": 11,
+								"media": {
+									"url": "https://example.com/thumb.png"
+								}
+							}
+						},
+						{
+							"type": 12,
+							"items": [
+								{
+									"media": {
+										"url": "https://example.com/a.png"
+									},
+									"description": "Preview"
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "Details",
+							"description": "More information",
+							"expanded": true,
+							"components": [
+								{
+									"type": 10,
+									"content": "The ticket is assigned."
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"label": "More",
+									"components": [
+										{
+											"type": 26,
+											"label": "Copy id",
+											"custom_id": "ticket:copy"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Refresh",
+							"custom_id": "ticket:refresh"
+						},
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Open in browser",
+							"url": "https://example.com/ticket"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "v2: baseline without flags",
+		"payload": {
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 5793266,
+					"components": [
+						{
+							"type": 10,
+							"content": "## Support summary\nEverything is on track."
+						},
+						{
+							"type": 14,
+							"divider": true,
+							"spacing": 2
+						},
+						{
+							"type": 9,
+							"components": [
+								{
+									"type": 10,
+									"content": "Your ticket was opened."
+								}
+							],
+							"accessory": {
+								"type": 11,
+								"media": {
+									"url": "https://example.com/thumb.png"
+								}
+							}
+						},
+						{
+							"type": 12,
+							"items": [
+								{
+									"media": {
+										"url": "https://example.com/a.png"
+									},
+									"description": "Preview"
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "Details",
+							"description": "More information",
+							"expanded": true,
+							"components": [
+								{
+									"type": 10,
+									"content": "The ticket is assigned."
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"label": "More",
+									"components": [
+										{
+											"type": 26,
+											"label": "Copy id",
+											"custom_id": "ticket:copy"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Refresh",
+							"custom_id": "ticket:refresh"
+						},
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Open in browser",
+							"url": "https://example.com/ticket"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENTS_V2_FLAG_REQUIRED"]
+		}
+	},
+	{
+		"name": "v2: baseline with content",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 5793266,
+					"components": [
+						{
+							"type": 10,
+							"content": "## Support summary\nEverything is on track."
+						},
+						{
+							"type": 14,
+							"divider": true,
+							"spacing": 2
+						},
+						{
+							"type": 9,
+							"components": [
+								{
+									"type": 10,
+									"content": "Your ticket was opened."
+								}
+							],
+							"accessory": {
+								"type": 11,
+								"media": {
+									"url": "https://example.com/thumb.png"
+								}
+							}
+						},
+						{
+							"type": 12,
+							"items": [
+								{
+									"media": {
+										"url": "https://example.com/a.png"
+									},
+									"description": "Preview"
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "Details",
+							"description": "More information",
+							"expanded": true,
+							"components": [
+								{
+									"type": 10,
+									"content": "The ticket is assigned."
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 25,
+							"groups": [
+								{
+									"label": "More",
+									"components": [
+										{
+											"type": 26,
+											"label": "Copy id",
+											"custom_id": "ticket:copy"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": 2,
+							"style": 1,
+							"label": "Refresh",
+							"custom_id": "ticket:refresh"
+						},
+						{
+							"type": 2,
+							"style": 5,
+							"label": "Open in browser",
+							"url": "https://example.com/ticket"
+						}
+					]
+				}
+			],
+			"content": "Extra text"
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENTS_V2_FORBIDDEN_FIELD"]
+		}
+	},
+	{
+		"name": "v2: components 40",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 10,
+					"content": "Item 1"
+				},
+				{
+					"type": 10,
+					"content": "Item 2"
+				},
+				{
+					"type": 10,
+					"content": "Item 3"
+				},
+				{
+					"type": 10,
+					"content": "Item 4"
+				},
+				{
+					"type": 10,
+					"content": "Item 5"
+				},
+				{
+					"type": 10,
+					"content": "Item 6"
+				},
+				{
+					"type": 10,
+					"content": "Item 7"
+				},
+				{
+					"type": 10,
+					"content": "Item 8"
+				},
+				{
+					"type": 10,
+					"content": "Item 9"
+				},
+				{
+					"type": 10,
+					"content": "Item 10"
+				},
+				{
+					"type": 10,
+					"content": "Item 11"
+				},
+				{
+					"type": 10,
+					"content": "Item 12"
+				},
+				{
+					"type": 10,
+					"content": "Item 13"
+				},
+				{
+					"type": 10,
+					"content": "Item 14"
+				},
+				{
+					"type": 10,
+					"content": "Item 15"
+				},
+				{
+					"type": 10,
+					"content": "Item 16"
+				},
+				{
+					"type": 10,
+					"content": "Item 17"
+				},
+				{
+					"type": 10,
+					"content": "Item 18"
+				},
+				{
+					"type": 10,
+					"content": "Item 19"
+				},
+				{
+					"type": 10,
+					"content": "Item 20"
+				},
+				{
+					"type": 10,
+					"content": "Item 21"
+				},
+				{
+					"type": 10,
+					"content": "Item 22"
+				},
+				{
+					"type": 10,
+					"content": "Item 23"
+				},
+				{
+					"type": 10,
+					"content": "Item 24"
+				},
+				{
+					"type": 10,
+					"content": "Item 25"
+				},
+				{
+					"type": 10,
+					"content": "Item 26"
+				},
+				{
+					"type": 10,
+					"content": "Item 27"
+				},
+				{
+					"type": 10,
+					"content": "Item 28"
+				},
+				{
+					"type": 10,
+					"content": "Item 29"
+				},
+				{
+					"type": 10,
+					"content": "Item 30"
+				},
+				{
+					"type": 10,
+					"content": "Item 31"
+				},
+				{
+					"type": 10,
+					"content": "Item 32"
+				},
+				{
+					"type": 10,
+					"content": "Item 33"
+				},
+				{
+					"type": 10,
+					"content": "Item 34"
+				},
+				{
+					"type": 10,
+					"content": "Item 35"
+				},
+				{
+					"type": 10,
+					"content": "Item 36"
+				},
+				{
+					"type": 10,
+					"content": "Item 37"
+				},
+				{
+					"type": 10,
+					"content": "Item 38"
+				},
+				{
+					"type": 10,
+					"content": "Item 39"
+				},
+				{
+					"type": 10,
+					"content": "Item 40"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "v2: components 41",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 10,
+					"content": "Item 1"
+				},
+				{
+					"type": 10,
+					"content": "Item 2"
+				},
+				{
+					"type": 10,
+					"content": "Item 3"
+				},
+				{
+					"type": 10,
+					"content": "Item 4"
+				},
+				{
+					"type": 10,
+					"content": "Item 5"
+				},
+				{
+					"type": 10,
+					"content": "Item 6"
+				},
+				{
+					"type": 10,
+					"content": "Item 7"
+				},
+				{
+					"type": 10,
+					"content": "Item 8"
+				},
+				{
+					"type": 10,
+					"content": "Item 9"
+				},
+				{
+					"type": 10,
+					"content": "Item 10"
+				},
+				{
+					"type": 10,
+					"content": "Item 11"
+				},
+				{
+					"type": 10,
+					"content": "Item 12"
+				},
+				{
+					"type": 10,
+					"content": "Item 13"
+				},
+				{
+					"type": 10,
+					"content": "Item 14"
+				},
+				{
+					"type": 10,
+					"content": "Item 15"
+				},
+				{
+					"type": 10,
+					"content": "Item 16"
+				},
+				{
+					"type": 10,
+					"content": "Item 17"
+				},
+				{
+					"type": 10,
+					"content": "Item 18"
+				},
+				{
+					"type": 10,
+					"content": "Item 19"
+				},
+				{
+					"type": 10,
+					"content": "Item 20"
+				},
+				{
+					"type": 10,
+					"content": "Item 21"
+				},
+				{
+					"type": 10,
+					"content": "Item 22"
+				},
+				{
+					"type": 10,
+					"content": "Item 23"
+				},
+				{
+					"type": 10,
+					"content": "Item 24"
+				},
+				{
+					"type": 10,
+					"content": "Item 25"
+				},
+				{
+					"type": 10,
+					"content": "Item 26"
+				},
+				{
+					"type": 10,
+					"content": "Item 27"
+				},
+				{
+					"type": 10,
+					"content": "Item 28"
+				},
+				{
+					"type": 10,
+					"content": "Item 29"
+				},
+				{
+					"type": 10,
+					"content": "Item 30"
+				},
+				{
+					"type": 10,
+					"content": "Item 31"
+				},
+				{
+					"type": 10,
+					"content": "Item 32"
+				},
+				{
+					"type": 10,
+					"content": "Item 33"
+				},
+				{
+					"type": 10,
+					"content": "Item 34"
+				},
+				{
+					"type": 10,
+					"content": "Item 35"
+				},
+				{
+					"type": 10,
+					"content": "Item 36"
+				},
+				{
+					"type": 10,
+					"content": "Item 37"
+				},
+				{
+					"type": 10,
+					"content": "Item 38"
+				},
+				{
+					"type": 10,
+					"content": "Item 39"
+				},
+				{
+					"type": 10,
+					"content": "Item 40"
+				},
+				{
+					"type": 10,
+					"content": "Item 41"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TOO_MANY_COMPONENTS"]
+		}
+	},
+	{
+		"name": "v2: text display 4001",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 10,
+					"content": "u3ifh9ip3k4quy5boss3jf0tof8kufozp8a6ukrkeh71birxgyp4vqedc2i43zyao4n2fdi7wyc8xkou0vddiwdxbvsjfqmls3r251z7r3j5qlwtk18ghu9vb9dj87ho0wu3np63x1ejjnp09bjdhkd0sloim3q63ac7keo6aexityd2e109uicbhrkckxs5eg8g5o767r8nlbapi6x3sclm03guocs13ah39lix8176voy1m45ac8ubrx44xknbb1yfg9r8sjg23u81it1sewkdhvx7a2g7a52drxxtg07zng87p1z4277bdk10p82zv5uv4ntpmroxf054gi4ryrdeypj0hdhkml8pyhbxjeiy37kgx78oqr6kuhy38xfh176yabfhd0kt13u6lswwdjxw7kp2fd8i5v44ng29a3c6ub55lycmz1uev1vytob4404nic2ffo5w002v8m0kzpieq2148kroa7au37oyo02vvb8k1myang7r2qm6ago6rw1a24n80bnw6w1gb2o8q4fucsngym4981cwnbxvmvnrbzogj2qz5eqhkox223sc7urh26xujem58qfly4inz3ra75vty0li1tgxrjpywezkhqk8oh717q7pdajkksugne08qfckci3iioou20avfscwca0c3asge90eqg3w7xel1jma4efcktuwx4gdk63jlusvp0gd4wny8mspdfg1cn98jx2y4v2ih9eosmg936no2a5tdbjsiuutmsh0936vhuenb8lr04ejk3huekm8afydfys934mee35bjgn8wymdkilt0x3rltkjvumi1lzoogx41r1i63dhhlkd420jrrs32h7hi3hhj2fbsl3vctvyr6frieqywauo2qmw82ryfy4cv70fqb1gewmwg3f4ttt8a11hjsiu088aapus3v2ocbsvcfr27xbtm8co9n4p6fl6vwujyi3ikztksifna7c64ahc7otnll5lk9ni2h2xbqu46dauv4ib188jd8wyyvmb4bq1db9aleb9x0dp7aek8itbfyan67try7twea6viw0fpwis5je8kxdloto4htvset4xw8y8cffvdmk7j4cuxbdeyiuw2inzvjudhtqmgnqf7w7ybw5wkdio754v597u2xrfen8k6h0lwbeijntthkp46qq0h12r3irtr6unrwb4y55rdqdziyv2vcbsvxt5ffupwnpegmajdyjr81xxymf1no6qngtxl50lgsyw9gs3p59f75jktv9dv4ph4v28pr65puxd474d3d40igz23bnynss4o56uflf56tip3w9fnaa4d9sh1gfaklpkjhxw8zmd8dqxe7k26adjrlshm07lck9fezmotnjk9v1fpdkwbfbjr269e9vuup256aadjegmhbrxfg9vellg9412kvdvjgeziqbu3vmhj2tfer7tx2hnhh9sx453rn8af7emc4z42ovcta05coc9exqd4mgypz7q6ob80wjyyye0tf3292siafgt8nammrkjksycyvj2ctfi6g4u2yy2ydrsl1j9kitp65vw3uit2xpswcmy1qzwy96fkyu2fvvaus4kwisowf3lfkovpgs7zocj7vfbzr95p9efwt8vebctx6pikf5e68kkk77yq7hts7y8abfben20s0dpyuiaztk8onha5v8q0lswv8yvacuyp7pwrg0h57feobnatqiwvsdj98ss3z7y1ihwc15pr2q5s8rt3hrqs6ntqwvpzd5h0w8j8q0j0e2oztu7cyoon01pu3qf2641hvqfwhce7cj3yspx1fzoja8wste2ho4cmmmfj01z4oqlgap8ocn76ovq2jcsbmhhz0lsj9ns05c80yu676ja9963rdyl0vt9rb1g5cj9bwoimwdlcgptk22zeshydua86ozkzgeee8nqrqjlrheuxr5xc1hfy1h10p46twgtk0v2389afqr99e43jq3fyptiqeuhlewc4wi3feml7925cprx5w5z5eavxebj03h71e5hy90jkj8smcahanr34x9kv9tl8y9jjxd65mpx2az64y9hglr9ip2jpl9fry09vh8ydfyjtejhxrdqofbi9nesh2ri3phrv2wwtogqrw8cooxmiav42cnln28sbvwxekydolodlxq7tte0u6uh13jxfd6doqbga8ex9qgrrnhecf7bhaffmnv7967iwv695i93qlv30ljt44h87lcn3ubil24rqe0xhgytr8sq3e0bvt9psz61setvjqn7d3uf6vgsas0lw2frgqjp8wnvdqbf6gauvn44awuljbfgjicrw0p187294deob9wmyqrx5ikad0vv202dud69fkz6omg13bdhqp7hivbj9186o1t5gb0bvgd84t7kj866yw7nz48x4wmkxg6mnr9kqg3g89vkeslw4iu4vcw8ohco9w0nl4lwm3tgw9gkc4x7pu8ldl4fr7cmilw6hb3mxqzoplxalu99kz1h3davtihhhw9pku0zpfr4ykc3ogtftlrehswi9pxjtn5c25lym2qw7bzbgipk8csev5x1f3g94190ryup1jjscyro84ukgtkp1ah73jj0rhx82ldf52uzwnsb73gsdgg36qp7dnvyfxkh1es2jt9u2ey7xz4v4pdw0wwmm1flfuhnyiw4f6d4nlsmmzliwv9mcu0ase4d9xmitcqlc467f720t14f50sk7ct031kfxjz9dyb2kd9dwdo7a00tk1704t1wpq3ipoo2572efdqomkw2e9z8ehrjfp2xnamop06ya3egbffk6phdmk6cairphfbhzdemq36ttkukx116pam5i8oybf90wyrnh04o16s751cos2o41uu2rtav1vy9o0tyqazz02mbq0oof9li9m1htrnmhecfju0azp3ga71fg3cbt2trs5ljsp1php54pn11i16j3dgxf91sjeypc8rqws4j1zp86kcwfn2g5q3jm6uel6d7ug22wo6prn04piux7zmo11o98nqstxemaqxqmfuzc9d9bv7gyxkc5ukxkr3dom8o91y8d2ivzf3mke7u895i6kgr0oinhtgd37f8kw5no8yfz02ug6cs9nseyju1n4xyxo59zmkuvagge0w60kujmgt2tm29zr9tww76gbvrq8dkoe17sw5rc737il4a0gqjlvkzxzq8pt3wk5grs19mexnn3gwe1dwlqw5il4mbi9nsfs3ubyn42hsj6sih6upsrtr41ifj2srkzo690kzrhew6adnv4m1bb27auadq36i2k5ynezs0bo9p8bwlafd58ehg1vjwlmbjesxvusfva5zeii5komnw2q6ng9kduwpz98nm8k2bbuub1mmxozkm7cmlppf1d9pq7g7ytjfxx4zs08a0zzyu4k7oayp06ufguj4y0aqu94vnwghjq4g7uuqvasfgl5ntm5l7a4dp933zlzsimq8506mhhxbuoeeqhc7vgefdzpvknxv552hm93d80nnj1fdmeb9iukpj0faq5y6lf3pk4u97r0s4gylwfnrqn3ce17tgkbmcxdq992az3eq7if8nxwttpzrlxys8pfj0smrjqd0j8mza9p8b7qcuw1ovkzuicok7lh5opirpeqa2rny23n4gtgs5ku7mxtepdadvfk7nxex9zx0rkoq0t86gp81ttd1pmnh77ktz2cpkx5h1rv2k6e9sw7jaoyfb63pfu8owgujdvzq75oc6zur2g6t4n5b1wrmcs1rn0i79ko2yybutmqkxyyxv38avlikt5y5xp4oxve4o2faoa8si6u13lwytoo6v1k1rfceesjvzm6652pg2tvmih3cjpajyzwu6t9bi95tk1s5mohte2ue265cpd08r91umjuonw110j811bz03y3spiohrmufgp45mque9fc9zxbcg69aixectt3awgq59v7yvi83s61421gt2vv1r70w6m"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TEXT_DISPLAY_TOO_LONG", "TEXT_DISPLAY_TOTAL_TOO_LONG"]
+		}
+	},
+	{
+		"name": "v2: text display total 4001",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"components": [
+						{
+							"type": 10,
+							"content": "9p8mxu7r26lkq8swyponslelfjfi917scr825m2oi769cwgpts0kfqfiebhxn9z4pvq66hwwplmpf2jpe3ig6om3s644wme3kx96ei3228hc4c2vorxt1h74dmg3mozti0h2hfawwx6iak1qzxfxgq24okk605ky3mtz3xu89x9h83e3637guwakw3f91npl3bv87f626vl7s6ef78ywz84kgxjzgms3rdcprrm4d09v7djbngd9d2qgaymirgplhxh0z2tifdn0vlag3kqhubwzlxq4v9nmn5fxfhlow4n02whq4xwyp6ovc9p6abeez27fbnjez0nfn0q4pjyt3xqbfeqnsaf2qdulvw5ahvy2eokvnewxbnvkar5inhffb3loffkg13qeiolrqszab6ek4vlvwwlivx9k25dnb28jgmat7me0297m5zq8uj8xayan7epkhz5l0odqumqb39o3c141tdv1sg2t26wlblyro32dm8lc0xfhk1qhto4c8t372egpxwowuik8ph82usdz1cf81og76uotof7hkz5xjnw5x6ckmmcgabedbzfudquugxvsb7l8iieie0fujsezjaq1aj0wilnjd069uy8nuik63q4t0iv7skxz3jjuu8w7abnn9jk0aoczpiecx3plfak82wnzspno83flsbym84r1v3mri9rwvtoqnez77ae1b6y3j0ew4ghkanyuqtxoivc1tx562j7v0lz7om2096fii78lbya3qwq8b5u1aqg34dyp2m77xt3vka6mjlom3j23e709jpgjvt8pmf8aeidgd9kopwdqvb36h7tkgdqnhp60f1m9t3z7ts63nh32qqgwmc1f7uueemc83d34in6upl8xbymp9zvsocw5hi2evkesa8fk9ganvuhdquyg0ibxijh6th79njkv8xnw1d1n2hnuqprv4xz8m1cqarvl0jfqxogpm7xg1lgkb8qb544yxgfgn8zsg5rjng3c6p1tdb8c1udap5homiq34ozqjh5smlx6xnsksdrp4z0rsbrguosc0stpf07ozkzj9y5fpbpycfcoc8pvisl356xj0shr3jom9okpsc02lkmxllxe6ekal6im0j0obhu1prbl6iqam9n289qu04rkpadquncskxhruaxo2aalt1vv9iikkfkhelvyia7vm037aysnvwe8h2yvfkzg1irhugerl0nuuxbp6pn91bu7rgxyoaj3neaq8kkkm4cqfc2bsmwcz7eod2xgh69uaiefzj0lag0t3jm9eolz0b10wuzkmlgczo73fz304srbmsc5zqavx6yxie4dntsnv0tau7qw2ue3cp196b1j8avvx54ebx8aq637rnrq5bsuzzreb5nmh6hdge560nmkoqgmtssv56qv9eq7s77314cgst0se7th9l46ayq51z1l0hga0g958teybbkv1hsodi4jykstwwb0cy7o5uk8c4klqph99h8fg8lgl6nok8mbc6yxk909e7cl9f10kpuwxygvf9722o4l394ctjbyrl6pa5iozvm1e7h7kuseam4tv0x3gaf6avhvkx46vfh10ug7c3tfe5897qaifg8rl9bz50vdc8yudxc64lzwq0ulwvh5r7d9mc2fc5u27982bx0fug2qeut8o96427ifu3rjx3zvlgvurxi4hw76m61f5bqb8b9ogqbnx3eylehk8s7eqeuqf5v5sbxy0p9syfx9dmntf0km6xgikr88hqeg9p7tqpjiyx72k00i2d0yiqky733tj5kuzltroe2ixqh9lscukv6v6yzkaje8s6ybdmjx1ee0g31rm8eesde5gsskfjjz7duawf62my09smh9w1fx9brpdn42y3x1zvdjz3s01460fe188eojb72ombxw5y5paf0lsxran6mxkkn9eqibni6s77zh5wsm9kk5uf1f2kw9lv8vjf75xks4ot3rk3mtc797ogwrci2i"
+						},
+						{
+							"type": 10,
+							"content": "36zptd22jyruzyavnzky6bmj2wk05ywbi46kh8x2hg3zkjpc63rodk8l9hxkmjc479a0xof7mm4a80hjh30a8ii0kdcfjajw89gd18u8286t8xtynnl8tr6d4q7108hg0i6xnou8fhvsfvjya7rzzmsb4asyl0nxotgg8lmw39y68rwpxjw85h38imjinug7djuj8o36avp6fj9o23utto484s2ta2e4gniidqnpqc55mgqhmmov3y1ep52hetcuuurq2m1prc0wbnnmsl0xzsygea037ok7k7mbswcry7nawhgixa15i7zd4r8g1xxtysnkkf6rbapmi4e65ha8a6ot2jfdtr6dmswgt13hae2pvf5yj681vacxxrwmzxombkbialb4h43j1x62zvbxxu51buedlerlgum5r49n1147xzlzk1xp568lsibbiy5r2y2gy1mupyo0tpwfkt17s503f6mat8exsx6hsc7qgnp8hksr59f55u2502b1ecp6ccn9u383mmgrehujqsj2y6i3p43kyyh4fr26d9p0gmregf2o0k238liz6rbw17ifvi3hrhqz3el5n3vbactrphcyp7jni8hsnojh5tyvjs50prbx55d4pv1n1l26qouq418sqfft3n00hqy2ff5yf0o1amjgyapqtz66udtcqkbe0htu8ay9fsxioqzuihij3dltj1gc8dqpxubuzklxmz57l1x2h98shhp4o8srvqy8tj9tyk2ead4s7mtmlprddoficn880cxt1kpzz6c9vaxcyq71t12g797qx4cpo7ug49jh2j8b7ucg869k6gft0gzp4tskfsyc3fcgn9jvgphtja5qrscmn3f8nx2rgs5r22pf89sxebrywpsuvimbbs8h9l0pzjfy12pm1rogefnglg3wfjdifoewdzmxq85t13sfb2jwyz2ndeb7mcha9uq1h6kvmj5lntpqb3lw0eby3xfsnhwcqo921i4ne97wkzhhar27l4y0j7othkl42mck6v0t337lghp9a2j36lzor34fyvvnfkf1r5am7w2b7vx4qh3c41tsy4m3tz5ozq3yrhkxnadlsgjjhdu2kd0qsj9g3igiikvnxco9quv1dt2dh9hko0tzp6s1endcadnyzjb1nectnmklowqnwsf921nq41c7e1np9wjqdbzf2pts3m7kgd9ca0acuscnsalvanl50rjyepg5cicfniri8sb0g8a6ulzarqnn6zdgxzux8zqtk9cdmrhxy7prvwiifhcvm742b1csshpkpmifezxp7silwckd3g8lyptgu4u7fwbvu6kck5zzvud0jvq8fvzs4h3ycb2v1b997jypstc2sqkd1rjek0pvyvtmr4q6xbb2l8b24qjxhuet1nkglplt4fqie9o3f3cu0hg5qa906dayywk1mrgk89ogdfdp01q6dhqdqofmsmz5hso9iypiil2kpx7uyc3y0l7zjhuo23ggvf3eutgpjratvt1ww4phm7xa7n3x776cs9uscwozef9qobnhrn2eht4vr7bxgh5qqm6d2it35biwi04txk19p4ajm2fo9w91avk9qiz30xl406mb27zh9gq2x31yyn224klc557qufxv0tbmqreemvoso3qqr4dvn5lswryh0okmrrkzv9dcw96dw1vyfaww0kn8uwtj7horlgu9ygaottnmcu4rcle4sja372kn9vq80ter991teh995nrrvnq4gdb9glzmzl26h8hlj1iewzpcs4oii39jjxgo06673uj1juhtp9jei1fbw5s73dpcu00j6kitz2ty0b900x7ml3q1j60lofsvcnqvqujk9sxnjhk1tfqs3y3puw2ww3m9ffzyny2fkm4nnkmg9htnls8javsmbgaj8nsvth7y447fw58e1esdrmx1rbzuw9xcv6d1lcf48cifandcdxlu0kef042gss1k02a9s0hygggpbu9y1"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TEXT_DISPLAY_TOTAL_TOO_LONG"]
+		}
+	},
+	{
+		"name": "v2: text display empty",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 10,
+					"content": ""
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TEXT_DISPLAY_EMPTY"]
+		}
+	},
+	{
+		"name": "v2: section four components",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "One"
+						},
+						{
+							"type": 10,
+							"content": "Two"
+						},
+						{
+							"type": 10,
+							"content": "Three"
+						},
+						{
+							"type": 10,
+							"content": "Four"
+						}
+					],
+					"accessory": {
+						"type": 11,
+						"media": {
+							"url": "https://example.com/thumb.png"
+						}
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["SECTION_COMPONENTS_COUNT"]
+		}
+	},
+	{
+		"name": "v2: section missing accessory",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "Ticket summary"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["SECTION_ACCESSORY_MISSING"]
+		}
+	},
+	{
+		"name": "v2: section text display accessory",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 9,
+					"components": [
+						{
+							"type": 10,
+							"content": "Ticket summary"
+						}
+					],
+					"accessory": {
+						"type": 10,
+						"content": "Not an accessory"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE"]
+		}
+	},
+	{
+		"name": "v2: container nested container",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"components": [
+						{
+							"type": 17,
+							"components": [
+								{
+									"type": 10,
+									"content": "Nested"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE"]
+		}
+	},
+	{
+		"name": "v2: container accent 16777215",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 16777215,
+					"components": [
+						{
+							"type": 10,
+							"content": "x"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "v2: container accent 16777216",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": 16777216,
+					"components": [
+						{
+							"type": 10,
+							"content": "x"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["CONTAINER_ACCENT_COLOR_OUT_OF_RANGE"]
+		}
+	},
+	{
+		"name": "v2: container accent string",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 17,
+					"accent_color": "blue",
+					"components": [
+						{
+							"type": 10,
+							"content": "x"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["INVALID_TYPE"]
+		}
+	},
+	{
+		"name": "v2: separator spacing 0",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 14,
+					"spacing": 0
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["SEPARATOR_SPACING_INVALID"]
+		}
+	},
+	{
+		"name": "v2: separator spacing 3",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 14,
+					"spacing": 3
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["SEPARATOR_SPACING_INVALID"]
+		}
+	},
+	{
+		"name": "v2: separator divider string",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 14,
+					"divider": "yes"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["INVALID_TYPE"]
+		}
+	},
+	{
+		"name": "v2: thumbnail size 5",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 11,
+					"media": {
+						"url": "https://example.com/a.png"
+					},
+					"size": 5
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE", "THUMBNAIL_SIZE_INVALID"]
+		}
+	},
+	{
+		"name": "v2: thumbnail url invalid",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 11,
+					"media": {
+						"url": "not a url"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE", "MEDIA_URL_INVALID"]
+		}
+	},
+	{
+		"name": "v2: thumbnail description 1025",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 11,
+					"media": {
+						"url": "https://example.com/a.png"
+					},
+					"description": "mtl025p8jgyswuk6r5k7bnvzwfkwd9plfhjd6soifwrafmh4p44v4mch7e6eg5h4jeatscncrmhu6t8itz82bln96w3r28bfox3f42c8dmyz34wvxysfoqvni19wslkhy74qo9sokjn0dqdgvcijmlo980xy2hpppu48vx1fgm1m1sh2q56kb1e2bw381bbvngrody8e70rsfr9h16cr4v6dsz5xg5f63gqs344ugedupi52u3nws0r49t63ouvdvmtwdb8rlzc9nmdb250iwfiqavpiy3ffkybybkx8gbs44ye4lpls53b02qaioakw2l18v0ghy2daixiz9rxurn3na1nptsbi6gkycneqmp0wjmu64akxgcfuozg23p4w0s7gk16gmc7hxqk9s3us9ka2ep200w8dnsv0v1ohxt5kt8plqttd0ug3x3rptahdxm1esuwz6u3j78i6138ryj1ir3usne7z6ibvwmi9nyek5v0ktv1mk6zdrxk2p6vhm3yo7pwcitsr3dw2w5fja4j5whm9iup3rvle1rxdhcnzmt7wrs9k90qpr8h99952vv96wmhex3kx9x6uzxkdtwlza8vtw8k3ltrjbxanj4y0g4zeajdwdb5i3gidmsoznyc5mm2qjwecw1aumx4yyk6h9talzckn1xgr4fhcabbft785sunzsn7r23owpdlx88hd2bj55mjcn5ja609c259kbgwai8zqrhmvqw0690izh715hzqx8u675hlcxiugpshr084bx73yovbur6yjwnfghcvzg1je8orgini70ncakakjrykbbyz5qwryu0hfc1xhtnix07z1ossgcexu2rjf6napwg0f0u1jyxyo0gwvg4xt0dl7g4oatsydrginzxi47288h3xeve9e3rwl0181dalacc3ake81u405l6pmk617g60djq804qkm1qbm2bphq8wwm8fsjol8opnivxnnlv2njbwhljz6s1nt12tetkve4iw3s1a99og78vc6j"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE", "THUMBNAIL_DESCRIPTION_TOO_LONG"]
+		}
+	},
+	{
+		"name": "v2: gallery 11 items",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 12,
+					"items": [
+						{
+							"media": {
+								"url": "https://example.com/1.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://example.com/2.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://example.com/3.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://example.com/4.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://example.com/5.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://example.com/6.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://example.com/7.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://example.com/8.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://example.com/9.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://example.com/10.png"
+							}
+						},
+						{
+							"media": {
+								"url": "https://example.com/11.png"
+							}
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MEDIA_GALLERY_ITEMS_COUNT"]
+		}
+	},
+	{
+		"name": "v2: file attachment url",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 13,
+					"file": {
+						"url": "attachment://notes.pdf"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "v2: file external url",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 13,
+					"file": {
+						"url": "https://example.com/notes.pdf"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["FILE_URL_NOT_ATTACHMENT"]
+		}
+	},
+	{
+		"name": "v2: collapsible 11 items",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "Item 1",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						},
+						{
+							"label": "Item 2",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						},
+						{
+							"label": "Item 3",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						},
+						{
+							"label": "Item 4",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						},
+						{
+							"label": "Item 5",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						},
+						{
+							"label": "Item 6",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						},
+						{
+							"label": "Item 7",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						},
+						{
+							"label": "Item 8",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						},
+						{
+							"label": "Item 9",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						},
+						{
+							"label": "Item 10",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						},
+						{
+							"label": "Item 11",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COLLAPSIBLE_ITEMS_COUNT"]
+		}
+	},
+	{
+		"name": "v2: collapsible 0 items",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 24,
+					"items": []
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COLLAPSIBLE_ITEMS_COUNT"]
+		}
+	},
+	{
+		"name": "v2: collapsible label 101",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "1tdq2gs3ysx5ox5b03il9azl3pygbji2s26zqhshj8vz8r5w7m6cyybcd74xpx1xbjta7cqbh9lfaylk1494sdqkghcm0h4egnys3",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COLLAPSIBLE_ITEM_LABEL_LENGTH"]
+		}
+	},
+	{
+		"name": "v2: collapsible label empty",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COLLAPSIBLE_ITEM_LABEL_LENGTH"]
+		}
+	},
+	{
+		"name": "v2: collapsible description 101",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "Item",
+							"description": "dl5ap631oiqv1rl988henb7yj4jhr75a0ctft7cqpwcwzqojuxatcww71lod5ipp3lfjhp566xg1jj6z73foty1q47moojmwqw05v",
+							"components": [
+								{
+									"type": 10,
+									"content": "Body"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COLLAPSIBLE_ITEM_DESCRIPTION_LENGTH"]
+		}
+	},
+	{
+		"name": "v2: collapsible item components empty",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "Item",
+							"components": []
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COLLAPSIBLE_ITEM_COMPONENTS_EMPTY"]
+		}
+	},
+	{
+		"name": "v2: collapsible nested collapsible",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "Item",
+							"components": [
+								{
+									"type": 24,
+									"items": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COLLAPSIBLE_ITEMS_COUNT", "COMPONENT_NOT_ALLOWED_HERE"]
+		}
+	},
+	{
+		"name": "v2: overflow 9 groups",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 25,
+					"groups": [
+						{
+							"label": "Group 1",
+							"components": [
+								{
+									"type": 26,
+									"label": "Item 1",
+									"custom_id": "menu:1"
+								}
+							]
+						},
+						{
+							"label": "Group 2",
+							"components": [
+								{
+									"type": 26,
+									"label": "Item 2",
+									"custom_id": "menu:2"
+								}
+							]
+						},
+						{
+							"label": "Group 3",
+							"components": [
+								{
+									"type": 26,
+									"label": "Item 3",
+									"custom_id": "menu:3"
+								}
+							]
+						},
+						{
+							"label": "Group 4",
+							"components": [
+								{
+									"type": 26,
+									"label": "Item 4",
+									"custom_id": "menu:4"
+								}
+							]
+						},
+						{
+							"label": "Group 5",
+							"components": [
+								{
+									"type": 26,
+									"label": "Item 5",
+									"custom_id": "menu:5"
+								}
+							]
+						},
+						{
+							"label": "Group 6",
+							"components": [
+								{
+									"type": 26,
+									"label": "Item 6",
+									"custom_id": "menu:6"
+								}
+							]
+						},
+						{
+							"label": "Group 7",
+							"components": [
+								{
+									"type": 26,
+									"label": "Item 7",
+									"custom_id": "menu:7"
+								}
+							]
+						},
+						{
+							"label": "Group 8",
+							"components": [
+								{
+									"type": 26,
+									"label": "Item 8",
+									"custom_id": "menu:8"
+								}
+							]
+						},
+						{
+							"label": "Group 9",
+							"components": [
+								{
+									"type": 26,
+									"label": "Item 9",
+									"custom_id": "menu:9"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": [
+				"COMPONENT_NOT_ALLOWED_HERE",
+				"OVERFLOW_MENU_GROUPS_COUNT",
+				"OVERFLOW_MENU_TOO_MANY_ITEMS"
+			]
+		}
+	},
+	{
+		"name": "v2: overflow 9 items",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 25,
+					"groups": [
+						{
+							"components": [
+								{
+									"type": 26,
+									"label": "Item 1",
+									"custom_id": "menu:1"
+								},
+								{
+									"type": 26,
+									"label": "Item 2",
+									"custom_id": "menu:2"
+								},
+								{
+									"type": 26,
+									"label": "Item 3",
+									"custom_id": "menu:3"
+								},
+								{
+									"type": 26,
+									"label": "Item 4",
+									"custom_id": "menu:4"
+								},
+								{
+									"type": 26,
+									"label": "Item 5",
+									"custom_id": "menu:5"
+								},
+								{
+									"type": 26,
+									"label": "Item 6",
+									"custom_id": "menu:6"
+								},
+								{
+									"type": 26,
+									"label": "Item 7",
+									"custom_id": "menu:7"
+								},
+								{
+									"type": 26,
+									"label": "Item 8",
+									"custom_id": "menu:8"
+								},
+								{
+									"type": 26,
+									"label": "Item 9",
+									"custom_id": "menu:9"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": [
+				"COMPONENT_NOT_ALLOWED_HERE",
+				"OVERFLOW_MENU_GROUP_ITEMS_COUNT",
+				"OVERFLOW_MENU_TOO_MANY_ITEMS"
+			]
+		}
+	},
+	{
+		"name": "v2: overflow group label 81",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 25,
+					"groups": [
+						{
+							"label": "xzuju38wg3ti7h3xszsq68ndukcx1vj8hurdehumy33gge5hmqtu92f7fw33lb31u1sni065mlkr66rau",
+							"components": [
+								{
+									"type": 26,
+									"label": "Copy id",
+									"custom_id": "ticket:copy"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE", "OVERFLOW_MENU_GROUP_LABEL_LENGTH"]
+		}
+	},
+	{
+		"name": "v2: menu item label 81",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 25,
+					"groups": [
+						{
+							"components": [
+								{
+									"type": 26,
+									"label": "ljvq1x63zuwz2fv6vog6pmjwkbc9iddb2kv8vnjs9d0nzr9jtnlt3f3a2zkzichwbsqazzpexp83lj55j",
+									"custom_id": "ticket:copy"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE", "MENU_ITEM_LABEL_LENGTH"]
+		}
+	},
+	{
+		"name": "v2: menu item description 101",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 25,
+					"groups": [
+						{
+							"components": [
+								{
+									"type": 26,
+									"label": "Copy id",
+									"custom_id": "ticket:copy",
+									"description": "332weerxsvn4b183otw4i9w2bl9dg2y3riup8oout3b0ghsy0l7am8nkheh5ggybfotus3mqew1dss5lm9cxdhg7n692bla7n1rip"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE", "MENU_ITEM_DESCRIPTION_LENGTH"]
+		}
+	},
+	{
+		"name": "v2: menu item style 4",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 25,
+					"groups": [
+						{
+							"components": [
+								{
+									"type": 26,
+									"label": "Copy id",
+									"custom_id": "ticket:copy",
+									"style": 4
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE", "MENU_ITEM_STYLE_INVALID"]
+		}
+	},
+	{
+		"name": "v2: menu item link valid",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 25,
+					"groups": [
+						{
+							"components": [
+								{
+									"type": 26,
+									"label": "Copy id",
+									"style": 3,
+									"url": "https://example.com"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE"]
+		}
+	},
+	{
+		"name": "v2: menu item link missing url",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 25,
+					"groups": [
+						{
+							"components": [
+								{
+									"type": 26,
+									"label": "Copy id",
+									"style": 3
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE", "MENU_ITEM_LINK_REQUIRES_URL"]
+		}
+	},
+	{
+		"name": "v2: menu item link with custom_id",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 25,
+					"groups": [
+						{
+							"components": [
+								{
+									"type": 26,
+									"label": "Copy id",
+									"custom_id": "ticket:copy",
+									"style": 3,
+									"url": "https://example.com"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE", "MENU_ITEM_LINK_FORBIDS_CUSTOM_ID"]
+		}
+	},
+	{
+		"name": "v2: menu item missing custom_id",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 25,
+					"groups": [
+						{
+							"components": [
+								{
+									"type": 26,
+									"label": "Copy id"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE", "MENU_ITEM_REQUIRES_CUSTOM_ID"]
+		}
+	},
+	{
+		"name": "v2: menu item outside group",
+		"payload": {
+			"flags": 32768,
+			"components": [
+				{
+					"type": 26,
+					"label": "Copy id",
+					"custom_id": "ticket:copy"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE"]
+		}
+	},
+	{
+		"name": "modal: valid baseline",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Subject",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:subject",
+						"required": true,
+						"min_length": 1,
+						"max_length": 100,
+						"placeholder": "Short summary"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Details",
+					"component": {
+						"type": 4,
+						"style": 2,
+						"custom_id": "form:details",
+						"required": false,
+						"max_length": 1000
+					},
+					"description": "What happened?"
+				},
+				{
+					"type": 18,
+					"label": "Priority",
+					"component": {
+						"type": 3,
+						"custom_id": "form:priority",
+						"options": [
+							{
+								"label": "Normal",
+								"value": "normal"
+							},
+							{
+								"label": "High",
+								"value": "high"
+							}
+						]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Attachments",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"min_values": 0,
+						"max_values": 3,
+						"required": false,
+						"file_types": ["image", ".pdf"]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Rating",
+					"component": {
+						"type": 21,
+						"custom_id": "form:rating",
+						"options": [
+							{
+								"label": "Good",
+								"value": "good"
+							},
+							{
+								"label": "Bad",
+								"value": "bad"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: extras baseline",
+		"payload": {
+			"custom_id": "settings_form",
+			"title": "Preferences",
+			"components": [
+				{
+					"type": 18,
+					"label": "Topics",
+					"component": {
+						"type": 22,
+						"custom_id": "pref:topics",
+						"options": [
+							{
+								"label": "Billing",
+								"value": "billing"
+							},
+							{
+								"label": "Technical",
+								"value": "technical"
+							}
+						],
+						"min_values": 1,
+						"max_values": 2
+					}
+				},
+				{
+					"type": 18,
+					"label": "Alerts",
+					"component": {
+						"type": 23,
+						"custom_id": "pref:alerts",
+						"default": true
+					}
+				},
+				{
+					"type": 18,
+					"label": "Accent",
+					"component": {
+						"type": 28,
+						"custom_id": "pref:accent",
+						"default": 5793266
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: missing title",
+		"payload": {
+			"custom_id": "support_form",
+			"components": [
+				{
+					"type": 18,
+					"label": "Subject",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:subject",
+						"required": true,
+						"min_length": 1,
+						"max_length": 100,
+						"placeholder": "Short summary"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Details",
+					"component": {
+						"type": 4,
+						"style": 2,
+						"custom_id": "form:details",
+						"required": false,
+						"max_length": 1000
+					},
+					"description": "What happened?"
+				},
+				{
+					"type": 18,
+					"label": "Priority",
+					"component": {
+						"type": 3,
+						"custom_id": "form:priority",
+						"options": [
+							{
+								"label": "Normal",
+								"value": "normal"
+							},
+							{
+								"label": "High",
+								"value": "high"
+							}
+						]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Attachments",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"min_values": 0,
+						"max_values": 3,
+						"required": false,
+						"file_types": ["image", ".pdf"]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Rating",
+					"component": {
+						"type": 21,
+						"custom_id": "form:rating",
+						"options": [
+							{
+								"label": "Good",
+								"value": "good"
+							},
+							{
+								"label": "Bad",
+								"value": "bad"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE"]
+		}
+	},
+	{
+		"name": "modal: title empty",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "",
+			"components": [
+				{
+					"type": 18,
+					"label": "Subject",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:subject",
+						"required": true,
+						"min_length": 1,
+						"max_length": 100,
+						"placeholder": "Short summary"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Details",
+					"component": {
+						"type": 4,
+						"style": 2,
+						"custom_id": "form:details",
+						"required": false,
+						"max_length": 1000
+					},
+					"description": "What happened?"
+				},
+				{
+					"type": 18,
+					"label": "Priority",
+					"component": {
+						"type": 3,
+						"custom_id": "form:priority",
+						"options": [
+							{
+								"label": "Normal",
+								"value": "normal"
+							},
+							{
+								"label": "High",
+								"value": "high"
+							}
+						]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Attachments",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"min_values": 0,
+						"max_values": 3,
+						"required": false,
+						"file_types": ["image", ".pdf"]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Rating",
+					"component": {
+						"type": 21,
+						"custom_id": "form:rating",
+						"options": [
+							{
+								"label": "Good",
+								"value": "good"
+							},
+							{
+								"label": "Bad",
+								"value": "bad"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": ["MODAL_TITLE_EMPTY"]
+		}
+	},
+	{
+		"name": "modal: title 46",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "zi4g9pk71th8sujjx3ps65g8sgxn5dqnnx51e6p8cmzirs",
+			"components": [
+				{
+					"type": 18,
+					"label": "Subject",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:subject",
+						"required": true,
+						"min_length": 1,
+						"max_length": 100,
+						"placeholder": "Short summary"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Details",
+					"component": {
+						"type": 4,
+						"style": 2,
+						"custom_id": "form:details",
+						"required": false,
+						"max_length": 1000
+					},
+					"description": "What happened?"
+				},
+				{
+					"type": 18,
+					"label": "Priority",
+					"component": {
+						"type": 3,
+						"custom_id": "form:priority",
+						"options": [
+							{
+								"label": "Normal",
+								"value": "normal"
+							},
+							{
+								"label": "High",
+								"value": "high"
+							}
+						]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Attachments",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"min_values": 0,
+						"max_values": 3,
+						"required": false,
+						"file_types": ["image", ".pdf"]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Rating",
+					"component": {
+						"type": 21,
+						"custom_id": "form:rating",
+						"options": [
+							{
+								"label": "Good",
+								"value": "good"
+							},
+							{
+								"label": "Bad",
+								"value": "bad"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MODAL_TITLE_TOO_LONG"]
+		}
+	},
+	{
+		"name": "modal: custom_id empty",
+		"payload": {
+			"custom_id": "",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Subject",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:subject",
+						"required": true,
+						"min_length": 1,
+						"max_length": 100,
+						"placeholder": "Short summary"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Details",
+					"component": {
+						"type": 4,
+						"style": 2,
+						"custom_id": "form:details",
+						"required": false,
+						"max_length": 1000
+					},
+					"description": "What happened?"
+				},
+				{
+					"type": 18,
+					"label": "Priority",
+					"component": {
+						"type": 3,
+						"custom_id": "form:priority",
+						"options": [
+							{
+								"label": "Normal",
+								"value": "normal"
+							},
+							{
+								"label": "High",
+								"value": "high"
+							}
+						]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Attachments",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"min_values": 0,
+						"max_values": 3,
+						"required": false,
+						"file_types": ["image", ".pdf"]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Rating",
+					"component": {
+						"type": 21,
+						"custom_id": "form:rating",
+						"options": [
+							{
+								"label": "Good",
+								"value": "good"
+							},
+							{
+								"label": "Bad",
+								"value": "bad"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["CUSTOM_ID_LENGTH"]
+		}
+	},
+	{
+		"name": "modal: custom_id 101",
+		"payload": {
+			"custom_id": "25x0g3cejzo6t7ivsnsbxydrjtx0wptfc2bx19p6pc50hp84svs9fumjabs9ecdqzmgq1n90ae1y2q06kk6nwasu6s9npeavzgmyi",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Subject",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:subject",
+						"required": true,
+						"min_length": 1,
+						"max_length": 100,
+						"placeholder": "Short summary"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Details",
+					"component": {
+						"type": 4,
+						"style": 2,
+						"custom_id": "form:details",
+						"required": false,
+						"max_length": 1000
+					},
+					"description": "What happened?"
+				},
+				{
+					"type": 18,
+					"label": "Priority",
+					"component": {
+						"type": 3,
+						"custom_id": "form:priority",
+						"options": [
+							{
+								"label": "Normal",
+								"value": "normal"
+							},
+							{
+								"label": "High",
+								"value": "high"
+							}
+						]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Attachments",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"min_values": 0,
+						"max_values": 3,
+						"required": false,
+						"file_types": ["image", ".pdf"]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Rating",
+					"component": {
+						"type": 21,
+						"custom_id": "form:rating",
+						"options": [
+							{
+								"label": "Good",
+								"value": "good"
+							},
+							{
+								"label": "Bad",
+								"value": "bad"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["CUSTOM_ID_LENGTH"]
+		}
+	},
+	{
+		"name": "modal: components 0",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": []
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MODAL_COMPONENTS_COUNT"]
+		}
+	},
+	{
+		"name": "modal: components 6",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:one"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:two"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:three"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:four"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:five"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:six"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MODAL_COMPONENTS_COUNT"]
+		}
+	},
+	{
+		"name": "modal: top level button",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 2,
+					"style": 1,
+					"label": "Continue",
+					"custom_id": "action:continue"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE"]
+		}
+	},
+	{
+		"name": "modal: legacy action row",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 1,
+					"components": [
+						{
+							"type": 4,
+							"style": 1,
+							"custom_id": "legacy:field",
+							"label": "Legacy"
+						}
+					]
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": ["ACTION_ROW_IN_MODAL_DEPRECATED"]
+		}
+	},
+	{
+		"name": "modal: label missing label",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MISSING_REQUIRED_FIELD"]
+		}
+	},
+	{
+		"name": "modal: label 46",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "g59c45w7p019436gd1l38zx0i2jo3wmm25wgqgch7oo8t4",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["LABEL_TEXT_TOO_LONG"]
+		}
+	},
+	{
+		"name": "modal: label empty",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: label description 101",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field"
+					},
+					"description": "3za2rqlyk8a9d3znfdm0eib2l3irc5oyzwwc6x96ypk01cdtj0jcm2gxfws0enyuz5pp1js4ku1xmvuenzj06i0r4pj3x3tm3s19j"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["LABEL_DESCRIPTION_TOO_LONG"]
+		}
+	},
+	{
+		"name": "modal: label missing component",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MISSING_REQUIRED_FIELD"]
+		}
+	},
+	{
+		"name": "modal: label child button",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 2,
+						"style": 1,
+						"label": "Continue",
+						"custom_id": "action:continue"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COMPONENT_NOT_ALLOWED_HERE"]
+		}
+	},
+	{
+		"name": "modal: text input style 3",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 3,
+						"custom_id": "form:field"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TEXT_INPUT_STYLE_INVALID"]
+		}
+	},
+	{
+		"name": "modal: text input missing custom_id",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MISSING_REQUIRED_FIELD"]
+		}
+	},
+	{
+		"name": "modal: text input min_length -1",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field",
+						"min_length": -1
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TEXT_INPUT_MIN_LENGTH_OUT_OF_RANGE"]
+		}
+	},
+	{
+		"name": "modal: text input max_length 0",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field",
+						"max_length": 0
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TEXT_INPUT_MAX_LENGTH_OUT_OF_RANGE"]
+		}
+	},
+	{
+		"name": "modal: text input max_length 4001",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field",
+						"max_length": 4001
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TEXT_INPUT_MAX_LENGTH_OUT_OF_RANGE"]
+		}
+	},
+	{
+		"name": "modal: text input min above max",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field",
+						"min_length": 100,
+						"max_length": 50
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TEXT_INPUT_MIN_GREATER_THAN_MAX"]
+		}
+	},
+	{
+		"name": "modal: text input value 4001",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field",
+						"value": "jxg08g7mdog95ya5y3wkpea4bgmyf90fm5t1akoafl29jc6i79alv95x4wsw6awmyn7coijgexk2t4xd4v8by9f8xract2xg8x1r006sl2uaxnn6u5n4orwixb9gin81mfc6umin99nxiewqvdyl9soata3ebnicgcrn2pjcy7rbm1hou3lb23zldduuhfegtnnpps5qs90ggygas45zbquo5il1d9r7kwni3nvldw6nof1vs8nlljmbgpldle61una4nf71eknsrdjxtvl1lhtvbak529ninkslilv8ap88gieayeg5hstcli8w8v2iz7phbef1zspzygc83cpnl0tg3p64exq9wp8yyuz1vjbmlri4grlbrrtj7bvpbl9n7vfx7jav35d68xkh3xqq5ofqxe30nybw8n691mynhkgfvnguzycjb7cgfrq23qofi1k0yxb5mgbime128982qrsz2zsyo63y19byqzlworisl75qi6j56a3m0curi04vzlf820bos8cs9rgwjwl6myog242mqvs8l4pzfbvy9m9p77gkbolhondeq5g6g9vjj8wyfaay1m603x9qkuxb7h1tq8qv6duiw3p94w1y197rbknd4tuexhh69dv218ixoacfmkodfw2olb735fdr3azy1bk26diw46fjc8nsuk5c2bbcih8x5kql9u7f7r27hbh7dqcreudz518qtvty2q9j0v7ezbbagj7e1l6igbv3ej86bfx2c0tw519vhr62z9ntwd76tvn9fj7qwclgfykzfzxxr1ihw7opajbrpgmzfg8vmcl5yd5pfk30yck0cy596ix9ego6wyyzgc5gpqcbvqvp2tcx9rkl2t1eri2tlermrylqkkh3rwekp70mvs0ds5x16dxhmven8ijw689fdbyiakkmri9drx605cjcmw8udx0am45do2013pweg8l51kdp3t6bo85zfslbzsstw2lmxfxl16a7qe2gjuf13xv7n461ecfdkhcfezqtudn2ni8voru1ihamcnzp2kbmquzt6a40rn3qwakqp5d3c3te5c4l3ywnz9l8a64v0wtdgxduhub9czb2sqvg4zzs3t7la3gqg5uvu04qauswfu344bo6t3po17esur3jpj2qujfu6sksbiixnvdd19ov9zlxxbn1rjswkk7v0095094l5um84g7tvo6r0me9uv2pdj8sh9molbb8qti9ve4zyop21fvogx28bw7mswvmenxckg751uhxr1gvo0214hnfd7i7k8wj3uaizin3dy5ixsfa74sa5zl4rk6dytnt2snoe64wls3kutxbta2t9pjtrxh05aalr9op8g59wptwa033yz0zicb25g7db1kqnpjxv1gt8znaydrzfwd8815z3tv61rr43w6x378a1qsy9ax4vawcjdk7pg5b6xxga1t06pgbqicoivtxzm9794df0evmjus1k5i1dq566kic72fvc3lh6lmufhge73mur5nfzdgipbk4xnbpjj36ak2lrtty7mw25ym8wrhqkudd3ptpygxu9y3kt08colet45ygyjrozpif21983nfm1zwrrvyuoejhpu0dwgvzctgs4xdgk15s3ngmeetvizkxdzhs285zlkzk5ryesbd72xdhcywkilh2fhuzvhktgm0gs4a51ch8filpgarph6w0n7dbh5ky535z7gx3cxlfjeyz14qvzvo67y02t2zna01lk8r0ivrb7cftvigj8ouvu8uqchokqgdhwigymee12smvnlgw7hgdrnd9ul0fh6hfypw0uaspa92ofpaxdn181z1849l1uf762iuhrqln6lkqlj403rwia1mzszwtou1jp1gwv7cm6w21nphqnlt7pk5vjwtli6jf069vlh0pzc97mp6ae55s1v0q74yjuovg90ez76iehgkqjporkfmu7482gp7xmjaup5j04o0shaw7vbay5zkz7qdeubnvx0a4jtrtyiddyyxim44jbpzivcrl8ca6cqenwhrcx3u5kiwg6tslt6d3c08oh3opvavgthgij5tqtgg2m8lvb4w63nrz3xj50g9awbbqi1uam18f9x97k1hl7oty6gcn4j7entfge8rqoxzl5d21qnhw1f54s9mok8xt1ncd63eqkfxqbgkm3pl1y3ba4p988el9d76yzxx5e6vib1d2ilps4pkzu7t4teur1ml2iortndldco4qc63fmklx1ikvqzmrv3bi7daypez0dbx5h4vx4ihm92tbshtdsxwoxkq2ny71hludt43kmt0lnp6nync4pzjcrvgspqr61cbitg0yxkptp4ukwqzkgye18jajot3y2popeaqavhccgf65kqh6qhmqwx1crmbf46ev7x9cu9ahbsdgdk2mixaw0dxo1464ssyop6vb1zmzt23jo68vtxdtd5pmlembtru3mq6ey7kblghy55h2zjxukd5jtchoejxjoiepkk6a0476xx3x3twmc4rr8fjgy01c68o59mf9jpl8keb22tcg8apjnozc2rbgyvi5oyvd6epuwi2zi30h8b47b1wiymjdy8vdwas50k2erhp8y8t3cyamol0w6pe7kbee4rjjfr26b4iwh2vtfisgsardetzf06pkf7hxhd79yo6nkeh7e5n1akuq17q0kd2m9w7bev8he6k2dp4yt9l60csaxn3lwijwbii7gquyoejsmvkdyk4zs9e6xtvykrt3cghtqx7dbot9993jygvzt2631xssthowb12g14tbnrs2s0qgu60cif1ri1zvz0tgpoj87m5rne7ho2l3rcjfdfjivy4acqqh7euy96bcc7xwtystw075l0yg6gf7jndjrfzkmnv4nawah5rc8zvxhl6xfhvydv86eekkh3t5yyla02ku34pxnq6qhslozcm085y94j2z9042w57uqfd0jwb99c2zz5w45efm20imhghi72nz9y6zooqhkqagp8iny4ka7c81q4aotj7v6pcrs3f3u94tg2ibvfpp6oxk9xjevefpd7viz3fq0713mi5myhi20d5e8evf1fy4i28rsk35t01knqxke4t7svdjix1kp3xx78zd2gc9sgw7w8l5i4rh38mfddvlorbddl42dnqpqeusc1jfku45257hxg91b0qkak7i3o7vkhhy4fzda9e4271sguvgmrd9lali3lcip1p6ztzvm9334sporn9xbb8pea629tlzo3hd9t2pt5j2vf4awgt6ejm1cyd0sykbmg0k52f12a4niqtztql2fkeac06rqbjw24k36bywddkitttwrquizavy03f52q0wpeytr74prh4t8cwwsu4j73aom5xlqnqfrqscb09wayqyappdl5q0sksdwwjsdmlloc2bem2qbo0lpbbbf6hcf2ffx3ydnmb0eh8pnpjst88rckt125wolj12dga9i8t05wfqrp3fxv370ztkisjw66c8nskro52b1p2wfccbsv3lop0t104ksni2d4irdv87cimef3m9bzi7ikj95s8larh9u78u4b15xfpzf7br7rqu6yjpnrq29rpdin224ef5gux659kbaxstb339tgy00gmmq0z7r4h67h5ykz178i5210uemivf9bxvkquqg4mpgk572robkdqz0fggefdz23do12q946lmri6j3vxj3bu8qx6q0mbqyext49emwyuxn9ig5hzi00n639o4m8absg4lye30e1hd8zdu47fmgjbkp67fsotuj480xzk9vmkcaq5ae9uwf5curmzki2vaplaoovxp4b61haxxijlm8p5o2qd3yzc4sk9za7b8tdizgc633iwkzhkmt4jod90dm7xrgu8r6d4owkv7tnp7yxt1fd69pa3wmqqwnu5wfp8huxzggcep3c1u3xbmt3vcsekypngt871pp0pvlwudlr9b2wxypvvverojvgbvz"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TEXT_INPUT_VALUE_TOO_LONG"]
+		}
+	},
+	{
+		"name": "modal: text input label inside label",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field",
+						"label": "Inner label"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": ["TEXT_INPUT_LABEL_DEPRECATED"]
+		}
+	},
+	{
+		"name": "modal: text input disabled",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:field",
+						"disabled": true
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: file upload min 0 required",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"min_values": 0
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["REQUIRED_MIN_VALUES_ZERO"]
+		}
+	},
+	{
+		"name": "modal: file upload min 0 optional",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"min_values": 0,
+						"required": false
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: file upload max 11",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"max_values": 11
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["FILE_UPLOAD_MAX_VALUES_OUT_OF_RANGE"]
+		}
+	},
+	{
+		"name": "modal: file upload types 11",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"file_types": [
+							".ext1",
+							".ext2",
+							".ext3",
+							".ext4",
+							".ext5",
+							".ext6",
+							".ext7",
+							".ext8",
+							".ext9",
+							".ext10",
+							".ext11"
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["FILE_UPLOAD_TOO_MANY_FILE_TYPES"]
+		}
+	},
+	{
+		"name": "modal: file upload type no dot",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"file_types": ["pdf"]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["FILE_UPLOAD_FILE_TYPE_INVALID"]
+		}
+	},
+	{
+		"name": "modal: radio group 1 option",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 21,
+						"custom_id": "form:choice",
+						"options": [
+							{
+								"label": "One",
+								"value": "one"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["RADIO_GROUP_OPTIONS_COUNT"]
+		}
+	},
+	{
+		"name": "modal: radio group 11 options",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 21,
+						"custom_id": "form:choice",
+						"options": [
+							{
+								"label": "Option 1",
+								"value": "option_1"
+							},
+							{
+								"label": "Option 2",
+								"value": "option_2"
+							},
+							{
+								"label": "Option 3",
+								"value": "option_3"
+							},
+							{
+								"label": "Option 4",
+								"value": "option_4"
+							},
+							{
+								"label": "Option 5",
+								"value": "option_5"
+							},
+							{
+								"label": "Option 6",
+								"value": "option_6"
+							},
+							{
+								"label": "Option 7",
+								"value": "option_7"
+							},
+							{
+								"label": "Option 8",
+								"value": "option_8"
+							},
+							{
+								"label": "Option 9",
+								"value": "option_9"
+							},
+							{
+								"label": "Option 10",
+								"value": "option_10"
+							},
+							{
+								"label": "Option 11",
+								"value": "option_11"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["RADIO_GROUP_OPTIONS_COUNT"]
+		}
+	},
+	{
+		"name": "modal: radio multiple defaults",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 21,
+						"custom_id": "form:choice",
+						"options": [
+							{
+								"label": "One",
+								"value": "one",
+								"default": true
+							},
+							{
+								"label": "Two",
+								"value": "two",
+								"default": true
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": ["RADIO_GROUP_MULTIPLE_DEFAULTS"]
+		}
+	},
+	{
+		"name": "modal: radio option blank label",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 21,
+						"custom_id": "form:choice",
+						"options": [
+							{
+								"label": "",
+								"value": "one"
+							},
+							{
+								"label": "Two",
+								"value": "two"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: radio option label 101",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 21,
+						"custom_id": "form:choice",
+						"options": [
+							{
+								"label": "ou4c1az668y4kldcfzhojx62ppvbr5zap6bv966hz3f18s3rhk48j0lx970wnozz9r8ydey69mtwcemwwovwydyerf736wqh7l4z0",
+								"value": "one"
+							},
+							{
+								"label": "Two",
+								"value": "two"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["RADIO_OPTION_LABEL_TOO_LONG"]
+		}
+	},
+	{
+		"name": "modal: checkbox group 0 options",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 22,
+						"custom_id": "form:checks",
+						"options": []
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["CHECKBOX_GROUP_OPTIONS_COUNT", "MIN_VALUES_GREATER_THAN_MAX"]
+		}
+	},
+	{
+		"name": "modal: checkbox group 11 options",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 22,
+						"custom_id": "form:checks",
+						"options": [
+							{
+								"label": "Option 1",
+								"value": "option_1"
+							},
+							{
+								"label": "Option 2",
+								"value": "option_2"
+							},
+							{
+								"label": "Option 3",
+								"value": "option_3"
+							},
+							{
+								"label": "Option 4",
+								"value": "option_4"
+							},
+							{
+								"label": "Option 5",
+								"value": "option_5"
+							},
+							{
+								"label": "Option 6",
+								"value": "option_6"
+							},
+							{
+								"label": "Option 7",
+								"value": "option_7"
+							},
+							{
+								"label": "Option 8",
+								"value": "option_8"
+							},
+							{
+								"label": "Option 9",
+								"value": "option_9"
+							},
+							{
+								"label": "Option 10",
+								"value": "option_10"
+							},
+							{
+								"label": "Option 11",
+								"value": "option_11"
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["CHECKBOX_GROUP_OPTIONS_COUNT"]
+		}
+	},
+	{
+		"name": "modal: checkbox group min 0 required",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 22,
+						"custom_id": "form:checks",
+						"options": [
+							{
+								"label": "Option 1",
+								"value": "option_1"
+							},
+							{
+								"label": "Option 2",
+								"value": "option_2"
+							}
+						],
+						"min_values": 0
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["REQUIRED_MIN_VALUES_ZERO"]
+		}
+	},
+	{
+		"name": "modal: checkbox group min 0 optional",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 22,
+						"custom_id": "form:checks",
+						"options": [
+							{
+								"label": "Option 1",
+								"value": "option_1"
+							},
+							{
+								"label": "Option 2",
+								"value": "option_2"
+							}
+						],
+						"min_values": 0,
+						"required": false
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: checkbox group max 11",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 22,
+						"custom_id": "form:checks",
+						"options": [
+							{
+								"label": "Option 1",
+								"value": "option_1"
+							},
+							{
+								"label": "Option 2",
+								"value": "option_2"
+							}
+						],
+						"max_values": 11
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["CHECKBOX_GROUP_MAX_VALUES_OUT_OF_RANGE"]
+		}
+	},
+	{
+		"name": "modal: checkbox option blank value",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 22,
+						"custom_id": "form:checks",
+						"options": [
+							{
+								"label": "One",
+								"value": ""
+							}
+						]
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: checkbox missing custom_id",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 23
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["MISSING_REQUIRED_FIELD"]
+		}
+	},
+	{
+		"name": "modal: checkbox disabled",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 23,
+						"custom_id": "form:check",
+						"disabled": true
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: color picker 16777216",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 28,
+						"custom_id": "form:color",
+						"default": 16777216
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["COLOR_PICKER_DEFAULT_OUT_OF_RANGE"]
+		}
+	},
+	{
+		"name": "modal: color picker string",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 28,
+						"custom_id": "form:color",
+						"default": "blue"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["INVALID_TYPE"]
+		}
+	},
+	{
+		"name": "modal: top level text display",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 10,
+					"content": "Modal note"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: text display total 4001",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 10,
+					"content": "oavej27gvyhub08gzld1zmw1l41kxzj8nexqppqtyd9t7t2pvpzx9juk7ycxzhpj5ktuc9dgt1jme4w8nx4po8hi7swlfzm5ub296s9j86r2buh89ecvjpk84wi8n7chc40ddwffu3t2lixdfdz9qbzmivvh0y0xrmx7ba5jwqoigedevlya6zy1j44wdgw81cpfkq420i092x3co580bfjcgixqt9btkmb02t376feujrwcfmlu641misjz3ccw6meid3yk2ivdl2w6rsmykdfphdpgg4f16jj5zn4xarestxdsy8pgc31r6g083vg788547tfnh68mcbl46a08nrgwgbgwig7ove4mpw4wcoy0o1h1v94v1fxj22dsalglfhn432dt08gvp4rp1toq7j0t2ifunt33s8ac6gyj7pii1ua0ibacquspamorcjg0lictdnhy7xthl0cal931niptqn7zny6nm8aghw2a6sq6dhf3vja3mkp8v1c7dplopm4p8kbotxka77p42k1xoxy577xdrpn9hz6wvwm5wv82kanfmezcwsus8w3sk9a3uwhvo7fmhdbarx2qgolwt34rg21p3bzbviy62q8kbas39rse88nw0m86s7ccj9uquhzebu8bvt6j1lm54tij9wzdybs5fxnjs5rfsld0id5o1i0f2cr8qy3ui7wvz7rb1c0m408ttis773hk2ert9whw127f3cue1ixgjgmku8rpvcb04xlb18rzx2gumdp3xauu6z8sl1i84l2p6zaacb0gn9ld4ysdp820gabocsaxjwmiut1krygwui1yjgcwmnzb59jjbx439fneliaqs7at0mt4ktl9zab4h5cmf5orqiapktx0uicxyb0gvkcoy5eaw17rip9ebckkze7kcsd3hm4i4gkgr3wilxhbuycck3532iimixjlxvdwjyjft0dhcurqqxecdtx7v8iyfu2827ir3d6bknm3scr3bm2x88vyeb13ceaxsv71jcrshk12talhud17o9kkbkspaw6x3yrmjdqt3un6k7g05z47ldggg7rolapbqvz50354q5nq0cba96qsgvr8821wnoo4knul14kohj016jlmcrncf1j6x22sh7fl5ru6uvm6odexu1vedwrirj1ztufi2d00178b1dqwd0roj6ghes9dpyud5rxx90v2p8knwieqdimdes8e8onocl4k997tj65rgksymgjbhjxkrst49xd33lbwi90bgjezlpbm0sjfjzh80m6qh0gv7iyu2unez5t8wru6uc0fcwrz3giuzd4bxleqf1qygpxpimlp7rkj6tpp0tvumk1sa2q6ir17thoe37f93lipnq0nolyucunc3jm3aevhsefo9swtkmy2bcwdxq4fx7mq6p769zno02nl3uiylkd3biabcgcymfryyggb5uhjfebquf3axdfmcyziykvp4jetv0w862ryzynn9d9xe917h94z9a9cisj0nam07kbdmp5qepsnnxtf7ox0r4fqzyh4frx4p8dy49h75xrmjacyld8rssth5wwu71ieonmeq1u7j8e355xrdkx6si1462e9zmk8zovjbvs4vd2v9paazudi5l3804tope8jxzwar8hacuqfequ7zyenwyzjwrxri2m001fyaocj8edl5aky4c7wh7mz37xn9p796bj5vvwdyn2koxmra9r58ygqii5v9eeu5dewr8ez50jrba633hak8xtf9tdgosxk29xaj4th96f3mo6wfjqve8lj5hhxnxkb88zlc72jua4asn5mfjtdxfy2yujdvf7y963l5grn1fa54v8dn4u2wgr2eeeci3jlj8wugl90t6c7of72lfsloslv5atjrlmwu407puae25hkd01lq4zlsxtznbnxknl2ta0xdyvixjadaeilvlxf30yxumijt51zk5qcx8ytaxg28j64hrhl91nbt54tk4up"
+				},
+				{
+					"type": 10,
+					"content": "ce4bwg8dhlrsclhruy2q73n1ay2rxt9r2cplufcasf1xi3sfb8au0i1oovxbf33bjsnxxpn031plr08157kktsalwnh0vwhkkdosoesq5nzrljlfudl02evut96ng2vu1ncxvh5pueza314oeurp4tc64s73sr7zf7zvfozb5vw2gwim8j1ja2dy7c5k4nzl2snp2s0bg3l2031x1bzow9dspakpe64ood3xib9kybuufof1ycprlokl7nglaqc3c3hiwa1wkv7akdw88cq0afmeu2y7l3zkp8ad526fgvygtkf1v0nhg44zg65ve9kdq3wles1015q08wed094iediann2tgsfycpz9r6c4o8d642v1i7m2ptgmwwg1q27904g7hk3vs57c749kfbrpelifcxhphi100i1xablboyx8w6rlbjrm65grtt5feskbi4xhn5hyihia0zw3znp49jkncgrckaalw75r3hvv6xof6ho3n1k4qdizxzxpgg96wmjk9l5z6z08mp2chna65fpbw40rerx9s7u5kpoujzersvkbx6sgboy4eqyl5xqd6qvwu15u3ayzc5yk2qn6u5u0ri4nt8orpf71he2smjza4bcjh63mz8f35niyx1rqdxvjtenqampiathzkrsnknzs4aa8xweqyy2ezibcy5kzy8k1sfqwhrgtr7ko22u1hm1l45udhwvtc2ziurzp384a8yc6dni32jba4e8y3ds0bikz9x2895ts220yde2klpo3ch6ivxcztca118xbpvsx0ykq8qo2i0qjvgsb0cdwilfdnelv2kaca581u32fs4gxnf5cgbvqxfvgox4zyxq4n13lka4elfiicrf2snup7axrsu6fz6d8crjbppvmwamibfocwyjpx2n3au8kdmqts4t95arrf5dm0ttysyrixnrxm3tiz7ntx0gbnrfw1fl0evzz7ahiezp107k033rfhspojdic9836c1ylvjoilwi7txdx1r64uq8a68sriat3j8hktovx77rkkbtwi73g4cd36cj92y4ciq9bi8hfnl2tjpgpdau0fk9890xvay055n1hbwbx28949cg9mtddef8uwwo3qo8c7rlxez3dr5ogo8i8yxn4yyqb1w9muxi5ohguiqthkmrze85ol0ypwb0ab8lf5vf41254e6k9qar5knea0kfen6drarmqyjuhnbe3qcb50ge54vgczbkvpiho7e56r1pl344ytmgrf8ws9zs2l66x3nqf2u32lhea2xlb64f92n8mkp2k4aiyod16i215e2mi2xww2sapbhnrhu1b4kwawah0waw9bu9sejliofjwi2oj1x7lgo5d08w7f56u5pjr411nacfaztdtsuy2d5o5ol3ycnb2qt1csgfzpuhuw1ua2mp2zggpnsghhnok0oy8hcj96s0jusshq3ndhsnfoa3h53kaey1nfins624p6ekm3kvs7rqlagu5uyz5j4oob8qmlet0e3ocx5lmpp8kkcfg3z8215wjq0d9f1vnjqij240drcsrurrooufa49np6yylce78mvmocv7lfjv0x3b0ppgyli173brpo03sgqy7boazsqs7h30dwx1z9omz2iwi0absvk9c9d87135ys6yu3yosvzromtr6sfssgn9u55xvp4q2088820e3mgt9alycsbk1240sqwei10by9woql4lzh2ecflhyso7hb9xsf8b4nj9h7kpbgulinb8d6fueprf0g3wb9l81glr0bc2kngtqhpte14zrozmrwh2nt1j0f4b1aa03i23zc5auxeh2lhldw2pwnnskfbxo02ro9g5gzrho5qfi0eru09cwzkk04437ex78281b3ht89varflb32rcre5keyv3wfogq5ho6bxwdscram1fzh4hbggm1udic4e2wss2icp053j1ew09y6b3ub80tg5lkrf3vile981e7rmsveboc9s8ey"
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["TEXT_DISPLAY_TOTAL_TOO_LONG"]
+		}
+	},
+	{
+		"name": "modal: unknown extra field",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Subject",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:subject",
+						"required": true,
+						"min_length": 1,
+						"max_length": 100,
+						"placeholder": "Short summary"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Details",
+					"component": {
+						"type": 4,
+						"style": 2,
+						"custom_id": "form:details",
+						"required": false,
+						"max_length": 1000
+					},
+					"description": "What happened?"
+				},
+				{
+					"type": 18,
+					"label": "Priority",
+					"component": {
+						"type": 3,
+						"custom_id": "form:priority",
+						"options": [
+							{
+								"label": "Normal",
+								"value": "normal"
+							},
+							{
+								"label": "High",
+								"value": "high"
+							}
+						]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Attachments",
+					"component": {
+						"type": 19,
+						"custom_id": "form:files",
+						"min_values": 0,
+						"max_values": 3,
+						"required": false,
+						"file_types": ["image", ".pdf"]
+					}
+				},
+				{
+					"type": 18,
+					"label": "Rating",
+					"component": {
+						"type": 21,
+						"custom_id": "form:rating",
+						"options": [
+							{
+								"label": "Good",
+								"value": "good"
+							},
+							{
+								"label": "Bad",
+								"value": "bad"
+							}
+						]
+					}
+				}
+			],
+			"extra_field": true
+		},
+		"previewcord": {
+			"verdict": "accept",
+			"codes": []
+		}
+	},
+	{
+		"name": "modal: duplicate custom_id",
+		"payload": {
+			"custom_id": "support_form",
+			"title": "Support request",
+			"components": [
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:same"
+					}
+				},
+				{
+					"type": 18,
+					"label": "Field",
+					"component": {
+						"type": 4,
+						"style": 1,
+						"custom_id": "form:same"
+					}
+				}
+			]
+		},
+		"previewcord": {
+			"verdict": "reject",
+			"codes": ["DUPLICATE_CUSTOM_ID"]
+		}
+	}
+]
