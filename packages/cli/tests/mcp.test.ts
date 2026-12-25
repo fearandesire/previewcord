@@ -219,9 +219,12 @@ describe("previewcord mcp with the official SDK client", () => {
 			expect((await call("validate_payload", { payload })).isError).toBe(true);
 	}, 30_000);
 
-	it.skipIf(process.platform === "win32")(
-		"leaves no child or checkout behind when stopped while a module loads",
-		async () => {
+	it.skipIf(process.platform === "win32").each([
+		["SIGTERM", 143],
+		["SIGINT", 130],
+	] as const)(
+		"leaves no child or checkout behind when %s arrives while modules load",
+		async (signal, exitCode) => {
 			const temporary = mkdtempSync(join(tmpdir(), "previewcord-stop-"));
 			const pidFile = join(temporary, "pid");
 			file(
@@ -234,7 +237,7 @@ describe("previewcord mcp with the official SDK client", () => {
 			git(
 				...["-c", "core.hooksPath=/dev/null", "-c", "user.name=Test"],
 				...["-c", "user.email=test@example.com", "-c", "commit.gpgsign=false"],
-				...["commit", "-qm", "spins"],
+				...["commit", "--allow-empty", "-qm", "spins"],
 			);
 			const server = Bun.spawn(["bun", ...COMMAND, "mcp"], {
 				cwd: dir,
@@ -243,13 +246,14 @@ describe("previewcord mcp with the official SDK client", () => {
 				stdout: "ignore",
 			});
 			const params = { name: "validate_payload", arguments: { input: "git:HEAD:spins.mjs" } };
-			server.stdin.write(
-				`${JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params })}\n`,
-			);
+			for (const id of [1, 2])
+				server.stdin.write(
+					`${JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params })}\n`,
+				);
 			await server.stdin.flush();
 			while (!existsSync(pidFile) || readFileSync(pidFile, "utf8") === "") await Bun.sleep(20);
-			server.kill("SIGTERM");
-			expect(await server.exited).toBe(143);
+			server.kill(signal);
+			expect(await server.exited).toBe(exitCode);
 			await Bun.sleep(100);
 			expect(() => process.kill(Number(readFileSync(pidFile, "utf8")), 0)).toThrow();
 			expect(readdirSync(temporary)).toEqual(["pid"]);
@@ -294,7 +298,7 @@ describe("previewcord mcp with the official SDK client", () => {
 			["render_preview", {}, "Pass either input or payload"],
 			["render_preview", { payload, input: "x.json" }, "Pass either input or payload"],
 			["render_preview", { payload, them: "dark" }, "Unknown argument them"],
-			["render_preview", { payload, theme: "blue" }, "theme must be one of dark, light"],
+			["render_preview", { payload, theme: "blue" }, "theme must be one of dark, light, ash, onyx"],
 			["render_preview", { payload, scale: 9 }, "scale must be from 1 to 4"],
 			["render_preview", { payload, files: "a.png" }, "files must be an array of strings"],
 			["render_preview", { payload, output_path: join(dir, "x.sh") }, "must end in .png"],

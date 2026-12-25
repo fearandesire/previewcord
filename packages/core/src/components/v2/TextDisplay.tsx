@@ -2,11 +2,12 @@ import type { APITextDisplayComponent } from "discord-api-types/v10";
 import { dpPath } from "../../lib/dpPath.js";
 import type { RenderContext } from "../../lib/context.js";
 import { getDiscordTokens } from "../../tokens/discord.generated.js";
+import type { DiscordTheme } from "../../lib/theme.js";
 import { renderMarkdown } from "../../markdown/render.js";
 
 interface TextDisplayProps {
 	component: APITextDisplayComponent;
-	theme?: "dark" | "light";
+	theme?: DiscordTheme;
 	cdnBase?: string | undefined;
 	/** The message's names, times, SKUs and preview state. */
 	message?: RenderContext | undefined;

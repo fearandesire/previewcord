@@ -3,6 +3,7 @@ import { decimalToHex } from "../../lib/color.js";
 import { childPath, dpPath } from "../../lib/dpPath.js";
 import { getDiscordTokens } from "../../tokens/discord.generated.js";
 import type { RenderContext } from "../../lib/context.js";
+import type { DiscordTheme } from "../../lib/theme.js";
 import type { DraftFile } from "../../types.js";
 import type { V2Context } from "./context.js";
 import { Spoiler } from "./Spoiler.js";
@@ -11,7 +12,7 @@ import { V2Component } from "./V2Component.js";
 interface ContainerProps {
 	component: APIContainerComponent;
 	files?: DraftFile[];
-	theme?: "dark" | "light";
+	theme?: DiscordTheme;
 	cdnBase?: string | undefined;
 	/** The message's names, times, SKUs and preview state. */
 	message?: RenderContext | undefined;

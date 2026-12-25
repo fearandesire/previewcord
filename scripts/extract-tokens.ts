@@ -20,15 +20,18 @@ import { chromium } from "playwright";
 const ROOT = resolve(import.meta.dir, "..");
 const TOKENS_OUT = join(ROOT, "packages/core/src/tokens/discord.generated.ts");
 const COMPONENT_CSS_OUT = join(ROOT, ".discord-css/reference/components.css");
-const THEMES = ["dark", "light"] as const;
+const THEMES = ["dark", "light", "ash", "onyx"] as const;
 /**
- * <html> classes the client sets for each theme. Discord's default dark theme ("Dark") layers
- * `.theme-darker` over `.theme-dark`; `.theme-dark` alone is the lighter "Ash" palette. The
- * client maps {ASH: "dark", DARK: "darker", ONYX: "midnight", LIGHT: "light"}.
+ * <html> classes the client sets for each theme. The web client maps its four themes to CSS
+ * suffixes {ASH: "dark", DARK: "darker", ONYX: "midnight", LIGHT: "light"}: Dark layers
+ * `.theme-darker` over `.theme-dark`, Onyx layers `.theme-midnight` over `.theme-dark`, Ash is
+ * `.theme-dark` alone, and Light is `.theme-light`.
  */
 const THEME_CLASSES: Record<(typeof THEMES)[number], string> = {
 	dark: "theme-dark theme-darker visual-refresh",
 	light: "theme-light visual-refresh",
+	ash: "theme-dark visual-refresh",
+	onyx: "theme-dark theme-midnight visual-refresh",
 };
 
 /** Token families a message, embed, component or modal can paint with. */
@@ -156,7 +159,7 @@ async function extract(css: string): Promise<Extracted> {
 					for (const rule of Array.from(rules)) {
 						if (rule instanceof CSSStyleRule) {
 							const sel = rule.selectorText;
-							if (/^(:root|\.theme-(dark|darker|light))$/.test(sel)) {
+							if (/^(:root|\.theme-(dark|darker|light|midnight))$/.test(sel)) {
 								for (const prop of Array.from(rule.style)) {
 									const name = prop.slice(2);
 									if (
@@ -169,7 +172,7 @@ async function extract(css: string): Promise<Extracted> {
 							}
 							for (const m of sel.matchAll(classRe))
 								if (signatures.includes(m[1] ?? "")) signatureModules.add(m[2] ?? "");
-							if (!/theme-midnight|high-contrast|custom-theme|forced-colors|a11y-/.test(sel))
+							if (!/high-contrast|custom-theme|forced-colors|a11y-/.test(sel))
 								componentRules.push({ sel, text: rule.cssText });
 						}
 						if ("cssRules" in rule && !(rule instanceof CSSStyleRule))
@@ -270,18 +273,17 @@ function renderTokensModule(tokens: Extracted["tokens"], source: string): string
 export type DiscordTokenName =
 ${names.map((n) => `\t| ${JSON.stringify(n)}`).join("\n")};
 
+export const discordThemes = [${THEMES.map((t) => JSON.stringify(t)).join(", ")}] as const;
+
+export type DiscordThemeName = (typeof discordThemes)[number];
+
 export type DiscordTokenSet = Readonly<Record<DiscordTokenName, string>>;
 
-export const discordTokens: Readonly<{ dark: DiscordTokenSet; light: DiscordTokenSet }> = {
-	dark: {
-${record("dark")}
-	},
-	light: {
-${record("light")}
-	},
+export const discordTokens: Readonly<Record<DiscordThemeName, DiscordTokenSet>> = {
+${THEMES.map((theme) => `\t${theme}: {\n${record(theme)}\n\t},`).join("\n")}
 };
 
-export function getDiscordTokens(theme: "dark" | "light"): DiscordTokenSet {
+export function getDiscordTokens(theme: DiscordThemeName): DiscordTokenSet {
 	return discordTokens[theme];
 }
 `;
@@ -320,7 +322,7 @@ async function main() {
 	}
 	await rm(scratch, { recursive: true, force: true });
 	process.stdout.write(
-		`${Object.keys(tokens.dark).length} tokens per theme, ${componentCss.split("\n").length} component rules\n`,
+		`${Object.keys(tokens.dark).length} tokens per theme across ${THEMES.length} themes, ${componentCss.split("\n").length} component rules\n`,
 	);
 	if (check && changed) process.exit(1);
 }

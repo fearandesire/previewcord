@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getTheme } from "../src/lib/theme.js";
+import { getTheme, type DiscordTheme } from "../src/lib/theme.js";
 
 describe("getTheme", () => {
 	it("returns the documented palettes and the same token keys across themes", () => {
@@ -13,6 +13,19 @@ describe("getTheme", () => {
 		const light = getTheme("light");
 		expect(light.bgPrimary).toBe("#ffffff");
 		expect(light.textNormal).toBe("#060607");
-		expect(Object.keys(dark).sort()).toEqual(Object.keys(light).sort());
+		for (const theme of ["dark", "light", "ash", "onyx"] as const satisfies DiscordTheme[]) {
+			expect(Object.keys(getTheme(theme)).sort()).toEqual(Object.keys(dark).sort());
+		}
+	});
+
+	it("derives ash and onyx from the extracted client tokens", () => {
+		const ash = getTheme("ash");
+		expect(ash.bgPrimary).toBe("#393a41");
+		expect(ash.textNormal).toBe("#f3f3f4");
+		expect(ash.border).toBe("rgb(151 151 159 / 0.2)");
+		const onyx = getTheme("onyx");
+		expect(onyx.bgPrimary).toBe("#101013");
+		expect(onyx.textNormal).toBe("#d4d5d8");
+		expect(onyx.border).toBe("rgb(151 151 159 / 0.239)");
 	});
 });

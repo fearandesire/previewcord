@@ -1,10 +1,11 @@
 import { SeparatorSpacingSize, type APISeparatorComponent } from "discord-api-types/v10";
 import { dpPath } from "../../lib/dpPath.js";
 import { getDiscordTokens } from "../../tokens/discord.generated.js";
+import type { DiscordTheme } from "../../lib/theme.js";
 
 interface SeparatorProps {
 	component: APISeparatorComponent;
-	theme?: "dark" | "light";
+	theme?: DiscordTheme;
 	path?: string | undefined;
 }
 

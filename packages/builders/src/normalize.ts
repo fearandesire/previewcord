@@ -1,5 +1,5 @@
 import type { APIModalInteractionResponseCallbackData } from "discord-api-types/v10";
-import type { RenderMessage } from "@previewcord/core";
+import type { DiscordTheme, RenderMessage } from "@previewcord/core";
 
 /** Message flags the renderer and validator understand, by discord.js `MessageFlags` name. */
 const FLAG_BITS: Record<string, number> = {
@@ -52,7 +52,7 @@ export interface PreviewApplication {
 }
 
 export interface ModalDisplay {
-	theme?: "dark" | "light";
+	theme?: DiscordTheme;
 	appearance?: "legacy" | "refresh";
 	state?: PreviewState;
 	application?: PreviewApplication;

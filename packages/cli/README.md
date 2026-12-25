@@ -140,7 +140,7 @@ validate(payload); // { ok, kind: "message" | "modal", issues: [{ severity, code
 
 const result = await render(payload, {
 	format: "png", // "png" | "html" | "json"
-	theme: "dark",
+	theme: "dark", // "dark" | "light" | "ash" | "onyx"
 	mobile: false,
 	scale: 2,
 	installBrowser: false, // true: download headless Chromium when none is installed

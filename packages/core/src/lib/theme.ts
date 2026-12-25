@@ -1,4 +1,10 @@
-export type DiscordTheme = "dark" | "light";
+import {
+	getDiscordTokens,
+	type DiscordThemeName,
+	type DiscordTokenSet,
+} from "../tokens/discord.generated.js";
+
+export type DiscordTheme = DiscordThemeName;
 
 export type DiscordTokens = Readonly<{
 	/** Message surface background. */
@@ -90,6 +96,36 @@ const LIGHT_TOKENS = {
 	blockquoteBorder: "#c7c9cc",
 } as const satisfies DiscordTokens;
 
+/** Ash and Onyx exist only in the refreshed client: read their palette from the extracted tokens. */
+function extractedPalette(t: DiscordTokenSet): DiscordTokens {
+	return {
+		bgPrimary: t["chat-background-default"],
+		bgSecondary: t["embed-background"],
+		bgTertiary: t["background-base-lowest"],
+		textNormal: t["text-default"],
+		textMuted: t["text-muted"],
+		textSubtle: t["text-subtle"],
+		subtext: t["text-muted"],
+		link: t["text-link"],
+		blurple: t["control-primary-background-default"],
+		green: t["status-positive"],
+		red: t["control-critical-primary-background-default"],
+		redBright: t["text-feedback-critical"],
+		secondary: t["control-secondary-background-default"],
+		textOnAccent: t["control-primary-text-default"],
+		border: t["border-normal"],
+		borderDarker: t["border-strong"],
+		divider: t["border-subtle"],
+		mentionBg: t["mention-background"],
+		mentionBgRole: t["mention-background"],
+		mentionFg: t["mention-foreground"],
+		spoilerBg: t["spoiler-hidden-background"],
+		blockquoteBorder: t["border-strong"],
+	};
+}
+
 export function getTheme(theme: DiscordTheme): DiscordTokens {
-	return theme === "light" ? LIGHT_TOKENS : DARK_TOKENS;
+	if (theme === "dark") return DARK_TOKENS;
+	if (theme === "light") return LIGHT_TOKENS;
+	return extractedPalette(getDiscordTokens(theme));
 }

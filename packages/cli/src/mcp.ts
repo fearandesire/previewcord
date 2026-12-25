@@ -9,6 +9,7 @@ import { importPayload, parseJson, type ModuleImporter } from "./input.js";
 import {
 	closeBrowser,
 	compare,
+	discordThemes,
 	InputError,
 	KindMismatchError,
 	loadPayload,
@@ -103,7 +104,7 @@ const FILE_PROPERTIES: Record<string, Property> = {
 	},
 };
 const DRAW_PROPERTIES: Record<string, Property> = {
-	theme: { type: "string", enum: ["dark", "light"], description: "Default dark." },
+	theme: { type: "string", enum: discordThemes, description: "Default dark." },
 	width: {
 		type: "number",
 		minimum: 64,
@@ -568,7 +569,7 @@ function createHandler(version: string) {
 	let idle: NodeJS.Timeout | undefined;
 
 	async function run(tool: Tool, args: Args, signal: AbortSignal): Promise<ToolResult> {
-		if (signal.aborted) return { content: [] };
+		if (signal.aborted || shutdown.signal.aborted) return { content: [] };
 		clearTimeout(idle);
 		try {
 			parseNested(args);
@@ -658,6 +659,7 @@ async function stop(exitCode: number): Promise<void> {
 export async function serveMcp(version: string): Promise<void> {
 	const send = claimStdout();
 	// Playwright's own handler closes Chromium on these signals but leaves this process running.
+	process.once("SIGINT", () => void stop(130));
 	process.once("SIGTERM", () => void stop(143));
 	process.once("SIGHUP", () => void stop(129));
 	if (process.stdin.isTTY)
