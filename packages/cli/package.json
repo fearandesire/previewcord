@@ -61,6 +61,7 @@
 		"playwright-core": "^1.52.0"
 	},
 	"devDependencies": {
+		"@modelcontextprotocol/sdk": "^1.32.3",
 		"@previewcord/builders": "workspace:*",
 		"@previewcord/core": "workspace:*",
 		"@previewcord/png": "workspace:*",

@@ -9,6 +9,7 @@
 		"cli": 1350
 	},
 	"cliInstallMB": 20,
+	"mcpJsKB": 30,
 	"coldValidateMs": 1200,
 	"coldRenderPngMs": 3000,
 	"firstPictureWithBrowserSec": 8,

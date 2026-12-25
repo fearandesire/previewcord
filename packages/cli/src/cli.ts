@@ -18,7 +18,6 @@ import {
 	downloadFonts,
 	FONT_FAMILIES,
 	FontDownloadError,
-	formatIssues,
 	loadPayload,
 	normalize,
 	render,
@@ -27,11 +26,10 @@ import {
 	validate,
 	type OutputFormat,
 	type PayloadKind,
-	type PreviewPart,
-	type ValidationResult,
 } from "./index.js";
 import { DEMO } from "./demo.js";
 import { formatDoctor, runDoctor } from "./doctor.js";
+import { countStatuses, OutputError, summarize, write, writeParts } from "./output.js";
 
 /** Stable exit codes; documented in --help, the README and SKILL.md. */
 export const EXIT = {
@@ -54,6 +52,7 @@ Usage:
   previewcord fonts [--force] [--json]     Download Discord's gg sans and gg mono into the user cache
   previewcord doctor [--json]              Check Node, browser and font cache; print the fix for what is missing
   previewcord rules [--json]               List every validation rule with its docs line
+  previewcord mcp                          Serve these commands as MCP tools on stdin and stdout
 
 Input:
   A .json file, a .js/.mjs/.ts/.mts module (default export, or --export <name>; a function
@@ -119,6 +118,7 @@ Fonts:
 Environment:
   PREVIEWCORD_CHROME   Chrome/Chromium/Edge binary to use for PNG output
   PREVIEWCORD_NO_DOWNLOAD=1  Never download a browser; fail with exit 4 instead
+  PREVIEWCORD_PREVIEW_DIR  Where mcp saves previews (default: a temporary folder)
   PREVIEWCORD_FONT_DIR  Where downloaded fonts are cached (default: per-user cache)
   PREVIEWCORD_FONT_ORIGIN  Discord origin to fetch fonts from (default https://discord.com)
 
@@ -182,13 +182,6 @@ function number(
 			EXIT.usage,
 		);
 	return parsed;
-}
-
-function summarize(validation: ValidationResult): string {
-	const errors = validation.issues.filter((issue) => issue.severity === "error").length;
-	const warnings = validation.issues.length - errors;
-	if (validation.issues.length === 0) return `Valid ${validation.kind}: no issues.`;
-	return `${errors} error(s), ${warnings} warning(s):\n${formatIssues(validation)}`;
 }
 
 async function main(argv: string[]): Promise<number> {
@@ -321,13 +314,20 @@ async function main(argv: string[]): Promise<number> {
 			}
 			return EXIT.ok;
 		}
+		if (command === "mcp") {
+			if (rest.length > 0)
+				throw new CliError("BAD_OPTION", `mcp takes no input; got ${rest.join(" ")}.`, EXIT.usage);
+			const { serveMcp } = await import("./mcp.js");
+			await serveMcp(pkg.version);
+			return EXIT.ok;
+		}
 		const demo = command === "demo";
 		if (!demo && command !== "render" && command !== "validate" && command !== "compare")
 			throw new CliError(
 				"UNKNOWN_COMMAND",
 				/^-$|\/|\.([cm]?[jt]sx?|json)$/i.test(command)
 					? `Missing a command before "${command}". Try: previewcord ${rest.length === 1 ? "compare" : "render"} ${[command, ...rest].join(" ")}`
-					: `Unknown command "${command}". Use demo, render, compare, validate, fonts, rules or doctor.`,
+					: `Unknown command "${command}". Use demo, render, compare, validate, fonts, rules, doctor or mcp.`,
 				EXIT.usage,
 			);
 		if (command === "compare" && rest.length !== 2)
@@ -437,8 +437,7 @@ async function main(argv: string[]): Promise<number> {
 				);
 				output = { format, layout, dir: out, manifest: resolve(out, "manifest.json"), files };
 			}
-			const summary: Record<string, number> = { added: 0, removed: 0, changed: 0, unchanged: 0 };
-			for (const part of parts) summary[part.status]!++;
+			const summary = countStatuses(result.parts);
 			const exitCode = values.strict && !result.validation.after.ok ? EXIT.invalid : EXIT.ok;
 			if (json)
 				console.log(
@@ -588,50 +587,6 @@ function outputStem(input: string | undefined): string {
 	return resolve(dirname(input), basename(input, extname(input)));
 }
 
-async function write(path: string, data: Uint8Array | string): Promise<void> {
-	try {
-		await mkdir(dirname(path), { recursive: true });
-		await writeFile(path, data);
-	} catch (error) {
-		throw new CliError(
-			"OUTPUT_FAILED",
-			`Could not write ${path}: ${(error as Error).message}`,
-			EXIT.output,
-		);
-	}
-}
-
-/** Write one numbered file per part plus manifest.json; returns the manifest's part entries. */
-async function writeParts<T extends PreviewPart & { suffix?: string }>(
-	dir: string,
-	parts: T[],
-	format: string,
-	manifest: Record<string, unknown>,
-) {
-	const files = [];
-	for (const [index, { data, size, suffix, ...part }] of parts.entries()) {
-		const slug =
-			part.path
-				.replace(/^\$\.?/, "")
-				.replace(/[^a-z0-9]+/gi, "-")
-				.replace(/^-|-$/g, "") || "modal";
-		const name = [
-			String(index + 1).padStart(2, "0"),
-			slug,
-			...(part.label === "open select" ? ["open"] : []),
-			...(suffix ? [suffix] : []),
-		].join("-");
-		const file = `${name}.${format}`;
-		await write(resolve(dir, file), data);
-		files.push({ file, ...part, ...size });
-	}
-	await write(
-		resolve(dir, "manifest.json"),
-		`${JSON.stringify({ ...manifest, parts: files }, null, 2)}\n`,
-	);
-	return files;
-}
-
 function formatBytes(bytes: number): string {
 	if (bytes < 1024) return `${bytes} B`;
 	if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
@@ -694,17 +649,19 @@ function fail(command: string, json: boolean, error: unknown): number {
 	const cliError =
 		error instanceof CliError
 			? error
-			: error instanceof InputError
-				? new CliError(
-						error.code,
-						error.message,
-						error.code === "NO_INPUT" ? EXIT.usage : EXIT.input,
-					)
-				: new CliError(
-						"INTERNAL",
-						error instanceof Error ? (error.stack ?? error.message) : String(error),
-						EXIT.render,
-					);
+			: error instanceof OutputError
+				? new CliError(error.code, error.message, EXIT.output)
+				: error instanceof InputError
+					? new CliError(
+							error.code,
+							error.message,
+							error.code === "NO_INPUT" ? EXIT.usage : EXIT.input,
+						)
+					: new CliError(
+							"INTERNAL",
+							error instanceof Error ? (error.stack ?? error.message) : String(error),
+							EXIT.render,
+						);
 	if (json) {
 		console.log(
 			JSON.stringify({
