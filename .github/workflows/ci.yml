@@ -67,3 +67,34 @@ jobs:
         with:
           name: budgets-report
           path: budgets-report.json
+
+  first-picture:
+    name: First picture (Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: node:${{ matrix.node }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20.19", "22.20", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - name: Install Chromium for the with-browser run
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.pw-browsers
+        run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
+      - name: Measure command to PNG (with and without a browser)
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.pw-browsers
+        run: bun scripts/first-picture.ts --report=first-picture-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-picture-report-node${{ matrix.node }}
+          path: first-picture-report.json
+          if-no-files-found: ignore

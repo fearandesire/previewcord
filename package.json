@@ -26,6 +26,7 @@
 		"format:check": "oxfmt --check .",
 		"playground": "bun run -F playground dev",
 		"render": "bun --conditions=@previewcord/source packages/cli/src/cli.ts render",
+		"first-picture": "bun scripts/first-picture.ts",
 		"coverage": "bun --conditions=@previewcord/source packages/fidelity/src/coverage-cli.ts",
 		"presence": "bun --conditions=@previewcord/source packages/fidelity/src/presence-cli.ts",
 		"fidelity": "bun --conditions=@previewcord/source packages/fidelity/src/cli.ts",
