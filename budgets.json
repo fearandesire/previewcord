@@ -1,5 +1,5 @@
 {
-	"$comment": "Size and cold-start budgets enforced by scripts/smoke-package.ts in CI. Raise one only with a measured reason in the PR.",
+	"$comment": "Size and cold-start budgets enforced by scripts/smoke-package.ts and scripts/first-picture.ts in CI. Raise one only with a measured reason in the PR.",
 	"cliBundleKB": 680,
 	"packedKB": {
 		"core": 78,
@@ -10,5 +10,7 @@
 	},
 	"cliInstallMB": 20,
 	"coldValidateMs": 1200,
-	"coldRenderPngMs": 3000
+	"coldRenderPngMs": 3000,
+	"firstPictureWithBrowserSec": 8,
+	"firstPictureNoBrowserSec": 30
 }

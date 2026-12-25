@@ -27,6 +27,7 @@ It comes from npm, so there is nothing to clone or build. Run `npm install -g pr
 | Builder code to raw API JSON        | `previewcord render panel.ts --format json -o panel.json`          |
 | Standalone HTML (no browser needed) | `previewcord render payload.json --format html -o preview.html`    |
 | See every rule and its docs line    | `previewcord rules --json`                                         |
+| Check setup (Node, browser, fonts)  | `previewcord doctor --json`                                        |
 | Download Discord's fonts (optional) | `previewcord fonts`                                                |
 
 Input is a `.json` file, JSON on stdin (`-` or no file), or a `.js/.mjs/.ts` module (`.ts` needs Bun or Node 22.18+) whose default export (or `--export name`) is the payload or a function returning it. A function is called with no arguments, so if the message comes from a function that needs some, write a small module that calls it with example values (`export default ticketPanel("Example Server")`) and tell the user which values you made up. Accepted shapes, detected automatically:
@@ -41,7 +42,7 @@ Display-only keys, ignored by validation: `author: { name, avatar, bot }`, `them
 
 The PNG is cropped to the message, so a short message gives a small image; pass `--width 600` for a chat-column-width capture. Select menus render closed and show only the placeholder or defaults; to see the options, pass `--open <custom_id>`.
 
-Render flags: `--theme dark|light|ash|onyx` (default `dark`), `--width 480`, `--mobile` (390px), `--scale 1..4`, `--appearance refresh`, `--strict` (exit 1 if invalid). PNG needs Chrome, Chromium or Edge; without one the first PNG render downloads a headless Chromium once (about 270 MB). Exit 4 with `BROWSER_DEPS_MISSING` means a Linux machine lacks system libraries: ask the user to run the command in the message. `--format html` and `json` never need a browser.
+Render flags: `--theme dark|light|ash|onyx` (default `dark`), `--width 480`, `--mobile` (390px), `--scale 1..4`, `--appearance refresh`, `--strict` (exit 1 if invalid). PNG needs Chrome, Chromium or Edge; without one the first PNG render downloads a headless Chromium once (about 270 MB). Exit 4 with `BROWSER_DEPS_MISSING` means a Linux machine lacks system libraries: ask the user to run the command in the message. `previewcord doctor --json` reports the Node version, whether a browser is usable, the font cache state and the exact fix command for what is missing; it exits 1 when Node or the browser is missing, while uncached fonts are optional. `--format html` and `json` never need a browser.
 
 ## Images and files the bot uploads
 
@@ -88,7 +89,7 @@ For GitHub Actions, download <https://raw.githubusercontent.com/fearandesire/pre
 
 ## Exit codes
 
-`0` ok · `1` validation errors · `2` bad command line · `3` input problem (missing file, bad JSON, module threw, unrecognized shape) · `4` no browser or render failed · `5` could not write output · `6` font download failed. With `--json` every outcome, errors included, is one JSON object on stdout.
+`0` ok · `1` validation errors, or `doctor` found a missing requirement · `2` bad command line · `3` input problem (missing file, bad JSON, module threw, unrecognized shape) · `4` no browser or render failed · `5` could not write output · `6` font download failed. With `--json` every outcome, errors included, is one JSON object on stdout.
 
 ```json
 {

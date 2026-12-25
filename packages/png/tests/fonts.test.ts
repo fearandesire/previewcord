@@ -10,6 +10,7 @@ import {
 	extractFontFaces,
 	FontDownloadError,
 	fontCacheDir,
+	fontCacheStatus,
 	fontRemoveHint,
 	loadCachedFontCss,
 	stylesheetUrls,
@@ -298,5 +299,28 @@ describe("font download", () => {
 	it("ignores a missing or incomplete cache when loading CSS", async () => {
 		const dir = await tempDir();
 		expect(await loadCachedFontCss(dir)).toBeUndefined();
+	});
+
+	it("reports cached faces, bytes and families", async () => {
+		const server = await serve(stubRoutes());
+		const dir = await tempDir();
+		try {
+			expect(await fontCacheStatus(dir)).toMatchObject({ cached: false, faces: 0, bytes: 0 });
+			await downloadFonts({ dir, origin: server.origin });
+			const status = await fontCacheStatus(dir);
+			expect(status).toMatchObject({
+				cached: true,
+				faces: 3,
+				bytes: WOFF2.length * 3,
+				families: ["gg sans", "gg mono"],
+			});
+			expect(status.fetchedAt).toBeTruthy();
+			expect(await fontCacheStatus(join(dir, "missing"))).toMatchObject({
+				cached: false,
+				faces: 0,
+			});
+		} finally {
+			await server.close();
+		}
 	});
 });

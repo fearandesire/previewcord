@@ -60,10 +60,11 @@ Run these before you open a pull request:
 | Unit tests       | `bun run test`                     |
 | PNG output test  | `bun run -F @previewcord/png test` |
 | Visual baselines | `bun run test:visual`              |
+| First picture    | `bun run first-picture`            |
 
 To fix formatting, run `bun run format`.
 
-Packages import each other through the `@previewcord/source` export condition, which points at `src/` inside the workspace and is absent for published consumers (they get `dist/`). `bun run test` and the root `tsconfig.json` enable it; plain `bun test` resolves `dist/` and needs `bun run build` first. `bun scripts/smoke-package.ts` packs every package and checks it as an installed dependency on Node and Bun, with the size and cold-start budgets in `budgets.json`.
+Packages import each other through the `@previewcord/source` export condition, which points at `src/` inside the workspace and is absent for published consumers (they get `dist/`). `bun run test` and the root `tsconfig.json` enable it; plain `bun test` resolves `dist/` and needs `bun run build` first. `bun scripts/smoke-package.ts` packs every package and checks it as an installed dependency on Node and Bun, with the size and cold-start budgets in `budgets.json`. `bun run first-picture` measures `npx -y previewcord demo` with and without a browser and enforces `firstPictureWithBrowserSec` and `firstPictureNoBrowserSec` in `budgets.json`; [docs/first-picture.md](docs/first-picture.md) explains the timing method and the local npm registry it uses.
 
 CI runs every check in the table on each pull request. Visual baselines render with pinned open test fonts (`packages/core/tests-visual/support.ts`), so they match on any Linux machine; refresh them with `bun run test:visual -- --update-snapshots` when a rendering change is intended, and review the new images. Wrap test pages with `setVisualContent` from that file.
 

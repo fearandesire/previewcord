@@ -31,6 +31,7 @@ import {
 	type ValidationResult,
 } from "./index.js";
 import { DEMO } from "./demo.js";
+import { formatDoctor, runDoctor } from "./doctor.js";
 
 /** Stable exit codes; documented in --help, the README and SKILL.md. */
 export const EXIT = {
@@ -51,6 +52,7 @@ Usage:
   previewcord compare <before> <after>     Show what a change did, side by side
   previewcord validate [input] [options]   Check a payload against Discord's documented limits
   previewcord fonts [--force] [--json]     Download Discord's gg sans and gg mono into the user cache
+  previewcord doctor [--json]              Check Node, browser and font cache; print the fix for what is missing
   previewcord rules [--json]               List every validation rule with its docs line
 
 Input:
@@ -103,7 +105,7 @@ Common options:
 
 Exit codes:
   0  success (validate: no errors)
-  1  validation errors (validate, or render --strict)
+  1  validation errors (validate, or render --strict), or doctor found a missing requirement
   2  bad command line
   3  input problem: missing file, bad JSON, module failed, unrecognized payload
   4  render problem: no browser could launch, page failed
@@ -257,6 +259,18 @@ async function main(argv: string[]): Promise<number> {
 					);
 			return EXIT.ok;
 		}
+		if (command === "doctor") {
+			if (rest.length > 0)
+				throw new CliError(
+					"BAD_OPTION",
+					`doctor takes no input; got ${rest.join(" ")}.`,
+					EXIT.usage,
+				);
+			const report = await runDoctor();
+			if (json) console.log(JSON.stringify(report));
+			else console.log(formatDoctor(report));
+			return report.ok ? EXIT.ok : EXIT.invalid;
+		}
 		if (command === "fonts") {
 			if (rest.length > 0)
 				throw new CliError(
@@ -313,7 +327,7 @@ async function main(argv: string[]): Promise<number> {
 				"UNKNOWN_COMMAND",
 				/^-$|\/|\.([cm]?[jt]sx?|json)$/i.test(command)
 					? `Missing a command before "${command}". Try: previewcord ${rest.length === 1 ? "compare" : "render"} ${[command, ...rest].join(" ")}`
-					: `Unknown command "${command}". Use demo, render, compare, validate, fonts or rules.`,
+					: `Unknown command "${command}". Use demo, render, compare, validate, fonts, rules or doctor.`,
 				EXIT.usage,
 			);
 		if (command === "compare" && rest.length !== 2)

@@ -58,6 +58,71 @@ describe("previewcord CLI", () => {
 		expect(run(["demo", "panel.json"]).code).toBe(2);
 	});
 
+	it("doctor reports Node, browser and font cache state, and exits 1 for a missing browser", () => {
+		const fonts = join(dir, "doctor-fonts");
+		const env = { PREVIEWCORD_FONT_DIR: fonts, PREVIEWCORD_CHROME: join(dir, "nope") };
+		const proc = Bun.spawnSync(
+			["bun", "--conditions=@previewcord/source", CLI, "doctor", "--json"],
+			{
+				env: { ...process.env, ...env },
+			},
+		);
+		expect(proc.exitCode).toBe(1);
+		const report = JSON.parse(proc.stdout.toString());
+		expect(report.ok).toBe(false);
+		expect(report.command).toBe("doctor");
+		expect(report.node).toMatchObject({ version: process.version, required: ">=20.19", ok: true });
+		expect(report.browser.found).toBe(false);
+		expect(report.browser.fix).toContain("unset PREVIEWCORD_CHROME");
+		expect(report.fonts).toMatchObject({
+			cached: false,
+			dir: fonts,
+			faces: 0,
+			bytes: 0,
+			fix: "previewcord fonts",
+		});
+		expect(report.missing).toEqual(
+			expect.arrayContaining([
+				expect.objectContaining({ check: "browser", essential: true }),
+				expect.objectContaining({ check: "fonts", essential: false }),
+			]),
+		);
+		const text = Bun.spawnSync(["bun", "--conditions=@previewcord/source", CLI, "doctor"], {
+			env: { ...process.env, ...env },
+		});
+		expect(text.exitCode).toBe(1);
+		expect(text.stdout.toString()).toContain("fix: previewcord fonts");
+		expect(run(["doctor", "extra", "--json"]).code).toBe(2);
+		expect(run(["--help"]).stdout).toContain("previewcord doctor");
+	});
+
+	it.skipIf(process.platform === "win32")(
+		"doctor names the library fix when the browser cannot start",
+		() => {
+			const chrome = file(
+				"doctor-chrome.sh",
+				"#!/bin/sh\necho 'chrome: error while loading shared libraries: libnspr4.so: cannot open shared object file' >&2\nexit 127\n",
+			);
+			chmodSync(chrome, 0o755);
+			const proc = Bun.spawnSync(
+				["bun", "--conditions=@previewcord/source", CLI, "doctor", "--json"],
+				{
+					env: {
+						...process.env,
+						PREVIEWCORD_CHROME: chrome,
+						PREVIEWCORD_FONT_DIR: join(dir, "doctor-empty-fonts"),
+					},
+				},
+			);
+			expect(proc.exitCode).toBe(1);
+			const report = JSON.parse(proc.stdout.toString());
+			expect(report.browser.found).toBe(false);
+			expect(report.browser.error).toContain("libnspr4.so");
+			expect(report.browser.fix).toBe("npx -y playwright install-deps chromium");
+		},
+		30_000,
+	);
+
 	it.skipIf(process.platform === "win32")(
 		"names the fix when system libraries are missing",
 		() => {
