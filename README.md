@@ -7,7 +7,7 @@
 
 **Let your AI agent see the Discord messages it builds.**
 
-A fast little CLI and agent skill that turns embeds, buttons, menus and modals into pictures, right in your project.
+A CLI and agent skill that turns embeds, buttons, menus and modals into pictures, right in your project.
 
 **Fast, lightweight, easy:** a check in under a second, a picture in about one, a 1.3 MB package with one dependency, and no bot token.
 
@@ -30,19 +30,15 @@ then show me a preview of one of my bot's messages.
 npx -y skills add fearandesire/previewcord -y
 ```
 
-**Just the command** (no agent). This draws a first message to `preview.png`:
+**Just the command** (no agent). This draws an example to `preview.png`:
 
 ```bash
-echo '{"embeds":[{"title":"Need help?","color":5793266,
-  "description":"Open a ticket and staff will reply here."}],
-  "components":[{"type":1,"components":[
-    {"type":2,"style":1,"label":"Open ticket","custom_id":"open"}]}]}' |
-  npx -y previewcord render -o preview.png
+npx -y previewcord demo
 ```
 
 To keep the `previewcord` command, run `npm install -g previewcord`.
 
-Pictures are drawn in Chrome, Chromium or Edge. If you have none, the first one downloads Chromium once, about 270 MB. On a bare Linux server or container, run `npx -y playwright install-deps chromium` as root first.
+Pictures are drawn in Chrome, Chromium or Edge. If you have none, the first one downloads Chromium once, about 270 MB. On a bare Linux server, run `npx -y playwright install-deps chromium` first.
 
 ## Ask your agent
 

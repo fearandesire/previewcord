@@ -7,6 +7,7 @@ npm install -g previewcord   # or run it once with: npx -y previewcord
 ```
 
 ```bash
+previewcord demo                             # draw a built-in example to preview.png
 previewcord validate payload.json --json
 previewcord render payload.json -o preview.png
 previewcord render panel.ts --format json   # discord.js builders -> raw API JSON
@@ -16,7 +17,7 @@ Installs one dependency, `playwright-core` (no browser download). PNG output lau
 
 ## CLI
 
-`previewcord --help` prints the full reference. Commands: `render`, `compare`, `validate`, `rules`. Every command takes `--json` and then prints exactly one JSON object on stdout, errors included.
+`previewcord --help` prints the full reference. Commands: `demo`, `render`, `compare`, `validate`, `rules`. Every command takes `--json` and then prints exactly one JSON object on stdout, errors included.
 
 | Exit | Meaning                                                                    |
 | ---- | -------------------------------------------------------------------------- |
@@ -26,6 +27,8 @@ Installs one dependency, `playwright-core` (no browser download). PNG output lau
 | 3    | input problem: missing file, bad JSON, module failed, unrecognized payload |
 | 4    | no browser could launch, or the page failed                                |
 | 5    | output could not be written                                                |
+
+On a Linux machine without Chromium's system libraries, a picture fails with exit 4 and the error code `BROWSER_DEPS_MISSING`; the message names the command that installs them. Nothing is installed for you.
 
 ### Joined or isolated
 

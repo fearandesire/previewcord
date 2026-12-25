@@ -12,6 +12,7 @@ export { diffPngs } from "./diff.js";
 export type { PngDiff, Rect } from "./diff.js";
 
 export {
+	BrowserDepsMissingError,
 	BrowserNotFoundError,
 	closeBrowser,
 	findSystemBrowser,

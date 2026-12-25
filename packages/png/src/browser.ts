@@ -29,6 +29,20 @@ export class BrowserNotFoundError extends Error {
 	}
 }
 
+/** Thrown when Chromium cannot start because the machine lacks system libraries (bare Linux). */
+export class BrowserDepsMissingError extends Error {
+	readonly code = "BROWSER_DEPS_MISSING";
+	constructor(cause: Error) {
+		const library = /error while loading shared libraries: ([^:]+):/.exec(cause.message)?.[1];
+		super(
+			`Chromium cannot start: system libraries are missing${library ? ` (${library})` : ""}. ` +
+				"On Debian or Ubuntu, run: npx -y playwright install-deps chromium",
+			{ cause },
+		);
+		this.name = "BrowserDepsMissingError";
+	}
+}
+
 const programFiles = process.env.PROGRAMFILES ?? "C:\\Program Files";
 const programFilesX86 = process.env["PROGRAMFILES(X86)"] ?? "C:\\Program Files (x86)";
 
@@ -80,6 +94,13 @@ function isMissingExecutable(error: unknown): boolean {
 	return error instanceof Error && /Executable doesn't exist/i.test(error.message);
 }
 
+function isMissingLibrary(error: unknown): error is Error {
+	return (
+		error instanceof Error &&
+		/error while loading shared libraries|missing dependencies to run browsers/i.test(error.message)
+	);
+}
+
 async function launch(options: BrowserOptions): Promise<Browser> {
 	const chromiumSandbox = process.env.PREVIEWCORD_SANDBOX === "1";
 	const override = process.env.PREVIEWCORD_CHROME || process.env.PLAYWRIGHT_EXECUTABLE_PATH;
@@ -104,9 +125,13 @@ async function launch(options: BrowserOptions): Promise<Browser> {
  */
 export async function getBrowser(options: BrowserOptions = {}): Promise<Browser> {
 	if (browser?.isConnected()) return browser;
-	launching ??= launch(options).finally(() => {
-		launching = undefined;
-	});
+	launching ??= launch(options)
+		.catch((error: unknown) => {
+			throw isMissingLibrary(error) ? new BrowserDepsMissingError(error) : error;
+		})
+		.finally(() => {
+			launching = undefined;
+		});
 	browser = await launching;
 	return browser;
 }

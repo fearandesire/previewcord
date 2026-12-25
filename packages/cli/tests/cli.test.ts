@@ -1,5 +1,12 @@
 import { describe, expect, it } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import {
+	chmodSync,
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -25,6 +32,42 @@ describe("previewcord CLI", () => {
 		expect(run(["--help"]).code).toBe(0);
 		expect(run([]).code).toBe(2);
 	});
+
+	it("demo draws a valid built-in example and takes no input", () => {
+		const result = run(["demo", "--format", "json"]);
+		expect(result.code).toBe(0);
+		expect(run(["validate", file("demo.json", result.stdout)]).code).toBe(0);
+		expect(run(["demo", "panel.json"]).code).toBe(2);
+	});
+
+	it.skipIf(process.platform === "win32")(
+		"names the fix when system libraries are missing",
+		() => {
+			const chrome = file(
+				"chrome.sh",
+				"#!/bin/sh\necho 'chrome: error while loading shared libraries: libnspr4.so: cannot open shared object file' >&2\nexit 127\n",
+			);
+			chmodSync(chrome, 0o755);
+			const proc = Bun.spawnSync(
+				[
+					"bun",
+					"--conditions=@previewcord/source",
+					CLI,
+					"demo",
+					"-o",
+					join(dir, "d.png"),
+					"--json",
+				],
+				{ env: { ...process.env, PREVIEWCORD_CHROME: chrome } },
+			);
+			expect(proc.exitCode).toBe(4);
+			const { error } = JSON.parse(proc.stdout.toString());
+			expect(error.code).toBe("BROWSER_DEPS_MISSING");
+			expect(error.message).toContain("libnspr4.so");
+			expect(error.message).toContain("npx -y playwright install-deps chromium");
+		},
+		30_000,
+	);
 
 	it("rejects unknown options and values with exit 2 and a JSON error", () => {
 		const bad = run(["render", "x.json", "--theme", "blue", "--json"]);
