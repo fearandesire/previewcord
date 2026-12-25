@@ -2,11 +2,9 @@
 
 Renders messages and modals to PNG with Chromium through `playwright-core`, or to a standalone HTML document without a browser.
 
-<!-- before-npm: remove this note once the package is published -->
-
-This package isn't on npm yet. For now, clone the repository, run `bun install` and `bun run build`, save your script inside the clone and run it with `bun <file>`.
-
-<!-- /before-npm -->
+```bash
+npm install @previewcord/png
+```
 
 ```ts
 import {

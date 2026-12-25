@@ -25,6 +25,12 @@ This guide covers setup, the checks to run before you open a pull request, and t
    bun run build
    ```
 
+To run your build as the `previewcord` command anywhere on your machine, link it. `bun link` puts it in `~/.bun/bin`:
+
+```bash
+cd packages/cli && bun link
+```
+
 To check staged files on every commit, install the [lefthook](https://github.com/evilmartians/lefthook) pre-commit hook. It runs `oxfmt --check` and `oxlint` on your staged files.
 
 ```bash

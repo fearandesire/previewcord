@@ -2,11 +2,9 @@
 
 React components that draw Discord messages, embeds, classic components, Components V2 and modals from `discord-api-types/v10` JSON. No browser, no Playwright.
 
-<!-- before-npm: remove this note once the package is published -->
-
-This package isn't on npm yet. For now, clone the repository, run `bun install` and `bun run build`, save your script inside the clone and run it with `bun <file>`.
-
-<!-- /before-npm -->
+```bash
+npm install @previewcord/core
+```
 
 ```tsx
 import { Message, Modal } from "@previewcord/core";

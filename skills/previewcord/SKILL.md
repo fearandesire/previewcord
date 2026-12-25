@@ -1,6 +1,6 @@
 ---
 name: previewcord
-description: 1:1 previews of the embeds, message components, action rows and modals a Discord bot sends, with before and after comparison and checks against Discord's limits. Use when building or changing anything a Discord bot sends (embeds, buttons, select menus, Components V2 layouts, modals, webhook or interaction replies), when the user asks what a message will look like, or before committing a payload so Discord does not reject it with a 400.
+description: "CLI and agent skill that previews Discord bot messages: embeds, buttons, menus, Components V2 and modals. Use when building or changing anything a Discord bot sends (embeds, buttons, select menus, Components V2 layouts, modals, webhook or interaction replies), when the user asks what a message will look like, or before committing a payload so Discord does not reject it with a 400."
 ---
 
 # previewcord
@@ -13,22 +13,11 @@ Find the command, in this order. The rest of this guide writes `previewcord` for
 
 1. On PATH: `command -v previewcord`.
 2. In the project's dependencies, when `node_modules/.bin/previewcord` exists: `npx --no-install previewcord`.
-3. Neither: install it once from source. This needs Git, Bun and Node 20.19+.
+3. Neither: `npx -y previewcord`. It needs only Node 20.19+ and leaves the project alone.
 
-<!-- before-npm: replace this block with the npm install once the package is published -->
+Asked to set previewcord up in a project, add this skill to it (skip this if it is already there): run `npx -y skills add fearandesire/previewcord -y` in the project folder.
 
-```bash
-git clone https://github.com/fearandesire/previewcord.git ~/previewcord
-cd ~/previewcord && bun install && bun run build
-cd packages/cli && bun link
-previewcord --version   # if not found, add ~/.bun/bin to PATH
-```
-
-That puts the command on the user's PATH and leaves the project alone. Add it to the project's dependencies only when they ask for that.
-
-previewcord is not on npm yet, so never run plain `npx previewcord`, `bunx previewcord` or `npm install previewcord`.
-
-<!-- /before-npm -->
+It comes from npm, so there is nothing to clone or build. Run `npm install -g previewcord` or add it to the project's dependencies only when the user asks.
 
 | Goal                                | Command                                                            |
 | ----------------------------------- | ------------------------------------------------------------------ |
@@ -39,7 +28,7 @@ previewcord is not on npm yet, so never run plain `npx previewcord`, `bunx previ
 | Standalone HTML (no browser needed) | `previewcord render payload.json --format html -o preview.html`    |
 | See every rule and its docs line    | `previewcord rules --json`                                         |
 
-Input is a `.json` file, JSON on stdin (`-` or no file), or a `.js/.mjs/.ts` module (`.ts` needs Bun or Node 22.18+) whose default export (or `--export name`) is the payload or a function returning it. Accepted shapes, detected automatically:
+Input is a `.json` file, JSON on stdin (`-` or no file), or a `.js/.mjs/.ts` module (`.ts` needs Bun or Node 22.18+) whose default export (or `--export name`) is the payload or a function returning it. A function is called with no arguments, so if the message comes from a function that needs some, write a small module that calls it with example values (`export default ticketPanel("Example Server")`) and tell the user which values you made up. Accepted shapes, detected automatically:
 
 - message body: `{ content, embeds, components, flags, ... }` (create message, webhook, interaction reply, discord.js reply options)
 - modal: `{ title, custom_id, components }`
@@ -51,7 +40,7 @@ Display-only keys, ignored by validation: `author: { name, avatar, bot }`, `them
 
 The PNG is cropped to the message, so a short message gives a small image; pass `--width 600` for a chat-column-width capture. Select menus render closed and show only the placeholder or defaults; to see the options, pass `--open <custom_id>`.
 
-Render flags: `--theme light`, `--width 480`, `--mobile` (390px), `--scale 1..4`, `--appearance refresh`, `--strict` (exit 1 if invalid). PNG needs Chrome, Chromium or Edge; without one the first PNG render downloads a headless Chromium once (about 270 MB). `--format html` and `json` never need a browser.
+Render flags: `--theme light`, `--width 480`, `--mobile` (390px), `--scale 1..4`, `--appearance refresh`, `--strict` (exit 1 if invalid). PNG needs Chrome, Chromium or Edge; without one the first PNG render downloads a headless Chromium once (about 270 MB). If that browser fails to start on Linux with `error while loading shared libraries`, the system libraries are missing: ask the user to run `sudo npx -y playwright install-deps chromium`. `--format html` and `json` never need a browser.
 
 ## Images and files the bot uploads
 
@@ -94,7 +83,7 @@ Use this after editing a bot's UI, to show the user the result in one image. Eac
 
 ## Check payloads in CI
 
-For GitHub Actions, copy `examples/github-actions/previewcord.yml` from the source checkout (`~/previewcord`) or from <https://github.com/fearandesire/previewcord> to `.github/workflows/`. It installs the CLI, fails the pull request when a payload breaks one of Discord's documented limits, and uploads before and after images. It reads `payloads/*.json`: change every `payloads` in the file if the bot keeps its JSON elsewhere. A message built in code has no JSON file, so the workflow skips it. Either add a step that runs `previewcord validate <module> --export <name>` on it, after `npm ci`, or tell the user which messages the check does not cover.
+For GitHub Actions, download <https://raw.githubusercontent.com/fearandesire/previewcord/main/examples/github-actions/previewcord.yml> to `.github/workflows/previewcord.yml`. It installs the CLI, fails the pull request when a payload breaks one of Discord's documented limits, and uploads before and after images. It reads `payloads/*.json`: change every `payloads` in the file if the bot keeps its JSON elsewhere. A message built in code has no JSON file, so the workflow skips it. Either add a step that runs `previewcord validate <module> --export <name>` on it, after `npm ci`, or tell the user which messages the check does not cover.
 
 ## Exit codes
 

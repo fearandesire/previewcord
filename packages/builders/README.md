@@ -2,11 +2,9 @@
 
 Turns whatever a bot author has into previewcord input: raw API JSON, interaction responses, webhook bodies, bare embeds, arrays, and discord.js builders (anything with `toJSON()`).
 
-<!-- before-npm: remove this note once the package is published -->
-
-This package isn't on npm yet. For now, clone the repository, run `bun install` and `bun run build`, save your script inside the clone and run it with `bun <file>`.
-
-<!-- /before-npm -->
+```bash
+npm install @previewcord/builders
+```
 
 ```ts
 import { normalize } from "@previewcord/builders";
