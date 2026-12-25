@@ -41,7 +41,7 @@ The visual and PNG tests need Chromium: `bunx playwright install chromium`. The 
 | `packages/fidelity` | Private. Coverage matrix and the comparison with real Discord.                      |
 | `apps/playground`   | Browser playground.                                                                 |
 | `fixtures/`         | Example payloads used by tests. Good input for trying a change.                     |
-| `skills/`           | The agent skill that users install.                                                 |
+| `skills/`           | The agent skill that users install, and the Claude Code plugin.                     |
 | `eval/`             | Tasks that measure whether a fresh agent can use the skill.                         |
 
 ## Read before you change code

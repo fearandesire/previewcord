@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Message, Modal } from "@previewcord/core";
-import type { RenderMessage } from "@previewcord/core";
+import type { DiscordTheme, RenderMessage } from "@previewcord/core";
 import type { APIModalInteractionResponseCallbackData } from "discord-api-types/v10";
 import { EMOJI_PLACEHOLDER, inlineEmoji, stillEmoji } from "./emoji.js";
 import { getBrowser, type BrowserOptions } from "./browser.js";
@@ -28,7 +28,7 @@ export interface RenderOptions extends BrowserOptions, HtmlOptions {
 /** A modal callback payload plus the display options a message carries. */
 export interface RenderModal {
 	modal: APIModalInteractionResponseCallbackData;
-	theme?: "dark" | "light";
+	theme?: DiscordTheme;
 	appearance?: "legacy" | "refresh";
 	/** Interaction state (focused input, open select, errors), keyed by custom_id; drawn where the Modal component supports it. */
 	state?: { focused?: string; open?: string; errors?: Record<string, string> };

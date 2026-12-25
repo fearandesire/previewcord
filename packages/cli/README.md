@@ -10,6 +10,8 @@ A CLI and agent skill that previews and validates Discord bot messages: embeds, 
 
 Pick one. The agent and skill options need [Node.js](https://nodejs.org) 22.20 or newer; the command alone runs on 20.19 or newer.
 
+> **On npm 0.1.0:** `doctor`, `fonts`, `mcp`, the `ash` and `onyx` themes, and the `downloadFonts` and `fontCacheDir` exports need the next version.
+
 **Tell your agent** (Claude Code, Codex, Cursor or any agent that runs commands):
 
 ```text
@@ -48,7 +50,7 @@ Installs one dependency, `playwright-core` (no browser download). PNG output lau
 
 ## CLI
 
-`previewcord --help` prints the full reference. Commands: `demo`, `render`, `compare`, `validate`, `fonts`, `rules`, `doctor`. Every command takes `--json` and then prints exactly one JSON object on stdout, errors included.
+`previewcord --help` prints the full reference. Commands: `demo`, `render`, `compare`, `validate`, `fonts`, `rules`, `doctor`, `mcp`. Every command except `mcp` takes `--json` and then prints exactly one JSON object on stdout, errors included.
 
 | Exit | Meaning                                                                    |
 | ---- | -------------------------------------------------------------------------- |
@@ -95,6 +97,41 @@ Only `data:` URLs and images on `cdn.discordapp.com` and `media.discordapp.net` 
 
 `attachment://name` resolves to a file the bot uploads with the message: `--file path` (repeatable) or, without it, a file of that name beside the payload file. Classic messages also show uploads that no embed uses, as Discord does; Components V2 shows only referenced files. A reference with no file is drawn as missing and reported as `ATTACHMENT_NOT_PROVIDED` (a warning). Modules may also use discord.js `files: [new AttachmentBuilder(...)]`; local paths inside a JSON payload's `files` are never read.
 
+## MCP server
+
+`previewcord mcp` serves the same work as tools over the [Model Context Protocol](https://modelcontextprotocol.io), for clients that prefer tools to a shell. It runs on stdin and stdout, opens no port and adds no dependency.
+
+In Claude Code, the plugin installs this server and the [skill](https://github.com/fearandesire/previewcord/blob/main/skills/previewcord/SKILL.md) together (Claude Code 2.1.292 or newer):
+
+```bash
+claude plugin install previewcord --marketplace fearandesire/previewcord
+```
+
+For the server alone:
+
+```bash
+claude mcp add -s user previewcord -- npx -y previewcord mcp
+```
+
+In a client that reads `mcpServers` JSON, such as Claude Desktop or Cursor:
+
+```json
+{
+	"mcpServers": {
+		"previewcord": { "command": "npx", "args": ["-y", "previewcord", "mcp"] }
+	}
+}
+```
+
+| Tool               | What it returns                                                   |
+| ------------------ | ----------------------------------------------------------------- |
+| `render_preview`   | The image, the path of the saved file and every validation issue  |
+| `validate_payload` | The same issues as `previewcord validate --json`, without drawing |
+| `compare_payloads` | A before and after image, a summary and each part's status        |
+| `list_rules`       | The validation rules, filtered by `query`                         |
+
+The `design_discord_ui` prompt walks an agent through the whole job. A payload is inline JSON, a file, a module or `git:<rev>:<path>`. Modules run on your machine, as they do in the CLI, and are read again on every call. Previews are saved to `output_path`, or to a new file in `PREVIEWCORD_PREVIEW_DIR` (default: a temporary folder). An image over 3.5 MB or 7680 px a side is scaled down in the reply; the saved file keeps its full size.
+
 ## API
 
 ```ts
@@ -113,7 +150,7 @@ validate(payload); // { ok, kind: "message" | "modal", issues: [{ severity, code
 
 const result = await render(payload, {
 	format: "png", // "png" | "html" | "json"
-	theme: "dark",
+	theme: "dark", // "dark" | "light" | "ash" | "onyx"
 	mobile: false,
 	scale: 2,
 	installBrowser: false, // true: download headless Chromium when none is installed

@@ -2,6 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { chromium } from "playwright-core";
 import { closeBrowser, screenshotHtml } from "../../packages/png/src/index.ts";
 import { diffPngs } from "../../packages/fidelity/src/diff.ts";
 import { payloadToHtml } from "./html.ts";
@@ -15,6 +16,25 @@ import { payloadToHtml } from "./html.ts";
 const args = process.argv.slice(2);
 const update = args[0] === "--update";
 const [out = join(import.meta.dirname, "dist/sweep"), ...only] = update ? args.slice(1) : args;
+/** Playwright names only the full browser's path, but runs the headless shell beside it on Linux. */
+function headlessShell(): string {
+	const shell = chromium
+		.executablePath()
+		.replace(
+			/chromium-(\d+).*$/,
+			"chromium_headless_shell-$1/chrome-headless-shell-linux64/chrome-headless-shell",
+		);
+	if (!existsSync(shell))
+		throw new Error("no headless shell: npx playwright-core install --only-shell chromium");
+	return shell;
+}
+
+// The reference must not depend on this machine's text settings. HOST_TEXT=1 keeps them.
+if (process.env.HOST_TEXT !== "1") {
+	process.env.REAL_CHROME = process.env.PREVIEWCORD_CHROME ?? headlessShell();
+	process.env.PREVIEWCORD_CHROME = join(import.meta.dirname, "neutral-chrome.sh");
+}
+
 const FIXTURES = join(import.meta.dirname, "../../fixtures");
 const PASSING = join(import.meta.dirname, "passing.json");
 const LIMIT = 0.01;

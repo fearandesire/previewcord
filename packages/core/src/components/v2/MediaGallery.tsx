@@ -91,7 +91,6 @@ function SingleItem({ item, files, theme, path }: ItemProps) {
 				maxHeight: 350,
 				borderRadius: 8,
 				overflow: "hidden",
-				verticalAlign: "top",
 			}}
 		>
 			{item.spoiler ? (

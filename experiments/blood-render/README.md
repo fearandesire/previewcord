@@ -53,7 +53,7 @@ From payload to PNG on `classic-embed`, which also loads React and the fonts, Bl
 | Renderer, gzipped       | 664 KB     | not measured                             |
 | `fixture.json`, gg sans | 202,194 B  | 202,879 B (182,250 B with host defaults) |
 
-Every message fixture, Noto Sans. A fixture passes when both pictures have content, are the same size, and differ in under 1% of pixels. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them.
+Every message fixture, Noto Sans, against Chromium with hinting and subpixel colour off. A fixture passes when both pictures have content, are the same size, differ in under 1% of pixels, and no 16 by 16 device-pixel square differs by 30 or more out of 255 on average. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them. Host-default Chromium was not remeasured for this run.
 
 | Fixtures                            | Pass          | Refused | Wrong picture |
 | ----------------------------------- | ------------- | ------- | ------------- |

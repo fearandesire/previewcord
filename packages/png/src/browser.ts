@@ -101,21 +101,30 @@ function isMissingLibrary(error: unknown): error is Error {
 	);
 }
 
+/**
+ * Text settings that otherwise follow the host's fontconfig and the Chromium build, so the same
+ * message would get other glyph widths and colour fringes on another machine.
+ */
+const TEXT_RENDERING_ARGS = ["--font-render-hinting=none", "--disable-lcd-text"];
+
 async function launch(options: BrowserOptions): Promise<Browser> {
-	const chromiumSandbox = process.env.PREVIEWCORD_SANDBOX === "1";
+	const settings = {
+		args: TEXT_RENDERING_ARGS,
+		chromiumSandbox: process.env.PREVIEWCORD_SANDBOX === "1",
+	};
 	const override = process.env.PREVIEWCORD_CHROME || process.env.PLAYWRIGHT_EXECUTABLE_PATH;
-	if (override) return chromium.launch({ chromiumSandbox, executablePath: override });
+	if (override) return chromium.launch({ ...settings, executablePath: override });
 	// ADR 0010: a Playwright-managed Chromium, then a system browser, then a one-time download.
 	try {
-		return await chromium.launch({ chromiumSandbox });
+		return await chromium.launch(settings);
 	} catch (error) {
 		if (!isMissingExecutable(error)) throw error;
 	}
 	const system = findSystemBrowser();
-	if (system) return chromium.launch({ chromiumSandbox, executablePath: system });
+	if (system) return chromium.launch({ ...settings, executablePath: system });
 	if (!options.installBrowser) throw new BrowserNotFoundError();
 	await installBrowser(options.onInstall);
-	return chromium.launch({ chromiumSandbox });
+	return chromium.launch(settings);
 }
 
 /**

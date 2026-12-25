@@ -1,0 +1,18 @@
+{
+	"name": "previewcord",
+	"version": "0.1.0",
+	"description": "Preview and check Discord bot messages: embeds, buttons, menus, Components V2 and modals.",
+	"author": {
+		"name": "fearandesire"
+	},
+	"homepage": "https://github.com/fearandesire/previewcord#readme",
+	"repository": "https://github.com/fearandesire/previewcord",
+	"license": "MIT",
+	"skills": "./previewcord",
+	"mcpServers": {
+		"previewcord": {
+			"command": "npx",
+			"args": ["-y", "previewcord@0.1.0", "mcp"]
+		}
+	}
+}

@@ -34,7 +34,9 @@ for (const width of [390, 600]) {
 		if (width === 600) expect(box.width).toBeGreaterThan(450);
 	});
 
-	test(`the spoiler pill fits every thumbnail size at ${width}px`, async ({ page }) => {
+	test(`the spoiler pill is the client's size on every thumbnail at ${width}px`, async ({
+		page,
+	}) => {
 		await page.setViewportSize({ width, height: 900 });
 		await show(page, {
 			author,
@@ -50,9 +52,10 @@ for (const width of [390, 600]) {
 		await expect(pills).toHaveCount(3);
 		for (const pill of await pills.all()) {
 			const inner = (await pill.boundingBox())!;
-			const outer = (await pill.locator("..").boundingBox())!;
-			expect(inner.x).toBeGreaterThanOrEqual(outer.x);
-			expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width);
+			const cover = (await pill.locator("..").boundingBox())!;
+			expect(inner.height).toBeCloseTo(31, 1);
+			expect(inner.width).toBeGreaterThan(cover.width);
+			expect(inner.x + inner.width / 2).toBeCloseTo(cover.x + cover.width / 2, 0);
 		}
 	});
 }

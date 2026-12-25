@@ -12,7 +12,7 @@ Author `packages/core/src/styles/tailwind.css` with Tailwind v4 imports + Discor
 
 ## Token Source Of Truth
 
-The canonical Discord palette lives in TypeScript (`packages/core/src/lib/theme.ts` via `getTheme("dark" | "light")`).
+The canonical Discord palette lives in TypeScript (`packages/core/src/lib/theme.ts` via `getTheme(theme)`).
 If the Tailwind stylesheet is retained, it must be generated from or kept in lockstep with the TS tokens so the palettes cannot silently diverge.
 
 ## Rejected

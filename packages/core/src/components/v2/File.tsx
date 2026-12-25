@@ -1,23 +1,27 @@
 import type { APIFileComponent } from "discord-api-types/v10";
+import type { RenderContext } from "../../lib/context.js";
 import type { DraftFile } from "../../types.js";
 import { resolveAttachmentUri } from "../../lib/attachmentUri.js";
 import { dpPath } from "../../lib/dpPath.js";
 import { formatFileSize } from "../../lib/fileSize.js";
 import { safeUrl } from "../../lib/safeUrl.js";
-import { getDiscordTokens } from "../../tokens/discord.generated.js";
+import { getDiscordTokens, type DiscordTokenSet } from "../../tokens/discord.generated.js";
+import type { DiscordTheme } from "../../lib/theme.js";
 import { Spoiler } from "./Spoiler.js";
 
 interface FileProps {
 	component: APIFileComponent;
 	files?: DraftFile[];
-	theme?: "dark" | "light";
+	theme?: DiscordTheme;
+	message?: RenderContext | undefined;
 	path?: string | undefined;
 }
 
-function FileIcon({ theme }: { theme: "dark" | "light" }) {
-	const page = theme === "dark" ? "#f3f3f4" : "#e3e5e8";
-	const fold = theme === "dark" ? "#c5c6ca" : "#b5bac1";
-	const lines = theme === "dark" ? "#a4a5ab" : "#949ba4";
+function FileIcon({ theme, tokens }: { theme: DiscordTheme; tokens: DiscordTokenSet }) {
+	const page =
+		theme === "dark" ? "#f3f3f4" : theme === "light" ? "#e3e5e8" : tokens["text-default"];
+	const fold = theme === "dark" ? "#c5c6ca" : theme === "light" ? "#b5bac1" : tokens["text-subtle"];
+	const lines = theme === "dark" ? "#a4a5ab" : theme === "light" ? "#949ba4" : tokens["text-muted"];
 	return (
 		<svg
 			aria-hidden
@@ -35,7 +39,7 @@ function FileIcon({ theme }: { theme: "dark" | "light" }) {
 	);
 }
 
-export function File({ component, files = [], theme = "dark", path }: FileProps) {
+export function File({ component, files = [], theme = "dark", message, path }: FileProps) {
 	const tokens = getDiscordTokens(theme);
 	const file: APIFileComponent["file"] | undefined = component.file;
 	const raw = file?.url ?? "";
@@ -46,7 +50,8 @@ export function File({ component, files = [], theme = "dark", path }: FileProps)
 		(raw.startsWith("attachment://")
 			? raw.slice("attachment://".length)
 			: (resolved.split("/").pop() ?? "file"));
-	const size = component.size;
+	const attachment = message?.message.attachments?.find((a) => a.filename === filename);
+	const size = component.size ?? attachment?.size;
 
 	const card = (
 		<div
@@ -62,7 +67,7 @@ export function File({ component, files = [], theme = "dark", path }: FileProps)
 				boxShadow: tokens["shadow-low"],
 			}}
 		>
-			<FileIcon theme={theme} />
+			<FileIcon theme={theme} tokens={tokens} />
 			<div style={{ flex: 1, minWidth: 0, overflow: "hidden" }}>
 				<div
 					style={{

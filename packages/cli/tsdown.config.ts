@@ -2,7 +2,7 @@ import { defineConfig } from "tsdown";
 
 // One self-contained bundle so `npx previewcord` installs only playwright-core (ADR 0010).
 export default defineConfig({
-	entry: ["src/index.ts", "src/cli.ts"],
+	entry: ["src/index.ts", "src/cli.ts", "src/mcp.ts"],
 	format: "esm",
 	outDir: "dist",
 	platform: "node",

@@ -30,6 +30,14 @@
 				{ "type": "json", "path": "packages/builders/package.json", "jsonpath": "$.version" },
 				{ "type": "json", "path": "packages/png/package.json", "jsonpath": "$.version" },
 				{ "type": "json", "path": "packages/validate/package.json", "jsonpath": "$.version" },
+				{ "type": "json", "path": "server.json", "jsonpath": "$.version" },
+				{ "type": "json", "path": "server.json", "jsonpath": "$.packages[0].version" },
+				{ "type": "json", "path": "skills/.claude-plugin/plugin.json", "jsonpath": "$.version" },
+				{
+					"type": "json",
+					"path": "skills/.claude-plugin/plugin.json",
+					"jsonpath": "$.mcpServers.previewcord.args[1]"
+				},
 				{ "type": "generic", "path": "examples/github-actions/previewcord.yml" }
 			]
 		}
