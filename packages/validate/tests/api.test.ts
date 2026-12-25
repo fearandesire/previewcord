@@ -15,18 +15,14 @@ const row = (...components: unknown[]) => ({ type: 1, components });
 const btn = (custom_id: string) => ({ type: 2, style: 1, label: "Go", custom_id });
 
 describe("detectKind / validatePayload", () => {
-	test("modal shape is detected", () => {
+	test("detects modal and message shapes, and validatePayload uses detectKind unless kind is given", () => {
 		expect(detectKind({ custom_id: "f", title: "T", components: [] })).toBe("modal");
-	});
-	test("content or embeds make it a message", () => {
 		expect(detectKind({ custom_id: "f", title: "T", components: [], content: "x" })).toBe(
 			"message",
 		);
 		expect(detectKind({ custom_id: "f", title: "T", components: [], embeds: [] })).toBe("message");
 		expect(detectKind({ content: "x" })).toBe("message");
 		expect(detectKind("nope")).toBe("message");
-	});
-	test("validatePayload uses detectKind unless kind is given", () => {
 		const modal = { custom_id: "f", title: "T", components: [td()] };
 		expect(validatePayload(modal).kind).toBe("modal");
 		expect(validatePayload(modal, "message").kind).toBe("message");

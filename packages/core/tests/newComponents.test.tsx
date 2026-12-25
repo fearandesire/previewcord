@@ -38,18 +38,20 @@ describe("mediaSource", () => {
 		{ name: "a.png", url: "data:image/png;base64,AA==" },
 		{ name: "clip.mp4", url: "data:video/mp4;base64,AA==" },
 	];
-	test.each([
-		["attachment://a.png", { kind: "image", src: files[0]!.url }],
-		["attachment://clip.mp4", { kind: "video", src: files[1]!.url }],
-		[
-			"https://example.com/clip.webm?x=1",
-			{ kind: "video", src: "https://example.com/clip.webm?x=1" },
-		],
-		["attachment://gone.png", { kind: "missing" }],
-		["javascript:alert(1)", { kind: "missing" }],
-		["javascript:alert(1)//.mp4", { kind: "video" }],
-	])("%s", (url, expected) => {
-		expect(mediaSource({ url }, files)).toEqual(expected as never);
+	test("resolves attachments, remote media and unsafe urls", () => {
+		const cases: Array<[string, unknown]> = [
+			["attachment://a.png", { kind: "image", src: files[0]!.url }],
+			["attachment://clip.mp4", { kind: "video", src: files[1]!.url }],
+			[
+				"https://example.com/clip.webm?x=1",
+				{ kind: "video", src: "https://example.com/clip.webm?x=1" },
+			],
+			["attachment://gone.png", { kind: "missing" }],
+			["javascript:alert(1)", { kind: "missing" }],
+			["javascript:alert(1)//.mp4", { kind: "video" }],
+		];
+		for (const [url, expected] of cases)
+			expect(mediaSource({ url }, files), url).toEqual(expected as never);
 	});
 });
 

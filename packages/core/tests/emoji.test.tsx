@@ -126,13 +126,19 @@ describe("one emoji system on every surface", () => {
 			components: [{ type: ComponentType.TextDisplay, content: text }, ...rows],
 		},
 	};
-	for (const [name, data] of Object.entries(surfaces)) {
-		it(`${name}: Twemoji and CDN images`, () => {
-			const markup = html(data);
-			expect(markup).toContain(`src="${TWEMOJI_BASE}/1f389.svg" alt="🎉" data-type="emoji"`);
-			expect(markup).toContain(
-				'/emojis/123.webp?size=96&amp;animated=true" alt=":wave:" data-type="emoji"',
-			);
-		});
-	}
+	it("draws Twemoji and CDN images on every surface", () => {
+		const failures: string[] = [];
+		for (const [name, data] of Object.entries(surfaces)) {
+			try {
+				const markup = html(data);
+				expect(markup).toContain(`src="${TWEMOJI_BASE}/1f389.svg" alt="🎉" data-type="emoji"`);
+				expect(markup).toContain(
+					'/emojis/123.webp?size=96&amp;animated=true" alt=":wave:" data-type="emoji"',
+				);
+			} catch (error) {
+				failures.push(`${name}: ${(error as Error).message}`);
+			}
+		}
+		expect(failures).toEqual([]);
+	});
 });

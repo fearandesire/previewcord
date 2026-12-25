@@ -26,25 +26,28 @@ describe("unfinished payloads still render", () => {
 		expect(modal({})).toContain("Draft");
 	});
 
-	test.each([
-		["string select", 3],
-		["radio group", 21],
-		["checkbox group", 22],
-	])("a %s without options", (_name, type) => {
-		expect(modal({ component: { type, custom_id: "c" } })).toContain("Field");
+	test("selects without options still render their label", () => {
+		for (const [name, type] of [
+			["string select", 3],
+			["radio group", 21],
+			["checkbox group", 22],
+		] as const)
+			expect(modal({ component: { type, custom_id: "c" } }), name).toContain("Field");
 	});
 
-	test.each([
-		["no accessory", undefined],
-		["an unknown accessory", { type: 99 }],
-	])("a section with %s renders only its text", (_name, accessory) => {
-		const data = {
-			flags: 32768,
-			components: [{ type: 9, components: [{ type: 10, content: "Hello" }], accessory }],
-		} as unknown as RenderMessage;
-		const html = renderToStaticMarkup(createElement(Message, { data }));
-		expect(html).toContain("Hello");
-		expect(html).not.toContain("<button");
+	test("a section without a usable accessory renders only its text", () => {
+		for (const [name, accessory] of [
+			["no accessory", undefined],
+			["an unknown accessory", { type: 99 }],
+		] as const) {
+			const data = {
+				flags: 32768,
+				components: [{ type: 9, components: [{ type: 10, content: "Hello" }], accessory }],
+			} as unknown as RenderMessage;
+			const html = renderToStaticMarkup(createElement(Message, { data }));
+			expect(html, name).toContain("Hello");
+			expect(html, name).not.toContain("<button");
+		}
 	});
 });
 
@@ -52,36 +55,42 @@ const text = { type: 10, content: "Hello" };
 const button = { type: 2, style: 1, label: "Go", custom_id: "go" };
 const menu = { type: 25, groups: [{ components: [{ type: 26, custom_id: "a", label: "A" }] }] };
 
-test.each([
-	{ type: 10 },
-	{ type: 12, items: [{}] },
-	{ type: 12, items: [{}, null] },
-	{ type: 13 },
-	{ type: 13, file: {} },
-	{ type: 9, components: [text], accessory: { type: 11 } },
-	{ type: 9, components: [{ type: 10 }], accessory: button },
-	{ type: 9, components: [{ type: 10 }, null], accessory: { type: 11 } },
-	{ type: 9, components: [text], accessory: { type: 25 } },
-	{ type: 1 },
-	{ type: 1, components: [null, button, { type: 25 }] },
-	{ type: 17 },
-	{ type: 17, components: [null, { type: 24 }] },
-	{ type: 24, items: [null, { expanded: true }] },
-	null,
-])("an unfinished Components V2 node does not throw: %j", (component) => {
-	const data = { flags: 1 << 15, components: [component, text] } as unknown as RenderMessage;
-	expect(renderToStaticMarkup(createElement(Message, { data }))).toContain("Hello");
+test("an unfinished Components V2 node does not throw", () => {
+	const nodes = [
+		{ type: 10 },
+		{ type: 12, items: [{}] },
+		{ type: 12, items: [{}, null] },
+		{ type: 13 },
+		{ type: 13, file: {} },
+		{ type: 9, components: [text], accessory: { type: 11 } },
+		{ type: 9, components: [{ type: 10 }], accessory: button },
+		{ type: 9, components: [{ type: 10 }, null], accessory: { type: 11 } },
+		{ type: 9, components: [text], accessory: { type: 25 } },
+		{ type: 1 },
+		{ type: 1, components: [null, button, { type: 25 }] },
+		{ type: 17 },
+		{ type: 17, components: [null, { type: 24 }] },
+		{ type: 24, items: [null, { expanded: true }] },
+		null,
+	];
+	for (const component of nodes) {
+		const data = { flags: 1 << 15, components: [component, text] } as unknown as RenderMessage;
+		expect(
+			renderToStaticMarkup(createElement(Message, { data })),
+			JSON.stringify(component),
+		).toContain("Hello");
+	}
 });
 
-test.each([{ type: 1 }, { type: 1, components: [] }, { type: 10 }, { type: 18 }, null])(
-	"an unfinished modal row does not throw: %j",
-	(row) => {
+test("an unfinished modal row does not throw", () => {
+	for (const row of [{ type: 1 }, { type: 1, components: [] }, { type: 10 }, { type: 18 }, null]) {
 		const props = { modal: { custom_id: "m", title: "Draft", components: [row] } };
-		expect(renderToStaticMarkup(createElement(Modal, props as unknown as ModalProps))).toContain(
-			"Draft",
-		);
-	},
-);
+		expect(
+			renderToStaticMarkup(createElement(Modal, props as unknown as ModalProps)),
+			JSON.stringify(row),
+		).toContain("Draft");
+	}
+});
 
 test("a label keeps its text before its component is chosen", () => {
 	expect(modal({ label: "Pick one" })).toContain("Pick one");

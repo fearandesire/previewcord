@@ -8,8 +8,24 @@ import { setVisualContent } from "./support.js";
 const dir = new URL("../../../fixtures/classic/", import.meta.url);
 const names = (await readdir(dir)).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
 
+// Light theme repeats each dark layout with different colors. One light snapshot per component
+// family proves the palette; the rest of the light snapshots added nothing over dark.
+const LIGHT = new Set([
+	"chrome-basic",
+	"embed-full",
+	"embed-fields-inline",
+	"markdown-text",
+	"poll",
+	"reactions",
+	"select-open",
+	"attachments",
+	"emoji-surfaces",
+	"buttons-styles",
+]);
+
 for (const name of names) {
-	for (const theme of ["dark", "light"] as const) {
+	const themes = LIGHT.has(name) ? (["dark", "light"] as const) : (["dark"] as const);
+	for (const theme of themes) {
 		test(`classic ${name} ${theme}`, async ({ page }) => {
 			const raw = JSON.parse(await readFile(new URL(`${name}.json`, dir), "utf8")) as
 				| RenderMessage

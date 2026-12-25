@@ -1110,21 +1110,27 @@ const cases: Case[] = [
 ];
 
 describe("every rule: valid boundary passes, one over fails at the exact path", () => {
-	for (const c of cases) {
-		test(c.code, () => {
-			const ok = validatePayload(c.pass(), c.kind);
-			expect(ok.issues).toEqual([]);
-			expect(ok.ok).toBe(true);
-			const bad = validatePayload(c.fail(), c.kind);
-			const hit = bad.issues.find((i) => i.code === c.code);
-			expect(hit, JSON.stringify(bad.issues, null, 1)).toBeDefined();
-			expect(hit?.path).toBe(c.path);
-			const rule = RULES.find((r) => r.code === c.code);
-			expect(bad.ok).toBe(
-				rule?.severity !== "error" && bad.issues.every((i) => i.severity !== "error"),
-			);
-		});
-	}
+	test("every rule case passes its boundary and fails one over at the exact path", () => {
+		const failures: string[] = [];
+		for (const c of cases) {
+			try {
+				const ok = validatePayload(c.pass(), c.kind);
+				expect(ok.issues).toEqual([]);
+				expect(ok.ok).toBe(true);
+				const bad = validatePayload(c.fail(), c.kind);
+				const hit = bad.issues.find((i) => i.code === c.code);
+				expect(hit, JSON.stringify(bad.issues, null, 1)).toBeDefined();
+				expect(hit?.path).toBe(c.path);
+				const rule = RULES.find((r) => r.code === c.code);
+				expect(bad.ok).toBe(
+					rule?.severity !== "error" && bad.issues.every((i) => i.severity !== "error"),
+				);
+			} catch (error) {
+				failures.push(`${c.code}: ${(error as Error).message}`);
+			}
+		}
+		expect(failures).toEqual([]);
+	});
 });
 
 test("the case table covers every rule in RULES", () => {
@@ -1139,39 +1145,69 @@ describe("matches what Discord's API accepted and rejected", () => {
 			.issues.filter((i) => i.severity === "error")
 			.map((i) => `${i.code} ${i.path}`);
 
-	test.each([
-		"",
-		"HTTPS://EXAMPLE.COM/a",
-		" https://example.com ",
-		"http://localhost:3000",
-		"https://example.com/a\tb",
-		"https://example.com/a\nb",
-		"https://example.com/a\uFEFFb",
-	])("embed url %j is accepted", (url) => {
-		expect(codes(embed({ url }))).toEqual([]);
-		expect(codes(embed({ author: { name: "a", url } }))).toEqual([]);
+	const checkAll = <T>(items: T[], name: (item: T) => string, run: (item: T) => void) => {
+		const failures: string[] = [];
+		for (const item of items) {
+			try {
+				run(item);
+			} catch (error) {
+				failures.push(`${name(item)}: ${(error as Error).message}`);
+			}
+		}
+		expect(failures).toEqual([]);
+	};
+
+	test("embed urls Discord accepted are accepted", () => {
+		checkAll(
+			[
+				"",
+				"HTTPS://EXAMPLE.COM/a",
+				" https://example.com ",
+				"http://localhost:3000",
+				"https://example.com/a\tb",
+				"https://example.com/a\nb",
+				"https://example.com/a\uFEFFb",
+			],
+			(url) => JSON.stringify(url),
+			(url) => {
+				expect(codes(embed({ url }))).toEqual([]);
+				expect(codes(embed({ author: { name: "a", url } }))).toEqual([]);
+			},
+		);
 	});
 
-	test.each([
-		"  ",
-		"example.com",
-		"//example.com",
-		"ftp://example.com/a",
-		"attachment://a.png",
-		"discord://-/channels/1",
-		"https://",
-		"https://exa mple.com",
-		"https://example.com/a b",
-		"https://example.com/a\u00A0b",
-	])("embed url %j is rejected", (url) => {
-		expect(codes(embed({ url }))).toEqual(["EMBED_URL_SCHEME $.embeds[0].url"]);
-		expect(codes(embed({ author: { name: "a", url } }))).toEqual([
-			"EMBED_AUTHOR_URL_SCHEME $.embeds[0].author.url",
-		]);
+	test("embed urls Discord rejected are rejected", () => {
+		checkAll(
+			[
+				"  ",
+				"example.com",
+				"//example.com",
+				"ftp://example.com/a",
+				"attachment://a.png",
+				"discord://-/channels/1",
+				"https://",
+				"https://exa mple.com",
+				"https://example.com/a b",
+				"https://example.com/a\u00A0b",
+			],
+			(url) => JSON.stringify(url),
+			(url) => {
+				expect(codes(embed({ url }))).toEqual(["EMBED_URL_SCHEME $.embeds[0].url"]);
+				expect(codes(embed({ author: { name: "a", url } }))).toEqual([
+					"EMBED_AUTHOR_URL_SCHEME $.embeds[0].author.url",
+				]);
+			},
+		);
 	});
 
-	test.each([-1, 0x1000000])("embed color %d is rejected", (color) => {
-		expect(codes(embed({ color }))).toEqual(["EMBED_COLOR_OUT_OF_RANGE $.embeds[0].color"]);
+	test("embed colors Discord rejected are rejected", () => {
+		checkAll(
+			[-1, 0x1000000],
+			(color) => String(color),
+			(color) => {
+				expect(codes(embed({ color }))).toEqual(["EMBED_COLOR_OUT_OF_RANGE $.embeds[0].color"]);
+			},
+		);
 	});
 
 	test("every repeated select option value is reported, ignoring surrounding spaces", () => {
@@ -1182,51 +1218,63 @@ describe("matches what Discord's API accepted and rejected", () => {
 		]);
 	});
 
-	test.each([
-		"https://foo.bar",
-		"https://foo.com.",
-		"https://foo.co-m",
-		"https://user:pw@foo.com",
-		"https://[::1]/",
-		"https://127.0.0.1",
-		"https://0.0.0.0",
-		"https://localhost",
-		"https://foo.com:99999",
-		"https://foo.com?x",
-		"https://münchen.de",
-		"https://foo.рф",
-		"https://💩.la",
-		"https://xn--mnchen-3ya.de",
-		`https://${"a".repeat(63)}.com`,
-	])("host in %j is accepted", (url) => {
-		expect(codes(embed({ url }))).toEqual([]);
+	test("hosts Discord accepted are accepted", () => {
+		checkAll(
+			[
+				"https://foo.bar",
+				"https://foo.com.",
+				"https://foo.co-m",
+				"https://user:pw@foo.com",
+				"https://[::1]/",
+				"https://127.0.0.1",
+				"https://0.0.0.0",
+				"https://localhost",
+				"https://foo.com:99999",
+				"https://foo.com?x",
+				"https://münchen.de",
+				"https://foo.рф",
+				"https://💩.la",
+				"https://xn--mnchen-3ya.de",
+				`https://${"a".repeat(63)}.com`,
+			],
+			(url) => JSON.stringify(url),
+			(url) => {
+				expect(codes(embed({ url }))).toEqual([]);
+			},
+		);
 	});
 
-	test.each([
-		"https://foo",
-		"https://foo/a.b",
-		"https://foo?x=a.b",
-		"https://user@foo",
-		"https://a.b",
-		"https://foo.",
-		"https://localhost.",
-		"https://.foo",
-		"https://foo..bar",
-		"https://foo.123",
-		"https://foo.c1",
-		"https://foo_bar.com",
-		"https://-foo.com",
-		"https://a-.com",
-		"https://foo%20.com",
-		"https://{host}.com",
-		"https://foo.com:abc",
-		"http://localhost:1",
-		"https://999.1.1.1",
-		"https://1.2.3",
-		"https://[zz]/",
-		`https://${"a".repeat(64)}.com`,
-	])("host in %j is rejected", (url) => {
-		expect(codes(embed({ url }))).toEqual(["EMBED_URL_SCHEME $.embeds[0].url"]);
+	test("hosts Discord rejected are rejected", () => {
+		checkAll(
+			[
+				"https://foo",
+				"https://foo/a.b",
+				"https://foo?x=a.b",
+				"https://user@foo",
+				"https://a.b",
+				"https://foo.",
+				"https://localhost.",
+				"https://.foo",
+				"https://foo..bar",
+				"https://foo.123",
+				"https://foo.c1",
+				"https://foo_bar.com",
+				"https://-foo.com",
+				"https://a-.com",
+				"https://foo%20.com",
+				"https://{host}.com",
+				"https://foo.com:abc",
+				"http://localhost:1",
+				"https://999.1.1.1",
+				"https://1.2.3",
+				"https://[zz]/",
+				`https://${"a".repeat(64)}.com`,
+			],
+			(url) => JSON.stringify(url),
+			(url) => {
+				expect(codes(embed({ url }))).toEqual(["EMBED_URL_SCHEME $.embeds[0].url"]);
+			},
+		);
 	});
 
 	test("text is trimmed before it is counted", () => {
@@ -1258,29 +1306,43 @@ describe("matches what Discord's API accepted and rejected", () => {
 		]);
 	});
 
-	test.each([
-		{},
-		{ name: "" },
-		{ name: "zz" },
-		{ name: "1" },
-		{ name: "hi🔥" },
-		{ name: "🔥🔥" },
-		{ name: " 🔥 " },
-		{ id: "abc", name: "x" },
-		{ id: { toString: null } },
-	])("emoji %j is rejected", (emoji) => {
-		expect(codes(menu(menuItem({ emoji })))).toEqual([`EMOJI_INVALID ${G0}.components[0].emoji`]);
+	test("emojis Discord rejected are rejected", () => {
+		checkAll(
+			[
+				{},
+				{ name: "" },
+				{ name: "zz" },
+				{ name: "1" },
+				{ name: "hi🔥" },
+				{ name: "🔥🔥" },
+				{ name: " 🔥 " },
+				{ id: "abc", name: "x" },
+				{ id: { toString: null } },
+			],
+			(emoji) => JSON.stringify(emoji),
+			(emoji) => {
+				expect(codes(menu(menuItem({ emoji })))).toEqual([
+					`EMOJI_INVALID ${G0}.components[0].emoji`,
+				]);
+			},
+		);
 	});
 
-	test.each([
-		{ name: "✔" },
-		{ name: "▶️" },
-		{ name: "🇺🇸" },
-		{ name: "👨‍👩‍👧" },
-		{ name: "👍🏽" },
-		{ name: "©" },
-		{ id: "100000000000000031" },
-	])("emoji %j is accepted", (emoji) => {
-		expect(codes(menu(menuItem({ emoji })))).toEqual([]);
+	test("emojis Discord accepted are accepted", () => {
+		checkAll(
+			[
+				{ name: "✔" },
+				{ name: "▶️" },
+				{ name: "🇺🇸" },
+				{ name: "👨‍👩‍👧" },
+				{ name: "👍🏽" },
+				{ name: "©" },
+				{ id: "100000000000000031" },
+			],
+			(emoji) => JSON.stringify(emoji),
+			(emoji) => {
+				expect(codes(menu(menuItem({ emoji })))).toEqual([]);
+			},
+		);
 	});
 });

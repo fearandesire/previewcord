@@ -7,19 +7,13 @@ import { safeUrl } from "../src/lib/safeUrl.js";
 const XSS = "javascript:alert(1)";
 
 describe("safeUrl", () => {
-	it("allows http, https and attachment links", () => {
+	it("allows http, https and attachment links, rejects script and data links, and allows data: images only in image mode", () => {
 		for (const url of ["http://a.test/x", "https://a.test/x", "attachment://a.png"]) {
 			expect(safeUrl(url)).toBe(url);
 		}
-	});
-
-	it("rejects script and data links", () => {
 		for (const url of [XSS, " JavaScript:alert(1)", "java\tscript:alert(1)", "data:text/html,x"]) {
 			expect(safeUrl(url)).toBeUndefined();
 		}
-	});
-
-	it("allows data: images only in image mode", () => {
 		expect(safeUrl("data:image/png;base64,AA==", "image")).toBe("data:image/png;base64,AA==");
 		expect(safeUrl("data:text/html,x", "image")).toBeUndefined();
 		expect(safeUrl("data:image/png;base64,AA==")).toBeUndefined();

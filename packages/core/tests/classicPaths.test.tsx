@@ -154,10 +154,17 @@ const payloads: Record<string, RenderMessage> = {
 };
 
 describe("data-dp-path on classic messages", () => {
-	for (const [name, payload] of Object.entries(payloads))
-		it(`marks every node exactly once: ${name}`, () => {
-			expect(paths(render(payload)).sort()).toEqual(expected(payload).sort());
-		});
+	it("marks every node exactly once", () => {
+		const failures: string[] = [];
+		for (const [name, payload] of Object.entries(payloads)) {
+			try {
+				expect(paths(render(payload)).sort()).toEqual(expected(payload).sort());
+			} catch (error) {
+				failures.push(`${name}: ${(error as Error).message}`);
+			}
+		}
+		expect(failures).toEqual([]);
+	});
 
 	it("marks the options of an open select", () => {
 		const html = render({

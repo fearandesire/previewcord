@@ -74,13 +74,15 @@ describe("normalize", () => {
 		expect(result.notes.join(" ")).toContain("IS_COMPONENTS_V2");
 	});
 
-	it.each([
-		["a collapsible", { type: 24 }],
-		["an overflow menu in an action row", { type: 1, components: [{ type: 25 }] }],
-	])("recognizes %s as Components V2", (_name, component) => {
-		const result = normalize({ components: [component] });
-		if (result.kind === "message") expect(result.message.flags).toBe(32768);
-		expect(result.notes.join(" ")).toContain("IS_COMPONENTS_V2");
+	it("recognizes a collapsible and an overflow menu in an action row as Components V2", () => {
+		for (const [name, component] of [
+			["a collapsible", { type: 24 }],
+			["an overflow menu in an action row", { type: 1, components: [{ type: 25 }] }],
+		] as const) {
+			const result = normalize({ components: [component] });
+			if (result.kind === "message") expect(result.message.flags, name).toBe(32768);
+			expect(result.notes.join(" "), name).toContain("IS_COMPONENTS_V2");
+		}
 	});
 
 	it("passes preview knobs to the renderer and keeps them out of the payload", () => {

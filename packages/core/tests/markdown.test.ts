@@ -1,298 +1,341 @@
 import { describe, expect, it } from "bun:test";
 import { parse, parseInline } from "../src/markdown/parser.js";
 
-describe("parse — plain text", () => {
-	it("returns a text node for a plain string", () => {
-		expect(parse("hello")).toEqual([{ type: "text", content: "hello" }]);
-	});
+function checkAll<T>(cases: Array<[string, T, unknown]>, run: (input: T) => unknown) {
+	const failures: string[] = [];
+	for (const [name, input, expected] of cases) {
+		try {
+			expect(run(input)).toEqual(expected);
+		} catch (error) {
+			failures.push(`${name}: ${(error as Error).message}`);
+		}
+	}
+	expect(failures).toEqual([]);
+}
 
-	it("returns an empty array for an empty string", () => {
-		expect(parse("")).toEqual([]);
+describe("parse — plain text", () => {
+	it("returns a text node for a plain string and an empty array for an empty string", () => {
+		checkAll(
+			[
+				["plain", "hello", [{ type: "text", content: "hello" }]],
+				["empty", "", []],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — bold/italic/underline/strike/spoiler", () => {
-	it("parses **bold**", () => {
-		expect(parse("**bold**")).toEqual([
-			{ type: "bold", children: [{ type: "text", content: "bold" }] },
-		]);
-	});
-
-	it("parses *italic*", () => {
-		expect(parse("*italic*")).toEqual([
-			{ type: "italic", children: [{ type: "text", content: "italic" }] },
-		]);
-	});
-
-	it("parses __underline__", () => {
-		expect(parse("__underline__")).toEqual([
-			{ type: "underline", children: [{ type: "text", content: "underline" }] },
-		]);
-	});
-
-	it("parses ~~strikethrough~~", () => {
-		expect(parse("~~strike~~")).toEqual([
-			{ type: "strike", children: [{ type: "text", content: "strike" }] },
-		]);
-	});
-
-	it("parses ||spoiler||", () => {
-		expect(parse("||secret||")).toEqual([
-			{ type: "spoiler", children: [{ type: "text", content: "secret" }] },
-		]);
-	});
-
-	it("parses ***bold italic***", () => {
-		const result = parse("***both***");
-		expect(result).toEqual([
-			{
-				type: "bold",
-				children: [{ type: "italic", children: [{ type: "text", content: "both" }] }],
-			},
-		]);
+	it("parses every inline style", () => {
+		checkAll(
+			[
+				["**bold**", "**bold**", [{ type: "bold", children: [{ type: "text", content: "bold" }] }]],
+				[
+					"*italic*",
+					"*italic*",
+					[{ type: "italic", children: [{ type: "text", content: "italic" }] }],
+				],
+				[
+					"__underline__",
+					"__underline__",
+					[{ type: "underline", children: [{ type: "text", content: "underline" }] }],
+				],
+				[
+					"~~strike~~",
+					"~~strike~~",
+					[{ type: "strike", children: [{ type: "text", content: "strike" }] }],
+				],
+				[
+					"||spoiler||",
+					"||secret||",
+					[{ type: "spoiler", children: [{ type: "text", content: "secret" }] }],
+				],
+				[
+					"***bold italic***",
+					"***both***",
+					[
+						{
+							type: "bold",
+							children: [{ type: "italic", children: [{ type: "text", content: "both" }] }],
+						},
+					],
+				],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — code", () => {
-	it("parses `inline code`", () => {
-		expect(parse("`code`")).toEqual([{ type: "inlineCode", code: "code" }]);
-	});
-
-	it("parses ```code block```", () => {
-		expect(parse("```\nhello\n```")).toEqual([{ type: "codeBlock", language: "", code: "hello" }]);
-	});
-
-	it("parses ```ts code block with language```", () => {
-		expect(parse("```ts\nconst x = 1;\n```")).toEqual([
-			{ type: "codeBlock", language: "ts", code: "const x = 1;" },
-		]);
-	});
-
-	it("inline code prevents inner formatting", () => {
-		expect(parse("`**not bold**`")).toEqual([{ type: "inlineCode", code: "**not bold**" }]);
+	it("parses inline code and fenced code blocks", () => {
+		checkAll(
+			[
+				["`code`", "`code`", [{ type: "inlineCode", code: "code" }]],
+				[
+					"```code block```",
+					"```\nhello\n```",
+					[{ type: "codeBlock", language: "", code: "hello" }],
+				],
+				[
+					"```ts code block with language```",
+					"```ts\nconst x = 1;\n```",
+					[{ type: "codeBlock", language: "ts", code: "const x = 1;" }],
+				],
+				[
+					"inline code prevents inner formatting",
+					"`**not bold**`",
+					[{ type: "inlineCode", code: "**not bold**" }],
+				],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — blockquote", () => {
-	it("parses > single-line blockquote", () => {
-		expect(parse("> quote")).toEqual([
-			{ type: "blockquote", children: [{ type: "text", content: "quote" }] },
-		]);
-	});
-
-	it("parses >>> multi-line blockquote", () => {
-		expect(parse(">>> line1\nline2")).toEqual([
-			{
-				type: "blockquote",
-				children: [
-					{ type: "text", content: "line1" },
-					{ type: "lineBreak" },
-					{ type: "text", content: "line2" },
+	it("parses single-line and multi-line blockquotes", () => {
+		checkAll(
+			[
+				[
+					"> single-line blockquote",
+					"> quote",
+					[{ type: "blockquote", children: [{ type: "text", content: "quote" }] }],
 				],
-			},
-		]);
+				[
+					">>> multi-line blockquote",
+					">>> line1\nline2",
+					[
+						{
+							type: "blockquote",
+							children: [
+								{ type: "text", content: "line1" },
+								{ type: "lineBreak" },
+								{ type: "text", content: "line2" },
+							],
+						},
+					],
+				],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — ATX headings", () => {
-	it("parses # H1 and strips the marker", () => {
-		expect(parse("# Item Offer")).toEqual([
-			{ type: "heading", level: 1, children: [{ type: "text", content: "Item Offer" }] },
-		]);
-	});
-
-	it("parses ## H2", () => {
-		expect(parse("## Section")).toEqual([
-			{ type: "heading", level: 2, children: [{ type: "text", content: "Section" }] },
-		]);
-	});
-
-	it("parses ### H3", () => {
-		expect(parse("### Subsection")).toEqual([
-			{ type: "heading", level: 3, children: [{ type: "text", content: "Subsection" }] },
-		]);
-	});
-
-	it("parses inline formatting inside a heading", () => {
-		expect(parse("# Hello **world**")).toEqual([
-			{
-				type: "heading",
-				level: 1,
-				children: [
-					{ type: "text", content: "Hello " },
-					{ type: "bold", children: [{ type: "text", content: "world" }] },
+	it("parses headings and leaves non-headings as text", () => {
+		checkAll(
+			[
+				[
+					"# H1",
+					"# Item Offer",
+					[{ type: "heading", level: 1, children: [{ type: "text", content: "Item Offer" }] }],
 				],
-			},
-		]);
-	});
-
-	it("parses a heading after a line break", () => {
-		expect(parse("intro\n# Title")).toEqual([
-			{ type: "text", content: "intro" },
-			{ type: "lineBreak" },
-			{ type: "heading", level: 1, children: [{ type: "text", content: "Title" }] },
-		]);
-	});
-
-	it("does not treat a mid-line # as a heading", () => {
-		expect(parse("see # Item Offer")).toEqual([{ type: "text", content: "see # Item Offer" }]);
-	});
-
-	it("does not treat #### as a heading", () => {
-		expect(parse("#### too deep")).toEqual([{ type: "text", content: "#### too deep" }]);
-	});
-
-	it("does not treat #without-space as a heading", () => {
-		expect(parse("#nope")).toEqual([{ type: "text", content: "#nope" }]);
+				[
+					"## H2",
+					"## Section",
+					[{ type: "heading", level: 2, children: [{ type: "text", content: "Section" }] }],
+				],
+				[
+					"### H3",
+					"### Subsection",
+					[{ type: "heading", level: 3, children: [{ type: "text", content: "Subsection" }] }],
+				],
+				[
+					"inline formatting inside a heading",
+					"# Hello **world**",
+					[
+						{
+							type: "heading",
+							level: 1,
+							children: [
+								{ type: "text", content: "Hello " },
+								{ type: "bold", children: [{ type: "text", content: "world" }] },
+							],
+						},
+					],
+				],
+				[
+					"heading after a line break",
+					"intro\n# Title",
+					[
+						{ type: "text", content: "intro" },
+						{ type: "lineBreak" },
+						{ type: "heading", level: 1, children: [{ type: "text", content: "Title" }] },
+					],
+				],
+				["mid-line #", "see # Item Offer", [{ type: "text", content: "see # Item Offer" }]],
+				["#### too deep", "#### too deep", [{ type: "text", content: "#### too deep" }]],
+				["#without-space", "#nope", [{ type: "text", content: "#nope" }]],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — subtext", () => {
-	it("parses -# subtext and strips the marker", () => {
-		expect(parse("-# Echo · Page 1/3")).toEqual([
-			{ type: "subtext", children: [{ type: "text", content: "Echo · Page 1/3" }] },
-		]);
-	});
-
-	it("parses inline formatting inside subtext", () => {
-		expect(parse("-# **bold** · <t:1700000000:R>")).toEqual([
-			{
-				type: "subtext",
-				children: [
-					{ type: "bold", children: [{ type: "text", content: "bold" }] },
-					{ type: "text", content: " · " },
-					{ type: "timestamp", unix: 1700000000, format: "R" },
+	it("parses subtext and leaves non-subtext as text", () => {
+		checkAll(
+			[
+				[
+					"-# subtext",
+					"-# Echo · Page 1/3",
+					[{ type: "subtext", children: [{ type: "text", content: "Echo · Page 1/3" }] }],
 				],
-			},
-		]);
-	});
-
-	it("parses subtext after a line break and stops at the next line", () => {
-		expect(parse("body\n-# footer\nmore")).toEqual([
-			{ type: "text", content: "body" },
-			{ type: "lineBreak" },
-			{ type: "subtext", children: [{ type: "text", content: "footer" }] },
-			{ type: "lineBreak" },
-			{ type: "text", content: "more" },
-		]);
-	});
-
-	it("does not treat -#without-space as subtext", () => {
-		expect(parse("-#nope")).toEqual([{ type: "text", content: "-#nope" }]);
-	});
-
-	it("does not treat a mid-line -# as subtext", () => {
-		expect(parse("see -# footer")).toEqual([{ type: "text", content: "see -# footer" }]);
+				[
+					"inline formatting inside subtext",
+					"-# **bold** · <t:1700000000:R>",
+					[
+						{
+							type: "subtext",
+							children: [
+								{ type: "bold", children: [{ type: "text", content: "bold" }] },
+								{ type: "text", content: " · " },
+								{ type: "timestamp", unix: 1700000000, format: "R" },
+							],
+						},
+					],
+				],
+				[
+					"subtext after a line break and stops at the next line",
+					"body\n-# footer\nmore",
+					[
+						{ type: "text", content: "body" },
+						{ type: "lineBreak" },
+						{ type: "subtext", children: [{ type: "text", content: "footer" }] },
+						{ type: "lineBreak" },
+						{ type: "text", content: "more" },
+					],
+				],
+				["-#without-space", "-#nope", [{ type: "text", content: "-#nope" }]],
+				["mid-line -#", "see -# footer", [{ type: "text", content: "see -# footer" }]],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — mentions", () => {
-	it("parses <@userid>", () => {
-		expect(parse("<@123456>")).toEqual([{ type: "userMention", id: "123456" }]);
-	});
-
-	it("parses <@!userid> (legacy)", () => {
-		expect(parse("<@!789>")).toEqual([{ type: "userMention", id: "789" }]);
-	});
-
-	it("parses <@&roleid>", () => {
-		expect(parse("<@&111>")).toEqual([{ type: "roleMention", id: "111" }]);
-	});
-
-	it("parses <#channelid>", () => {
-		expect(parse("<#222>")).toEqual([{ type: "channelMention", id: "222" }]);
-	});
-
-	it("parses @everyone", () => {
-		expect(parse("@everyone")).toEqual([{ type: "everyoneMention", variant: "everyone" }]);
-	});
-
-	it("parses @here", () => {
-		expect(parse("@here")).toEqual([{ type: "everyoneMention", variant: "here" }]);
+	it("parses every mention form", () => {
+		checkAll(
+			[
+				["<@userid>", "<@123456>", [{ type: "userMention", id: "123456" }]],
+				["<@!userid> (legacy)", "<@!789>", [{ type: "userMention", id: "789" }]],
+				["<@&roleid>", "<@&111>", [{ type: "roleMention", id: "111" }]],
+				["<#channelid>", "<#222>", [{ type: "channelMention", id: "222" }]],
+				["@everyone", "@everyone", [{ type: "everyoneMention", variant: "everyone" }]],
+				["@here", "@here", [{ type: "everyoneMention", variant: "here" }]],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — custom emoji", () => {
-	it("parses <:name:id>", () => {
-		expect(parse("<:wave:123>")).toEqual([
-			{ type: "customEmoji", animated: false, name: "wave", id: "123" },
-		]);
-	});
-
-	it("parses <a:name:id> (animated)", () => {
-		expect(parse("<a:wave:456>")).toEqual([
-			{ type: "customEmoji", animated: true, name: "wave", id: "456" },
-		]);
+	it("parses static and animated custom emoji", () => {
+		checkAll(
+			[
+				[
+					"<:name:id>",
+					"<:wave:123>",
+					[{ type: "customEmoji", animated: false, name: "wave", id: "123" }],
+				],
+				[
+					"<a:name:id> (animated)",
+					"<a:wave:456>",
+					[{ type: "customEmoji", animated: true, name: "wave", id: "456" }],
+				],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — timestamps", () => {
-	it("parses <t:unix> (default format)", () => {
-		expect(parse("<t:1700000000>")).toEqual([{ type: "timestamp", unix: 1700000000, format: "f" }]);
-	});
-
-	it("parses <t:unix:R> (relative)", () => {
-		expect(parse("<t:1700000000:R>")).toEqual([
-			{ type: "timestamp", unix: 1700000000, format: "R" },
-		]);
-	});
-
-	it("keeps an out-of-range timestamp as raw text", () => {
-		expect(parse("<t:99999999999999999:R>")).toEqual([
-			{ type: "text", content: "<t:99999999999999999:R>" },
-		]);
+	it("parses timestamp formats and keeps out-of-range timestamps as text", () => {
+		checkAll(
+			[
+				[
+					"<t:unix> (default format)",
+					"<t:1700000000>",
+					[{ type: "timestamp", unix: 1700000000, format: "f" }],
+				],
+				[
+					"<t:unix:R> (relative)",
+					"<t:1700000000:R>",
+					[{ type: "timestamp", unix: 1700000000, format: "R" }],
+				],
+				[
+					"out-of-range timestamp",
+					"<t:99999999999999999:R>",
+					[{ type: "text", content: "<t:99999999999999999:R>" }],
+				],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — links", () => {
-	it("parses [masked link](url)", () => {
-		expect(parse("[click here](https://example.com)")).toEqual([
-			{ type: "maskedLink", text: "click here", url: "https://example.com" },
-		]);
-	});
-
-	it("parses a long run of unclosed brackets in roughly linear time", () => {
-		const source = "[".repeat(100_000);
-		const start = performance.now();
-		expect(parse(source)).toEqual([{ type: "text", content: source }]);
-		expect(performance.now() - start).toBeLessThan(1_000);
-	});
-
-	it("parses bare autolink", () => {
-		expect(parse("https://example.com")).toEqual([
-			{ type: "autolink", url: "https://example.com" },
-		]);
+	it("parses masked links and bare autolinks", () => {
+		checkAll(
+			[
+				[
+					"[masked link](url)",
+					"[click here](https://example.com)",
+					[{ type: "maskedLink", text: "click here", url: "https://example.com" }],
+				],
+				[
+					"bare autolink",
+					"https://example.com",
+					[{ type: "autolink", url: "https://example.com" }],
+				],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — mixed content", () => {
-	it("parses text before and after bold", () => {
-		expect(parse("hello **world** ok")).toEqual([
-			{ type: "text", content: "hello " },
-			{ type: "bold", children: [{ type: "text", content: "world" }] },
-			{ type: "text", content: " ok" },
-		]);
-	});
-
-	it("parses line break between words", () => {
-		expect(parse("a\nb")).toEqual([
-			{ type: "text", content: "a" },
-			{ type: "lineBreak" },
-			{ type: "text", content: "b" },
-		]);
+	it("parses text around formatting and line breaks", () => {
+		checkAll(
+			[
+				[
+					"text before and after bold",
+					"hello **world** ok",
+					[
+						{ type: "text", content: "hello " },
+						{ type: "bold", children: [{ type: "text", content: "world" }] },
+						{ type: "text", content: " ok" },
+					],
+				],
+				[
+					"line break between words",
+					"a\nb",
+					[{ type: "text", content: "a" }, { type: "lineBreak" }, { type: "text", content: "b" }],
+				],
+			],
+			parse,
+		);
 	});
 });
 
 describe("parse — registered command mentions", () => {
-	it("parses a command and its subcommand without displaying the ID", () => {
-		expect(parse("</gamestate run:123456789012345678>")).toEqual([
-			{ type: "commandMention", name: "gamestate run", id: "123456789012345678" },
-		]);
-	});
-	it("keeps incomplete mentions as literal text", () => {
-		expect(parse("</setaskings:not-an-id>")).toEqual([
-			{ type: "text", content: "</setaskings:not-an-id>" },
-		]);
+	it("parses a command mention and keeps incomplete mentions as text", () => {
+		checkAll(
+			[
+				[
+					"command and subcommand",
+					"</gamestate run:123456789012345678>",
+					[{ type: "commandMention", name: "gamestate run", id: "123456789012345678" }],
+				],
+				[
+					"incomplete mention",
+					"</setaskings:not-an-id>",
+					[{ type: "text", content: "</setaskings:not-an-id>" }],
+				],
+			],
+			parse,
+		);
 	});
 });
 
@@ -315,8 +358,10 @@ describe("parse — hostile input", () => {
 				throw new Error(`${JSON.stringify(source)}: ${JSON.stringify(first)}`);
 		}
 	});
-	it("parses a long run of backticks quickly", () => {
+	it("parses long runs of brackets and backticks quickly", () => {
 		const start = performance.now();
+		const source = "[".repeat(100_000);
+		expect(parse(source)).toEqual([{ type: "text", content: source }]);
 		parse("`".repeat(4096));
 		parse("`a``b```".repeat(500));
 		expect(performance.now() - start).toBeLessThan(1000);

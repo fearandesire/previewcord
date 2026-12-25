@@ -3,13 +3,9 @@ import { fromBuilders } from "../src/fromBuilders.js";
 import type { APIEmbed } from "discord-api-types/v10";
 
 describe("fromBuilders — raw JSON passthrough", () => {
-	it("passes through a plain embed object unchanged", () => {
+	it("passes through plain embed objects, content, theme, flags and author unchanged", () => {
 		const embed: APIEmbed = { title: "Hello", description: "World", color: 0x5865f2 };
-		const result = fromBuilders({ embeds: [embed] });
-		expect(result.embeds).toEqual([embed]);
-	});
-
-	it("preserves content, theme, flags", () => {
+		expect(fromBuilders({ embeds: [embed] }).embeds).toEqual([embed]);
 		const result = fromBuilders({
 			content: "hi",
 			theme: "light",
@@ -18,56 +14,45 @@ describe("fromBuilders — raw JSON passthrough", () => {
 		expect(result.content).toBe("hi");
 		expect(result.theme).toBe("light");
 		expect(result.flags).toBe(1 << 15);
-	});
-
-	it("preserves author", () => {
 		const author = { name: "Bot", bot: true, verified: true };
-		const result = fromBuilders({ author });
-		expect(result.author).toEqual(author);
+		expect(fromBuilders({ author }).author).toEqual(author);
 	});
 });
 
 describe("fromBuilders — builder objects (toJSON)", () => {
-	it("calls toJSON() on an embed builder", () => {
+	it("calls toJSON() on embed and component builders, mixed with raw objects", () => {
 		const fakeBuilder = {
 			toJSON(): APIEmbed {
 				return { title: "From Builder", color: 0xff0000 };
 			},
 		};
-		const result = fromBuilders({ embeds: [fakeBuilder] });
-		expect(result.embeds).toEqual([{ title: "From Builder", color: 0xff0000 }]);
-	});
-
-	it("handles mixed raw + builder embeds", () => {
+		expect(fromBuilders({ embeds: [fakeBuilder] }).embeds).toEqual([
+			{ title: "From Builder", color: 0xff0000 },
+		]);
 		const raw: APIEmbed = { title: "Raw" };
 		const built = { toJSON: (): APIEmbed => ({ title: "Built" }) };
-		const result = fromBuilders({ embeds: [raw, built] });
-		expect(result.embeds).toEqual([{ title: "Raw" }, { title: "Built" }]);
-	});
-
-	it("calls toJSON() on a component builder", () => {
+		expect(fromBuilders({ embeds: [raw, built] }).embeds).toEqual([
+			{ title: "Raw" },
+			{ title: "Built" },
+		]);
 		const rawRow = {
 			type: 1 as const,
 			components: [],
 		};
 		const builderRow = { toJSON: () => rawRow };
-		const result = fromBuilders({ components: [builderRow] });
-		expect(result.components).toEqual([rawRow]);
+		expect(fromBuilders({ components: [builderRow] }).components).toEqual([rawRow]);
 	});
 });
 
 describe("fromBuilders — empty / undefined fields", () => {
-	it("omits undefined fields", () => {
+	it("omits undefined fields and returns empty arrays for empty arrays", () => {
 		const result = fromBuilders({});
 		expect(result.embeds).toBeUndefined();
 		expect(result.components).toBeUndefined();
 		expect(result.content).toBeUndefined();
-	});
-
-	it("returns empty arrays for empty arrays", () => {
-		const result = fromBuilders({ embeds: [], components: [] });
-		expect(result.embeds).toEqual([]);
-		expect(result.components).toEqual([]);
+		const empty = fromBuilders({ embeds: [], components: [] });
+		expect(empty.embeds).toEqual([]);
+		expect(empty.components).toEqual([]);
 	});
 });
 
