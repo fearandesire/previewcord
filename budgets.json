@@ -1,5 +1,6 @@
 {
 	"$comment": "Size and cold-start budgets enforced by scripts/smoke-package.ts in CI. Raise one only with a measured reason in the PR.",
+	"cliBundleKB": 680,
 	"packedKB": {
 		"core": 78,
 		"builders": 15,
