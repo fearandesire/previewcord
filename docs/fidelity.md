@@ -82,7 +82,7 @@ compares it with `pixelmatch` (per-pixel threshold 0.1, anti-aliasing ignored). 
 anchored top-left; area only one of them covers counts as mismatched, so wrong heights and widths
 cost score. **Mismatch** is differing pixels over the union area; the summary is the median over
 measured rows. Rows without a reference render but are not scored. Scores against real captures should render with
-Discord's font: point `--font-dir` (or `FIDELITY_FONT_DIR`) at a local folder of gg sans files (when
+Discord's font: run `previewcord fonts` to cache Discord's current gg sans and gg mono, or point `--font-dir` (or `FIDELITY_FONT_DIR`) at a local folder of gg sans files (when
 some file names start with `ggsans`, only those are used); weight
 and style come from the file names. gg sans is proprietary, so it never enters the repository, CI or
 an artifact; without it, text metrics differ from the client and the score includes that gap.

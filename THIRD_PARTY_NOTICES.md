@@ -82,5 +82,6 @@ SOFTWARE.
 previewcord draws messages the way Discord's client does, so some of this repository comes from that client. It belongs to Discord Inc., and the MIT license does not grant rights to it:
 
 - Color, size and radius values in `packages/core/src/tokens/discord.generated.ts`.
+- The gg sans and gg mono fonts. They are not included in this repository, the npm packages, CI artifacts or test fixtures. `previewcord fonts` downloads them from Discord's web client into each user's local cache at the user's request; they belong to Discord Inc. and must not be committed or redistributed.
 
 "Discord" is a trademark of Discord Inc. This project is not affiliated with or endorsed by Discord.

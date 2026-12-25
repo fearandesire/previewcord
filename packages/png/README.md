@@ -25,14 +25,18 @@ await closeBrowser();
 
 ## Options
 
-| Option              | Default | Meaning                                                                                               |
-| ------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| `deviceScaleFactor` | `2`     | Pixel density of the screenshot.                                                                      |
-| `viewportWidth`     | `1280`  | Browser viewport width in CSS pixels. Use a narrow width, such as `390`, for a mobile capture.        |
-| `fontCss`           | `""`    | `@font-face` CSS injected into the page. Pass only CSS you trust.                                     |
-| `allowRemoteHosts`  | `[]`    | Extra hosts Chromium may fetch over `https`. Discord's CDN hosts and `data:` URLs are always allowed. |
-| `allowAllRemote`    | `false` | Let Chromium fetch any `http` or `https` URL in the message. Use only for trusted input.              |
-| `assetTimeoutMs`    | `5000`  | How long to wait for fonts and images before taking the screenshot.                                   |
+| Option              | Default | Meaning                                                                                                                                  |
+| ------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `deviceScaleFactor` | `2`     | Pixel density of the screenshot.                                                                                                         |
+| `viewportWidth`     | `1280`  | Browser viewport width in CSS pixels. Use a narrow width, such as `390`, for a mobile capture.                                           |
+| `fontCss`           | cached  | `@font-face` CSS injected into the page. When omitted, cached gg sans and gg mono are used; `""` disables them. Pass only CSS you trust. |
+| `allowRemoteHosts`  | `[]`    | Extra hosts Chromium may fetch over `https`. Discord's CDN hosts and `data:` URLs are always allowed.                                    |
+| `allowAllRemote`    | `false` | Let Chromium fetch any `http` or `https` URL in the message. Use only for trusted input.                                                 |
+| `assetTimeoutMs`    | `5000`  | How long to wait for fonts and images before taking the screenshot.                                                                      |
+
+## Fonts
+
+Discord's gg sans and gg mono are not bundled. `downloadFonts()` fetches Discord's current faces from its web client into the per-user cache (`fontCacheDir()`; `PREVIEWCORD_FONT_DIR` overrides it). `renderMessageToHtml`, `renderModalToHtml` and the PNG functions pick the cached fonts up automatically when `fontCss` is omitted. `loadCachedFontCss()` returns the generated `@font-face` CSS, or `undefined` when nothing is cached. The fonts belong to Discord Inc. and are fetched only when `downloadFonts()` is called, never during render.
 
 ## Browser
 

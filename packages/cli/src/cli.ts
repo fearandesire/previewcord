@@ -14,6 +14,9 @@ import {
 	RULES,
 	closeBrowser,
 	compare,
+	downloadFonts,
+	FONT_FAMILIES,
+	FontDownloadError,
 	formatIssues,
 	loadPayload,
 	normalize,
@@ -36,6 +39,7 @@ export const EXIT = {
 	input: 3,
 	render: 4,
 	output: 5,
+	font: 6,
 } as const;
 
 const HELP = `previewcord ${pkg.version}: preview and validate Discord bot messages and modals.
@@ -45,6 +49,7 @@ Usage:
   previewcord render [input] [options]     Render a message or modal to PNG, HTML or JSON
   previewcord compare <before> <after>     Show what a change did, side by side
   previewcord validate [input] [options]   Check a payload against Discord's documented limits
+  previewcord fonts [--force] [--json]     Download Discord's gg sans and gg mono into the user cache
   previewcord rules [--json]               List every validation rule with its docs line
 
 Input:
@@ -82,6 +87,9 @@ Compare options (plus the render options above):
       --labels <a,b>       Names of the two sides (default "Before,After"); --no-labels
       --highlight          Outline what changed (default for isolated); --no-highlight
 
+Fonts options:
+      --force              Download every face again even when it is already cached
+
 Common options:
       --file <path>        A file the bot uploads with the message, for attachment://
                            references and message attachments. Repeatable. Referenced
@@ -99,10 +107,17 @@ Exit codes:
   3  input problem: missing file, bad JSON, module failed, unrecognized payload
   4  render problem: no browser could launch, page failed
   5  output could not be written
+  6  font download failed: offline, HTTP error, wrong content type or bad font
+
+Fonts:
+  Discord's gg sans and gg mono are not bundled. "previewcord fonts" downloads them from
+  Discord's web client into a per-user cache; rendering picks them up automatically.
 
 Environment:
   PREVIEWCORD_CHROME   Chrome/Chromium/Edge binary to use for PNG output
   PREVIEWCORD_NO_DOWNLOAD=1  Never download a browser; fail with exit 4 instead
+  PREVIEWCORD_FONT_DIR  Where downloaded fonts are cached (default: per-user cache)
+  PREVIEWCORD_FONT_ORIGIN  Discord origin to fetch fonts from (default https://discord.com)
 
 Examples:
   previewcord render panel.json                      # writes panel.png
@@ -110,6 +125,7 @@ Examples:
   echo '{"content":"hi"}' | previewcord render - -o hi.png --json
   previewcord compare git:HEAD:panel.json panel.json # what my edit did
   previewcord validate modal.json --json
+  previewcord fonts                                   # cache Discord's gg sans and gg mono
 
 Guide with example payloads:
   https://github.com/fearandesire/previewcord/blob/main/skills/previewcord/SKILL.md
@@ -197,6 +213,7 @@ async function main(argv: string[]): Promise<number> {
 				layout: { type: "string" },
 				"allow-remote": { type: "boolean" },
 				strict: { type: "boolean" },
+				force: { type: "boolean" },
 				json: { type: "boolean" },
 				kind: { type: "string" },
 				export: { type: "string" },
@@ -239,13 +256,63 @@ async function main(argv: string[]): Promise<number> {
 					);
 			return EXIT.ok;
 		}
+		if (command === "fonts") {
+			if (rest.length > 0)
+				throw new CliError(
+					"BAD_OPTION",
+					`fonts takes no input; got ${rest.join(" ")}.`,
+					EXIT.usage,
+				);
+			const started = performance.now();
+			let result;
+			try {
+				result = await downloadFonts({
+					force: values.force === true,
+					...(json ? {} : { onProgress: (message: string) => console.error(message) }),
+				});
+			} catch (error) {
+				if (error instanceof FontDownloadError)
+					throw new CliError(error.code, error.message, EXIT.font);
+				throw error;
+			}
+			const families = FONT_FAMILIES.filter((family) =>
+				result.faces.some((face) => face.family === family),
+			);
+			const summary =
+				result.downloaded > 0
+					? `Cached ${result.faces.length} font face(s) (${families.join(", ")}) in ${result.dir}: downloaded ${result.downloaded}, reused ${result.cached}, ${formatBytes(result.bytes)}.`
+					: `Discord's fonts are already cached in ${result.dir} (${result.faces.length} face(s), ${families.join(", ")}, ${formatBytes(result.bytes)}).`;
+			if (json) {
+				console.log(
+					JSON.stringify({
+						ok: true,
+						command,
+						dir: result.dir,
+						manifest: result.manifest,
+						source: result.source,
+						families,
+						faces: result.faces,
+						downloaded: result.downloaded,
+						cached: result.cached,
+						bytes: result.bytes,
+						remove: result.remove,
+						durationMs: Math.round(performance.now() - started),
+					}),
+				);
+			} else {
+				console.log(summary);
+				console.log(`Rendering picks these up automatically. To remove them: ${result.remove}`);
+				console.log("The fonts belong to Discord Inc. and are not redistributed by previewcord.");
+			}
+			return EXIT.ok;
+		}
 		const demo = command === "demo";
 		if (!demo && command !== "render" && command !== "validate" && command !== "compare")
 			throw new CliError(
 				"UNKNOWN_COMMAND",
 				/^-$|\/|\.([cm]?[jt]sx?|json)$/i.test(command)
 					? `Missing a command before "${command}". Try: previewcord ${rest.length === 1 ? "compare" : "render"} ${[command, ...rest].join(" ")}`
-					: `Unknown command "${command}". Use demo, render, compare, validate or rules.`,
+					: `Unknown command "${command}". Use demo, render, compare, validate, fonts or rules.`,
 				EXIT.usage,
 			);
 		if (command === "compare" && rest.length !== 2)
@@ -550,6 +617,12 @@ async function writeParts<T extends PreviewPart & { suffix?: string }>(
 	return files;
 }
 
+function formatBytes(bytes: number): string {
+	if (bytes < 1024) return `${bytes} B`;
+	if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
+	return `${(bytes / (1024 * 1024)).toFixed(1)} MiB`;
+}
+
 /** "Old,New" for --labels. */
 function pair(value: string | undefined): [string, string] | undefined {
 	if (value === undefined) return undefined;
@@ -625,7 +698,7 @@ function fail(command: string, json: boolean, error: unknown): number {
 				error: { code: cliError.code, message: cliError.message, exitCode: cliError.exitCode },
 			}),
 		);
-	} else console.error(`previewcord: ${cliError.message}`);
+	} else console.error(`previewcord: ${cliError.code}: ${cliError.message}`);
 	return cliError.exitCode;
 }
 

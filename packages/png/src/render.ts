@@ -5,6 +5,7 @@ import type { RenderMessage } from "@previewcord/core";
 import type { APIModalInteractionResponseCallbackData } from "discord-api-types/v10";
 import { EMOJI_PLACEHOLDER, inlineEmoji, stillEmoji } from "./emoji.js";
 import { getBrowser, type BrowserOptions } from "./browser.js";
+import { loadCachedFontCss } from "./fonts.js";
 
 export interface HtmlOptions {
 	/** Trusted local @font-face CSS (prefer data URLs for offline captures). */
@@ -78,7 +79,11 @@ export async function renderMessageToHtml(
 	data: RenderMessage,
 	opts: HtmlOptions = {},
 ): Promise<string> {
-	return toDocument(await toMarkup(React.createElement(Message, { data })), opts);
+	const fontCss = opts.fontCss ?? (await loadCachedFontCss());
+	return toDocument(
+		await toMarkup(React.createElement(Message, { data })),
+		fontCss === undefined ? opts : { ...opts, fontCss },
+	);
 }
 
 /** A standalone HTML document for a modal; opens in any browser, no scripts. */
@@ -88,7 +93,11 @@ export async function renderModalToHtml(
 ): Promise<string> {
 	// state and application pass through untyped so older Modal builds ignore them.
 	const props = input as Parameters<typeof Modal>[0];
-	return toDocument(await toMarkup(React.createElement(Modal, props)), opts);
+	const fontCss = opts.fontCss ?? (await loadCachedFontCss());
+	return toDocument(
+		await toMarkup(React.createElement(Modal, props)),
+		fontCss === undefined ? opts : { ...opts, fontCss },
+	);
 }
 
 /**

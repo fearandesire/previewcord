@@ -31,12 +31,13 @@ npx -y previewcord demo
 
 To keep the `previewcord` command, run `npm install -g previewcord`.
 
-The look is matched to Discord by eye, with no measured match score. The picture above was drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font. See [known limitations](https://github.com/fearandesire/previewcord/blob/main/KNOWN-LIMITATIONS.md) and [every preview](https://github.com/fearandesire/previewcord/blob/main/docs/previews/README.md).
+The look is matched to Discord by eye, with no measured match score. The picture above was drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font. Run `previewcord fonts` once to download Discord's current faces into your user cache. See [known limitations](https://github.com/fearandesire/previewcord/blob/main/KNOWN-LIMITATIONS.md) and [every preview](https://github.com/fearandesire/previewcord/blob/main/docs/previews/README.md).
 
 ## Commands
 
 ```bash
 previewcord demo                             # draw a built-in example to preview.png
+previewcord fonts                            # download Discord's gg sans and gg mono (optional)
 previewcord validate payload.json --json
 previewcord render payload.json -o preview.png
 previewcord render panel.ts --format json   # discord.js builders -> raw API JSON
@@ -46,7 +47,7 @@ Installs one dependency, `playwright-core` (no browser download). PNG output lau
 
 ## CLI
 
-`previewcord --help` prints the full reference. Commands: `demo`, `render`, `compare`, `validate`, `rules`. Every command takes `--json` and then prints exactly one JSON object on stdout, errors included.
+`previewcord --help` prints the full reference. Commands: `demo`, `render`, `compare`, `validate`, `fonts`, `rules`. Every command takes `--json` and then prints exactly one JSON object on stdout, errors included.
 
 | Exit | Meaning                                                                    |
 | ---- | -------------------------------------------------------------------------- |
@@ -56,8 +57,15 @@ Installs one dependency, `playwright-core` (no browser download). PNG output lau
 | 3    | input problem: missing file, bad JSON, module failed, unrecognized payload |
 | 4    | no browser could launch, or the page failed                                |
 | 5    | output could not be written                                                |
+| 6    | font download failed (offline, HTTP error, wrong content type or bad font) |
 
 On a Linux machine without Chromium's system libraries, a picture fails with exit 4 and the error code `BROWSER_DEPS_MISSING`; the message names the command that installs them. Nothing is installed for you.
+
+### Fonts
+
+Discord's gg sans and gg mono are not bundled. `previewcord fonts` downloads Discord's current faces from its web client into a per-user cache (`%LOCALAPPDATA%\previewcord\fonts` on Windows, `~/Library/Caches/previewcord/fonts` on macOS, `$XDG_CACHE_HOME/previewcord/fonts` or `~/.cache/previewcord/fonts` on Linux). Rendering picks them up automatically. The command prints the cache path and how to remove it; `--force` downloads every face again, and `--json` prints one JSON object with `dir`, `manifest`, `source`, `families`, `faces`, `downloaded`, `cached`, `bytes` and `remove`. `PREVIEWCORD_FONT_DIR` overrides the cache directory and `PREVIEWCORD_FONT_ORIGIN` overrides the Discord origin (default `https://discord.com`).
+
+The fonts belong to Discord Inc. and are not redistributed by previewcord. They are fetched only when you run `previewcord fonts`, never during render, and never enter the repository, npm packages, CI artifacts or test fixtures. Download failures exit 6 with a code: `FONT_OFFLINE`, `FONT_HTTP_ERROR`, `FONT_BAD_CONTENT_TYPE`, `FONT_BAD_CONTENT`, `FONT_NOT_FOUND` or `FONT_WRITE_FAILED`.
 
 ### Joined or isolated
 
@@ -85,7 +93,16 @@ Only `data:` URLs and images on `cdn.discordapp.com` and `media.discordapp.net` 
 ## API
 
 ```ts
-import { compare, render, renderParts, validate, normalize, closeBrowser } from "previewcord";
+import {
+	compare,
+	render,
+	renderParts,
+	validate,
+	normalize,
+	closeBrowser,
+	downloadFonts,
+	fontCacheDir,
+} from "previewcord";
 
 validate(payload); // { ok, kind: "message" | "modal", issues: [{ severity, code, path, message, hint, docs }] }
 
@@ -113,6 +130,10 @@ diff.parts; // [{ path: "$.embeds[0]", label: "embed", status: "changed", change
 const { parts } = await renderParts(payload, { open: "severity" }); // isolated layout
 parts[0]; // { path: "$.embeds[0]", label: "embed", data, size }
 await closeBrowser(); // the browser is reused across render() calls until closed
+
+// Optional: download Discord's gg sans and gg mono into the per-user cache.
+const fonts = await downloadFonts(); // { dir, faces, downloaded, cached, bytes, remove }
+fontCacheDir(); // where rendering looks for them
 ```
 
 `payload` can be a message body, a modal, an interaction response `{ type, data }`, a bare embed, an array of embeds or components, or discord.js builders anywhere inside. `normalize(payload)` returns what was understood: `{ kind, payload, notes }`.

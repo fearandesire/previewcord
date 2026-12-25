@@ -27,6 +27,7 @@ It comes from npm, so there is nothing to clone or build. Run `npm install -g pr
 | Builder code to raw API JSON        | `previewcord render panel.ts --format json -o panel.json`          |
 | Standalone HTML (no browser needed) | `previewcord render payload.json --format html -o preview.html`    |
 | See every rule and its docs line    | `previewcord rules --json`                                         |
+| Download Discord's fonts (optional) | `previewcord fonts`                                                |
 
 Input is a `.json` file, JSON on stdin (`-` or no file), or a `.js/.mjs/.ts` module (`.ts` needs Bun or Node 22.18+) whose default export (or `--export name`) is the payload or a function returning it. A function is called with no arguments, so if the message comes from a function that needs some, write a small module that calls it with example values (`export default ticketPanel("Example Server")`) and tell the user which values you made up. Accepted shapes, detected automatically:
 
@@ -87,7 +88,7 @@ For GitHub Actions, download <https://raw.githubusercontent.com/fearandesire/pre
 
 ## Exit codes
 
-`0` ok · `1` validation errors · `2` bad command line · `3` input problem (missing file, bad JSON, module threw, unrecognized shape) · `4` no browser or render failed · `5` could not write output. With `--json` every outcome, errors included, is one JSON object on stdout.
+`0` ok · `1` validation errors · `2` bad command line · `3` input problem (missing file, bad JSON, module threw, unrecognized shape) · `4` no browser or render failed · `5` could not write output · `6` font download failed. With `--json` every outcome, errors included, is one JSON object on stdout.
 
 ```json
 {
@@ -220,4 +221,4 @@ const png = await render(payload, { format: "png", theme: "dark" }); // { data: 
 
 ## Limits of the preview
 
-Fonts: Discord's gg sans is not bundled, so text uses Noto Sans or the system font and can wrap slightly differently. Modals render as a static mockup. Mentions show `@unknown-user`, `@unknown-role` and `unknown` unless you name them: `"mentions": { "users": { "<id>": "Nova" }, "roles": { "<id>": { "name": "Mods" } }, "channels": { "<id>": "general" } }`. Remote images load only from Discord's CDN unless `--allow-remote`.
+Fonts: Discord's gg sans and gg mono are not bundled. Run `previewcord fonts` once to download them into the user cache; rendering picks them up automatically. Without them, text uses Noto Sans or the system font and can wrap slightly differently. Modals render as a static mockup. Mentions show `@unknown-user`, `@unknown-role` and `unknown` unless you name them: `"mentions": { "users": { "<id>": "Nova" }, "roles": { "<id>": { "name": "Mods" } }, "channels": { "<id>": "general" } }`. Remote images load only from Discord's CDN unless `--allow-remote`.

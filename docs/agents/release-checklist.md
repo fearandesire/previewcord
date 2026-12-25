@@ -5,7 +5,7 @@ A maintainer gate, not permission to publish. Passing CI does not authorize a re
 ## Decisions only the maintainer makes
 
 - [ ] Package names: `previewcord` and the `@previewcord` scope. Neither was on the npm registry on 2026-12-24; check again and create the `previewcord` npm organization before the first publish.
-- [ ] Font policy: gg sans is proprietary and is not bundled.
+- [ ] Font policy: gg sans and gg mono are proprietary and are not bundled; `previewcord fonts` fetches them at the user's request into a per-user cache.
 - [ ] Version, changelog and publish timing.
 
 ## Review before the first publish

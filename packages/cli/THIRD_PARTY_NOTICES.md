@@ -194,3 +194,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Discord material
+
+`previewcord fonts` downloads Discord's gg sans and gg mono fonts from Discord's web client into each user's local cache at the user's request. The fonts belong to Discord Inc. and are not included in this package or redistributed by previewcord.
