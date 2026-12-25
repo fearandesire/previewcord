@@ -10,7 +10,7 @@ interface SeparatorProps {
 }
 
 /**
- * The client draws the divider as a 1px bottom border and adds 8px of margin
+ * The client draws the divider as a 1px bottom border and adds 8px of space
  * above and below for large spacing; the 8px gap between siblings supplies
  * the small spacing.
  */
@@ -19,13 +19,13 @@ export function Separator({ component, theme = "dark", path }: SeparatorProps) {
 	const large = component.spacing === SeparatorSpacingSize.Large;
 	const divider = component.divider !== false;
 	return (
-		<div
-			{...dpPath(path)}
-			role={divider ? "separator" : undefined}
-			style={{
-				margin: large ? "8px 0" : 0,
-				borderBottom: divider ? `1px solid ${tokens["background-mod-strong"]}` : undefined,
-			}}
-		/>
+		<div {...dpPath(path)} style={{ padding: large ? "8px 0" : 0 }}>
+			<div
+				role={divider ? "separator" : undefined}
+				style={{
+					borderBottom: divider ? `1px solid ${tokens["background-mod-strong"]}` : undefined,
+				}}
+			/>
+		</div>
 	);
 }
