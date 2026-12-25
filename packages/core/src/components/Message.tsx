@@ -336,10 +336,13 @@ function MessageItem({
 						<span
 							title={formatFull(edited, ctx.time.timeZone)}
 							style={{
+								display: "inline-block",
+								verticalAlign: "top",
+								marginTop: 1,
 								marginLeft: "0.25rem",
 								fontSize: "0.625rem",
 								fontWeight: 400,
-								lineHeight: 1,
+								lineHeight: "20px",
 								color: ctx.t["chat-text-muted"],
 								userSelect: "none",
 							}}

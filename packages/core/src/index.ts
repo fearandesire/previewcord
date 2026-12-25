@@ -11,6 +11,7 @@ export { Message, MessageList, continuesGroup } from "./components/Message.js";
 export { Embed, Embeds, groupEmbeds, fitMedia } from "./components/v1/Embed.js";
 export { Attachments } from "./components/classic/Attachments.js";
 export { formatFileSize } from "./lib/fileSize.js";
+export { isTextFile } from "./lib/textFile.js";
 export { Reactions } from "./components/classic/Reactions.js";
 export { Poll, pollTimeLeft } from "./components/classic/Poll.js";
 export { Emoji } from "./components/chrome/Emoji.js";
