@@ -1,15 +1,15 @@
 # previewcord
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/hero.png">
+  <img src="docs/gallery/hero.gif" width="340" align="right" alt="Eight Discord previews drawn by previewcord, one after another: an event card with buttons, a shop with three items, an order update with its menu open, release notes with sections that open and close, a bug report form, a poll, a music player and a support ticket.">
+</picture>
+
 **Let your AI agent see the Discord messages it builds.**
 
 A fast little CLI and agent skill that turns embeds, buttons, menus and modals into pictures, right in your project.
 
 **Fast, lightweight, easy:** a check in under a second, a picture in about one, a 1.3 MB package with one dependency, and no bot token.
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/hero.png">
-  <img src="docs/gallery/hero.gif" width="400" alt="Eight Discord previews drawn by previewcord, one after another: an event card with buttons, a shop with three items, an order update with its menu open, release notes with sections that open and close, a bug report form, a poll, a music player and a support ticket.">
-</picture>
 
 **[See every preview](docs/previews/README.md)** · **[Browse the image files](docs/previews/images)**
 
@@ -20,7 +20,8 @@ Pick one. You need [Node.js](https://nodejs.org) 22.20 or newer.
 **Tell your agent** (Claude Code, Codex, Cursor or any agent that runs commands):
 
 ```text
-Set up previewcord from https://github.com/fearandesire/previewcord, then show me a preview of one of my bot's messages.
+Set up previewcord from https://github.com/fearandesire/previewcord,
+then show me a preview of one of my bot's messages.
 ```
 
 **Add the skill yourself** (run it in your bot's folder):
@@ -32,12 +33,16 @@ npx -y skills add fearandesire/previewcord -y
 **Just the command** (no agent). This draws a first message to `preview.png`:
 
 ```bash
-echo '{"embeds":[{"title":"Need help?","color":5793266}],"components":[{"type":1,"components":[{"type":2,"style":1,"label":"Open ticket","custom_id":"open"}]}]}' | npx -y previewcord render -o preview.png
+echo '{"embeds":[{"title":"Need help?","color":5793266,
+  "description":"Open a ticket and staff will reply here."}],
+  "components":[{"type":1,"components":[
+    {"type":2,"style":1,"label":"Open ticket","custom_id":"open"}]}]}' |
+  npx -y previewcord render -o preview.png
 ```
 
 To keep the `previewcord` command, run `npm install -g previewcord`.
 
-Pictures are drawn in Chrome, Chromium or Edge. If you have none, the first one downloads Chromium once, about 270 MB.
+Pictures are drawn in Chrome, Chromium or Edge. If you have none, the first one downloads Chromium once, about 270 MB. On a bare Linux server or container, run `npx -y playwright install-deps chromium` as root first.
 
 ## Ask your agent
 

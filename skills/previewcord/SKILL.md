@@ -38,7 +38,7 @@ Display-only keys, ignored by validation: `author: { name, avatar, bot }`, `them
 
 The PNG is cropped to the message, so a short message gives a small image; pass `--width 600` for a chat-column-width capture. Select menus render closed and show only the placeholder or defaults; to see the options, pass `--open <custom_id>`.
 
-Render flags: `--theme light`, `--width 480`, `--mobile` (390px), `--scale 1..4`, `--appearance refresh`, `--strict` (exit 1 if invalid). PNG needs Chrome, Chromium or Edge; without one the first PNG render downloads a headless Chromium once (about 270 MB). `--format html` and `json` never need a browser.
+Render flags: `--theme light`, `--width 480`, `--mobile` (390px), `--scale 1..4`, `--appearance refresh`, `--strict` (exit 1 if invalid). PNG needs Chrome, Chromium or Edge; without one the first PNG render downloads a headless Chromium once (about 270 MB). If that browser fails to start on Linux with `error while loading shared libraries`, the system libraries are missing: ask the user to run `sudo npx -y playwright install-deps chromium`. `--format html` and `json` never need a browser.
 
 ## Images and files the bot uploads
 
