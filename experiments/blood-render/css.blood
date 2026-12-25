@@ -41,6 +41,78 @@ fn parse_size(s: str, em: f32) -> (f32, bool) fails { Error } {
     (0.0, false)
 }
 
+/// A `calc()` value: a plain number, pixels, or a fraction of the containing size.
+@derive(Copy)
+struct Amount {
+    plain: f32 = 0.0
+    px: f32 = 0.0
+    pct: f32 = 0.0
+}
+
+fn Amount.times(a: Amount, k: f32) -> Amount { Amount { plain: a.plain * k, px: a.px * k, pct: a.pct * k } }
+
+fn Amount.plus(a: Amount, b: Amount, sign: f32) -> Amount {
+    Amount { plain: a.plain + b.plain * sign, px: a.px + b.px * sign, pct: a.pct + b.pct * sign }
+}
+
+/// Evaluates `a * b + c / d` with nested parentheses.
+fn evaluate(text: str, em: f32) -> Amount fails { Error } {
+    let s = text.trim().clone()
+    if s.ends_with(")") && (s.starts_with("calc(") || s.starts_with("(")) {
+        let open = s.find("(") ?? 0
+        return evaluate(s[open + 1..s.len() - 1].clone(), em)?
+    }
+    let words = split_top(s, ' ')
+    if words.len() == 1 {
+        if ends_in_digit(s) { return Amount { plain: number(s)? } }
+        let v = parse_size(s, em)?
+        return if v.1 { Amount { pct: v.0 } } else { Amount { px: v.0 } }
+    }
+    if words.len() % 2 == 0 { fail .Unsupported(s.clone()) }
+    let total = Amount {}
+    let sign: f32 = 1.0
+    let term = evaluate(words[0].clone(), em)?
+    for i in 1..words.len() {
+        if i % 2 == 0 { continue }
+        let next = evaluate(words[i + 1].clone(), em)?
+        match words[i] {
+            "*" => term = if next.px == 0.0 && next.pct == 0.0 { term.times(next.plain) } else { next.times(term.plain) }
+            "/" => {
+                if next.plain == 0.0 { fail .Unsupported(s.clone()) }
+                term = term.times(1.0 / next.plain)
+            }
+            "+" => {
+                total = total.plus(term, sign)
+                term = next
+                sign = 1.0
+            }
+            "-" => {
+                total = total.plus(term, sign)
+                term = next
+                sign = -1.0
+            }
+            _ => fail .Unsupported(s.clone())
+        }
+    }
+    total.plus(term, sign)
+}
+
+fn parse_function(s: str, em: f32) -> Len fails { Error } {
+    if s.starts_with("calc(") {
+        let v = evaluate(s, em)?
+        if v.plain != 0.0 { fail .Unsupported(s.clone()) }
+        if v.pct == 0.0 { return .Px(units(v.px)) }
+        return .Sum { px: units(v.px), pct: v.pct }
+    }
+    let parts = split_top(s[4..s.len() - 1], ',')
+    if !s.starts_with("min(") || parts.len() != 2 { fail .Unsupported(s.clone()) }
+    let a = evaluate(parts[0].clone(), em)?
+    let b = evaluate(parts[1].clone(), em)?
+    if a.pct == 0.0 && b.px == 0.0 { return .Least { px: units(a.px), pct: b.pct } }
+    if b.pct == 0.0 && a.px == 0.0 { return .Least { px: units(b.px), pct: a.pct } }
+    fail .Unsupported(s.clone())
+}
+
 fn is_size(s: str) -> bool {
     let _ = parse_size(s, 16.0) catch { _ => return false }
     true
@@ -51,6 +123,7 @@ fn ends_in_digit(s: str) -> bool { s.len() > 0 && s.byte(s.len() - 1) >= '0' && 
 fn units(px: f32) -> i32 { (px * UNIT.to_f32()).to_i32() }
 
 fn parse_len(s: str, em: f32) -> Len fails { Error } {
+    if s.ends_with(")") { return parse_function(s, em)? }
     let v = parse_size(s, em)?
     if v.1 { .Pct(v.0) } else { .Px(units(v.0)) }
 }
@@ -74,7 +147,6 @@ fn parse_sides(s: str, em: f32) -> Sides fails { Error } {
     Sides { top, right, bottom, left }
 }
 
-/// Lengths only: `auto` would centre the box, which layout cannot do.
 fn fixed_sides(s: str, em: f32) -> Sides fails { Error } {
     if split_top(s, ' ').contains("auto") { fail .Unsupported(s.clone()) }
     parse_sides(s, em)?
@@ -176,8 +248,50 @@ fn only(value: str, known: [str]) fails { Error } {
     if !listed(known, value) { fail .Unsupported(value.clone()) }
 }
 
-fn apply_styles(css: str, mut s: Style, mut doc: Doc) {
-    let list = split_top(css, ';')
+/// A custom property, in force for elements nested at least `depth` deep until its owner closes.
+struct Variable {
+    depth: u64
+    name: str
+    value: str
+}
+
+/// Replaces `var(--name, fallback)` with the nearest value.
+fn expand(value: str, vars: Vec<Variable>) -> str {
+    let out = value.clone()
+    while out.contains("var(") {
+        let from = out.find("var(") ?? 0
+        let to = from + 4
+        let depth: i32 = 1
+        while to < out.len() && depth > 0 {
+            if out.byte(to) == '(' { depth += 1 }
+            if out.byte(to) == ')' { depth -= 1 }
+            to += 1
+        }
+        let inside = out[from + 4..to - 1].clone()
+        let comma = inside.find(",") ?? inside.len()
+        let name = inside[0..comma].trim().clone()
+        // With no fallback the name itself is left, which no property accepts.
+        let found = if comma < inside.len() { inside[comma + 1..inside.len()].trim().clone() } else { name.clone() }
+        for v in vars { if v.name == name { found = v.value.clone() } }
+        let before = out[0..from].clone()
+        let after = out[to..out.len()].clone()
+        out = "$before$found$after"
+    }
+    out
+}
+
+fn apply_styles(css: str, depth: u64, mut vars: Vec<Variable>, mut s: Style, mut doc: Doc) {
+    let list: Vec<str> = []
+    for item in split_top(css, ';') {
+        if item.starts_with("--") {
+            let colon = item.find(":") ?? 0
+            let value = expand(item[colon + 1..item.len()].trim().clone(), vars)
+            vars.push(Variable { depth, name: item[0..colon].trim().clone(), value })
+        } else {
+            list.push(item.clone())
+        }
+    }
+    for i in 0..list.len() { if list[i].contains("var(") { list[i] = expand(list[i].clone(), vars) } }
     // Font size and colour first: other declarations in the same rule use them.
     for early in [true, false] {
         for item in list {
@@ -189,6 +303,25 @@ fn apply_styles(css: str, mut s: Style, mut doc: Doc) {
         }
     }
     for i in 0..4u64 { if !s.border_solid { s.border[i] = 0 } }
+    if s.content_box {
+        // Layout sizes the border box, so grow every fixed size by what surrounds the content.
+        let e = edges(s, 0)
+        s.width = grow(s.width, e.left + e.right)
+        s.min_width = grow(s.min_width, e.left + e.right)
+        s.max_width = grow(s.max_width, e.left + e.right)
+        s.height = grow(s.height, e.top + e.bottom)
+        s.min_height = grow(s.min_height, e.top + e.bottom)
+        s.max_height = grow(s.max_height, e.top + e.bottom)
+    }
+}
+
+fn grow(l: Len, by: i32) -> Len {
+    match l {
+        .Px(v) => .Px(v + by)
+        .Pct(p) => .Sum { px: by, pct: p }
+        .Sum { px, pct } => .Sum { px: px + by, pct }
+        other => other
+    }
 }
 
 /// Applies one declaration, or fails when the engine cannot draw it.
@@ -251,10 +384,12 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         "word-wrap" => {
             only(value, ["normal", "break-word", "anywhere"])?
             s.break_word = value != "normal"
+            s.anywhere = value == "anywhere"
         }
         "overflow-wrap" => {
             only(value, ["normal", "break-word", "anywhere"])?
             s.break_word = value != "normal"
+            s.anywhere = value == "anywhere"
         }
         "word-break" => {
             only(value, ["normal", "break-word"])?
@@ -264,6 +399,10 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
             only(value, ["none", "uppercase"])?
             s.upper = value == "uppercase"
         }
+        "text-decoration-line" => {
+            only(value, ["underline"])?
+            s.underline = true
+        }
         "text-decoration" => {
             for part in split_top(value, ' ') {
                 only(part, ["none", "underline", "line-through"])?
@@ -271,11 +410,13 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
                 if part == "line-through" { s.strike = true }
             }
         }
-        "margin" => s.margin = fixed_sides(value, em)?
-        "margin-top" => s.margin.top = parse_len(value, em)?
-        "margin-right" => s.margin.right = parse_len(value, em)?
-        "margin-bottom" => s.margin.bottom = parse_len(value, em)?
-        "margin-left" => s.margin.left = parse_len(value, em)?
+        "margin" => s.margin = parse_sides(value, em)?
+        "margin-top" => s.margin.top = len_or_auto(value, em)?
+        "margin-right" => s.margin.right = len_or_auto(value, em)?
+        "margin-bottom" => s.margin.bottom = len_or_auto(value, em)?
+        "margin-inline-start" => s.margin.left = len_or_auto(value, em)?
+        "margin-inline-end" => s.margin.right = len_or_auto(value, em)?
+        "margin-left" => s.margin.left = len_or_auto(value, em)?
         "padding" => s.padding = fixed_sides(value, em)?
         "padding-top" => s.padding.top = parse_len(value, em)?
         "padding-right" => s.padding.right = parse_len(value, em)?
@@ -297,13 +438,17 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         }
         "border-radius" => {
             let v = fixed_sides(value, em)?
-            s.radius = [v.top, v.right, v.bottom, v.left]
+            s.radius = [plain(v.top, value)?, plain(v.right, value)?, plain(v.bottom, value)?, plain(v.left, value)?]
         }
         "border-top-left-radius" => s.radius[0] = parse_len(value, em)?
         "border-top-right-radius" => s.radius[1] = parse_len(value, em)?
         "border-bottom-right-radius" => s.radius[2] = parse_len(value, em)?
         "border-bottom-left-radius" => s.radius[3] = parse_len(value, em)?
-        "width" => s.width = len_or_auto(value, em)?
+        "width" => {
+            s.hug = value == "fit-content" || value == "max-content"
+            s.rigid = value == "max-content"
+            s.width = if s.hug { .Auto } else { len_or_auto(value, em)? }
+        }
         "height" => s.height = len_or_auto(value, em)?
         "min-width" => s.min_width = len_or_auto(value, em)?
         "min-height" => s.min_height = len_or_auto(value, em)?
@@ -319,8 +464,15 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         "right" => s.inset.right = len_or_auto(value, em)?
         "bottom" => s.inset.bottom = len_or_auto(value, em)?
         "left" => s.inset.left = len_or_auto(value, em)?
+        "inset-inline-start" => s.inset.left = len_or_auto(value, em)?
+        "inset-inline-end" => s.inset.right = len_or_auto(value, em)?
         "inset" => s.inset = parse_sides(value, em)?
         "z-index" => s.z = if value == "auto" { 0 } else { number(value)?.to_i32() }
+        // A still image has no scroll bars, so scrolling content is only cut off.
+        "overflow-x" => {
+            only(value, ["auto"])?
+            s.clip = true
+        }
         "overflow" => {
             only(value, ["visible", "hidden", "clip"])?
             s.clip = value != "visible"
@@ -330,6 +482,7 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
             s.clip = s.clip || value == "paint"
         }
         "display" => {
+            s.fresh = value == "flow-root"
             s.display = match value {
                 "block" => .Block
                 "flow-root" => .Block
@@ -356,8 +509,14 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
                 s.basis = if v.len() > 2 { len_or_auto(v[2], em)? } else { .Px(0) }
             }
         }
-        "flex-direction" => only(value, ["row"])?
-        "flex-wrap" => only(value, ["nowrap"])?
+        "flex-direction" => {
+            only(value, ["row", "column"])?
+            s.column_flex = value == "column"
+        }
+        "flex-wrap" => {
+            only(value, ["nowrap", "wrap"])?
+            s.wrap = value == "wrap"
+        }
         "flex-grow" => s.grow = number(value)?
         "flex-shrink" => s.shrink = number(value)?
         "flex-basis" => s.basis = len_or_auto(value, em)?
@@ -375,6 +534,15 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         "column-gap" => s.column_gap = px_of(value, em)?
         "grid-template-columns" => {
             let v = split_top(value, ' ')
+            // `repeat(3, X)` writes X three times.
+            if value.starts_with("repeat(") && !value.starts_with("repeat(auto") && v.len() == 1 {
+                let parts = split_top(value[7..value.len() - 1], ',')
+                if parts.len() != 2 && parts.len() != 3 { fail .Unsupported(value.clone()) }
+                let track = value[7 + parts[0].len() + 1..value.len() - 1].trim().clone()
+                let times = number(parts[0].clone())?.to_u64()
+                v = []
+                for _ in 0..times { v.push(track.clone()) }
+            }
             if v.len() == 0 || v.len() > 4 { fail .Unsupported(value.clone()) }
             s.track_count = v.len().to_u32()
             for i in 0..v.len() { s.tracks[i] = parse_track(v[i], em)? }
@@ -407,12 +575,38 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
             only(value, ["clip", "ellipsis"])?
             s.ellipsis = value == "ellipsis"
         }
-        "box-sizing" => only(value, ["border-box"])?
+        "box-sizing" => {
+            only(value, ["border-box", "content-box"])?
+            s.content_box = value == "content-box"
+        }
         "background-clip" => only(value, ["border-box"])?
         "visibility" => only(value, ["visible"])?
-        "text-align" => only(value, ["start", "left"])?
-        "letter-spacing" => only(value, ["normal", "0"])?
+        "text-align" => {
+            only(value, ["start", "left", "center"])?
+            s.centered = value == "center"
+        }
+        "letter-spacing" => s.spacing = if value == "normal" { 0.0 } else { px_of(value, em)?.to_f32() / UNIT.to_f32() }
         "text-indent" => only(value, ["0"])?
+        "box-decoration-break" => {
+            only(value, ["slice", "clone"])?
+            s.clone = value == "clone"
+        }
+        "-webkit-box-decoration-break" => {
+            only(value, ["slice", "clone"])?
+            s.clone = value == "clone"
+        }
+        "list-style-position" => only(value, ["outside"])?
+        "list-style-type" => {
+            s.marker = match value {
+                "none" => .None
+                "disc" => .Disc
+                "circle" => .Circle
+                "decimal" => .Decimal
+                _ => fail .Unsupported(value.clone())
+            }
+        }
+        // Right-to-left text, the only text this changes, is refused where text is read.
+        "unicode-bidi" => only(value, ["normal", "plaintext"])?
         "box-shadow" => only(value, ["none"])?
         "transform" => only(value, ["none"])?
         "filter" => only(value, ["none"])?
@@ -423,6 +617,15 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         "cursor" => {}
         "pointer-events" => {}
         _ => fail .Unsupported(name.clone())
+    }
+}
+
+/// A corner radius: a length or a fraction, never a mix.
+fn plain(l: Len, value: str) -> Len fails { Error } {
+    match l {
+        .Px(_) => l
+        .Pct(_) => l
+        _ => fail .Unsupported(value.clone())
     }
 }
 

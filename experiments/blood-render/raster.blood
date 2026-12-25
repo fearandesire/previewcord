@@ -273,6 +273,41 @@ fn Canvas.fill_round(mut canvas: Canvas, r: Round, c: Color, clip: Rect) {
     }
 }
 
+/// The page as it was before a group of boxes was drawn, and how much of the group to let through.
+struct Layer {
+    at: Rect
+    before: Vec<u8>
+    opacity: f32
+    /// Coverage of `at`, or empty for all of it.
+    cover: Vec<u8>
+}
+
+fn Canvas.keep(canvas: Canvas, at: Rect, opacity: f32, move cover: Vec<u8>) -> Layer {
+    let before: Vec<u8> = []
+    for y in at.y0..at.y1 {
+        let from = (y * canvas.w + at.x0).to_u64() * 4
+        for i in from..from + (at.x1 - at.x0).to_u64() * 4 { before.push(canvas.px[i]) }
+    }
+    Layer { at, before, opacity, cover }
+}
+
+/// Mixes the page as it is now with the kept one.
+fn Canvas.settle(mut canvas: Canvas, k: Layer) {
+    let n: u64 = 0
+    for y in k.at.y0..k.at.y1 {
+        for x in k.at.x0..k.at.x1 {
+            let share = if k.cover.is_empty() { k.opacity } else { k.cover[n].to_f32() / 255.0 * k.opacity }
+            if share < 1.0 {
+                let i = (y * canvas.w + x).to_u64() * 4
+                for c in 0..3u64 {
+                    canvas.px[i + c] = (canvas.px[i + c].to_f32() * share + k.before[n * 4 + c].to_f32() * (1.0 - share) + 0.5).to_u8()
+                }
+            }
+            n += 1
+        }
+    }
+}
+
 /// Border colors and widths, clockwise from the top.
 @derive(Copy)
 pub struct Edges {

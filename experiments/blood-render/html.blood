@@ -8,8 +8,14 @@ const UNIT: i32 = 64
 @derive(Copy, Eq)
 pub enum Len {
     Auto
+    /// Layout units.
     Px(i32)
+    /// A fraction of the containing size.
     Pct(f32)
+    /// `calc()`: a fixed part plus a fraction.
+    Sum { px: i32, pct: f32 }
+    /// `min()` of a fixed length and a fraction.
+    Least { px: i32, pct: f32 }
 }
 
 @derive(Copy, Eq)
@@ -46,6 +52,9 @@ pub struct Sides {
 /// One grid track: a flexible share, or sized by its content.
 @derive(Copy, Eq)
 pub enum Track { Auto, MinContent, Flex(f32), Px(i32) }
+
+@derive(Copy, Eq)
+pub enum Marker { None, Disc, Circle, Decimal }
 
 @derive(Copy)
 pub struct Style {
@@ -97,6 +106,24 @@ pub struct Style {
     z: i32 = 0
     /// `text-overflow: ellipsis`, which only matters when text does not fit.
     ellipsis: bool = false
+    /// `flex-direction: column`.
+    column_flex: bool = false
+    wrap: bool = false
+    /// `width: fit-content`, or `max-content` when `rigid`.
+    hug: bool = false
+    rigid: bool = false
+    content_box: bool = false
+    /// `text-align: center`.
+    centered: bool = false
+    /// `overflow-wrap: anywhere`, which unlike `break-word` also lets a box shrink below its words.
+    anywhere: bool = false
+    /// Extra space after each character, in CSS pixels.
+    spacing: f32 = 0.0
+    /// `box-decoration-break: clone`.
+    clone: bool = false
+    marker: Marker = Marker.None
+    /// Keeps its children's margins inside itself, as every flex item, grid item and cut-off box does.
+    fresh: bool = false
     vertical: Vertical
     fit: Fit
 }
@@ -171,6 +198,10 @@ fn Style.inherit(parent: Style) -> Style {
         underline: parent.underline
         strike: parent.strike
         border_color: [parent.color; 4]
+        centered: parent.centered
+        anywhere: parent.anywhere
+        spacing: parent.spacing
+        marker: parent.marker
         ..root_style()
     }
 }
@@ -187,6 +218,8 @@ pub struct Node {
     src: (u64, u64)
     /// Width and height an image has on its own, in layout units, or zero when unknown.
     natural: (i32, i32)
+    /// Position among the list items of its parent, from 1.
+    number: u32 = 0
 }
 
 pub struct FontFace {
@@ -276,19 +309,15 @@ pub fn Doc.refuse(doc: Doc) fails { Error } {
     fail .Unsupported(all)
 }
 
-/// Gives an image without a size its own size, scaled down to fit its maximums.
+/// Reads the size each image has on its own.
 fn size_images(d: [u8], mut doc: Doc) {
     for i in 0..doc.nodes.len() {
         if doc.nodes[i].tag != "img" { continue }
         let (w, h) = png_size(d[doc.nodes[i].src.0..doc.nodes[i].src.1])
-        if w == 0 || h == 0 { continue }
         doc.nodes[i].natural = (w * UNIT, h * UNIT)
-        if doc.nodes[i].style.width != .Auto || doc.nodes[i].style.height != .Auto { continue }
-        let scale: f32 = 1.0
-        if doc.nodes[i].style.max_width is .Px(m) { scale = std.f32.min(scale, m.to_f32() / (w * UNIT).to_f32()) }
-        if doc.nodes[i].style.max_height is .Px(m) { scale = std.f32.min(scale, m.to_f32() / (h * UNIT).to_f32()) }
-        doc.nodes[i].style.width = .Px(((w * UNIT).to_f32() * scale).to_i32())
-        doc.nodes[i].style.height = .Px(((h * UNIT).to_f32() * scale).to_i32())
+        let s = doc.nodes[i].style
+        let sized = s.width != .Auto && s.height != .Auto
+        if !sized && (w == 0 || h == 0) { doc.reject("an image without a size that is not a PNG") }
     }
 }
 
@@ -309,9 +338,11 @@ fn png_size(src: [u8]) -> (i32, i32) {
 /// Children of flex and grid boxes become blocks; bare text in them gets a box of its own.
 fn fix_boxes(mut doc: Doc) {
     let count = doc.nodes.len()
+    if count > 0 { doc.nodes[doc.root.to_u64()].style.fresh = true }
     for i in 0..count {
         let display = doc.nodes[i].style.display
         let container = display == .Flex || display == .InlineFlex || display == .Grid
+        if doc.nodes[i].style.clip || display == .InlineBlock || doc.nodes[i].style.absolute { doc.nodes[i].style.fresh = true }
         let kids = doc.nodes[i].kids.clone()
         let fixed: Vec<u32> = []
         for k in kids {
@@ -323,6 +354,7 @@ fn fix_boxes(mut doc: Doc) {
                 doc.nodes.push(Node { tag: "", style, kids: [k], text: "", is_text: false, src: (0, 0), natural: (0, 0) })
                 continue
             }
+            if container { doc.nodes[kid].style.fresh = true }
             if container || doc.nodes[kid].style.absolute {
                 doc.nodes[kid].style.display = match doc.nodes[kid].style.display {
                     .Inline => .Block
@@ -359,6 +391,7 @@ fn is_void(tag: str) -> bool { tag == "img" || tag == "br" || tag == "hr" || tag
 
 fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
     let stack: Vec<u32> = []
+    let vars: Vec<Variable> = []
     let at = from
     while at < d.len() {
         if d[at] != '<' {
@@ -373,6 +406,7 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
         }
         if d[at + 1] == '/' {
             stack.truncate(stack.len() - 1)
+            while !vars.is_empty() && vars[vars.len() - 1].depth > stack.len() { vars.truncate(vars.len() - 1) }
             at = (find(d, ">", at) ?? d.len()) + 1
             if stack.is_empty() { return }
             continue
@@ -406,7 +440,7 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
             }
             let name = str_of(d[i..eq])
             let end = find(d, "\"", eq + 2) ?? d.len()
-            if name == "style" { apply_styles(unescape(str_of(d[eq + 2..end])), mut style, mut doc) }
+            if name == "style" { apply_styles(unescape(str_of(d[eq + 2..end])), stack.len() + 1, mut vars, mut style, mut doc) }
             if name == "src" { src = (eq + 2, end) }
             if tag == "svg" || tag == "img" {
                 if name == "width" { wide = str_of(d[eq + 2..end]) }
@@ -426,7 +460,11 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
         }
         let void = closed || is_void(tag)
         let id = add(mut doc, stack, Node { tag, style, kids: [], text: "", is_text: false, src, natural: (0, 0) })
-        if !void { stack.push(id) }
+        if !void {
+            stack.push(id)
+        } else {
+            while !vars.is_empty() && vars[vars.len() - 1].depth > stack.len() { vars.truncate(vars.len() - 1) }
+        }
         at = i + 1
     }
 }
@@ -437,6 +475,10 @@ fn attribute(name: str, value: str, mut s: Style, mut doc: Doc) {
 
 fn add(mut doc: Doc, stack: Vec<u32>, move node: Node) -> u32 {
     let id = doc.nodes.len().to_u32()
+    if node.tag == "li" && !stack.is_empty() {
+        node.number = 1
+        for k in doc.nodes[stack[stack.len() - 1].to_u64()].kids { if doc.nodes[k.to_u64()].tag == "li" { node.number += 1 } }
+    }
     doc.nodes.push(node)
     if !stack.is_empty() { doc.nodes[stack[stack.len() - 1].to_u64()].kids.push(id) }
     id

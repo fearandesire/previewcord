@@ -53,21 +53,21 @@ From payload to PNG on `classic-embed`, which also loads React and the fonts, Bl
 | Renderer, gzipped       | 664 KB     | not measured                             |
 | `fixture.json`, gg sans | 202,194 B  | 202,879 B (182,250 B with host defaults) |
 
-Every message fixture, Noto Sans. A fixture passes when both pictures have content, are the same size, and differ in under 1% of pixels. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them.
+Every message fixture, Noto Sans, against Chromium with hinting and subpixel colour off. A fixture passes when both pictures have content, are the same size, differ in under 1% of pixels, and no 16 by 16 device-pixel square differs by 30 or more out of 255 on average. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them. Host-default Chromium was not remeasured for this run.
 
 | Fixtures                            | Pass          | Refused | Wrong picture |
 | ----------------------------------- | ------------- | ------- | ------------- |
 | Coverage: embeds                    | 27 of 27      | 0       | 0             |
-| Coverage: markdown                  | 27 of 39      | 12      | 0             |
-| Coverage: message header, replies   | 8 of 10       | 2       | 0             |
-| Coverage: buttons and selects       | 0 of 30       | 30      | 0             |
-| Coverage: Components V2             | 0 of 37       | 37      | 0             |
-| Coverage: polls and attachments     | 0 of 14       | 14      | 0             |
-| Corpus: whole bot messages          | 2 of 40       | 38      | 0             |
-| `classic`, `components-v2`, `smoke` | 17 of 73      | 56      | 0             |
-| **All**                             | **81 of 270** | **189** | **0**         |
+| Coverage: markdown                  | 39 of 39      | 0       | 0             |
+| Coverage: message header, replies   | 9 of 10       | 1       | 0             |
+| Coverage: buttons and selects       | 24 of 30      | 6       | 0             |
+| Coverage: Components V2             | 18 of 37      | 19      | 0             |
+| Coverage: polls and attachments     | 2 of 14       | 12      | 0             |
+| Corpus: whole bot messages          | 26 of 40      | 14      | 0             |
+| `classic`, `components-v2`, `smoke` | 36 of 73      | 37      | 0             |
+| **All**                             | **181 of 270** | **89** | **0**         |
 
-Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture without saying so. The 24 that passed then and are refused now use CSS that made little visible difference, such as missing list bullets.
+Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture without saying so. After the refusal, 81 passed. The layout added since then (column flex, wrapping, `var()`, `calc()`, `min()`, and the square check above) is what the table counts.
 
 ## What Blood has and lacks
 
@@ -76,7 +76,7 @@ Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture
 
 ## Known gaps
 
-- The most common CSS still refused: `flex-direction: column` (166 fixtures), `width: fit-content`, `flex-wrap`, `min()`, `margin: auto` and `var()`.
+- The most common CSS still refused: `container-type` (26 fixtures), `box-shadow` (22), `aspect-ratio` (20), `filter: blur` (12), `transform` (rotate and translate), `grid-auto-rows: 1fr` (8), `vertical-align: text-bottom` (6) and `float: right` (5).
 - `z-index` orders siblings only.
 - Modals were not tried. Neither were scripts that need complex shaping, such as Arabic or Devanagari, or characters the supplied fonts lack.
 - Text contrast was fitted to Chromium's Linux output. Other platforms were not compared.
