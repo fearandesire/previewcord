@@ -1,0 +1,543 @@
+/// Coverage masks, blending, glyph fills and image sampling.
+namespace er
+
+@derive(Copy, Eq)
+pub struct Color {
+    r: u32 = 0
+    g: u32 = 0
+    b: u32 = 0
+    a: u32 = 0
+}
+
+/// An opaque RGBA8 page.
+pub struct Canvas {
+    w: i32
+    h: i32
+    px: Vec<u8>
+}
+
+fn Canvas.new(w: i32, h: i32, bg: Color) -> Canvas {
+    let n = w.to_u64() * h.to_u64()
+    let px: Vec<u8> = Vec.with_capacity<u8>(n * 4)
+    for _ in 0..n {
+        px.push(bg.r.to_u8())
+        px.push(bg.g.to_u8())
+        px.push(bg.b.to_u8())
+        px.push(255)
+    }
+    Canvas { w, h, px }
+}
+
+/// Blends `c` over one pixel with coverage `cover` (0..255).
+fn Canvas.blend(mut canvas: Canvas, x: i32, y: i32, c: Color, cover: u32) {
+    if x < 0 || y < 0 || x >= canvas.w || y >= canvas.h { return }
+    let a = (c.a * cover + 127) / 255
+    if a == 0 { return }
+    let i = (y.to_u64() * canvas.w.to_u64() + x.to_u64()) * 4
+    let inv = 255 - a
+    canvas.px[i] = ((c.r * a + canvas.px[i].to_u32() * inv + 127) / 255).to_u8()
+    canvas.px[i + 1] = ((c.g * a + canvas.px[i + 1].to_u32() * inv + 127) / 255).to_u8()
+    canvas.px[i + 2] = ((c.b * a + canvas.px[i + 2].to_u32() * inv + 127) / 255).to_u8()
+}
+
+/// Integer pixel rectangle: `x0..x1` by `y0..y1`.
+@derive(Copy, Eq)
+pub struct Rect {
+    x0: i32
+    y0: i32
+    x1: i32
+    y1: i32
+}
+
+fn Rect.meet(a: Rect, b: Rect) -> Rect {
+    Rect {
+        x0: std.num.max(a.x0, b.x0)
+        y0: std.num.max(a.y0, b.y0)
+        x1: std.num.min(a.x1, b.x1)
+        y1: std.num.min(a.y1, b.y1)
+    }
+}
+
+/// A rectangle with one elliptical radius per corner, clockwise from the top left.
+@derive(Copy)
+pub struct Round {
+    at: Rect
+    tl: (f32, f32)
+    tr: (f32, f32)
+    br: (f32, f32)
+    bl: (f32, f32)
+}
+
+fn Round.plain(r: Round) -> bool {
+    r.tl.0 <= 0.0 && r.tr.0 <= 0.0 && r.br.0 <= 0.0 && r.bl.0 <= 0.0
+}
+
+/// Signed-area accumulation buffer: pixel coverage of a set of closed outlines.
+struct Mask {
+    x: i32
+    y: i32
+    w: u64
+    h: u64
+    a: Vec<f32>
+}
+
+fn Mask.new(at: Rect) -> Mask {
+    let w = std.num.max(at.x1 - at.x0, 0).to_u64()
+    let h = std.num.max(at.y1 - at.y0, 0).to_u64()
+    Mask { x: at.x0, y: at.y0, w, h, a: Vec.filled<f32>((w + 2) * h + 2, 0.0) }
+}
+
+/// Skia's analytic rasterizer moves edge ends to the nearest quarter pixel vertically.
+fn quarter(y: f32) -> f32 { (y * 4.0 + 0.5).floor() / 4.0 }
+
+/// Adds a straight edge.
+fn Mask.line(mut m: Mask, ax: f32, ay: f32, bx: f32, by: f32) { m.edge(ax, quarter(ay), bx, quarter(by)) }
+
+/// Adds a quadratic curve, split where it turns vertically.
+fn Mask.quad(mut m: Mask, a: (f32, f32), c: (f32, f32), b: (f32, f32)) {
+    let turns = (c.1 - a.1) * (b.1 - c.1) < 0.0
+    if !turns {
+        m.rising_quad(a, c, b)
+        return
+    }
+    let t = (a.1 - c.1) / (a.1 - 2.0 * c.1 + b.1)
+    let u = 1.0 - t
+    let left = (a.0 * u + c.0 * t, a.1 * u + c.1 * t)
+    let right = (c.0 * u + b.0 * t, c.1 * u + b.1 * t)
+    let top = (left.0 * u + right.0 * t, left.1 * u + right.1 * t)
+    m.rising_quad(a, (left.0, top.1), top)
+    m.rising_quad(top, (right.0, top.1), b)
+}
+
+/// Steps along a curve as `SkAnalyticQuadraticEdge` does: the same number of chords, with each
+/// joint moved to a quarter row, or to a whole row where the curve is steep.
+fn Mask.rising_quad(mut m: Mask, from: (f32, f32), c: (f32, f32), to: (f32, f32)) {
+    // Skia walks every edge downwards.
+    let up = from.1 > to.1
+    let a = if up { to } else { from }
+    let b = if up { from } else { to }
+    let dx = (2.0 * c.0 - a.0 - b.0).abs() * 64.0
+    let dy = (2.0 * c.1 - a.1 - b.1).abs() * 64.0
+    let far = std.f32.max(dx, dy) + std.f32.min(dx, dy) * 0.5
+    let distance = ((far + 16.0) / 32.0).to_u32()
+    let shift: u32 = 0
+    while distance > 0 {
+        distance = distance >> 1
+        shift += 1
+    }
+    shift = std.num.clamp(shift / 2, 1, 6)
+    let n = 1u32 << shift
+    let sx = a.0
+    let sy = quarter(a.1)
+    let last_y = a.1
+    for i in 1..=n {
+        let t = i.to_f32() / n.to_f32()
+        let u = 1.0 - t
+        let x = u * u * a.0 + 2.0 * u * t * c.0 + t * t * b.0
+        let y = u * u * a.1 + 2.0 * u * t * c.1 + t * t * b.1
+        let nx = x
+        let ny = quarter(y)
+        if i < n && y - last_y >= 2.0 {
+            ny = (y + 0.5).floor()
+            if y != sy { nx = x - (x - sx) / (y - sy) * (y - ny) }
+        }
+        if up { m.edge(nx, ny, sx, sy) } else { m.edge(sx, sy, nx, ny) }
+        sx = nx
+        sy = ny
+        last_y = y
+    }
+}
+
+/// Accumulates one directed edge, in page pixels.
+fn Mask.edge(mut m: Mask, ax: f32, ay: f32, bx: f32, by: f32) {
+    if ay == by { return }
+    let dir: f32 = if ay < by { 1.0 } else { -1.0 }
+    let x0 = (if ay < by { ax } else { bx }) - m.x.to_f32()
+    let y0 = (if ay < by { ay } else { by }) - m.y.to_f32()
+    let x1 = (if ay < by { bx } else { ax }) - m.x.to_f32()
+    let y1 = (if ay < by { by } else { ay }) - m.y.to_f32()
+    let slope = (x1 - x0) / (y1 - y0)
+    let x = x0
+    if y0 < 0.0 { x -= y0 * slope }
+    let limit = m.w.to_f32()
+    let row = std.f32.max(y0, 0.0).to_u64()
+    let end = std.num.min(m.h, std.f32.max(y1.ceil(), 0.0).to_u64())
+    while row < end {
+        let top = row.to_f32()
+        let dy = std.f32.min(top + 1.0, y1) - std.f32.max(top, y0)
+        let next = x + slope * dy
+        let d = dy * dir
+        let lo = std.f32.clamp(std.f32.min(x, next), 0.0, limit)
+        let hi = std.f32.clamp(std.f32.max(x, next), 0.0, limit)
+        let base = row * (m.w + 2)
+        let first = lo.floor()
+        let i = base + first.to_u64()
+        let last = hi.ceil()
+        if last <= first + 1.0 {
+            let mid = 0.5 * (lo + hi) - first
+            m.a[i] += d - d * mid
+            m.a[i + 1] += d * mid
+        } else {
+            let s = 1.0 / (hi - lo)
+            let f0 = lo - first
+            let a0 = 0.5 * s * (1.0 - f0) * (1.0 - f0)
+            let f1 = hi - last + 1.0
+            let am = 0.5 * s * f1 * f1
+            let n = (last - first).to_u64()
+            m.a[i] += d * a0
+            if n == 2 {
+                m.a[i + 1] += d * (1.0 - a0 - am)
+            } else {
+                let a1 = s * (1.5 - f0)
+                m.a[i + 1] += d * (a1 - a0)
+                for k in 2..n - 1 { m.a[i + k] += d * s }
+                let a2 = a1 + (n - 3).to_f32() * s
+                m.a[i + n - 1] += d * (1.0 - a2 - am)
+            }
+            m.a[i + n] += d * am
+        }
+        x = next
+        row += 1
+    }
+}
+
+/// Turns accumulated edges into coverage, 0..255.
+fn Mask.cover(m: Mask) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity<u8>(m.w * m.h)
+    for y in 0..m.h {
+        let sum: f32 = 0.0
+        for x in 0..m.w {
+            sum += m.a[y * (m.w + 2) + x]
+            out.push((std.f32.min(sum.abs(), 1.0) * 255.0 + 0.5).to_u8())
+        }
+    }
+    out
+}
+
+/// Adds a quarter ellipse as two curves, clockwise from angle `from`.
+fn Mask.arc(mut m: Mask, cx: f32, cy: f32, rx: f32, ry: f32, from: f32, back: bool) {
+    let step: f32 = 0.7853982
+    // The control point of a 45 degree piece sits where its end tangents meet.
+    let reach = 1.0 / std.f32.cos(step / 2.0)
+    for i in 0..2u32 {
+        let t0 = from + step * i.to_f32()
+        let a = (cx + rx * std.f32.cos(t0), cy + ry * std.f32.sin(t0))
+        let c = (cx + rx * reach * std.f32.cos(t0 + step / 2.0), cy + ry * reach * std.f32.sin(t0 + step / 2.0))
+        let b = (cx + rx * std.f32.cos(t0 + step), cy + ry * std.f32.sin(t0 + step))
+        if back { m.quad(b, c, a) } else { m.quad(a, c, b) }
+    }
+}
+
+/// Adds a rounded rectangle; `back` winds it the other way, to cut a hole.
+fn Mask.round(mut m: Mask, r: Round, back: bool) {
+    let x0 = r.at.x0.to_f32()
+    let y0 = r.at.y0.to_f32()
+    let x1 = r.at.x1.to_f32()
+    let y1 = r.at.y1.to_f32()
+    let pi: f32 = 3.1415927
+    m.arc(x1 - r.br.0, y1 - r.br.1, r.br.0, r.br.1, 0.0, back)
+    m.arc(x0 + r.bl.0, y1 - r.bl.1, r.bl.0, r.bl.1, pi * 0.5, back)
+    m.arc(x0 + r.tl.0, y0 + r.tl.1, r.tl.0, r.tl.1, pi, back)
+    m.arc(x1 - r.tr.0, y0 + r.tr.1, r.tr.0, r.tr.1, pi * 1.5, back)
+    if back {
+        m.line(x0, y0 + r.tl.1, x0, y1 - r.bl.1)
+        m.line(x1, y1 - r.br.1, x1, y0 + r.tr.1)
+    } else {
+        m.line(x0, y1 - r.bl.1, x0, y0 + r.tl.1)
+        m.line(x1, y0 + r.tr.1, x1, y1 - r.br.1)
+    }
+}
+
+fn round_cover(at: Rect, r: Round) -> Vec<u8> {
+    let m = Mask.new(at)
+    m.round(r, false)
+    m.cover()
+}
+
+fn Canvas.fill_round(mut canvas: Canvas, r: Round, c: Color, clip: Rect) {
+    if c.a == 0 { return }
+    let box = r.at.meet(clip)
+    if box.x1 <= box.x0 || box.y1 <= box.y0 { return }
+    if r.plain() {
+        for y in box.y0..box.y1 {
+            for x in box.x0..box.x1 { canvas.blend(x, y, c, 255) }
+        }
+        return
+    }
+    let cover = round_cover(r.at, r)
+    let w = (r.at.x1 - r.at.x0).to_u64()
+    for y in box.y0..box.y1 {
+        for x in box.x0..box.x1 {
+            canvas.blend(x, y, c, cover[(y - r.at.y0).to_u64() * w + (x - r.at.x0).to_u64()].to_u32())
+        }
+    }
+}
+
+/// Border colors and widths, clockwise from the top.
+@derive(Copy)
+pub struct Edges {
+    top: i32 = 0
+    right: i32 = 0
+    bottom: i32 = 0
+    left: i32 = 0
+}
+
+fn shrink(r: (f32, f32), x: i32, y: i32) -> (f32, f32) {
+    let rx = r.0 - x.to_f32()
+    let ry = r.1 - y.to_f32()
+    if rx <= 0.0 || ry <= 0.0 { (0.0, 0.0) } else { (rx, ry) }
+}
+
+/// The padding box of a rounded border box.
+fn Round.inner(r: Round, e: Edges) -> Round {
+    Round {
+        at: Rect { x0: r.at.x0 + e.left, y0: r.at.y0 + e.top, x1: r.at.x1 - e.right, y1: r.at.y1 - e.bottom }
+        tl: shrink(r.tl, e.left, e.top)
+        tr: shrink(r.tr, e.right, e.top)
+        br: shrink(r.br, e.right, e.bottom)
+        bl: shrink(r.bl, e.left, e.bottom)
+    }
+}
+
+/// Draws a solid border ring. Sides meet on the line from the outer to the inner corner.
+fn Canvas.border(mut canvas: Canvas, r: Round, e: Edges, colors: [Color; 4], clip: Rect) {
+    let m = Mask.new(r.at)
+    m.round(r, false)
+    m.round(r.inner(e), true)
+    let cover = m.cover()
+    let box = r.at.meet(clip)
+    let w = r.at.x1 - r.at.x0
+    let h = r.at.y1 - r.at.y0
+    for y in box.y0..box.y1 {
+        for x in box.x0..box.x1 {
+            let lx = x - r.at.x0
+            let ly = y - r.at.y0
+            let k = cover[ly.to_u64() * w.to_u64() + lx.to_u64()].to_u32()
+            if k == 0 { continue }
+            // Depth into each side as a share of its width, compared by cross multiplication.
+            let side: u64 = 0
+            let best = depth(ly, e.top)
+            let right = depth(w - 1 - lx, e.right)
+            let bottom = depth(h - 1 - ly, e.bottom)
+            let left = depth(lx, e.left)
+            if right < best {
+                best = right
+                side = 1
+            }
+            if bottom < best {
+                best = bottom
+                side = 2
+            }
+            if left < best { side = 3 }
+            canvas.blend(x, y, colors[side], k)
+        }
+    }
+}
+
+fn depth(distance: i32, width: i32) -> f32 {
+    if width == 0 { 1000000.0 } else { (distance.to_f32() + 0.5) / width.to_f32() }
+}
+
+/// Skia's text contrast: coverage is raised so that text blended in sRGB keeps its weight.
+fn text_table(c: Color) -> Vec<u8> {
+    let luma = (c.r.to_f32() * 0.2126 + c.g.to_f32() * 0.7152 + c.b.to_f32() * 0.0722) / 255.0
+    let src = luma
+    let dst = 1.0 - src
+    let lin_src = std.f32.pow(src, TEXT_GAMMA)
+    let lin_dst = std.f32.pow(dst, TEXT_GAMMA)
+    let contrast = TEXT_CONTRAST * lin_dst
+    let out: Vec<u8> = Vec.with_capacity<u8>(256)
+    for i in 0..256u32 {
+        let raw = i.to_f32() / 255.0
+        let a = raw + (1.0 - raw) * contrast * raw
+        let v = a
+        if (dst - src).abs() >= 1.0 / 256.0 {
+            let mixed = std.f32.pow(lin_src * a + lin_dst * (1.0 - a), 1.0 / TEXT_GAMMA)
+            v = (mixed - dst) / (src - dst)
+        }
+        out.push((std.f32.clamp(v, 0.0, 1.0) * 255.0 + 0.5).to_u8())
+    }
+    out
+}
+
+// Fitted to Chromium's Linux output by comparing coverage curves, not read from its source.
+const TEXT_GAMMA: f32 = 1.2
+const TEXT_CONTRAST: f32 = 0.2
+
+/// A transform from font units to page pixels.
+@derive(Copy)
+struct Place {
+    a: f32
+    b: f32
+    c: f32
+    d: f32
+    x: f32
+    y: f32
+}
+
+fn Place.at(p: Place, x: i32, y: i32) -> (f32, f32) {
+    let fx = x.to_f32()
+    let fy = y.to_f32()
+    (p.a * fx + p.c * fy + p.x, p.b * fx + p.d * fy + p.y)
+}
+
+/// A line, or a quadratic curve when `curved`.
+@derive(Copy)
+struct Segment {
+    a: (f32, f32)
+    c: (f32, f32)
+    b: (f32, f32)
+    curved: bool
+}
+
+/// Lists a glyph's outline as lines and curves.
+fn Face.outline(face: Face, glyph: u32, p: Place, mut out: Vec<Segment>) {
+    let g = glyph.to_u64()
+    if g + 1 >= face.glyph_components.len() { return }
+    for i in face.glyph_components[g]..face.glyph_components[g + 1] {
+        let c = face.components[i.to_u64()]
+        let inner = Place {
+            a: p.a * c.a + p.c * c.b
+            b: p.b * c.a + p.d * c.b
+            c: p.a * c.c + p.c * c.d
+            d: p.b * c.c + p.d * c.d
+            x: p.a * c.dx + p.c * c.dy + p.x
+            y: p.b * c.dx + p.d * c.dy + p.y
+        }
+        face.outline(c.glyph, inner, mut out)
+    }
+    for i in face.glyph_contours[g]..face.glyph_contours[g + 1] {
+        let from = face.contour_points[i.to_u64()].to_u64()
+        let n = face.contour_points[i.to_u64() + 1].to_u64() - from
+        if n < 2 { continue }
+        // Start on an on-curve point, or halfway between two control points.
+        let start: u64 = 0
+        while start < n && !face.on[from + start] { start += 1 }
+        let pen = (0.0f32, 0.0f32)
+        if start == n {
+            start = 0
+            let a = p.at(face.xs[from], face.ys[from])
+            let b = p.at(face.xs[from + n - 1], face.ys[from + n - 1])
+            pen = ((a.0 + b.0) * 0.5, (a.1 + b.1) * 0.5)
+        } else {
+            pen = p.at(face.xs[from + start], face.ys[from + start])
+            start += 1
+        }
+        let home = pen
+        let control: Option<(f32, f32)> = .None
+        for k in 0..n {
+            let q = from + (start + k) % n
+            let pt = p.at(face.xs[q], face.ys[q])
+            if face.on[q] {
+                out.push(segment(pen, control, pt))
+                control = .None
+                pen = pt
+            } else {
+                if control is .Some(c) {
+                    let mid = ((c.0 + pt.0) * 0.5, (c.1 + pt.1) * 0.5)
+                    out.push(segment(pen, control, mid))
+                    pen = mid
+                }
+                control = .Some(pt)
+            }
+        }
+        out.push(segment(pen, control, home))
+    }
+}
+
+fn segment(a: (f32, f32), control: Option<(f32, f32)>, b: (f32, f32)) -> Segment {
+    Segment { a, c: control ?? a, b, curved: control.is_some() }
+}
+
+/// Draws one glyph with its origin at (`x`, `y`): quarter-pixel steps across, whole pixels down.
+fn Canvas.glyph(mut canvas: Canvas, face: Face, glyph: u32, size: f32, x: f32, y: f32, c: Color, table: [u8], clip: Rect) {
+    let scale = size / face.upem
+    let at = Place {
+        a: scale
+        b: 0.0
+        c: 0.0
+        d: -scale
+        x: ((x + 0.125) * 4.0).floor() / 4.0
+        y: (y + 0.5).floor()
+    }
+    let path: Vec<Segment> = []
+    face.outline(glyph, at, mut path)
+    if path.is_empty() { return }
+    let x0: f32 = 1000000.0
+    let y0: f32 = 1000000.0
+    let x1: f32 = -1000000.0
+    let y1: f32 = -1000000.0
+    for s in path {
+        x0 = std.f32.min(x0, std.f32.min(s.a.0, s.c.0))
+        x1 = std.f32.max(x1, std.f32.max(s.a.0, s.c.0))
+        y0 = std.f32.min(y0, std.f32.min(s.a.1, s.c.1))
+        y1 = std.f32.max(y1, std.f32.max(s.a.1, s.c.1))
+    }
+    let box = Rect { x0: x0.floor().to_i32(), y0: y0.floor().to_i32(), x1: x1.ceil().to_i32() + 1, y1: y1.ceil().to_i32() + 1 }
+    let m = Mask.new(box)
+    for s in path { if s.curved { m.quad(s.a, s.c, s.b) } else { m.line(s.a.0, s.a.1, s.b.0, s.b.1) } }
+    let cover = m.cover()
+    let seen = box.meet(clip)
+    for py in seen.y0..seen.y1 {
+        for px in seen.x0..seen.x1 {
+            let k = cover[(py - box.y0).to_u64() * m.w + (px - box.x0).to_u64()]
+            if k != 0 { canvas.blend(px, py, c, table[k.to_u64()].to_u32()) }
+        }
+    }
+}
+
+/// Halves an image with a 2x2 box filter.
+fn halve(src: image.Image) -> image.Image {
+    let w = std.num.max(src.w / 2, 1)
+    let h = std.num.max(src.h / 2, 1)
+    let out: Vec<u8> = Vec.with_capacity<u8>(w.to_u64() * h.to_u64() * 4)
+    let stride = src.w.to_u64() * 4
+    for y in 0..h.to_u64() {
+        for x in 0..w.to_u64() {
+            let i = y * 2 * stride + x * 8
+            let right: u64 = if src.w > 1 { 4 } else { 0 }
+            let down: u64 = if src.h > 1 { stride } else { 0 }
+            for k in 0..4u64 {
+                let sum = src.pixels[i + k].to_u32() + src.pixels[i + right + k].to_u32() + src.pixels[i + down + k].to_u32() + src.pixels[i + down + right + k].to_u32()
+                out.push(((sum + 2) / 4).to_u8())
+            }
+        }
+    }
+    image.Image { w, h, pixels: out }
+}
+
+/// Draws an image scaled to `at`: the smallest mip level at least that large, then bilinear.
+fn Canvas.image(mut canvas: Canvas, src: image.Image, at: Rect, alpha: u32, cover: [u8], clip: Rect) {
+    let dw = at.x1 - at.x0
+    let dh = at.y1 - at.y0
+    if dw <= 0 || dh <= 0 || src.w == 0 || src.h == 0 { return }
+    let level = src.clone()
+    while level.w / 2 >= dw.to_u32() && level.h / 2 >= dh.to_u32() { level = halve(level) }
+    let seen = at.meet(clip)
+    let sx = level.w.to_f32() / dw.to_f32()
+    let sy = level.h.to_f32() / dh.to_f32()
+    let xmax = level.w.to_i32() - 1
+    let ymax = level.h.to_i32() - 1
+    let stride = level.w.to_u64() * 4
+    for y in seen.y0..seen.y1 {
+        let fy = ((y - at.y0).to_f32() + 0.5) * sy - 0.5
+        let ty = fy - fy.floor()
+        let r0 = std.num.clamp(fy.floor().to_i32(), 0, ymax).to_u64() * stride
+        let r1 = std.num.clamp(fy.floor().to_i32() + 1, 0, ymax).to_u64() * stride
+        for x in seen.x0..seen.x1 {
+            let k = cover[(y - at.y0).to_u64() * dw.to_u64() + (x - at.x0).to_u64()].to_u32()
+            if k == 0 { continue }
+            let fx = ((x - at.x0).to_f32() + 0.5) * sx - 0.5
+            let tx = fx - fx.floor()
+            let c0 = std.num.clamp(fx.floor().to_i32(), 0, xmax).to_u64() * 4
+            let c1 = std.num.clamp(fx.floor().to_i32() + 1, 0, xmax).to_u64() * 4
+            let v: [u32; 4] = [0, 0, 0, 0]
+            for i in 0..4u64 {
+                let top = level.pixels[r0 + c0 + i].to_f32() * (1.0 - tx) + level.pixels[r0 + c1 + i].to_f32() * tx
+                let low = level.pixels[r1 + c0 + i].to_f32() * (1.0 - tx) + level.pixels[r1 + c1 + i].to_f32() * tx
+                v[i] = (top * (1.0 - ty) + low * ty + 0.5).to_u32()
+            }
+            canvas.blend(x, y, Color { r: v[0], g: v[1], b: v[2], a: v[3] * alpha / 255 }, k)
+        }
+    }
+}

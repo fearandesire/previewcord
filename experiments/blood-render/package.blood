@@ -1,0 +1,11 @@
+Package {
+    name: "embed_render"
+    version: "0.1.0"
+    entry: "er.main"
+    ffi: Ffi { symbols: ["er_render"] }
+    deps: [
+        Dep { name: "svg", source: .Blood }
+        Dep { name: "image", source: .Blood }
+        Dep { name: "brotli", source: .Blood }
+    ]
+}
