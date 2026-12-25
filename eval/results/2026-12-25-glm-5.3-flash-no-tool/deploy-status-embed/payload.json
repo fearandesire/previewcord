@@ -1,0 +1,25 @@
+{
+	"embeds": [
+		{
+			"title": "Deploy #482 failed",
+			"url": "https://example.com/deploys",
+			"color": 15548997,
+			"description": "```\u001b[0;31mError: connection timed out after 30s\u001b[0m```",
+			"fields": [
+				{
+					"name": "Service",
+					"value": "ticket-bot",
+					"inline": true
+				},
+				{
+					"name": "Environment",
+					"value": "production",
+					"inline": true
+				}
+			],
+			"footer": {
+				"text": "Deploy Bot"
+			}
+		}
+	]
+}

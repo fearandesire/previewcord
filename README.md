@@ -66,6 +66,8 @@ A before and after comes back as one picture:
 
 **44 of 45** agent tasks were right on the first try, across three light or free models. [Eval results](eval/results/README.md)
 
+On 8 held-out briefs written after the tool existed (none used to build it; some echo development topics), the previewcord arm passed **15 of 16** brief-runs and a no-previewcord control arm passed **14 of 16** across two light models — a small gap, judged by the local 141-rule validator (not posted to Discord). The control arm's two misses were a wrong Collapsible component type and a plain code fence instead of an `ansi` block; the previewcord arm's one miss was a wrong giveaway hex color. [Benchmark](eval/results/README.md)
+
 **213 of 218** test messages got the same yes or no as Discord itself; the 5 misses are custom emoji that don't exist (not a blind test). [How it was compared](packages/validate/tests/README.md)
 
 **1,026 of 1,026** message parts are drawn, across 222 examples, checked on every change. [The check](docs/fidelity.md#nothing-dropped)

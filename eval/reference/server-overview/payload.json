@@ -1,0 +1,44 @@
+{
+	"embeds": [
+		{
+			"title": "Server overview",
+			"color": 5793266,
+			"fields": [
+				{ "name": "#channel-1", "value": "10 messages", "inline": true },
+				{ "name": "#channel-2", "value": "20 messages", "inline": true },
+				{ "name": "#channel-3", "value": "30 messages", "inline": true },
+				{ "name": "#channel-4", "value": "40 messages", "inline": true },
+				{ "name": "#channel-5", "value": "50 messages", "inline": true },
+				{ "name": "#channel-6", "value": "60 messages", "inline": true },
+				{ "name": "#channel-7", "value": "70 messages", "inline": true },
+				{ "name": "#channel-8", "value": "80 messages", "inline": true },
+				{ "name": "#channel-9", "value": "90 messages", "inline": true },
+				{ "name": "#channel-10", "value": "100 messages", "inline": true },
+				{ "name": "#channel-11", "value": "110 messages", "inline": true },
+				{ "name": "#channel-12", "value": "120 messages", "inline": true },
+				{ "name": "#channel-13", "value": "130 messages", "inline": true },
+				{ "name": "#channel-14", "value": "140 messages", "inline": true },
+				{ "name": "#channel-15", "value": "150 messages", "inline": true },
+				{ "name": "#channel-16", "value": "160 messages", "inline": true },
+				{ "name": "#channel-17", "value": "170 messages", "inline": true },
+				{ "name": "#channel-18", "value": "180 messages", "inline": true },
+				{ "name": "#channel-19", "value": "190 messages", "inline": true },
+				{ "name": "#channel-20", "value": "200 messages", "inline": true },
+				{ "name": "#channel-21", "value": "210 messages", "inline": true },
+				{ "name": "#channel-22", "value": "220 messages", "inline": true },
+				{ "name": "#channel-23", "value": "230 messages", "inline": true },
+				{ "name": "#channel-24", "value": "240 messages", "inline": true },
+				{ "name": "#channel-25", "value": "250 messages", "inline": true }
+			]
+		},
+		{
+			"title": "Server overview (continued)",
+			"color": 5793266,
+			"fields": [
+				{ "name": "#channel-26", "value": "260 messages", "inline": true },
+				{ "name": "#channel-27", "value": "270 messages", "inline": true },
+				{ "name": "#channel-28", "value": "280 messages", "inline": true }
+			]
+		}
+	]
+}

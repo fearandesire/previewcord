@@ -1,0 +1,49 @@
+{
+	"flags": 32768,
+	"components": [
+		{
+			"type": 17,
+			"accent_color": 5763719,
+			"components": [
+				{
+					"type": 10,
+					"content": "## Frequently asked questions"
+				},
+				{
+					"type": 24,
+					"items": [
+						{
+							"label": "How do I reset my password?",
+							"description": "Account recovery steps",
+							"expanded": true,
+							"components": [
+								{
+									"type": 10,
+									"content": "Use the password reset link on the login page."
+								}
+							]
+						},
+						{
+							"label": "How do I invite friends?",
+							"components": [
+								{
+									"type": 10,
+									"content": "Open Server Settings, then Invites."
+								}
+							]
+						},
+						{
+							"label": "How do I contact staff?",
+							"components": [
+								{
+									"type": 10,
+									"content": "Open a ticket in #support."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}
