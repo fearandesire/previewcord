@@ -12,3 +12,4 @@
 | [0008](./0008-toolchain-tsgo-tsdown-oxlint-oxfmt-vite.md) | Toolchain: tsgo/tsdown/oxlint/oxfmt/Vite             | accepted |
 | [0009](./0009-component-dispatch-keyed-on-type.md)        | One dispatch keyed on ComponentType/IS_COMPONENTS_V2 | accepted |
 | [0010](./0010-render-backend-measured.md)                 | Keep Chromium for PNG, measured; cut install cost    | accepted |
+| [0011](./0011-fonts-fetched-at-user-request.md)           | Fetch Discord's fonts at the user's request          | accepted |

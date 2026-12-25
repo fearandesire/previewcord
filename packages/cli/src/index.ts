@@ -42,8 +42,30 @@ export type { Normalized, PayloadKind, ValidationIssue, ValidationResult };
 export {
 	BrowserDepsMissingError,
 	BrowserNotFoundError,
+	discoverFontFaces,
+	downloadFonts,
+	extractFontFaces,
+	FONT_DIR_ENV,
+	FONT_FAMILIES,
+	FONT_ORIGIN,
+	FONT_ORIGIN_ENV,
+	FontDownloadError,
 	findSystemBrowser,
+	fontCacheDir,
+	fontRemoveHint,
 	installBrowser,
+	loadCachedFontCss,
+	stylesheetUrls,
+} from "@previewcord/png";
+export type {
+	CachedFontFace,
+	DownloadFontsOptions,
+	DownloadFontsResult,
+	FontCachePathOptions,
+	FontErrorCode,
+	FontFace,
+	FontFamily,
+	FontManifest,
 } from "@previewcord/png";
 export { formatIssues } from "@previewcord/validate";
 export { normalize, PayloadShapeError } from "@previewcord/builders";

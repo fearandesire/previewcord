@@ -1,5 +1,11 @@
 import { normalize, type Normalized } from "@previewcord/builders";
-import { diffPngs, screenshotHtml, type PngDiff, type Rect } from "@previewcord/png";
+import {
+	diffPngs,
+	loadCachedFontCss,
+	screenshotHtml,
+	type PngDiff,
+	type Rect,
+} from "@previewcord/png";
 import type { PayloadKind, ValidationResult } from "@previewcord/validate";
 import type { AttachmentOptions } from "./attachments.js";
 import { render, renderParts, type PreviewOptions, type PreviewPart } from "./index.js";
@@ -97,7 +103,8 @@ async function sheet(
 		return `<div>${label ? `<p>${escapeHtml(label)}</p>` : ""}${picture}</div>`;
 	};
 	const width = (before?.size ?? empty).width + (after?.size ?? empty).width + GAP + PADDING * 2;
-	const html = `<!DOCTYPE html><html><head><meta charset="utf-8" /><style>
+	const fontCss = await loadCachedFontCss();
+	const html = `<!DOCTYPE html><html><head><meta charset="utf-8" />${fontCss ? `<style>${fontCss.replace(/<\/style/gi, "<\\/style")}</style>` : ""}<style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { display: inline-block; }
 main { width: ${width}px; padding: ${PADDING}px; background: ${color.page}; color: ${color.text}; font-family: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }

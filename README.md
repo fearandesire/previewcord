@@ -40,6 +40,16 @@ To keep the `previewcord` command, run `npm install -g previewcord`.
 
 Pictures are drawn in Chrome, Chromium or Edge. If you have none, the first one downloads Chromium once, about 270 MB. On a bare Linux server, run `npx -y playwright install-deps chromium` first.
 
+### Add Discord's fonts (optional)
+
+Discord's gg sans and gg mono are not bundled with previewcord. Without them, text uses Noto Sans, Helvetica or Arial and long lines can wrap in a different place. To download Discord's current faces from its web client into your user cache (about 464 KiB, 12 faces):
+
+```bash
+previewcord fonts
+```
+
+If you haven't installed the command globally, run `npx -y previewcord fonts` instead. Rendering picks the cached fonts up automatically. The command prints the cache path and how to remove it; `previewcord fonts --force` downloads them again after a Discord update. The fonts belong to Discord Inc. and are not redistributed by previewcord: they are fetched only when you run this command, never during render, and they stay on your machine. `PREVIEWCORD_FONT_DIR` overrides the cache location.
+
 ## Ask your agent
 
 ```text
@@ -60,7 +70,7 @@ A before and after comes back as one picture:
 
 **1,026 of 1,026** message parts are drawn, across 222 examples, checked on every change. [The check](docs/fidelity.md#nothing-dropped)
 
-The look is matched by eye and there is no measured match score yet. The pictures on this page were drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font and a long line may wrap in a different place. [Known limitations](KNOWN-LIMITATIONS.md)
+The look is matched by eye and there is no measured match score yet. The pictures on this page were drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font and a long line may wrap in a different place. Run `previewcord fonts` once to download Discord's current faces into your user cache. [Known limitations](KNOWN-LIMITATIONS.md)
 
 ## Why I made this
 
