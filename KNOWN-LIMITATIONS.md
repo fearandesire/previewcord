@@ -2,7 +2,9 @@
 
 ## Font fidelity
 
-Discord uses "gg sans". No font is bundled. The renderer requests installed gg sans, then Noto Sans, Helvetica, and Arial; headless Linux may resolve a different fallback. PNG callers can supply trusted `fontCss` with a locally available font as an inline data URL. Font choice, client zoom, theme, viewport, and Discord client version affect wrapping and dimensions. A preview is not proof of pixel parity with the native client.
+Discord uses "gg sans" for text and "gg mono" for code. No font is bundled or redistributed. Run `previewcord fonts` to download Discord's current gg sans and gg mono from its web client into a per-user cache (`%LOCALAPPDATA%\previewcord\fonts` on Windows, `~/Library/Caches/previewcord/fonts` on macOS, `$XDG_CACHE_HOME/previewcord/fonts` or `~/.cache/previewcord/fonts` on Linux; `PREVIEWCORD_FONT_DIR` overrides it). Rendering picks the cached fonts up automatically. The fonts belong to Discord Inc.; previewcord fetches them only when you run that command, never during render, and they are not in the repository, npm packages, CI artifacts or test fixtures.
+
+Without the cache, the renderer requests installed gg sans, then Noto Sans, Helvetica, and Arial; headless Linux may resolve a different fallback. PNG callers can supply trusted `fontCss` with a locally available font as an inline data URL, and the fidelity tool keeps `--font-dir` for a local folder of gg sans files. Font choice, client zoom, theme, viewport, and Discord client version affect wrapping and dimensions. A preview is not proof of pixel parity with the native client.
 
 ## Refreshed appearance
 

@@ -8,6 +8,31 @@ export {
 } from "./render.js";
 export type { HtmlOptions, RenderModal, RenderOptions } from "./render.js";
 
+export {
+	discoverFontFaces,
+	downloadFonts,
+	extractFontFaces,
+	FONT_DIR_ENV,
+	FONT_FAMILIES,
+	FONT_ORIGIN,
+	FONT_ORIGIN_ENV,
+	FontDownloadError,
+	fontCacheDir,
+	fontRemoveHint,
+	loadCachedFontCss,
+	stylesheetUrls,
+} from "./fonts.js";
+export type {
+	CachedFontFace,
+	DownloadFontsOptions,
+	DownloadFontsResult,
+	FontCachePathOptions,
+	FontErrorCode,
+	FontFace,
+	FontFamily,
+	FontManifest,
+} from "./fonts.js";
+
 export { diffPngs } from "./diff.js";
 export type { PngDiff, Rect } from "./diff.js";
 
