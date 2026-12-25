@@ -57,7 +57,7 @@ The visual and PNG tests need Chromium: `bunx playwright install chromium`. Use 
 - Render with `renderToStaticMarkup`, never `renderToString`.
 - Keep dependencies where they are: `core` stays small, `playwright-core` belongs to `png` and `cli`, discord.js is an optional peer of `builders`, `validate` has none.
 - Don't add Tailwind at runtime. The optional stylesheet is precompiled.
-- Never edit generated files by hand: `packages/core/src/tokens/discord.generated.ts` (`bun run tokens:extract`), `packages/core/src/lib/emoji.generated.ts` (`bun run emoji:build`), `docs/coverage.md` (`bun run coverage`), `docs/previews/` and `docs/gallery/hero.gif` (`bun --conditions=@previewcord/source scripts/build-previews.ts`, needs ffmpeg).
+- Never edit generated files by hand: `packages/core/src/tokens/discord.generated.ts` (`bun run tokens:extract`), `packages/core/src/lib/emoji.generated.ts` (`bun run emoji:build`), `docs/coverage.md` (`bun run coverage`), `docs/previews/`, `docs/gallery/hero.gif` and `docs/gallery/hero.png` (`bun --conditions=@previewcord/source scripts/build-previews.ts`, needs ffmpeg).
 - When you change a CLI option, exit code or JSON field, update `--help`, `packages/cli/README.md` and the skill in the same pull request.
 
 ## Tests
