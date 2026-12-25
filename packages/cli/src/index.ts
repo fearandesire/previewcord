@@ -1,5 +1,6 @@
 import { normalize, type ModalDisplay, type Normalized } from "@previewcord/builders";
-import type { RenderAttachment, RenderMessage } from "@previewcord/core";
+import type { DiscordTheme, RenderAttachment, RenderMessage } from "@previewcord/core";
+export { discordThemes } from "@previewcord/core";
 import {
 	closeBrowser,
 	renderMessageToHtml,
@@ -76,7 +77,7 @@ export type OutputFormat = "png" | "html" | "json";
 export interface PreviewOptions extends AttachmentOptions {
 	/** Output format (default "png"). "json" returns the Discord API body after builders and wrappers are resolved. */
 	format?: OutputFormat;
-	theme?: "dark" | "light";
+	theme?: DiscordTheme;
 	/** "refresh" draws the 2026 rounded Discord controls; default "legacy". */
 	appearance?: "legacy" | "refresh";
 	/** Message width in CSS pixels. */

@@ -1,5 +1,5 @@
 import type { APIEmbed, APIMessageTopLevelComponent } from "discord-api-types/v10";
-import type { RenderMessage, DraftFile } from "@previewcord/core";
+import type { DiscordTheme, RenderMessage, DraftFile } from "@previewcord/core";
 
 /** Anything with a toJSON() method — covers discord.js builders. */
 interface HasToJSON<T> {
@@ -25,7 +25,7 @@ export interface BuildersInput {
 	embeds?: (APIEmbed | HasToJSON<APIEmbed>)[];
 	components?: (APIMessageTopLevelComponent | HasToJSON<APIMessageTopLevelComponent>)[];
 	files?: DraftFile[];
-	theme?: "dark" | "light";
+	theme?: DiscordTheme;
 	appearance?: NonNullable<RenderMessage["appearance"]>;
 	width?: number;
 	flags?: number;

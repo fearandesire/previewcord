@@ -33,5 +33,10 @@ export function createContext(message: RenderMessage): RenderContext {
 export const BRAND_500 = "#5865f2";
 export const BRAND_05A = "rgb(88 101 242 / 0.05)";
 
-/** `--spine-default` (reply spine, blockquote bar) from `.theme-darker` and `.theme-light`; not in the token set. */
-export const SPINE_DEFAULT = { dark: "#474752", light: "#c4c7c9" } as const;
+/** `--spine-default` (reply spine, blockquote bar) per theme; not in the token set. Dark and light keep their published values; ash and onyx are from the CSS snapshot with the tokens. */
+export const SPINE_DEFAULT = {
+	dark: "#474752",
+	light: "#c4c7c9",
+	ash: "#595a63",
+	onyx: "#383940",
+} as const;

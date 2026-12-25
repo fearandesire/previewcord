@@ -4,10 +4,12 @@ import type { DiscordTheme } from "../../lib/theme.js";
 
 export type { DiscordTokenSet };
 
-/** Inline notice warning border; Discord's inlinenotice-* family is not in the generated token set. */
+/** Inline notice warning border per theme; Discord's `inlinenotice-border-warning` is not in the generated token set. */
 export const WARNING_BORDER = {
 	dark: "rgb(248 163 0 / 0.32)",
 	light: "rgb(248 163 0 / 0.36)",
+	ash: "rgb(248 163 0 / 0.32)",
+	onyx: "rgb(248 163 0 / 0.72)",
 } as const;
 
 export function modalTokens(theme: DiscordTheme): DiscordTokenSet {

@@ -33,7 +33,11 @@ describe("previewcord CLI", () => {
 		expect(run([]).code).toBe(2);
 		const bad = run(["render", "x.json", "--theme", "blue", "--json"]);
 		expect(bad.code).toBe(2);
-		expect(JSON.parse(bad.stdout).error.code).toBe("BAD_OPTION");
+		expect(JSON.parse(bad.stdout).error).toEqual({
+			code: "BAD_OPTION",
+			message: '--theme must be one of dark, light, ash, onyx; got "blue".',
+			exitCode: 2,
+		});
 		const unknown = run(["render", "--nope", "--json"]);
 		expect(unknown.code).toBe(2);
 		expect(JSON.parse(unknown.stdout).error.code).toBe("BAD_OPTION");
@@ -95,6 +99,17 @@ describe("previewcord CLI", () => {
 		expect(body.ok).toBe(false);
 		expect(body.issues[0].path).toBe("$.embeds[0].title");
 		expect(body.issues[0].hint.length).toBeGreaterThan(0);
+	});
+
+	it("renders ash and onyx as distinct base themes", () => {
+		const input = file("themes.json", { content: "themed" });
+		const html = (theme: string) => run(["render", input, "-f", "html", "--theme", theme]).stdout;
+		const dark = html("dark");
+		const ash = html("ash");
+		const onyx = html("onyx");
+		expect(ash).not.toBe(dark);
+		expect(onyx).not.toBe(dark);
+		expect(onyx).not.toBe(ash);
 	});
 
 	it("reads stdin and unwraps interaction responses", () => {

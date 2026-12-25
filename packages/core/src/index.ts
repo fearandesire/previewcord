@@ -34,6 +34,7 @@ export { decimalToHex, hexToDecimal } from "./lib/color.js";
 export { resolveAttachmentUri } from "./lib/attachmentUri.js";
 export { getTheme } from "./lib/theme.js";
 export type { DiscordTokens, DiscordTheme } from "./lib/theme.js";
+export { discordThemes } from "./tokens/discord.generated.js";
 export { parse as parseMarkdown, parseInline } from "./markdown/parser.js";
 export { renderMarkdown, renderAst } from "./markdown/render.js";
 export type { MdNode, InlineNode, BlockNode } from "./markdown/ast.js";

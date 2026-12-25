@@ -6,6 +6,7 @@ import {
 	type PngDiff,
 	type Rect,
 } from "@previewcord/png";
+import type { DiscordTheme } from "@previewcord/core";
 import type { PayloadKind, ValidationResult } from "@previewcord/validate";
 import type { AttachmentOptions } from "./attachments.js";
 import { render, renderParts, type PreviewOptions, type PreviewPart } from "./index.js";
@@ -69,15 +70,17 @@ function jsonAt(normalized: Normalized, path: string): string {
 	return JSON.stringify(node) ?? "";
 }
 
-const PALETTE = {
+const PALETTE: Record<DiscordTheme, { page: string; text: string; muted: string; line: string }> = {
 	dark: { page: "#1e1f22", text: "#f2f3f5", muted: "#b5bac1", line: "#4e5058" },
 	light: { page: "#e3e5e8", text: "#060607", muted: "#4e5058", line: "#b5bac1" },
+	ash: { page: "#2c2d32", text: "#f3f3f4", muted: "#c5c6ca", line: "#595a63" },
+	onyx: { page: "#000000", text: "#d4d5d8", muted: "#96979e", line: "#383940" },
 };
 const PADDING = 24;
 const GAP = 24;
 
 interface SheetOptions {
-	theme: "dark" | "light";
+	theme: DiscordTheme;
 	title: string | undefined;
 	labels: readonly [string, string] | false;
 	scale: number;
