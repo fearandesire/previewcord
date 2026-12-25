@@ -34,7 +34,7 @@ An open overflow menu (`RenderMessage.preview.openOverflow`) takes up space in t
 
 ## Spoiler pill on thumbnails
 
-The client's CSS gives one size for the SPOILER pill, and it is wider than a thumbnail. Thumbnails draw a smaller pill so the whole word shows. That size is our choice and has not been compared with the client.
+The SPOILER pill is wider than a thumbnail, so the thumbnail's edge cuts the word off. This follows the client: rectangles measured from it give the pill the same 86.8 × 31 px on a 60 px thumbnail as on a large image.
 
 ## Videos
 

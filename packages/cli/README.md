@@ -10,6 +10,8 @@ A CLI and agent skill that previews and validates Discord bot messages: embeds, 
 
 Pick one. The agent and skill options need [Node.js](https://nodejs.org) 22.20 or newer; the command alone runs on 20.19 or newer.
 
+> **On npm 0.1.0:** `doctor`, `fonts`, `mcp`, the `ash` and `onyx` themes, and the `downloadFonts` and `fontCacheDir` exports need the next version.
+
 **Tell your agent** (Claude Code, Codex, Cursor or any agent that runs commands):
 
 ```text
@@ -29,7 +31,7 @@ npx -y skills add fearandesire/previewcord -y
 npx -y previewcord demo
 ```
 
-To keep the `previewcord` command, run `npm install -g previewcord`. With previewcord newer than 0.1.0, run `npx -y previewcord doctor` to check Node, the browser and Discord's font cache; it prints the exact fix command for anything missing.
+To keep the `previewcord` command, run `npm install -g previewcord`. Run `npx -y previewcord doctor` to check Node, the browser and Discord's font cache; it prints the exact fix command for anything missing.
 
 The look is matched to Discord by eye, with no measured match score. The picture above was drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font. Run `previewcord fonts` once to download Discord's current faces into your user cache. See [known limitations](https://github.com/fearandesire/previewcord/blob/main/KNOWN-LIMITATIONS.md) and [every preview](https://github.com/fearandesire/previewcord/blob/main/docs/previews/README.md).
 
@@ -103,7 +105,7 @@ A message that mentions the viewer gets Discord's mention background and left ba
 
 ## MCP server
 
-`previewcord mcp` serves the same work as tools over the [Model Context Protocol](https://modelcontextprotocol.io), for clients that prefer tools to a shell. It runs on stdin and stdout, opens no port and adds no dependency. It needs previewcord newer than 0.1.0.
+`previewcord mcp` serves the same work as tools over the [Model Context Protocol](https://modelcontextprotocol.io), for clients that prefer tools to a shell. It runs on stdin and stdout, opens no port and adds no dependency.
 
 In Claude Code, the plugin installs this server and the [skill](https://github.com/fearandesire/previewcord/blob/main/skills/previewcord/SKILL.md) together (Claude Code 2.1.292 or newer):
 

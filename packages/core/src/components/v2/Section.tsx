@@ -93,26 +93,51 @@ export function Section({
 	const accessory: APISectionComponent["accessory"] | undefined = component.accessory;
 	const fontSize = size === "reduced" ? 14 : 16;
 	const children = (component.components ?? []).map((child) => child ?? {});
-	const texts = children.map((child, i) => (
-		<div key={i} style={{ marginTop: i === 0 ? 0 : 4 }}>
-			<TextDisplay
-				component={child}
-				theme={theme}
-				cdnBase={cdnBase}
-				message={message}
-				size={size}
-				path={childPath(path, "components", i)}
-			/>
-		</div>
-	));
+	const texts = (spanning: boolean) =>
+		children.map((child, i) => (
+			<div
+				key={i}
+				{...dpPath(childPath(path, "components", i))}
+				style={{
+					marginTop: i === 0 ? 0 : 4,
+					...(spanning && {
+						display: "grid",
+						gridColumn: "1 / -1",
+						gridTemplateColumns: "subgrid",
+					}),
+				}}
+			>
+				<TextDisplay
+					component={child}
+					theme={theme}
+					cdnBase={cdnBase}
+					message={message}
+					size={size}
+				/>
+			</div>
+		));
 	const at = childPath(path, "accessory");
-	const row = (alignItems: "center" | "flex-start", control: ReactNode) => (
-		<div style={{ display: "flex", alignItems, gap: GAP }}>
-			<div style={{ flex: 1, minWidth: 0 }}>{texts}</div>
-			{control}
+	const fits =
+		accessory != null &&
+		linesFit(children, maxWidth - accessoryWidth(accessory, wide) - GAP, fontSize);
+	// Each text spans the section, as in the client, but its content keeps to the first column, so the
+	// section's width still counts the text plus the accessory.
+	const row = (alignItems: "center" | "start", control: ReactNode) => (
+		<div
+			style={{
+				display: "grid",
+				gridTemplateColumns: "minmax(0, 1fr) auto",
+				columnGap: GAP,
+				alignItems,
+			}}
+		>
+			<div style={{ display: "grid", gridArea: "1 / 1 / 2 / 3", gridTemplateColumns: "subgrid" }}>
+				{texts(true)}
+			</div>
+			<div style={{ gridArea: "1 / 2", display: "flex" }}>{control}</div>
 		</div>
 	);
-	const wrapped = (control: ReactNode, minHeight?: number) => (
+	const floated = (control: ReactNode, minHeight?: number) => (
 		<div style={{ display: "flow-root" }}>
 			<div aria-hidden style={{ width: maxWidth, maxWidth: "100%", height: 0 }} />
 			<div
@@ -125,13 +150,9 @@ export function Section({
 			>
 				{control}
 			</div>
-			{texts}
+			{texts(false)}
 		</div>
 	);
-
-	const fits =
-		accessory != null &&
-		linesFit(children, maxWidth - accessoryWidth(accessory, wide) - GAP, fontSize);
 
 	switch (accessory?.type) {
 		case ComponentType.Thumbnail: {
@@ -140,9 +161,7 @@ export function Section({
 				<Thumbnail component={accessory} files={files} theme={theme} wide={wide} path={at} />
 			);
 			return (
-				<div {...dpPath(path)}>
-					{fits ? row("flex-start", thumbnail) : wrapped(thumbnail, pixels)}
-				</div>
+				<div {...dpPath(path)}>{fits ? row("start", thumbnail) : floated(thumbnail, pixels)}</div>
 			);
 		}
 		case ComponentType.Button:
@@ -160,7 +179,7 @@ export function Section({
 			);
 			return (
 				<div {...dpPath(path)}>
-					{fits ? row(oneLine ? "center" : "flex-start", control) : wrapped(control)}
+					{fits ? row(oneLine ? "center" : "start", control) : floated(control)}
 					{open && accessory.type === ComponentType.OverflowMenu && (
 						<div style={{ display: "flex", justifyContent: "flex-end" }}>
 							<OverflowMenuList menu={accessory} theme={theme} cdnBase={cdnBase} path={at} />
@@ -170,6 +189,6 @@ export function Section({
 			);
 		}
 		default:
-			return <div {...dpPath(path)}>{texts}</div>;
+			return <div {...dpPath(path)}>{texts(false)}</div>;
 	}
 }
