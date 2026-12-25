@@ -22,11 +22,15 @@ const HERO_PNG = join(REPO_ROOT, "docs/gallery/hero.png");
 const WIDTH = 680;
 const SCALE = 1.25;
 const PADDING = 16;
-/** The README floats the hero beside the intro text, so the canvas is 16:9 and the previews sit on transparency. */
+/** The README floats the hero beside the intro text, so the canvas is 16:9 and each preview sits on a rounded dark panel. */
 const HERO_WIDTH = 850;
 const HERO_HEIGHT = 478;
-const HERO_PADDING = 12;
+const HERO_MARGIN = 8;
+const HERO_PANEL_PADDING = 12;
+const HERO_PANEL_RADIUS = 12;
 const HERO_PNG_SCALE = 2;
+/** Renders differ by a level or two at the edges; treat those as background. */
+const BACKGROUND_TOLERANCE = 2;
 
 const GROUPS = [
 	{ id: "messages", name: "Messages", areas: ["message-chrome", "attachments", "polls"] },
@@ -116,6 +120,12 @@ function trim(png: PNG, padding: number): PNG {
 	);
 }
 
+function matchesBackground(data: Buffer, index: number, background: Buffer): boolean {
+	for (let c = 0; c < 4; c++)
+		if (Math.abs(data[index + c]! - background[c]!) > BACKGROUND_TOLERANCE) return false;
+	return true;
+}
+
 /** Crops a render to its content on all four sides, keeping a margin of the page background. */
 function trimAll(png: PNG, padding: number, background: Buffer): PNG {
 	let left = png.width;
@@ -125,7 +135,7 @@ function trimAll(png: PNG, padding: number, background: Buffer): PNG {
 	for (let y = 0; y < png.height; y++)
 		for (let x = 0; x < png.width; x++) {
 			const i = (y * png.width + x) * 4;
-			if (png.data.compare(background, 0, 4, i, i + 4) === 0) continue;
+			if (matchesBackground(png.data, i, background)) continue;
 			left = Math.min(left, x);
 			top = Math.min(top, y);
 			right = Math.max(right, x);
@@ -150,7 +160,7 @@ function keyBackground(png: PNG, background: Buffer): PNG {
 	const queue: number[] = [];
 	const visit = (x: number, y: number) => {
 		const index = y * width + x;
-		if (seen[index] || data.compare(background, 0, 4, index * 4, index * 4 + 4) !== 0) return;
+		if (seen[index] || !matchesBackground(data, index * 4, background)) return;
 		seen[index] = 1;
 		queue.push(index);
 	};
@@ -175,12 +185,15 @@ function keyBackground(png: PNG, background: Buffer): PNG {
 	return png;
 }
 
-/** Draws each preview centered and scaled to fit the canvas, on transparency. */
+/** Draws each preview centered on a rounded dark panel, scaled to fit the canvas, on transparency. */
 async function composeHero(
 	shots: PNG[],
 	canvasWidth: number,
 	canvasHeight: number,
-	margin: number,
+	canvasMargin: number,
+	panelPadding: number,
+	panelRadius: number,
+	panelFill: string,
 ): Promise<PNG[]> {
 	const browser = await getBrowser();
 	const page = await browser.newPage();
@@ -190,7 +203,7 @@ async function composeHero(
 				`data:image/png;base64,${PNG.sync.write(shot, { colorType: 6 }).toString("base64")}`,
 		);
 		const frames = await page.evaluate(
-			async ({ urls, width, height, padding }) => {
+			async ({ urls, width, height, margin, padding, radius, panelColor }) => {
 				const images = await Promise.all(
 					urls.map(async (url) => {
 						const image = new Image();
@@ -208,17 +221,31 @@ async function composeHero(
 				for (const image of images) {
 					context.clearRect(0, 0, width, height);
 					const scale = Math.min(
-						(width - padding * 2) / image.naturalWidth,
-						(height - padding * 2) / image.naturalHeight,
+						(width - margin * 2 - padding * 2) / image.naturalWidth,
+						(height - margin * 2 - padding * 2) / image.naturalHeight,
 					);
 					const w = image.naturalWidth * scale;
 					const h = image.naturalHeight * scale;
-					context.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+					const x = (width - w) / 2;
+					const y = (height - h) / 2;
+					context.fillStyle = panelColor;
+					context.beginPath();
+					context.roundRect(x - padding, y - padding, w + padding * 2, h + padding * 2, radius);
+					context.fill();
+					context.drawImage(image, x, y, w, h);
 					out.push(canvas.toDataURL("image/png"));
 				}
 				return out;
 			},
-			{ urls: sources, width: canvasWidth, height: canvasHeight, padding: margin },
+			{
+				urls: sources,
+				width: canvasWidth,
+				height: canvasHeight,
+				margin: canvasMargin,
+				padding: panelPadding,
+				radius: panelRadius,
+				panelColor: panelFill,
+			},
 		);
 		return frames.map((url) =>
 			PNG.sync.read(Buffer.from(url.slice(url.indexOf(",") + 1), "base64")),
@@ -372,8 +399,17 @@ async function hero() {
 		}
 	}
 	const background = Buffer.from(raw[0]!.data.subarray(0, 4));
+	const panelColor = `rgb(${background[0]}, ${background[1]}, ${background[2]})`;
 	const shots = raw.map((png) => keyBackground(trimAll(png, 0, background), background));
-	const frames = await composeHero(shots, HERO_WIDTH, HERO_HEIGHT, HERO_PADDING);
+	const frames = await composeHero(
+		shots,
+		HERO_WIDTH,
+		HERO_HEIGHT,
+		HERO_MARGIN,
+		HERO_PANEL_PADDING,
+		HERO_PANEL_RADIUS,
+		panelColor,
+	);
 	const list: string[] = [];
 	let n = 0;
 	const add = async (png: PNG, seconds: number) => {
@@ -423,7 +459,10 @@ async function hero() {
 		[stillShot],
 		HERO_WIDTH * HERO_PNG_SCALE,
 		HERO_HEIGHT * HERO_PNG_SCALE,
-		HERO_PADDING * HERO_PNG_SCALE,
+		HERO_MARGIN * HERO_PNG_SCALE,
+		HERO_PANEL_PADDING * HERO_PNG_SCALE,
+		HERO_PANEL_RADIUS * HERO_PNG_SCALE,
+		panelColor,
 	);
 	await writeFile(HERO_PNG, encode(still!));
 	await rm(tmp, { recursive: true, force: true });
