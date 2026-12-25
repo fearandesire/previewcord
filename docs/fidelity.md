@@ -1,12 +1,35 @@
 # Fidelity oracle
 
 The oracle is how previewcord will be measured against the real Discord client instead of judged
-by eye. No row has a measured score yet. It has three parts:
+by eye. No row has a measured pixel-diff score yet. It has three parts:
 
 1. **Coverage matrix** ([coverage.md](coverage.md)): one fixture per row under
    `fixtures/coverage/<area>/<id>.json`, generated into the matrix by `bun run coverage`.
 2. **Reference captures**: screenshots of each fixture in the signed-in Discord web client.
 3. **Score**: `bun run fidelity` renders every fixture and pixel-diffs it against its capture.
+
+## Geometry against measured live-client rectangles
+
+An interim, dev-only check measures previewcord against the live-client rectangles published by
+[discord-ui-mcp](https://github.com/jamie5w/discord-ui-mcp/tree/0bb9e808db7652718e45fca2f9dad9884723cc90)
+(MIT). It covers 27 message cases and 10 modal cases. The two V2 gallery fixtures whose y positions
+come from that renderer rather than Discord are excluded. The source checkout supplies the fixtures
+and rectangles at run time; neither is vendored into previewcord.
+
+At source commit `0bb9e80`, **269 rectangles were compared: 94 were within the source's 0.55 px
+bar, 175 were over it, median error was 2.02 px and worst error was 461.47 px**. Three further
+mapped rows had no element to measure. This is a geometry measurement, not a pixel-diff or a parity
+score. The largest errors are shrink-to-content collapsible labels, a shrink-to-content modal select
+placeholder, the missing text-file preview, and media and embed width calculations.
+
+The source measured Discord's visual refresh in Ash at a 1264 px message width, with en-GB and gg
+sans. This run matched the width, UTC clock and cached gg sans/gg mono fonts. previewcord currently
+renders Dark and en-US, not Ash and en-GB. Its modal upload hint is 10 MB rather than the source's
+20 MB, and modal rectangles are from its static mockup. The rectangles are mapped selectors, not
+our own client capture; [the mapping table](fidelity/geometry-mappings.md) documents every target
+and exclusion. [The full result](fidelity/geometry.md) has each fixture and every row over the bar.
+Reproduce with `bun run fidelity:geometry --rival /path/to/discord-ui-mcp --write-docs` after
+running `previewcord fonts`.
 
 ## Nothing dropped
 
