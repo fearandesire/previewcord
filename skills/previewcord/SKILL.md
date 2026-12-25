@@ -9,7 +9,7 @@ description: "CLI and agent skill that previews Discord bot messages: embeds, bu
 
 ## Run it
 
-Find the command, in this order. The rest of this guide writes `previewcord` for whichever you found.
+Find the command, in this order. This guide writes `previewcord` for whichever you found.
 
 1. On PATH: `command -v previewcord`.
 2. In the project's dependencies, when `node_modules/.bin/previewcord` exists: `npx --no-install previewcord`.
@@ -29,6 +29,7 @@ Run `npm install -g previewcord` or add it to the project's dependencies only wh
 | Builder code to raw API JSON        | `previewcord render panel.ts --format json -o panel.json`          |
 | Standalone HTML (no browser needed) | `previewcord render payload.json --format html -o preview.html`    |
 | See every rule and its docs line    | `previewcord rules --json`                                         |
+| Check setup (Node, browser, fonts)  | `previewcord doctor --json`                                        |
 | Download Discord's fonts (optional) | `previewcord fonts`                                                |
 
 Input is a `.json` file, JSON on stdin (`-` or no file), or a `.js/.mjs/.ts` module (`.ts` needs Bun or Node 22.18+) whose default export (or `--export name`) is the payload or a function returning it. A function is called with no arguments, so if the message comes from a function that needs some, write a small module that calls it with example values (`export default ticketPanel("Example Server")`) and tell the user which values you made up. Accepted shapes, detected automatically:
@@ -41,9 +42,9 @@ Input is a `.json` file, JSON on stdin (`-` or no file), or a `.js/.mjs/.ts` mod
 
 Display-only keys, ignored by validation: `author: { name, avatar, bot }`, `theme: "dark" | "light"`, `appearance: "refresh"`, `width`, `files: [{ name, url }]`, `mentions`, `timestamp`, `now`, `timeZone`, `preview: { openSelect, openOverflow, skus }`. At the top level, `author` is only the sender shown above the message and `timestamp` only its send time. Embed fields of the same names are content Discord receives: `embeds[n].author: { name, icon_url }` and `embeds[n].timestamp`.
 
-The PNG is cropped to the message, so a short message gives a small image; pass `--width 600` for a chat-column-width capture. Select menus render closed and show only the placeholder or defaults; to see the options, pass `--open <custom_id>`.
+The PNG is cropped to the message; pass `--width 600` for a chat-column-width capture. Select menus render closed; to see the options, pass `--open <custom_id>`.
 
-Render flags: `--theme light`, `--width 480`, `--mobile` (390px), `--scale 1..4`, `--appearance refresh`, `--strict` (exit 1 if invalid). PNG needs Chrome, Chromium or Edge; without one the first PNG render downloads a headless Chromium once (about 270 MB). Exit 4 with `BROWSER_DEPS_MISSING` means a Linux machine lacks system libraries: ask the user to run the command in the message. `--format html` and `json` never need a browser.
+Render flags: `--theme light`, `--width 480`, `--mobile` (390px), `--scale 1..4`, `--appearance refresh`, `--strict` (exit 1 if invalid). PNG needs Chrome, Chromium or Edge; without one the first PNG render downloads a headless Chromium once (about 270 MB). Exit 4 with `BROWSER_DEPS_MISSING` means a Linux machine lacks system libraries: ask the user to run the command in the message. `previewcord doctor --json` gives the fix command for whatever is missing; it exits 1 without a usable Node or browser. `--format html` and `json` never need a browser.
 
 ## Images and files the bot uploads
 
@@ -74,7 +75,7 @@ previewcord compare git:main:src/panel.mjs src/panel.mjs -o change.png       # b
 previewcord compare old.json new.json --layout isolated -o change/ --json    # one image per part
 ```
 
-Use this after editing a bot's UI, to show the user the result in one image. Each side is a file, a module, `-` for stdin, or `git:<rev>:<path>`. `--json` lists every part with `path` and `status` (`added`, `removed`, `changed`, `unchanged`); `changedPixels` is a fraction, and 0 on a changed part means the edit is invisible, such as a new `custom_id`. Isolated output is one side-by-side image per part, unchanged parts included, with the status in the file name and in `manifest.json`. It outlines the changed regions; add `--highlight` for the same in the joined image. The image has no heading by default: `--title "Ticket panel"` adds one, `--labels "Old,New"` renames the sides, `--no-labels` hides them. Both layouts take the same options.
+Use this after editing a bot's UI, and show the user the image. Each side is a file, a module, `-` for stdin, or `git:<rev>:<path>`. `--json` lists every part with `path` and `status` (`added`, `removed`, `changed`, `unchanged`); `changedPixels` is a fraction, and 0 on a changed part means the edit is invisible, such as a new `custom_id`. Isolated output is one side-by-side image per part, unchanged parts included, with the status in the file name and in `manifest.json`. It outlines the changed regions; add `--highlight` for the same in the joined image. `--title "Ticket panel"` adds a heading, `--labels "Old,New"` renames the sides, `--no-labels` hides them.
 
 ## Workflow
 
@@ -90,7 +91,7 @@ For GitHub Actions, download <https://raw.githubusercontent.com/fearandesire/pre
 
 ## Exit codes
 
-`0` ok · `1` validation errors · `2` bad command line · `3` input problem (missing file, bad JSON, module threw, unrecognized shape) · `4` no browser or render failed · `5` could not write output · `6` font download failed. With `--json` every outcome, errors included, is one JSON object on stdout.
+`0` ok · `1` validation errors, or `doctor` found a missing requirement · `2` bad command line · `3` input problem (missing file, bad JSON, module threw, unrecognized shape) · `4` no browser or render failed · `5` could not write output · `6` font download failed. With `--json` every outcome, errors included, is one JSON object on stdout.
 
 ```json
 {
@@ -223,4 +224,4 @@ const png = await render(payload, { format: "png", theme: "dark" }); // { data: 
 
 ## Limits of the preview
 
-Fonts: Discord's gg sans and gg mono are not bundled. Run `previewcord fonts` once to download them into the user cache; rendering picks them up automatically. Without them, text uses Noto Sans or the system font and can wrap slightly differently. Modals render as a static mockup. Mentions show `@unknown-user`, `@unknown-role` and `unknown` unless you name them: `"mentions": { "users": { "<id>": "Nova" }, "roles": { "<id>": { "name": "Mods" } }, "channels": { "<id>": "general" } }`. Remote images load only from Discord's CDN unless `--allow-remote`.
+Fonts: Discord's gg sans and gg mono are not bundled. Run `previewcord fonts` once to cache them. Without them, text uses a fallback font and can wrap differently. Modals render as a static mockup. Mentions show `@unknown-user`, `@unknown-role` and `unknown` unless you name them: `"mentions": { "users": { "<id>": "Nova" }, "roles": { "<id>": { "name": "Mods" } }, "channels": { "<id>": "general" } }`. Remote images load only from Discord's CDN unless `--allow-remote`.

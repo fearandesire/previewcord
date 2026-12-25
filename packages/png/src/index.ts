@@ -18,6 +18,7 @@ export {
 	FONT_ORIGIN_ENV,
 	FontDownloadError,
 	fontCacheDir,
+	fontCacheStatus,
 	fontRemoveHint,
 	loadCachedFontCss,
 	stylesheetUrls,
@@ -27,6 +28,7 @@ export type {
 	DownloadFontsOptions,
 	DownloadFontsResult,
 	FontCachePathOptions,
+	FontCacheStatus,
 	FontErrorCode,
 	FontFace,
 	FontFamily,
@@ -41,6 +43,7 @@ export {
 	BrowserNotFoundError,
 	closeBrowser,
 	findSystemBrowser,
+	getBrowser,
 	installBrowser,
 } from "./browser.js";
 export type { BrowserOptions } from "./browser.js";
