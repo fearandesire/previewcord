@@ -10,6 +10,7 @@ Needs Bun, Node and Blood 0.0.23.
 
 ```bash
 cd experiments/blood-render && mkdir -p dist
+blood pkg fetch
 blood build er --target wasm32-unknown-unknown --emit cdylib -o dist/embed-render.wasm
 blood build er.main -o dist/embed-render      # native build, used by sweep.ts
 blood test
@@ -18,11 +19,11 @@ bun --conditions=@previewcord/source render.ts --noto fixture.json out.png    # 
 bun --conditions=@previewcord/source sweep.ts dist/sweep                      # every message fixture, against Chromium
 ```
 
-`render.ts` without `--noto` uses the fonts that `previewcord fonts` cached. From the repository root, `scripts/blood-compare.ts bench` accepts it as `--blood-cmd "bun --conditions=@previewcord/source experiments/blood-render/render.ts"`.
+`render.ts` without `--noto` uses the fonts that `previewcord fonts` cached. From the repository root, `scripts/blood-compare.ts bench` accepts it as `--blood-cmd "bun --conditions=@previewcord/source experiments/blood-render/render.ts"`. Add `--pad`, because the host's text settings can change Chromium's picture size.
 
 ## Method
 
-- Chromium takes hinting and subpixel text colour from the host, so its output changes between machines. Unless a row says otherwise, the reference is Chromium started with `--font-render-hinting=none --disable-lcd-text`.
+- Chromium takes hinting and subpixel text colour from the host, so its output changes between machines. Unless a row says otherwise, the reference is Chromium started with `--font-render-hinting=none --disable-lcd-text`. `sweep.ts` starts it that way through `neutral-chrome.sh`; set `HOST_TEXT=1` to compare with the host's settings instead.
 - Both engines draw the same HTML. Remote images are replaced by a local file, so neither uses the network.
 - Percentages come from `diffPngs` in `packages/fidelity`, which ignores anti-aliasing differences. A stricter count is given for the main fixture.
 
@@ -78,7 +79,7 @@ Two of the 270 fixtures are refused because an image is not a base64 data URL.
 
 ## Known gaps
 
-- CSS not supported includes `var()`, `calc()`, `min()`, `float`, `flex-wrap` and `aspect-ratio`. Unknown declarations are skipped without a message, so a wrong image does not fail.
+- CSS that `core` uses and the engine does not support: `flex-direction: column` (166 of the 270 fixtures), `flex-wrap`, `float`, `aspect-ratio`, `margin: auto`, `width: fit-content`, `transform`, `filter`, `box-shadow`, `outline`, `list-style-*`, `letter-spacing`, `text-align`, line clamping, logical margins and insets, and the functions `var()`, `calc()`, `min()` and `hsl()`. Unsupported declarations are skipped without a message, so a wrong image does not fail.
 - Modals were not tried. Neither were scripts that need complex shaping, such as Arabic or Devanagari, or characters the supplied fonts lack.
 - `fixtures/classic/embed-gallery.json` comes out 274 px too wide.
 - Text contrast was fitted to Chromium's Linux output. Other platforms were not compared.

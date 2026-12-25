@@ -2,12 +2,19 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { chromium } from "playwright-core";
 import { closeBrowser, screenshotHtml } from "../../packages/png/src/index.ts";
 import { diffPngs } from "../../packages/fidelity/src/diff.ts";
 import { payloadToHtml } from "./html.ts";
 
 /** Draws every message fixture with both engines. Usage: bun sweep.ts OUT_DIR [folder ...] */
 const [out = "dist/sweep", ...only] = process.argv.slice(2);
+// The reference must not depend on this machine's text settings. HOST_TEXT=1 keeps them.
+if (process.env.HOST_TEXT !== "1") {
+	process.env.REAL_CHROME = process.env.PREVIEWCORD_CHROME ?? chromium.executablePath();
+	process.env.PREVIEWCORD_CHROME = join(import.meta.dirname, "neutral-chrome.sh");
+}
+
 const FIXTURES = join(import.meta.dirname, "../../fixtures");
 const folders = only.length ? only : ["smoke", "classic", "components-v2", "corpus", "coverage"];
 
