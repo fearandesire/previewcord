@@ -1,0 +1,19 @@
+{
+	"date": "2026-12-25",
+	"model": "zai/glm-5.3-flash",
+	"arm": "previewcord",
+	"benchmark": true,
+	"briefs": "held-out (eval/heldout.ts)",
+	"harness": "Fresh Capy subagent per brief, one task directory from `eval/benchmark.ts seed --arm previewcord`, previewcord CLI on PATH and the skill available; same model and briefs as the no-tool arm.",
+	"judge": "Local previewcord validator (141 rules) plus the brief checks; payloads were not posted to Discord. The validator agrees with 213 of 218 payloads posted to Discord's API on 2026-12-23 (not a blind test).",
+	"firstTrySuccess": "7/8",
+	"validatorClean": "8/8",
+	"checksMet": "7/8",
+	"pngRendered": "8/8",
+	"failed": ["giveaway-panel"],
+	"failureDetail": {
+		"giveaway-panel": "Embed color was 16707420 (0xFEEF5C), not 0xFEE75C (16705372); the payload is valid and the render yellow, but the brief asked for 0xFEE75C."
+	},
+	"cost": "$0.08 notional ($0 charged, BYOK route; 1,867,899 tokens)",
+	"setup": "One fresh agent per brief in its own directory; agents were told to stay in the directory and not read the previewcord repository, but were not sandboxed. The previewcord arm had the CLI on PATH and the skill; the no-tool arm did not. Agents rendered preview PNGs during the runs; the PNGs are not committed."
+}

@@ -1,0 +1,42 @@
+{
+	"custom_id": "report:issue",
+	"title": "Report an issue",
+	"components": [
+		{
+			"type": 18,
+			"label": "Issue title",
+			"component": {
+				"type": 4,
+				"custom_id": "title",
+				"style": 1,
+				"required": true,
+				"max_length": 80
+			}
+		},
+		{
+			"type": 18,
+			"label": "What happened",
+			"component": {
+				"type": 4,
+				"custom_id": "details",
+				"style": 2,
+				"required": true,
+				"max_length": 1200
+			}
+		},
+		{
+			"type": 18,
+			"label": "Priority",
+			"component": {
+				"type": 3,
+				"custom_id": "priority",
+				"required": true,
+				"options": [
+					{ "label": "Low", "value": "low" },
+					{ "label": "Normal", "value": "normal" },
+					{ "label": "High", "value": "high" }
+				]
+			}
+		}
+	]
+}
