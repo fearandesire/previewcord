@@ -128,6 +128,7 @@ A pull request that touches `payloads/` fails if a message breaks one of Discord
 - [CLI guide](packages/cli/README.md): options, exit codes and JSON output
 - [Every check it runs](packages/validate/README.md), each linked to Discord's docs
 - [Playground](apps/playground/README.md): edit JSON in the browser and watch the preview change
+- [Changelog](CHANGELOG.md): what changed in each version
 - [Contributing](CONTRIBUTING.md), and [AGENTS.md](AGENTS.md) for agents working on this repository
 - [Report a security problem](SECURITY.md)
 

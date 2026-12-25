@@ -68,7 +68,8 @@ The visual and PNG tests need Chromium: `bunx playwright install chromium`. Use 
 
 ## Pull requests
 
-- One change per pull request, with a [Conventional Commits](https://www.conventionalcommits.org/) title such as `fix(core): clip long embed titles`.
+- One change per pull request. Squash merge it: the title becomes the changelog line, so write a [Conventional Commits](https://www.conventionalcommits.org/) title that says what a user will notice, such as `fix(core): clip long embed titles`. Types and examples are in [CONTRIBUTING.md](CONTRIBUTING.md#write-a-title-the-changelog-can-use).
+- Never edit `CHANGELOG.md`, a package version or `.release-please-manifest.json`. release-please writes them in its release pull request, and merging that pull request publishes to npm.
 - Fill in the template. Show before and after pictures for anything visible.
 - Work isn't finished until CI is green on the latest commit and someone other than the author has reviewed that commit. Then a maintainer merges it, or an agent a maintainer has told to. Never bypass branch protection.
 - Publishing a release always needs a maintainer's separate go-ahead. See [docs/agents/release-checklist.md](docs/agents/release-checklist.md).

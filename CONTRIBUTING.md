@@ -102,10 +102,40 @@ Keep dependencies where they belong. `core` depends only on `discord-api-types`,
 
 ## Commits and pull requests
 
-- Write commit messages in [Conventional Commits](https://www.conventionalcommits.org/) form, such as `fix(core): clip long embed titles` or `docs: explain baselines`.
 - Keep one change per pull request.
+- Write commit messages and the pull request title in [Conventional Commits](https://www.conventionalcommits.org/) form. Pull requests are squash merged, so **the title becomes the line in [CHANGELOG.md](CHANGELOG.md)** and the GitHub release notes. A CI check rejects a title in the wrong form.
 - Fill in the pull request template. It asks for the outcome, before and after pictures for any visual change, and the checks you ran with their results.
 - A maintainer reviews and merges.
 - To report a bug or propose a feature, open an issue with the matching template.
+
+## Write a title the changelog can use
+
+The form is `type(scope): subject`. Write the subject for someone who uses previewcord and has not seen the code: say what they will notice.
+
+| Type                                                | Changelog section | Use it for                                  |
+| --------------------------------------------------- | ----------------- | ------------------------------------------- |
+| `feat`                                              | Features          | Something a user can now do                 |
+| `fix`                                               | Fixes             | Something that was wrong and now works      |
+| `perf`                                              | Performance       | Faster or smaller                           |
+| `revert`                                            | Reverts           | Undoing an earlier change                   |
+| `docs`                                              | Documentation     | Documentation only, including docs fixes    |
+| `refactor`, `test`, `build`, `ci`, `chore`, `style` | Not listed        | Work a user of the packages does not notice |
+
+- The scope is the package or area: `cli`, `core`, `png`, `builders`, `validate`, `skill`.
+- Good: `fix(core): clip long embed titles instead of overflowing the embed`. Unclear: `fix: title bug`.
+- For a breaking change, add `!` to the title (`feat(cli)!: rename --out to --output`). It gets its own section. To say there what to do about it, use the block below with a `BREAKING CHANGE:` paragraph.
+- To correct the line after a merge, add this to the merged pull request's description, and the next run of the release workflow uses it:
+
+  ```text
+  BEGIN_COMMIT_OVERRIDE
+  feat(cli)!: rename --out to --output
+
+  BREAKING CHANGE: replace --out with --output in your scripts.
+  END_COMMIT_OVERRIDE
+  ```
+
+## Releases
+
+[release-please](https://github.com/googleapis/release-please) keeps a release pull request open with the next version and its changelog entry. Merging it is the release: it tags `v<version>`, publishes the GitHub release and starts the npm publish. Only a maintainer decides when to merge it. While the version is below 1.0, `feat` and `fix` raise the patch number and a breaking change raises the minor number.
 
 If you work with a coding agent, point it at [AGENTS.md](AGENTS.md).
