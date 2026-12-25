@@ -15,6 +15,8 @@ Find the command, in this order. The rest of this guide writes `previewcord` for
 2. In the project's dependencies, when `node_modules/.bin/previewcord` exists: `npx --no-install previewcord`.
 3. Neither: `npx -y previewcord`. It needs only Node 20.19+ and leaves the project alone.
 
+Asked to set previewcord up in a project, add this skill to it (skip this if it is already there): run `npx -y skills add fearandesire/previewcord -y` in the project folder.
+
 It comes from npm, so there is nothing to clone or build. Run `npm install -g previewcord` or add it to the project's dependencies only when the user asks.
 
 | Goal                                | Command                                                            |
@@ -26,7 +28,7 @@ It comes from npm, so there is nothing to clone or build. Run `npm install -g pr
 | Standalone HTML (no browser needed) | `previewcord render payload.json --format html -o preview.html`    |
 | See every rule and its docs line    | `previewcord rules --json`                                         |
 
-Input is a `.json` file, JSON on stdin (`-` or no file), or a `.js/.mjs/.ts` module (`.ts` needs Bun or Node 22.18+) whose default export (or `--export name`) is the payload or a function returning it. Accepted shapes, detected automatically:
+Input is a `.json` file, JSON on stdin (`-` or no file), or a `.js/.mjs/.ts` module (`.ts` needs Bun or Node 22.18+) whose default export (or `--export name`) is the payload or a function returning it. A function is called with no arguments, so if the message comes from a function that needs some, write a small module that calls it with example values (`export default ticketPanel("Example Server")`) and tell the user which values you made up. Accepted shapes, detected automatically:
 
 - message body: `{ content, embeds, components, flags, ... }` (create message, webhook, interaction reply, discord.js reply options)
 - modal: `{ title, custom_id, components }`
