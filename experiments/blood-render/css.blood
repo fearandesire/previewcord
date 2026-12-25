@@ -1,0 +1,445 @@
+/// CSS declarations. A property, function or value the engine does not know is refused, never skipped.
+namespace er
+
+/// Splits on `sep` outside quotes and parentheses.
+fn split_top(s: str, sep: u8) -> Vec<str> {
+    let out: Vec<str> = []
+    let depth: i32 = 0
+    let quote: u8 = 0
+    let from: u64 = 0
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if quote != 0 {
+            if c == quote { quote = 0 }
+        } else if c == '"' || c == '\'' {
+            quote = c
+        } else if c == '(' {
+            depth += 1
+        } else if c == ')' {
+            depth -= 1
+        } else if c == sep && depth == 0 {
+            if i > from { out.push(s[from..i].trim()) }
+            from = i + 1
+        }
+    }
+    if from < s.len() { out.push(s[from..s.len()].trim()) }
+    out
+}
+
+fn number(s: str) -> f32 fails { Error } {
+    let v = std.num.parse_f64(s) catch { _ => fail .Unsupported(s.clone()) }
+    v.to_f32()
+}
+
+/// A CSS length in pixels, or a percentage.
+fn parse_size(s: str, em: f32) -> (f32, bool) fails { Error } {
+    if s.ends_with("rem") { return (number(s[0..s.len() - 3].clone())? * 16.0, false) }
+    if s.ends_with("em") { return (number(s[0..s.len() - 2].clone())? * em, false) }
+    if s.ends_with("px") { return (number(s[0..s.len() - 2].clone())?, false) }
+    if s.ends_with("%") { return (number(s[0..s.len() - 1].clone())? / 100.0, true) }
+    if number(s)? != 0.0 { fail .Unsupported(s.clone()) }
+    (0.0, false)
+}
+
+fn is_size(s: str) -> bool {
+    let _ = parse_size(s, 16.0) catch { _ => return false }
+    true
+}
+
+fn ends_in_digit(s: str) -> bool { s.len() > 0 && s.byte(s.len() - 1) >= '0' && s.byte(s.len() - 1) <= '9' }
+
+fn units(px: f32) -> i32 { (px * UNIT.to_f32()).to_i32() }
+
+fn parse_len(s: str, em: f32) -> Len fails { Error } {
+    let v = parse_size(s, em)?
+    if v.1 { .Pct(v.0) } else { .Px(units(v.0)) }
+}
+
+fn len_or_auto(s: str, em: f32) -> Len fails { Error } { if s == "auto" { .Auto } else { parse_len(s, em)? } }
+
+fn px_of(s: str, em: f32) -> i32 fails { Error } {
+    if parse_len(s, em)? is .Px(v) { return v }
+    fail .Unsupported(s.clone())
+}
+
+fn parse_sides(s: str, em: f32) -> Sides fails { Error } {
+    let v: Vec<Len> = []
+    for p in split_top(s, ' ') { v.push(len_or_auto(p, em)?) }
+    let n = v.len()
+    if n == 0 || n > 4 { fail .Unsupported(s.clone()) }
+    let top = v[0]
+    let right = if n > 1 { v[1] } else { top }
+    let bottom = if n > 2 { v[2] } else { top }
+    let left = if n > 3 { v[3] } else { right }
+    Sides { top, right, bottom, left }
+}
+
+/// Lengths only: `auto` would centre the box, which layout cannot do.
+fn fixed_sides(s: str, em: f32) -> Sides fails { Error } {
+    if split_top(s, ' ').contains("auto") { fail .Unsupported(s.clone()) }
+    parse_sides(s, em)?
+}
+
+fn hex(c: u8) -> u32 {
+    if c >= 'a' { (c - 'a').to_u32() + 10 } else if c >= 'A' { (c - 'A').to_u32() + 10 } else { (c - '0').to_u32() }
+}
+
+fn is_hex(s: str) -> bool {
+    for i in 1..s.len() {
+        let c = s.byte(i)
+        if !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')) { return false }
+    }
+    s.len() == 4 || s.len() == 7 || s.len() == 9
+}
+
+fn parse_color(s: str, current: Color) -> Color fails { Error } {
+    if s == "transparent" { return CLEAR }
+    if s == "currentColor" || s == "currentcolor" { return current }
+    if s.starts_with("#") && is_hex(s) {
+        if s.len() == 4 {
+            return Color { r: hex(s.byte(1)) * 17, g: hex(s.byte(2)) * 17, b: hex(s.byte(3)) * 17, a: 255 }
+        }
+        let a: u32 = if s.len() == 9 { hex(s.byte(7)) * 16 + hex(s.byte(8)) } else { 255 }
+        return Color {
+            r: hex(s.byte(1)) * 16 + hex(s.byte(2))
+            g: hex(s.byte(3)) * 16 + hex(s.byte(4))
+            b: hex(s.byte(5)) * 16 + hex(s.byte(6))
+            a
+        }
+    }
+    if s.starts_with("rgb(") || s.starts_with("rgba(") {
+        let v = split_top(s.replace(",", " ").replace("/", " ").replace("(", " ").replace(")", " "), ' ')
+        if v.len() < 4 || v.len() > 5 { fail .Unsupported(s.clone()) }
+        let a: f32 = 1.0
+        if v.len() > 4 {
+            let last = v[4].clone()
+            a = if last.ends_with("%") { number(last[0..last.len() - 1].clone())? / 100.0 } else { number(last)? }
+        }
+        return Color {
+            r: number(v[1])?.to_u32()
+            g: number(v[2])?.to_u32()
+            b: number(v[3])?.to_u32()
+            a: (a * 255.0 + 0.5).to_u32()
+        }
+    }
+    fail .Unsupported(s.clone())
+}
+
+fn parse_align(s: str) -> Align fails { Error } {
+    match s {
+        "auto" => .Auto
+        "normal" => .Auto
+        "center" => .Center
+        "start" => .Start
+        "flex-start" => .Start
+        "end" => .End
+        "flex-end" => .End
+        "stretch" => .Stretch
+        "baseline" => .Baseline
+        "space-between" => .Between
+        _ => fail .Unsupported(s.clone())
+    }
+}
+
+/// `a / b` grid lines. An end line that does not follow the start is dropped, as CSS says.
+fn parse_lines(s: str) -> (u32, u32) fails { Error } {
+    let v = split_top(s, '/')
+    if v.len() == 0 || v.len() > 2 { fail .Unsupported(s.clone()) }
+    let a = number(v[0])?.to_u32()
+    let b = if v.len() > 1 { number(v[1])?.to_u32() } else { a + 1 }
+    if a == 0 || b == 0 { fail .Unsupported(s.clone()) }
+    if b <= a { (a, a + 1) } else { (a, b) }
+}
+
+fn parse_track(s: str, em: f32) -> Track fails { Error } {
+    let plain = s.replace(" ", "")
+    // One column, as wide as the grid.
+    if plain == "repeat(auto-fill,minmax(100%,1fr))" || plain == "minmax(0,1fr)" { return .Flex(1.0) }
+    if s.ends_with("fr") {
+        if number(s[0..s.len() - 2].clone())? != 1.0 { fail .Unsupported(s.clone()) }
+        return .Flex(1.0)
+    }
+    match s {
+        "auto" => .Auto
+        "min-content" => .MinContent
+        _ => .Px(px_of(s, em)?)
+    }
+}
+
+fn listed(all: [str], one: str) -> bool {
+    for s in all { if s == one { return true } }
+    false
+}
+
+/// Accepts only the values listed: the engine has just this one behaviour, or draws nothing for it.
+fn only(value: str, known: [str]) fails { Error } {
+    if !listed(known, value) { fail .Unsupported(value.clone()) }
+}
+
+fn apply_styles(css: str, mut s: Style, mut doc: Doc) {
+    let list = split_top(css, ';')
+    // Font size and colour first: other declarations in the same rule use them.
+    for early in [true, false] {
+        for item in list {
+            let colon = item.find(":") ?? 0
+            let name = item[0..colon].trim()
+            let value = item[colon + 1..item.len()].trim()
+            if (name == "font-size" || name == "color") != early { continue }
+            apply(name, value, mut s, doc.families) catch { _ => doc.reject("$name: $value") }
+        }
+    }
+    for i in 0..4u64 { if !s.border_solid { s.border[i] = 0 } }
+}
+
+/// Applies one declaration, or fails when the engine cannot draw it.
+fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error } {
+    let em = s.font_size
+    // These start from the parent's value already.
+    let inherited: [str; 5] = ["color", "font-family", "font-size", "font-weight", "line-height"]
+    if value == "inherit" && listed(inherited, name) { return }
+    match name {
+        "color" => {
+            s.color = parse_color(value, s.color)?
+            s.border_color = [s.color; 4]
+        }
+        "font-size" => {
+            let v = parse_size(value, em)?
+            s.font_size = if v.1 { v.0 * em } else { v.0 }
+        }
+        "background-color" => s.background = parse_color(value, s.color)?
+        "background" => s.background = parse_color(value, s.color)?
+        "opacity" => s.opacity = number(value)?
+        "font-weight" => s.weight = number(value)?.to_u32()
+        "font-style" => {
+            only(value, ["normal", "italic"])?
+            s.italic = value == "italic"
+        }
+        "font-family" => {
+            for f in split_top(value, ',') {
+                let plain = f.replace("\"", "")
+                for i in 0..families.len() {
+                    if families[i] == plain {
+                        s.family = i.to_u32()
+                        return
+                    }
+                }
+            }
+            // A document without fonts is refused later, with its own message.
+            if !families.is_empty() { fail .Unsupported(value.clone()) }
+        }
+        "line-height" => {
+            if value == "normal" {
+                s.line_height = .Normal
+            } else if ends_in_digit(value) {
+                s.line_height = .Times(number(value)?)
+            } else {
+                let v = parse_size(value, em)?
+                s.line_height = .Px(units(if v.1 { v.0 * em } else { v.0 }))
+            }
+        }
+        "white-space" => {
+            s.space = match value {
+                "normal" => .Normal
+                "nowrap" => .Nowrap
+                "pre" => .Pre
+                "pre-wrap" => .PreWrap
+                "pre-line" => .PreLine
+                "break-spaces" => .BreakSpaces
+                _ => fail .Unsupported(value.clone())
+            }
+        }
+        "word-wrap" => {
+            only(value, ["normal", "break-word", "anywhere"])?
+            s.break_word = value != "normal"
+        }
+        "overflow-wrap" => {
+            only(value, ["normal", "break-word", "anywhere"])?
+            s.break_word = value != "normal"
+        }
+        "word-break" => {
+            only(value, ["normal", "break-word"])?
+            s.break_word = s.break_word || value == "break-word"
+        }
+        "text-transform" => {
+            only(value, ["none", "uppercase"])?
+            s.upper = value == "uppercase"
+        }
+        "text-decoration" => {
+            for part in split_top(value, ' ') {
+                only(part, ["none", "underline", "line-through"])?
+                if part == "underline" { s.underline = true }
+                if part == "line-through" { s.strike = true }
+            }
+        }
+        "margin" => s.margin = fixed_sides(value, em)?
+        "margin-top" => s.margin.top = parse_len(value, em)?
+        "margin-right" => s.margin.right = parse_len(value, em)?
+        "margin-bottom" => s.margin.bottom = parse_len(value, em)?
+        "margin-left" => s.margin.left = parse_len(value, em)?
+        "padding" => s.padding = fixed_sides(value, em)?
+        "padding-top" => s.padding.top = parse_len(value, em)?
+        "padding-right" => s.padding.right = parse_len(value, em)?
+        "padding-bottom" => s.padding.bottom = parse_len(value, em)?
+        "padding-left" => s.padding.left = parse_len(value, em)?
+        "border" => { for i in 0..4u64 { border_side(value, em, i, mut s)? } }
+        "border-top" => border_side(value, em, 0, mut s)?
+        "border-right" => border_side(value, em, 1, mut s)?
+        "border-bottom" => border_side(value, em, 2, mut s)?
+        "border-left" => border_side(value, em, 3, mut s)?
+        "border-style" => {
+            only(value, ["none", "solid"])?
+            s.border_solid = value == "solid"
+        }
+        "border-color" => s.border_color = [parse_color(value, s.color)?; 4]
+        "border-width" => {
+            let v = fixed_sides(value, em)?
+            s.border = [whole(v.top, value)?, whole(v.right, value)?, whole(v.bottom, value)?, whole(v.left, value)?]
+        }
+        "border-radius" => {
+            let v = fixed_sides(value, em)?
+            s.radius = [v.top, v.right, v.bottom, v.left]
+        }
+        "border-top-left-radius" => s.radius[0] = parse_len(value, em)?
+        "border-top-right-radius" => s.radius[1] = parse_len(value, em)?
+        "border-bottom-right-radius" => s.radius[2] = parse_len(value, em)?
+        "border-bottom-left-radius" => s.radius[3] = parse_len(value, em)?
+        "width" => s.width = len_or_auto(value, em)?
+        "height" => s.height = len_or_auto(value, em)?
+        "min-width" => s.min_width = len_or_auto(value, em)?
+        "min-height" => s.min_height = len_or_auto(value, em)?
+        // `max-content` as a maximum never binds a shrink-to-fit box, so it reads as no maximum.
+        "max-width" => s.max_width = if value == "none" || value == "max-content" { .Auto } else { parse_len(value, em)? }
+        "max-height" => s.max_height = if value == "none" { .Auto } else { parse_len(value, em)? }
+        "position" => {
+            only(value, ["static", "relative", "absolute"])?
+            s.absolute = value == "absolute"
+            s.relative = value == "relative"
+        }
+        "top" => s.inset.top = len_or_auto(value, em)?
+        "right" => s.inset.right = len_or_auto(value, em)?
+        "bottom" => s.inset.bottom = len_or_auto(value, em)?
+        "left" => s.inset.left = len_or_auto(value, em)?
+        "inset" => s.inset = parse_sides(value, em)?
+        "z-index" => s.z = if value == "auto" { 0 } else { number(value)?.to_i32() }
+        "overflow" => {
+            only(value, ["visible", "hidden", "clip"])?
+            s.clip = value != "visible"
+        }
+        "contain" => {
+            only(value, ["none", "paint"])?
+            s.clip = s.clip || value == "paint"
+        }
+        "display" => {
+            s.display = match value {
+                "block" => .Block
+                "flow-root" => .Block
+                "inline" => .Inline
+                "inline-block" => .InlineBlock
+                "flex" => .Flex
+                "inline-flex" => .InlineFlex
+                "grid" => .Grid
+                "none" => .None
+                _ => fail .Unsupported(value.clone())
+            }
+        }
+        "flex" => {
+            let v = split_top(value, ' ')
+            if value == "none" {
+                s.grow = 0.0
+                s.shrink = 0.0
+                s.basis = .Auto
+            } else if v.len() == 0 || v.len() > 3 {
+                fail .Unsupported(value.clone())
+            } else {
+                s.grow = number(v[0])?
+                s.shrink = if v.len() > 1 { number(v[1])? } else { 1.0 }
+                s.basis = if v.len() > 2 { len_or_auto(v[2], em)? } else { .Px(0) }
+            }
+        }
+        "flex-direction" => only(value, ["row"])?
+        "flex-wrap" => only(value, ["nowrap"])?
+        "flex-grow" => s.grow = number(value)?
+        "flex-shrink" => s.shrink = number(value)?
+        "flex-basis" => s.basis = len_or_auto(value, em)?
+        "align-items" => s.align_items = parse_align(value)?
+        "align-self" => s.align_self = parse_align(value)?
+        "justify-content" => s.justify_content = parse_align(value)?
+        "justify-self" => s.justify_self = parse_align(value)?
+        "gap" => {
+            let v = split_top(value, ' ')
+            if v.len() == 0 || v.len() > 2 { fail .Unsupported(value.clone()) }
+            s.row_gap = px_of(v[0], em)?
+            s.column_gap = px_of(v[v.len() - 1], em)?
+        }
+        "row-gap" => s.row_gap = px_of(value, em)?
+        "column-gap" => s.column_gap = px_of(value, em)?
+        "grid-template-columns" => {
+            let v = split_top(value, ' ')
+            if v.len() == 0 || v.len() > 4 { fail .Unsupported(value.clone()) }
+            s.track_count = v.len().to_u32()
+            for i in 0..v.len() { s.tracks[i] = parse_track(v[i], em)? }
+        }
+        "grid-template-rows" => {
+            only(value, ["auto", "1fr 1fr"])?
+            s.rows_fill = value != "auto"
+        }
+        "grid-auto-flow" => only(value, ["row"])?
+        "grid-column" => s.column = parse_lines(value)?
+        "grid-row" => s.row = parse_lines(value)?
+        "vertical-align" => {
+            s.vertical = match value {
+                "baseline" => .Baseline
+                "top" => .Top
+                "bottom" => .Bottom
+                "middle" => .Middle
+                _ => fail .Unsupported(value.clone())
+            }
+        }
+        "object-fit" => {
+            s.fit = match value {
+                "fill" => .Fill
+                "contain" => .Contain
+                "cover" => .Cover
+                _ => fail .Unsupported(value.clone())
+            }
+        }
+        "text-overflow" => {
+            only(value, ["clip", "ellipsis"])?
+            s.ellipsis = value == "ellipsis"
+        }
+        "box-sizing" => only(value, ["border-box"])?
+        "background-clip" => only(value, ["border-box"])?
+        "visibility" => only(value, ["visible"])?
+        "text-align" => only(value, ["start", "left"])?
+        "letter-spacing" => only(value, ["normal", "0"])?
+        "text-indent" => only(value, ["0"])?
+        "box-shadow" => only(value, ["none"])?
+        "transform" => only(value, ["none"])?
+        "filter" => only(value, ["none"])?
+        "outline" => if !value.ends_with(" transparent") { only(value, ["none", "0"])? }
+        // No effect on a still image. Text is always drawn with ligatures and kerning.
+        "text-rendering" => {}
+        "user-select" => {}
+        "cursor" => {}
+        "pointer-events" => {}
+        _ => fail .Unsupported(name.clone())
+    }
+}
+
+fn whole(l: Len, value: str) -> i32 fails { Error } {
+    if l is .Px(v) { return v }
+    fail .Unsupported(value.clone())
+}
+
+fn border_side(value: str, em: f32, side: u64, mut s: Style) fails { Error } {
+    s.border_color[side] = s.color
+    for part in split_top(value, ' ') {
+        if part == "solid" {
+            s.border_solid = true
+        } else if is_size(part) {
+            s.border[side] = px_of(part, em)?
+        } else {
+            s.border_color[side] = parse_color(part, s.color)?
+        }
+    }
+}

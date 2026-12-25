@@ -1,11 +1,20 @@
 /// The WebAssembly entry point.
 namespace er
 
-/// Renders `html` into `out` and returns the PNG's length, or 0 when it fails or does not fit.
+/// Set in the result when `out` holds an error message instead of a PNG.
+const FAILED: u32 = 0x80000000
+
+/// Renders `html` into `out` and returns the PNG's length. On failure `out` holds the reason, and the
+/// result is its length with the top bit set.
 @export("er_render")
 pub fn er_render(html: [u8], mut out: [u8]) -> u32 {
-    let png = render(html) catch { _ => return 0 }
-    if png.len() > out.len() { return 0 }
-    for i in 0..png.len() { out[i] = png[i] }
-    png.len().to_u32()
+    let png = render(html) catch { e => return put(std.bytes.of_str(describe(e)), mut out) | FAILED }
+    if png.len() > out.len() { return put(std.bytes.of_str("the PNG does not fit the output buffer"), mut out) | FAILED }
+    put(png, mut out)
+}
+
+fn put(b: [u8], mut out: [u8]) -> u32 {
+    let n: u64 = std.num.min(b.len(), out.len())
+    for i in 0..n { out[i] = b[i] }
+    n.to_u32()
 }

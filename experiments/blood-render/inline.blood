@@ -144,7 +144,7 @@ fn Layout.prepare(mut l: Layout, kids: Vec<u32>) -> Paragraph {
         }
         if l.doc.fonts[l.doc.nodes[p.items[i].node.to_u64()].font.to_u64()].face is .Some(face) {
             let glyphs = face.shape(p.text[from..p.items[i].to])
-            let scale = s.font_size / face.upem
+            let scale = font_pixels(s.font_size) / face.upem
             for g in glyphs { p.advances[from + g.cluster.to_u64()] = g.advance.to_f32() * scale }
             p.items[i].glyphs = glyphs
         }
@@ -187,7 +187,13 @@ fn Paragraph.width(p: Paragraph, from: u64, to: u64) -> f32 {
 }
 
 /// Rounds a text width up to a layout unit, as Blink's `SnappedWidth` does.
-fn snap(w: f32) -> i32 { (w * UNIT.to_f32()).ceil().to_i32() }
+/// FreeType keeps a font's size in 1/64 pixel and drops the rest, which also shortens every advance.
+pub fn font_pixels(size: f32) -> f32 { (size * 64.0).floor() / 64.0 }
+
+fn snap(w: f32) -> i32 {
+    // The small allowance keeps float error in a sum of advances from adding a whole unit.
+    (w * UNIT.to_f32() - 0.01).ceil().to_i32()
+}
 
 /// Width of consecutive pieces on one line. Pieces of one text item are measured together, and
 /// `trim` leaves out a collapsible space at the end.

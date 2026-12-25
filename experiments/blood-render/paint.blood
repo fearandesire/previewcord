@@ -50,6 +50,7 @@ fn fade(c: Color, opacity: f32) -> Color { Color { a: (c.a.to_f32() * opacity + 
 /// Renders a document to PNG bytes.
 pub fn render(d: [u8]) -> Vec<u8> fails { Error } {
     let l = layout_document(parse_document(d)?, 1280)
+    l.doc.refuse()?
     let top = l.top.to_u64()
     let w = css_ceil(l.frags[top].w)
     let h = css_ceil(l.frags[top].h)
@@ -117,7 +118,22 @@ fn Painter.draw(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, oy: i32,
             if !inside.plain() { inner_rounds.push(inside) }
         }
     }
-    for k in l.frags[i].kids { p.draw(d, l, k, x, y, see, inner_clip, inner_rounds)? }
+    // Siblings only: `core` never needs a z-index to reach past its own parent.
+    let levels: Vec<i32> = []
+    for k in l.frags[i].kids {
+        let z = l.style(l.frags[k.to_u64()].node).z
+        if !is_line && !levels.contains(z) { levels.push(z) }
+    }
+    if levels.len() < 2 {
+        for k in l.frags[i].kids { p.draw(d, l, k, x, y, see, inner_clip, inner_rounds)? }
+        return
+    }
+    levels.sort()
+    for z in levels {
+        for k in l.frags[i].kids {
+            if l.style(l.frags[k.to_u64()].node).z == z { p.draw(d, l, k, x, y, see, inner_clip, inner_rounds)? }
+        }
+    }
 }
 
 fn border_px(s: Style) -> Edges {
@@ -140,9 +156,9 @@ fn Painter.text(mut p: Painter, l: Layout, run: u32, s: Style, x: i32, y: i32, w
     let table = text_table(color)
     let base = device(y + ascent * UNIT)
     let pen = device(x)
-    let size = s.font_size * ZOOM.to_f32()
+    let size = font_pixels(s.font_size * ZOOM.to_f32())
     if l.doc.fonts[l.doc.nodes[node.to_u64()].font.to_u64()].face is .Some(face) {
-        let scale = size / face.upem
+        let scale = font_pixels(s.font_size) * ZOOM.to_f32() / face.upem
         for g in l.runs[r].glyphs {
             p.canvas.glyph(face, g.id, size, pen, base, color, table, clip)
             pen += g.advance.to_f32() * scale

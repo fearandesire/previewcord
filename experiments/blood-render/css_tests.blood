@@ -1,0 +1,42 @@
+/// Plants one thing the engine cannot draw and checks that it is named, not skipped.
+namespace er
+
+/// The error for a page whose only element has this style. It embeds no fonts, so a page the CSS
+/// parser accepts fails with "font:".
+fn error_of(tag: str, style: str) -> str {
+    let html = "<body><div id=\"root\"><$tag style=\"$style\">x</$tag></div></body>"
+    let _ = render(std.bytes.of_str(html)) catch { e => return describe(e) }
+    "drawn"
+}
+
+fn refused(style: str) -> bool { error_of("div", style) == "unsupported: $style" }
+
+test "supported CSS gets past the parser" {
+    assert error_of("div", "color:#fff;width:calm") != error_of("div", "color:#fff;width:10px")
+    assert error_of("div", "color:#fff;width:10px").starts_with("font: ")
+}
+
+test "an unknown property is named" {
+    assert refused("planted-property: 1px")
+}
+
+test "an unknown function is named" {
+    assert refused("width: planted(1px)")
+    assert refused("color: planted(1 2 3)")
+    assert refused("margin: 0 planted(1px)")
+}
+
+test "an unknown value is named" {
+    assert refused("display: planted")
+    assert refused("width: 12planted")
+    assert refused("border: 1px planted red")
+    assert refused("grid-template-columns: 1fr planted")
+}
+
+test "an unknown element is named" {
+    assert error_of("planted", "color:#fff") == "unsupported: <planted>"
+}
+
+test "every problem is listed once" {
+    assert error_of("div", "a: 1;b: 2;a: 1") == "unsupported: a: 1; b: 2"
+}

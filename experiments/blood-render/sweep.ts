@@ -1,54 +1,104 @@
 /* eslint-disable no-console -- experiment output is printed on purpose */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { closeBrowser, screenshotHtml } from "../../packages/png/src/index.ts";
 import { diffPngs } from "../../packages/fidelity/src/diff.ts";
 import { payloadToHtml } from "./html.ts";
 
-/** Draws every message fixture with both engines. Usage: bun sweep.ts OUT_DIR [folder ...] */
-const [out = "dist/sweep", ...only] = process.argv.slice(2);
+/**
+ * Draws every message fixture with both engines and fails when one listed in passing.json no longer
+ * passes. Usage: bun sweep.ts [--update] [OUT_DIR] [folder ...]
+ *
+ * A fixture passes when both pictures have content, are the same size, and differ in under 1% of pixels.
+ */
+const args = process.argv.slice(2);
+const update = args[0] === "--update";
+const [out = join(import.meta.dirname, "dist/sweep"), ...only] = update ? args.slice(1) : args;
 const FIXTURES = join(import.meta.dirname, "../../fixtures");
-const folders = only.length ? only : ["smoke", "classic", "components-v2", "corpus", "coverage"];
+const PASSING = join(import.meta.dirname, "passing.json");
+const LIMIT = 0.01;
 
-const files = folders.flatMap((folder) =>
-	readdirSync(join(FIXTURES, folder), { recursive: true, encoding: "utf8" })
-		.filter((file) => file.endsWith(".json") && !/modal/.test(file))
-		.map((file) => join(folder, file)),
+type Result = { file: string } & (
+	| { status: "pass" | "differs"; size: string; off: string; percent: number }
+	| { status: "refused" | "empty" | "error"; why: string }
 );
 
-for (const file of files.sort()) {
-	const name = file.replace(/\.json$/, "").replaceAll("/", "__");
-	const at = join(out, name);
-	mkdirSync(dirname(at), { recursive: true });
-	let line: Record<string, unknown> = { file: join(dirname(file), basename(file, ".json")) };
+/** Width and height from a PNG header. */
+const sizeOf = (png: Buffer) => `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+
+const draw = (html: string, png: string) =>
+	execFileSync(join(import.meta.dirname, "dist/embed-render"), [html, png], {
+		timeout: 20_000,
+		stdio: ["ignore", "pipe", "pipe"],
+	});
+
+/** Chromium's picture, kept while the HTML stays the same. */
+async function reference(at: string, html: string): Promise<Buffer> {
+	const [page, png] = [`${at}.html`, `${at}.chromium.png`];
+	if (existsSync(png) && existsSync(page) && readFileSync(page, "utf8") === html)
+		return readFileSync(png);
+	const shot = await screenshotHtml(html);
+	writeFileSync(png, shot);
+	writeFileSync(page, html);
+	return shot;
+}
+
+async function compare(file: string, emptySize: string): Promise<Result> {
+	const at = join(out, file.replaceAll("/", "__"));
 	try {
-		const html = await payloadToHtml(join(FIXTURES, file), "noto");
-		writeFileSync(`${at}.html`, html);
-		const reference = await screenshotHtml(html);
-		writeFileSync(`${at}.chromium.png`, reference);
-		const started = performance.now();
-		execFileSync(
-			join(import.meta.dirname, "dist/embed-render"),
-			[`${at}.html`, `${at}.blood.png`],
-			{
-				timeout: 20_000,
-				stdio: ["ignore", "pipe", "pipe"],
-			},
+		const wanted = await reference(at, await payloadToHtml(join(FIXTURES, `${file}.json`), "noto"));
+		if (sizeOf(wanted) === emptySize)
+			return { file, status: "empty", why: "Chromium drew an empty message" };
+		draw(`${at}.html`, `${at}.blood.png`);
+		const { mismatch, width, height, sizeDelta } = diffPngs(
+			readFileSync(`${at}.blood.png`),
+			wanted,
 		);
-		line.ms = Math.round(performance.now() - started);
-		const drawn = readFileSync(`${at}.blood.png`);
-		const { mismatch, width, height, sizeDelta } = diffPngs(drawn, reference);
-		line = {
-			...line,
+		const same = sizeDelta.width === 0 && sizeDelta.height === 0;
+		return {
+			file,
+			status: same && mismatch < LIMIT ? "pass" : "differs",
 			size: `${width}x${height}`,
 			off: `${sizeDelta.width},${sizeDelta.height}`,
 			percent: Number((mismatch * 100).toFixed(3)),
 		};
 	} catch (error) {
 		const { stderr, message } = error as Error & { stderr?: Buffer };
-		line.error = (stderr?.toString().trim() || message).split("\n")[0];
+		const why = (stderr?.toString().trim() || message).split("\n")[0]!;
+		return { file, status: why.startsWith("unsupported: ") ? "refused" : "error", why };
 	}
-	console.log(JSON.stringify(line));
+}
+
+mkdirSync(out, { recursive: true });
+const folders = only.length ? only : ["smoke", "classic", "components-v2", "corpus", "coverage"];
+const files = folders
+	.flatMap((folder) =>
+		readdirSync(join(FIXTURES, folder), { recursive: true, encoding: "utf8" })
+			.filter((file) => file.endsWith(".json") && !/modal/.test(file))
+			.map((file) => join(folder, file.replace(/\.json$/, ""))),
+	)
+	.sort();
+
+writeFileSync(join(out, "empty.json"), JSON.stringify({ author: { name: "" } }));
+const emptySize = sizeOf(
+	await reference(join(out, "empty"), await payloadToHtml(join(out, "empty.json"), "noto")),
+);
+
+const results: Result[] = [];
+for (const file of files) {
+	const result = await compare(file, emptySize);
+	results.push(result);
+	console.log(JSON.stringify(result));
 }
 await closeBrowser();
+
+const passing = results.filter(({ status }) => status === "pass").map(({ file }) => file);
+console.error(`${passing.length} of ${results.length} pass`);
+if (update) writeFileSync(PASSING, `${JSON.stringify(passing, null, "\t")}\n`);
+const expected: string[] = existsSync(PASSING) ? JSON.parse(readFileSync(PASSING, "utf8")) : [];
+const lost = expected.filter((file) => files.includes(file) && !passing.includes(file));
+if (lost.length) {
+	console.error(`no longer passing:\n${lost.join("\n")}`);
+	process.exitCode = 1;
+}
