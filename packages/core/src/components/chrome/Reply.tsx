@@ -3,6 +3,7 @@ import { SPINE_DEFAULT, type RenderContext } from "../../lib/context.js";
 import type { RenderAuthor, RenderMessage } from "../../types.js";
 import { renderMarkdown } from "../../markdown/render.js";
 import { AppTag, Avatar, authorColor } from "./Author.js";
+import { Icon } from "./Icon.js";
 
 const REPLY_LINE = "1.125rem";
 
@@ -106,7 +107,7 @@ export function ReplyPreview({ reply, ctx }: { reply: RenderMessage; ctx: Render
 	);
 }
 
-/** Slash command header: "mira used /play". */
+/** Slash command header: "mira used play", with the command in a chip. */
 export function InteractionHeader({
 	interaction,
 	ctx,
@@ -118,9 +119,21 @@ export function InteractionHeader({
 		<Line ctx={ctx}>
 			<Avatar author={interaction.user} size={16} ctx={ctx} style={{ marginRight: "0.25rem" }} />
 			<DimName author={interaction.user} ctx={ctx} />
-			<span style={{ marginRight: 4 }}>used</span>
-			<span style={{ color: ctx.t["text-link"], fontWeight: 500, flexShrink: 0 }}>
-				/{interaction.name}
+			{" used "}
+			<span
+				style={{
+					display: "inline-flex",
+					alignItems: "center",
+					padding: "0 2px",
+					borderRadius: 3,
+					backgroundColor: ctx.t["mention-background"],
+					color: ctx.t["text-link"],
+					fontWeight: 500,
+					flexShrink: 0,
+				}}
+			>
+				<Icon name="AppCommand" size={10} style={{ marginRight: 3 }} />
+				{interaction.name.replace(/^\//, "")}
 			</span>
 		</Line>
 	);

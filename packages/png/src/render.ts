@@ -12,6 +12,12 @@ export interface HtmlOptions {
 	fontCss?: string;
 }
 
+/** A named problem with a screenshot that still succeeded. */
+export interface RenderWarning {
+	code: "ASSET_TIMEOUT";
+	message: string;
+}
+
 export interface RenderOptions extends BrowserOptions, HtmlOptions {
 	/** Scale factor for the screenshot (default: 2 for retina) */
 	deviceScaleFactor?: number;
@@ -23,6 +29,8 @@ export interface RenderOptions extends BrowserOptions, HtmlOptions {
 	allowAllRemote?: boolean;
 	/** How long to wait for fonts and images before capturing (default: 5000). */
 	assetTimeoutMs?: number;
+	/** Called for each named warning, such as images that did not load before the timeout. */
+	onWarning?: (warning: RenderWarning) => void;
 }
 
 /** A modal callback payload plus the display options a message carries. */
@@ -131,15 +139,21 @@ export async function screenshotHtmlParts(
 				: route.abort("blockedbyclient"),
 		);
 		await page.setContent(stillEmoji(html), { waitUntil: "domcontentloaded" });
-		await page.evaluate(
+		const timedOut = await page.evaluate(
 			async ({ timeoutMs, placeholder }) => {
-				const settled = (async () => {
+				let settled = false;
+				const ready = (async () => {
 					await document.fonts.ready;
 					await Promise.all(
 						Array.from(document.images, (image) => image.decode().catch(() => undefined)),
 					);
 				})();
-				await Promise.race([settled, new Promise((resolve) => setTimeout(resolve, timeoutMs))]);
+				await Promise.race([
+					ready.then(() => {
+						settled = true;
+					}),
+					new Promise((resolve) => setTimeout(resolve, timeoutMs)),
+				]);
 				// A custom emoji that did not load keeps its box, so the layout around it stays true.
 				await Promise.all(
 					Array.from(document.querySelectorAll<HTMLImageElement>('img[data-type="emoji"]'))
@@ -149,9 +163,15 @@ export async function screenshotHtmlParts(
 							return image.decode().catch(() => undefined);
 						}),
 				);
+				return !settled;
 			},
 			{ timeoutMs: assetTimeoutMs, placeholder: EMOJI_PLACEHOLDER },
 		);
+		if (timedOut)
+			opts.onWarning?.({
+				code: "ASSET_TIMEOUT",
+				message: `Fonts or images did not finish loading within ${assetTimeoutMs} ms; the screenshot may be missing them.`,
+			});
 		// Fractional CSS sizes are rounded up by screenshots. Paint the final
 		// fraction with the message surface instead of the default white page.
 		await page.locator("#root").evaluate((element) => {
