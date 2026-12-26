@@ -106,42 +106,61 @@ export function ColorPickerField({ picker, tokens, state, open }: ColorPickerFie
 				style={{
 					...inputFrame(tokens, open && state === "default" ? "focused" : state),
 					display: "flex",
-					alignItems: "center",
+					alignItems: "stretch",
 					minHeight: 40,
-					padding: "0 10px 0 12px",
+					padding: 0,
 					...TEXT["body-md/normal"],
 				}}
 			>
-				<span
-					aria-hidden
-					style={{
-						flexShrink: 0,
-						width: 20,
-						height: 20,
-						marginInlineEnd: 8,
-						borderRadius: 4,
-						...(hex
-							? { backgroundColor: hex, boxShadow: `inset 0 0 0 1px ${tokens["border-subtle"]}` }
-							: {
-									background: `linear-gradient(135deg, transparent calc(50% - 1px), ${tokens["icon-muted"]} calc(50% - 1px), ${tokens["icon-muted"]} calc(50% + 1px), transparent calc(50% + 1px))`,
-									boxShadow: `inset 0 0 0 1.5px ${tokens["icon-muted"]}`,
-								}),
-					}}
-				/>
-				<span
+				<div
 					style={{
 						flex: 1,
 						minWidth: 0,
-						fontVariantNumeric: "tabular-nums",
-						color: hex ? tokens["text-default"] : tokens["text-subtle"],
+						display: "flex",
+						alignItems: "center",
+						gap: 8,
+						padding: "0 4px 0 12px",
 					}}
 				>
-					{hex ?? "Choose a color"}
-				</span>
+					<span
+						aria-hidden
+						style={{
+							flexShrink: 0,
+							width: 20,
+							height: 20,
+							borderRadius: 4,
+							...(hex
+								? { backgroundColor: hex, boxShadow: `inset 0 0 0 1px ${tokens["border-subtle"]}` }
+								: {
+										background: `linear-gradient(135deg, transparent calc(50% - 1px), ${tokens["icon-muted"]} calc(50% - 1px), ${tokens["icon-muted"]} calc(50% + 1px), transparent calc(50% + 1px))`,
+										boxShadow: `inset 0 0 0 1.5px ${tokens["icon-muted"]}`,
+									}),
+						}}
+					/>
+					<span
+						style={{
+							flex: 1,
+							minWidth: 0,
+							fontVariantNumeric: "tabular-nums",
+							color: hex ? tokens["text-default"] : tokens["text-subtle"],
+						}}
+					>
+						{hex ?? "Choose a color"}
+					</span>
+				</div>
 				{hex && picker.required === false && (
 					<span
 						aria-label="Clear selection"
-						style={{ display: "flex", marginInlineEnd: 10, color: tokens["icon-subtle"] }}
+						style={{
+							display: "flex",
+							alignItems: "center",
+							justifyContent: "center",
+							boxSizing: "border-box",
+							width: 24,
+							padding: "0 4px",
+							flexShrink: 0,
+							color: tokens["icon-subtle"],
+						}}
 					>
 						<CircleXIcon size={16} />
 					</span>
@@ -149,6 +168,12 @@ export function ColorPickerField({ picker, tokens, state, open }: ColorPickerFie
 				<span
 					style={{
 						display: "flex",
+						alignItems: "center",
+						justifyContent: "center",
+						boxSizing: "border-box",
+						width: 36,
+						paddingRight: 4,
+						flexShrink: 0,
 						color: tokens["icon-strong"],
 						transform: open ? "rotate(180deg)" : undefined,
 					}}

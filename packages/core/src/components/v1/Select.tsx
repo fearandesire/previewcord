@@ -12,6 +12,7 @@ import { childPath, dpPath } from "../../lib/dpPath.js";
 import type { DiscordTheme } from "../../lib/theme.js";
 import { Emoji } from "../chrome/Emoji.js";
 import { Icon } from "../chrome/Icon.js";
+import { inputFrame, type InputState } from "../modal/tokens.js";
 
 interface SelectProps {
 	select: APISelectMenuComponent;
@@ -19,6 +20,8 @@ interface SelectProps {
 	ctx?: RenderContext;
 	/** JSON path of this node in the payload, written as `data-dp-path`. */
 	path?: string | undefined;
+	/** Set in a modal, where the select fills its field and shows the field's focus or error state. */
+	modal?: { state: InputState } | undefined;
 }
 
 /** One resolved value of an auto-populated select (user, role, mentionable, channel). */
@@ -294,7 +297,7 @@ function EntityRow({
 	);
 }
 
-export function Select({ select, theme = "dark", ctx: given, path }: SelectProps) {
+export function Select({ select, theme = "dark", ctx: given, path, modal }: SelectProps) {
 	const ctx = given ?? createContext({ theme });
 	const { t } = ctx;
 	const disabled = select.disabled === true;
@@ -310,7 +313,9 @@ export function Select({ select, theme = "dark", ctx: given, path }: SelectProps
 
 	// User, role, mentionable and channel selects are searchable, and the client lays those out differently.
 	const showPlaceholder = !hasValue || (open && !isString);
-	const pills = !showPlaceholder && !isString && multi;
+	// An empty multi-select in a modal already has the pills layout, with the placeholder where the pills go.
+	const emptyPills = modal !== undefined && !hasValue && !isString && multi && !open;
+	const pills = emptyPills || (!showPlaceholder && !isString && multi);
 	const ellipsis: React.CSSProperties = {
 		overflow: "hidden",
 		textOverflow: "ellipsis",
@@ -329,7 +334,25 @@ export function Select({ select, theme = "dark", ctx: given, path }: SelectProps
 			};
 
 	let value: React.ReactNode;
-	if (showPlaceholder) {
+	if (emptyPills) {
+		value = (
+			<span style={{ ...area, display: "block", overflow: "hidden", lineHeight: "16px" }}>
+				<span
+					style={{
+						display: "inline-block",
+						height: 32,
+						margin: "4px 0 0 4px",
+						color: t["input-placeholder-text-default"],
+						fontWeight: 400,
+						lineHeight: "32px",
+						verticalAlign: "top",
+					}}
+				>
+					{select.placeholder ?? DEFAULT_PLACEHOLDER}
+				</span>
+			</span>
+		);
+	} else if (showPlaceholder) {
 		value = (
 			<span
 				style={{
@@ -435,7 +458,10 @@ export function Select({ select, theme = "dark", ctx: given, path }: SelectProps
 	const visible = isString ? VISIBLE_ROWS.string : VISIBLE_ROWS.searchable;
 
 	return (
-		<div {...dpPath(path)} style={{ width: 400, maxWidth: "100%", position: "relative" }}>
+		<div
+			{...dpPath(path)}
+			style={{ width: modal ? "100%" : 400, maxWidth: "100%", position: "relative" }}
+		>
 			<div
 				role="combobox"
 				aria-expanded={open}
@@ -457,6 +483,7 @@ export function Select({ select, theme = "dark", ctx: given, path }: SelectProps
 					fontWeight: 500,
 					cursor: disabled ? "not-allowed" : "pointer",
 					opacity: disabled ? 0.5 : 1,
+					...(modal && inputFrame(t, open && modal.state === "default" ? "focused" : modal.state)),
 				}}
 			>
 				{value}

@@ -78,6 +78,12 @@ interface RawFixture {
 }
 
 const IDS = { CHANNEL: "1", BOT: "2", USER: "3", ROLE: "4" } as const;
+/** The names the rival's fixtures resolve those IDs to. */
+const MENTIONS = {
+	channels: { [IDS.CHANNEL]: "general" },
+	users: { [IDS.BOT]: "Testing Application", [IDS.USER]: "elyxirbot" },
+	roles: { [IDS.ROLE]: { name: "Test Role", color: 0xe91e63 } },
+};
 const SELECT_TYPES = new Set<number>([
 	ComponentType.StringSelect,
 	ComponentType.UserSelect,
@@ -227,11 +233,7 @@ export async function rivalMessage(
 					},
 				}
 			: {}),
-		mentions: {
-			channels: { [IDS.CHANNEL]: "general" },
-			users: { [IDS.BOT]: "Testing Application", [IDS.USER]: "elyxirbot" },
-			roles: { [IDS.ROLE]: { name: "Test Role", color: 0xe91e63 } },
-		},
+		mentions: MENTIONS,
 	} as RenderMessage;
 	return { data, grouped };
 }
@@ -252,6 +254,7 @@ export async function rivalModal(rivalDir: string, sourceCase: SourceCase): Prom
 		modal,
 		theme: "ash",
 		application: { name: "Testing Application" },
+		mentions: MENTIONS,
 		...(Object.keys(errors).length ? { state: { errors } } : {}),
 	};
 }
@@ -984,7 +987,7 @@ function mapModal(modal: ModalProps["modal"], selector: string, index: number): 
 		const tag = tags[index];
 		return tag
 			? mapped(
-					at(tag.entry.path, "> div > div > div > span", 0, tag.option.label),
+					at(tag.entry.path, "> div > span:first-child > span", 0, tag.option.label),
 					"modal selected string-option tag",
 				)
 			: excluded("modal selected tag does not exist");
@@ -1004,19 +1007,52 @@ function mapModal(modal: ModalProps["modal"], selector: string, index: number): 
 		const row = defaults[index];
 		return row
 			? mapped(
-					at(row.entry.path, "> div > div > div > span > span", 0, row.option.label),
+					at(row.entry.path, "> div > span:first-child > span", 0, row.option.label),
 					"modal selected option label",
 				)
 			: excluded("modal selected option label does not exist");
 	}
-	if (selector === ".value-icon")
-		return excluded(
-			"previewcord's modal select does not resolve default_values, so there is no selected value icon",
+	if (selector === ".value-icon" || selector === ".select .clear") {
+		const rows = modalControls(modal, SELECT_TYPES).filter(
+			(row) => (row.component.max_values ?? 1) === 1 && row.component.default_values?.length,
 		);
-	if (selector === ".select .clear")
-		return excluded("previewcord's modal select has no clear control");
-	if (selector === ".pill-item" || selector === ".pills-input")
-		return excluded("previewcord's modal select does not resolve default_values into pills");
+		const clear = selector === ".select .clear";
+		return rows[index]
+			? mapped(
+					at(
+						rows[index].path,
+						clear ? "> div > span:last-child svg" : "> div > span:first-child > *:first-child",
+						clear ? 0 : undefined,
+					),
+					clear ? "modal single-value clear icon" : "modal selected value icon",
+				)
+			: excluded("modal selected value does not exist");
+	}
+	if (selector === ".pill-item") {
+		const pills = modalControls(modal, SELECT_TYPES).flatMap((entry) =>
+			(entry.component.max_values ?? 1) > 1
+				? (entry.component.default_values ?? []).map((value: { id: string; type: string }) => ({
+						entry,
+						value,
+					}))
+				: [],
+		);
+		const pill = pills[index];
+		return pill
+			? mapped(
+					at(pill.entry.path, "> div > span:first-child > span", 0, resolvedEntity(pill.value)),
+					"modal selected entity pill",
+				)
+			: excluded("modal entity pill does not exist");
+	}
+	if (selector === ".pills-input") {
+		const rows = modalControls(modal, SELECT_TYPES).filter(
+			(row) => (row.component.max_values ?? 1) > 1 && row.component.default_values?.length,
+		);
+		return rows[index]
+			? mapped(at(rows[index].path, "input"), "modal multi-select, the input after the pills")
+			: excluded("modal pills input does not exist");
+	}
 	if (selector === ".m-option") {
 		const rows = modalOptions(modal);
 		return rows[index]
