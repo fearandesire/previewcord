@@ -102,6 +102,8 @@ Rendering waits up to 5 seconds for fonts and images (`--asset-timeout <ms>` cha
 
 ### Mention highlight
 
+Dates and times are drawn in en-US. Add `"locale": "en-GB"` to the payload for day-first dates and a 24-hour clock.
+
 A message that mentions the viewer gets Discord's mention background and left bar. Pass `--mentioned` (or `"mentioned": true` in the payload) to draw it; it wins over the ephemeral look. Without the flag it is derived only where the payload makes it certain: an ephemeral reply that mentions the interaction user, or `@everyone`/`@here` that `allowed_mentions` does not suppress.
 
 ### Attached files
