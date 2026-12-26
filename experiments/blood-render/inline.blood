@@ -166,11 +166,22 @@ fn Layout.prepare(mut l: Layout, kids: Vec<u32>) -> Paragraph {
             }
             let glyphs = face.shape(p.text[from..p.items[i].to], s.spacing == 0.0)
             let scale = font_pixels(s.font_size) / face.upem
-            for g in glyphs {
-                let cp = p.text[from + g.cluster.to_u64()]
-                if g.id == 0 && !is_unseen(cp) { l.doc.reject("a character the fonts lack: ${char_name(cp)}") }
+            for j in 0..glyphs.len() {
+                let at = from + glyphs[j].cluster.to_u64()
+                let cp = p.text[at]
+                if glyphs[j].id == 0 && !is_unseen(cp) {
+                    if l.doc.nodes[p.items[i].node.to_u64()].fallback_font is .Some(f) && l.doc.fonts[f.to_u64()].face is .Some(other) {
+                        let id = other.glyph_of(cp)
+                        if id != 0 {
+                            glyphs[j].id = id
+                            glyphs[j].fallback = true
+                            glyphs[j].advance = (other.advances[id.to_u64()].to_f32() * face.upem / other.upem).round().to_i32()
+                        }
+                    }
+                    if glyphs[j].id == 0 { l.doc.reject("a character the fonts lack: ${char_name(cp)}") }
+                }
+                p.advances[at] = glyphs[j].advance.to_f32() * scale + s.spacing
             }
-            for g in glyphs { p.advances[from + g.cluster.to_u64()] = g.advance.to_f32() * scale + s.spacing }
             p.items[i].glyphs = glyphs
         }
     }

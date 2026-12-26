@@ -487,7 +487,12 @@ fn Layout.absolute(mut l: Layout, id: u32, parent: u32, ps: Style, still_x: i32,
     y += s.translate_y
     if s.center_transform { x -= l.frags[k].w / 2; y -= l.frags[k].h / 2 }
     l.place(kid, x, y)
-    l.frags[p].kids.push(kid)
+    let pos = l.frags[p].kids.len()
+    for i in 0..pos {
+        let sibling = l.frags[l.frags[p].kids[i].to_u64()].node
+        if sibling > id && l.style(sibling).relative { pos = i; break }
+    }
+    l.frags[p].kids.insert(pos, kid) catch { std.NotFound { .. } => l.doc.reject("absolute child position") }
 }
 
 /// Row flexbox. Returns the content height.
@@ -495,7 +500,8 @@ fn Layout.flex(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
     let s = l.style(id)
     let kids = l.flow_kids(id)
     if kids.is_empty() { return 0 }
-    if !s.wrap { return l.flex_line(id, me, e, inner, cross, kids, 0) }
+    let minimum = if s.min_height is .Px(m) { m - e.top - e.bottom } else { 0 }
+    if !s.wrap { return l.flex_line(id, me, e, inner, cross, kids, 0, minimum) }
     let lines: Vec<Vec<u32>> = []
     let line: Vec<u32> = []
     let used: i32 = 0
@@ -516,7 +522,7 @@ fn Layout.flex(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
     let y: i32 = 0
     for i in 0..lines.len() {
         if i > 0 { y += s.row_gap }
-        y += l.flex_line(id, me, e, inner, if lines.len() == 1 { cross } else { Option<i32>.None }, lines[i], y)
+        y += l.flex_line(id, me, e, inner, if lines.len() == 1 { cross } else { Option<i32>.None }, lines[i], y, if lines.len() == 1 { minimum } else { 0 })
     }
     y
 }
@@ -591,7 +597,7 @@ fn Layout.column(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, height:
 }
 
 /// One line of a row flexbox, `top` below the content edge. Returns the line's height.
-fn Layout.flex_line(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Option<i32>, kids: Vec<u32>, top: i32) -> i32 {
+fn Layout.flex_line(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Option<i32>, kids: Vec<u32>, top: i32, min_line: i32) -> i32 {
     let s = l.style(id)
     let n = kids.len()
     let basis: Vec<i32> = []
@@ -654,7 +660,6 @@ fn Layout.flex_line(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cros
         line_first = std.num.max(line_first, m.top + l.baseline(f, true))
         used += sizes[i]
     }
-    let min_line = if !s.wrap && s.min_height is .Px(minimum) { minimum - e.top - e.bottom } else { 0 }
     let line = cross ?? std.num.max(tallest, min_line)
     let x = e.left
     let between: i32 = 0
@@ -972,6 +977,6 @@ pub fn layout_document(move doc: Doc, viewport: i32) -> Layout {
     let l = Layout { doc, frags: [], runs: [], lines: Set.new(), within: .None, line: 0, top: 0 }
     let root = l.doc.root
     let width = l.fit_width(root, viewport * UNIT)
-    l.top = l.box(root, width, .None)
+    l.top = l.box(root, ((width + UNIT - 1) / UNIT) * UNIT, .None)
     l
 }

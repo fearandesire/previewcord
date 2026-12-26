@@ -19,8 +19,10 @@ const args = process.argv.slice(2);
 const update = args[0] === "--update";
 const [dir = join(import.meta.dirname, "dist/sweep"), ...only] = update ? args.slice(1) : args;
 const host = process.env.HOST_TEXT === "1";
-const out = host ? join(dir, "host-default") : dir;
-if (update && (host || only.length)) throw new Error("--update needs the full neutral sweep");
+const referenceDir = process.env.BLOOD_SYMBOL_FONT ? join(dir, "symbols") : dir;
+const out = host ? join(referenceDir, "host-default") : referenceDir;
+if (update && (host || only.length || process.env.BLOOD_SYMBOL_FONT))
+	throw new Error("--update needs the full neutral sweep with default fonts");
 /** Playwright names only the full browser's path, but runs the headless shell beside it on Linux. */
 function headlessShell(): string {
 	const shell = chromium

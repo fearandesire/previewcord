@@ -69,6 +69,7 @@ pub struct Style {
     weight: u32
     italic: bool
     family: u32
+    fallback: Option<u32> = .None
     line_height: LineHeight
     space: Space
     break_word: bool
@@ -225,6 +226,7 @@ fn Style.inherit(parent: Style) -> Style {
         weight: parent.weight
         italic: parent.italic
         family: parent.family
+        fallback: parent.fallback
         line_height: parent.line_height
         space: parent.space
         break_word: parent.break_word
@@ -249,6 +251,7 @@ pub struct Node {
     text: str
     is_text: bool
     font: u32 = 0
+    fallback_font: Option<u32> = .None
     /// Byte range of an `<img>` source, or of a whole `<svg>` element.
     src: (u64, u64)
     /// Width and height an image has on its own, in layout units, or zero when unknown.
@@ -508,11 +511,22 @@ fn load_fonts(d: [u8], mut doc: Doc) fails { Error } {
         if tag == "img" || tag == "svg" || tag == "br" { continue }
         let f = pick_font(doc, doc.nodes[i].style)
         doc.nodes[i].font = f.to_u32()
-        if doc.fonts[f].face.is_some() { continue }
-        let src = doc.fonts[f].src
-        let bytes = decode_base64(d[src.0..src.1])?
-        doc.fonts[f].face = .Some(load_woff2(bytes)?)
+        load_face(d, mut doc, f)?
+        if doc.nodes[i].is_text && doc.nodes[i].style.fallback is .Some(family) {
+            let style = doc.nodes[i].style
+            style.family = family
+            let next = pick_font(doc, style)
+            doc.nodes[i].fallback_font = .Some(next.to_u32())
+            load_face(d, mut doc, next)?
+        }
     }
+}
+
+fn load_face(d: [u8], mut doc: Doc, f: u64) fails { Error } {
+    if doc.fonts[f].face.is_some() { return }
+    let src = doc.fonts[f].src
+    let bytes = decode_base64(d[src.0..src.1])?
+    doc.fonts[f].face = .Some(load_woff2(bytes)?)
 }
 
 fn decode_base64(b: [u8]) -> Vec<u8> fails { Error } {
@@ -584,6 +598,11 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
         // Size attributes count only where the style sets nothing.
         if style.width == .Auto && wide != "" { attribute("width", wide, mut style, mut doc)? }
         if style.height == .Auto && tall != "" { attribute("height", tall, mut style, mut doc)? }
+        if tag == "button" && style.display == .Inline {
+            style.display = .InlineFlex
+            style.align_items = .Center
+            style.justify_content = .Center
+        }
         if tag == "svg" {
             if style.width == .Auto || style.height == .Auto { doc.reject("<svg> without a width and height") }
             let end = (find(d, "</svg>", at) ?? d.len()) + 6

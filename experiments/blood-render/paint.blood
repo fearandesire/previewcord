@@ -185,10 +185,14 @@ fn Painter.decorate(mut p: Painter, s: Style, r: Round, e: Edges, opacity: f32, 
         let colors: [Color; 4] = [fade(s.border_color[0], opacity), fade(s.border_color[1], opacity), fade(s.border_color[2], opacity), fade(s.border_color[3], opacity)]
         p.canvas.border(r, e, colors, clip)
     }
-    if s.inset_width > 0 || s.outline_width > 0 {
-        let width = device(std.num.max(s.inset_width, s.outline_width)).round().to_i32()
-        let color = if s.outline_width > 0 { s.outline_color } else { s.inset_color }
-        p.canvas.border(r, Edges { top: width, bottom: width, left: width, right: width }, [fade(color, opacity); 4], clip)
+    if s.inset_width > 0 {
+        let width = device(s.inset_width).round().to_i32()
+        p.canvas.border(r, Edges { top: width, bottom: width, left: width, right: width }, [fade(s.inset_color, opacity); 4], clip)
+    }
+    if s.outline_width > 0 {
+        let width = device(s.outline_width).round().to_i32()
+        let outer = if s.outline_offset == 0 { r.inner(Edges { top: -width, bottom: -width, left: -width, right: -width }) } else { r }
+        p.canvas.border(outer, Edges { top: width, bottom: width, left: width, right: width }, [fade(s.outline_color, opacity); 4], clip)
     }
 }
 
@@ -208,7 +212,11 @@ fn Painter.text(mut p: Painter, l: Layout, run: u32, s: Style, x: i32, y: i32, w
     if l.doc.fonts[l.doc.nodes[node.to_u64()].font.to_u64()].face is .Some(face) {
         let scale = font_pixels(s.font_size) * ZOOM.to_f32() / face.upem
         for g in l.runs[r].glyphs {
-            p.canvas.glyph(face, g.id, size, pen, base, color, table, clip)
+            if g.fallback && l.doc.nodes[node.to_u64()].fallback_font is .Some(f) && l.doc.fonts[f.to_u64()].face is .Some(other) {
+                p.canvas.glyph(other, g.id, size, pen, base, color, table, clip)
+            } else {
+                p.canvas.glyph(face, g.id, size, pen, base, color, table, clip)
+            }
             pen += g.advance.to_f32() * scale + s.spacing * ZOOM.to_f32()
         }
     }

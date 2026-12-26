@@ -70,10 +70,22 @@ async function readInput(path: string): Promise<RenderMessage | RenderModal> {
 export async function payloadToHtml(payloadPath: string, fonts: FontSet): Promise<string> {
 	const fontCss = fonts === "noto" ? notoFontCss() : await loadCachedFontCss();
 	if (!fontCss) throw new Error("no cached fonts: run `previewcord fonts` or use --fonts noto");
+	const fallback = process.env.BLOOD_SYMBOL_FONT;
+	const symbols = fallback
+		? `@font-face{font-family:"Preview symbols";font-style:normal;font-weight:400;src:url(${dataUrl(readFileSync(fallback), "font/woff2")}) format("woff2")}`
+		: "";
 	const input = await readInput(payloadPath);
 	const html =
 		"modal" in input
-			? await renderModalToHtml(input, { fontCss })
-			: await renderMessageToHtml(input, { fontCss });
-	return html.replace(/src="https?:\/\/[^"]*"/g, () => `src="${asset(STAND_IN)}"`);
+			? await renderModalToHtml(input, { fontCss: fontCss + symbols })
+			: await renderMessageToHtml(input, { fontCss: fontCss + symbols });
+	const page = fallback
+		? html.replace(/ style="[^"]*"/g, (style) =>
+				style.replace(
+					/font-family:&quot;gg (?:sans|mono)&quot;,/g,
+					"$& &quot;Preview symbols&quot;,",
+				),
+			)
+		: html;
+	return page.replace(/src="https?:\/\/[^"]*"/g, () => `src="${asset(STAND_IN)}"`);
 }
