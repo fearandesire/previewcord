@@ -137,7 +137,7 @@ function Header({ data, ctx }: { data: RenderMessage; ctx: RenderContext }) {
 			{sent && (
 				<time
 					dateTime={sent.toISOString()}
-					title={formatFull(sent, ctx.time.timeZone)}
+					title={formatFull(sent, ctx.time.timeZone, ctx.time.locale)}
 					style={{
 						display: "inline-block",
 						marginLeft: author.bot ? "0.5rem" : "0.25rem",
@@ -343,7 +343,7 @@ function MessageItem({
 						})}
 					{edited && (
 						<span
-							title={formatFull(edited, ctx.time.timeZone)}
+							title={formatFull(edited, ctx.time.timeZone, ctx.time.locale)}
 							style={{
 								display: "inline-block",
 								verticalAlign: "top",

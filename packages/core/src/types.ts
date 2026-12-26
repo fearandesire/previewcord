@@ -113,6 +113,8 @@ export interface RenderMessage {
 	now?: string;
 	/** IANA time zone for every rendered time. Defaults to UTC. */
 	timeZone?: string;
+	/** Language of the date and time formats. Defaults to en-US. */
+	locale?: "en-US" | "en-GB";
 	theme?: DiscordTheme;
 	/** Screenshot-calibrated refreshed Discord controls; default preserves legacy styling. */
 	appearance?: "legacy" | "refresh";

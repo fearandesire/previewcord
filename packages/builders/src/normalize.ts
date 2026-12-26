@@ -29,6 +29,7 @@ const DISPLAY_KEYS = [
 	"timestamp",
 	"now",
 	"timeZone",
+	"locale",
 	"preview",
 ] as const;
 /** Display keys that are also embed fields, so a bare embed keeps them. */
