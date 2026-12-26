@@ -127,6 +127,8 @@ describe("mention highlight", () => {
 		};
 		expect(isMentioned(ephemeralMention)).toBe(true);
 		expect(isMentioned({ ...ephemeralMention, flags: 0 })).toBe(false);
+		expect(isMentioned({ ...ephemeralMention, content: "Hi `<@3>`" })).toBe(false);
+		expect(isMentioned({ ...ephemeralMention, content: "```\n<@3>\n```" })).toBe(false);
 		expect(isMentioned({ ...base, content: "Heads up @everyone" })).toBe(true);
 		expect(isMentioned({ ...base, content: "Heads up @here" })).toBe(true);
 		expect(isMentioned({ ...base, content: "hi", mention_everyone: true })).toBe(true);

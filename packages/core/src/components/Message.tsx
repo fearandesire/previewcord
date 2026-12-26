@@ -42,6 +42,16 @@ function parseTime(iso: string | null | undefined): Date | undefined {
 	return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
+function hasUserMention(nodes: unknown[], id: string): boolean {
+	return nodes.some((raw) => {
+		if (!raw || typeof raw !== "object") return false;
+		const node = raw as { type?: string; id?: string; children?: unknown[]; items?: unknown[][] };
+		if (node.type === "userMention" && node.id === id) return true;
+		if (Array.isArray(node.children) && hasUserMention(node.children, id)) return true;
+		return Array.isArray(node.items) && node.items.some((item) => hasUserMention(item, id));
+	});
+}
+
 function hasEveryoneMention(nodes: unknown[]): boolean {
 	return nodes.some((raw) => {
 		if (!raw || typeof raw !== "object") return false;
@@ -62,7 +72,7 @@ export function isMentioned(data: RenderMessage): boolean {
 	if (typeof data.content !== "string") return false;
 	const ephemeral = Boolean((data.flags ?? 0) & EPHEMERAL);
 	const viewer = data.interaction?.user?.id;
-	if (ephemeral && viewer && new RegExp(`<@!?${viewer}>`).test(data.content)) return true;
+	if (ephemeral && viewer && hasUserMention(parse(data.content), viewer)) return true;
 	if (data.mention_everyone !== undefined) return data.mention_everyone;
 	if (
 		data.allowed_mentions?.parse &&
