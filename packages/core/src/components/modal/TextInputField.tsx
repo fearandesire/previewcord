@@ -48,9 +48,10 @@ export function TextInputField({ input, tokens, state }: TextInputFieldProps) {
 		<div style={{ ...frame, ...TEXT["body-md/normal"] }}>
 			<div
 				style={{
-					minHeight: 20 * 3,
+					minHeight: 21 * 3,
 					boxSizing: "content-box",
-					padding: "12px 10px",
+					padding: "12px 10px 13px",
+					lineHeight: "21px",
 					color: textColor,
 					whiteSpace: "pre-wrap",
 					overflowWrap: "anywhere",

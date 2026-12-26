@@ -42,6 +42,8 @@ export interface RenderModal {
 	state?: { focused?: string; open?: string; errors?: Record<string, string> };
 	/** The app shown in the modal header, where the Modal component draws one. */
 	application?: { name: string; icon?: string };
+	/** Names for the users, roles and channels that selects default to. */
+	mentions?: RenderMessage["mentions"];
 }
 
 const DEFAULT_HOSTS = ["cdn.discordapp.com", "media.discordapp.net"];
