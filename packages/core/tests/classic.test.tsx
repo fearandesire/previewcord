@@ -1,12 +1,17 @@
 import { describe, expect, it } from "bun:test";
-import { ButtonStyle, ComponentType } from "discord-api-types/v10";
+import { AllowedMentionsTypes, ButtonStyle, ComponentType } from "discord-api-types/v10";
 import { renderToStaticMarkup } from "react-dom/server";
 import { formatFileSize } from "../src/lib/fileSize.js";
 import { pollTimeLeft } from "../src/components/classic/Poll.js";
-import { continuesGroup, Message, MessageList } from "../src/components/Message.js";
+import { continuesGroup, isMentioned, Message, MessageList } from "../src/components/Message.js";
 import { fitMedia, groupEmbeds } from "../src/components/v1/Embed.js";
 import { fileIconKind } from "../src/lib/fileIcons.js";
-import { formatCalendar, formatMarkdownTimestamp, formatRelative } from "../src/lib/time.js";
+import {
+	formatCalendar,
+	formatHeader,
+	formatMarkdownTimestamp,
+	formatRelative,
+} from "../src/lib/time.js";
 import { parseAnsi } from "../src/markdown/ansi.js";
 import type { RenderMessage } from "../src/types.js";
 
@@ -15,7 +20,7 @@ const author = { name: "Echo", bot: true };
 
 describe("time formats", () => {
 	const now = new Date("2026-12-21T21:00:00Z");
-	it("formats calendar, markdown timestamp and relative times", () => {
+	it("formats calendar, header, markdown timestamp and relative times", () => {
 		expect(formatCalendar(new Date("2026-12-21T19:41:00Z"), { now, ...UTC })).toBe(
 			"Today at 7:41 PM",
 		);
@@ -23,7 +28,14 @@ describe("time formats", () => {
 			"Yesterday at 8:05 AM",
 		);
 		expect(formatCalendar(new Date("2026-11-02T15:04:00Z"), { now, ...UTC })).toBe(
-			"11/02/2026 3:04 PM",
+			"11/02/2026, 3:04 PM",
+		);
+		expect(formatHeader(new Date("2026-12-21T19:41:00Z"), { now, ...UTC })).toBe("7:41 PM");
+		expect(formatHeader(new Date("2026-12-20T08:05:00Z"), { now, ...UTC })).toBe(
+			"Yesterday at 8:05 AM",
+		);
+		expect(formatHeader(new Date("2026-11-02T15:04:00Z"), { now, ...UTC })).toBe(
+			"11/02/2026, 3:04 PM",
 		);
 		const date = new Date("2026-12-26T16:41:00Z");
 		const out = (style: string) => formatMarkdownTimestamp(date, style, { now, ...UTC });
@@ -31,8 +43,8 @@ describe("time formats", () => {
 		expect(out("T")).toBe("4:41:00 PM");
 		expect(out("d")).toBe("12/26/2026");
 		expect(out("D")).toBe("December 26, 2026");
-		expect(out("f")).toBe("December 26, 2026 4:41 PM");
-		expect(out("F")).toBe("Saturday, December 26, 2026 4:41 PM");
+		expect(out("f")).toBe("December 26, 2026 at 4:41 PM");
+		expect(out("F")).toBe("Saturday, December 26, 2026 at 4:41 PM");
 		expect(out("R")).toBe("in 5 days");
 		expect(formatRelative(new Date(now.getTime() - 30_000), now)).toBe("a few seconds ago");
 		expect(formatRelative(new Date(now.getTime() - 50 * 60_000), now)).toBe("an hour ago");
@@ -42,8 +54,9 @@ describe("time formats", () => {
 		expect(formatCalendar(new Date("2026-12-21T19:41:00Z"), { now: instant })).toBe(
 			"Today at 7:41 PM",
 		);
+		expect(formatHeader(new Date("2026-12-21T19:41:00Z"), { now: instant })).toBe("7:41 PM");
 		expect(formatMarkdownTimestamp(new Date("2026-12-26T16:41:00Z"), "F", { now: instant })).toBe(
-			"Saturday, December 26, 2026 4:41 PM",
+			"Saturday, December 26, 2026 at 4:41 PM",
 		);
 	});
 	it("ignores the host time zone when formatting", () => {
@@ -57,6 +70,99 @@ describe("time formats", () => {
 			{ env: { ...process.env, TZ: "America/New_York" } },
 		);
 		expect(proc.stdout.toString().trim()).toBe("Today at 7:41 PM");
+	});
+});
+
+describe("message header", () => {
+	const base: RenderMessage = {
+		author,
+		content: "x",
+		timestamp: "2026-12-21T19:41:00Z",
+		now: "2026-12-21T21:00:00Z",
+		timeZone: "UTC",
+	};
+	it("shows the time alone for today and a comma-joined date otherwise", () => {
+		const today = renderToStaticMarkup(<Message data={base} />);
+		expect(today).toContain(">7:41 PM</time>");
+		expect(today).not.toContain("Today at");
+		const older = renderToStaticMarkup(
+			<Message data={{ ...base, timestamp: "2026-11-02T15:04:00Z" }} />,
+		);
+		expect(older).toContain(">11/02/2026, 3:04 PM</time>");
+	});
+});
+
+describe("mention highlight", () => {
+	const base: RenderMessage = {
+		author,
+		content: "hi",
+		timestamp: "2026-12-21T19:41:00Z",
+		now: "2026-12-21T21:00:00Z",
+		timeZone: "UTC",
+	};
+	const mentionBg = "background-color:rgb(248 163 0 / 0.078)";
+	const mentionBar = "background-color:#ea9800";
+	const ephemeralBg = "background-color:rgb(88 101 242 / 0.05)";
+	const ephemeralBar = "background-color:#5865f2";
+	it("draws the mention background and bar from an explicit flag, winning over ephemeral", () => {
+		const explicit = renderToStaticMarkup(<Message data={{ ...base, mentioned: true }} />);
+		expect(explicit).toContain(mentionBg);
+		expect(explicit).toContain(mentionBar);
+		const both = renderToStaticMarkup(<Message data={{ ...base, flags: 64, mentioned: true }} />);
+		expect(both).toContain(mentionBg);
+		expect(both).toContain(mentionBar);
+		expect(both).not.toContain(ephemeralBg);
+		expect(both).not.toContain(ephemeralBar);
+		expect(both).toContain("Only you can see this");
+		const ephemeral = renderToStaticMarkup(<Message data={{ ...base, flags: 64 }} />);
+		expect(ephemeral).toContain(ephemeralBg);
+		expect(ephemeral).toContain(ephemeralBar);
+	});
+	it("derives the highlight only where the payload makes it certain", () => {
+		const ephemeralMention: RenderMessage = {
+			...base,
+			flags: 64,
+			content: "Hey <@3>, this reply mentions you.",
+			interaction: { name: "vis-ephemeral-mention", user: { name: "elyxirbot", id: "3" } },
+		};
+		expect(isMentioned(ephemeralMention)).toBe(true);
+		expect(isMentioned({ ...ephemeralMention, flags: 0 })).toBe(false);
+		expect(isMentioned({ ...ephemeralMention, content: "Hi `<@3>`" })).toBe(false);
+		expect(isMentioned({ ...ephemeralMention, content: "```\n<@3>\n```" })).toBe(false);
+		expect(isMentioned({ ...base, content: "Heads up @everyone" })).toBe(true);
+		expect(isMentioned({ ...base, content: "Heads up @here" })).toBe(true);
+		expect(isMentioned({ ...base, content: "hi", mention_everyone: true })).toBe(true);
+		expect(isMentioned({ ...base, content: "Heads up @everyone", mention_everyone: false })).toBe(
+			false,
+		);
+		expect(
+			isMentioned({
+				...base,
+				content: "Heads up @everyone",
+				allowed_mentions: { parse: [AllowedMentionsTypes.User] },
+			}),
+		).toBe(false);
+		expect(isMentioned({ ...base, content: "`@everyone`" })).toBe(false);
+		expect(isMentioned({ ...base, content: "Heads up @everyone", mentioned: false })).toBe(false);
+	});
+});
+
+describe("interaction header", () => {
+	it("draws the command as a chip with an icon and no slash", () => {
+		const html = renderToStaticMarkup(
+			<Message
+				data={{
+					author,
+					content: "x",
+					interaction: { name: "vis-public", user: { name: "elyxirbot" } },
+				}}
+			/>,
+		);
+		expect(html).toContain(">vis-public<");
+		expect(html).not.toContain("/vis-public");
+		expect(html).toContain("background-color:rgb(88 101 242 / 0.239)");
+		expect(html).toContain("color:#4d96ee");
+		expect(html).toMatch(/<svg[^>]*width="10"[^>]*height="10"/);
 	});
 });
 
@@ -101,6 +207,18 @@ describe("embeds", () => {
 			{ url: "https://other.test", image: { url: "https://a.test/3.png" } },
 		]);
 		expect(groups.map((g) => g.images.length)).toEqual([2, 1]);
+	});
+	it("joins an embed footer timestamp with a comma", () => {
+		const html = renderToStaticMarkup(
+			<Message
+				data={{
+					embeds: [{ title: "x", timestamp: "2025-12-06T05:46:40.000Z" }],
+					now: "2026-12-21T21:00:00Z",
+					timeZone: "UTC",
+				}}
+			/>,
+		);
+		expect(html).toContain("12/06/2025, 5:46 AM");
 	});
 	it("treats color 0xFFFFFF as no color", () => {
 		const html = renderToStaticMarkup(

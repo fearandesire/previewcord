@@ -6,7 +6,7 @@ export {
 	screenshotHtml,
 	screenshotHtmlParts,
 } from "./render.js";
-export type { HtmlOptions, RenderModal, RenderOptions } from "./render.js";
+export type { HtmlOptions, RenderModal, RenderOptions, RenderWarning } from "./render.js";
 
 export {
 	discoverFontFaces,

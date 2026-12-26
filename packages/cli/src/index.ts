@@ -8,6 +8,7 @@ import {
 	screenshotHtml,
 	screenshotHtmlParts,
 	type RenderOptions,
+	type RenderWarning,
 } from "@previewcord/png";
 import {
 	RULES,
@@ -58,6 +59,7 @@ export {
 	loadCachedFontCss,
 	stylesheetUrls,
 } from "@previewcord/png";
+export type { RenderWarning };
 export type {
 	CachedFontFace,
 	DownloadFontsOptions,
@@ -93,6 +95,10 @@ export interface PreviewOptions extends AttachmentOptions {
 	/** Download a headless Chromium when none is installed (default false; the CLI turns it on). */
 	installBrowser?: boolean;
 	onInstall?: (message: string) => void;
+	/** Draw the mention highlight (background and left bar) on the message. */
+	mentioned?: boolean;
+	/** How long to wait for fonts and images before capturing (default 5000). */
+	assetTimeoutMs?: number;
 }
 
 export interface PreviewResult {
@@ -105,6 +111,8 @@ export interface PreviewResult {
 	validation: ValidationResult;
 	/** How the input was interpreted (unwrapped interaction response, builder, etc). */
 	notes: string[];
+	/** Named problems with a screenshot that still succeeded, such as images that timed out. */
+	warnings: RenderWarning[];
 }
 
 export const MOBILE_WIDTH = 390;
@@ -156,13 +164,14 @@ function attachmentList(declared: RenderAttachment[], files: UploadedFile[]): Re
 }
 
 /** Normalize, attach files and validate: what every renderer below starts from. */
-async function prepare(input: unknown, options: AttachmentOptions) {
+async function prepare(input: unknown, options: AttachmentOptions & { mentioned?: boolean }) {
 	const normalized = normalize(input);
 	const attached = await resolveAttachments(normalized, options);
 	if (normalized.kind === "message") {
 		const { message } = normalized;
 		normalized.message = {
 			...message,
+			...(options.mentioned !== undefined && { mentioned: options.mentioned }),
 			files: attached.files,
 			attachments: attachmentList(message.attachments ?? [], attached.files),
 			...(message.components && {
@@ -207,7 +216,11 @@ function openSelect(normalized: Normalized, options: PreviewOptions): string | u
 		: normalized.display.state?.open;
 }
 
-function renderOptions(options: PreviewOptions, width: number | undefined): RenderOptions {
+function renderOptions(
+	options: PreviewOptions,
+	width: number | undefined,
+	onWarning?: (warning: RenderWarning) => void,
+): RenderOptions {
 	return {
 		deviceScaleFactor: options.scale ?? 2,
 		viewportWidth: options.mobile ? MOBILE_WIDTH : Math.max(1280, (width ?? 0) + 64),
@@ -215,6 +228,8 @@ function renderOptions(options: PreviewOptions, width: number | undefined): Rend
 		allowRemoteHosts: Array.isArray(options.allowRemote) ? options.allowRemote : [],
 		...(options.installBrowser !== undefined && { installBrowser: options.installBrowser }),
 		...(options.onInstall && { onInstall: options.onInstall }),
+		...(options.assetTimeoutMs !== undefined && { assetTimeoutMs: options.assetTimeoutMs }),
+		...(onWarning && { onWarning }),
 	};
 }
 
@@ -283,7 +298,8 @@ function normalizedHtml(normalized: Normalized, options: PreviewOptions): Promis
 export async function render(input: unknown, options: PreviewOptions = {}): Promise<PreviewResult> {
 	const { normalized, validation, notes } = await prepare(input, options);
 	const format = options.format ?? "png";
-	const base = { kind: normalized.kind, format, validation, notes };
+	const warnings: RenderWarning[] = [];
+	const base = { kind: normalized.kind, format, validation, notes, warnings };
 
 	if (format === "json")
 		return { ...base, data: `${JSON.stringify(normalized.payload, null, 2)}\n` };
@@ -293,7 +309,10 @@ export async function render(input: unknown, options: PreviewOptions = {}): Prom
 	if (note) base.notes.push(note);
 	if (format === "html") return { ...base, data: html };
 
-	const png = await screenshotHtml(html, renderOptions(options, options.width));
+	const png = await screenshotHtml(
+		html,
+		renderOptions(options, options.width, (warning) => warnings.push(warning)),
+	);
 	return { ...base, data: new Uint8Array(png), size: sizeOf(png, options.scale ?? 2) };
 }
 
@@ -312,6 +331,7 @@ export interface PartsResult {
 	parts: PreviewPart[];
 	validation: ValidationResult;
 	notes: string[];
+	warnings: RenderWarning[];
 }
 
 /** Discord's widest container. */
@@ -360,6 +380,7 @@ export async function renderParts(
 	const { normalized, validation, notes } = await prepare(input, options);
 	const format = options.format ?? "png";
 	const scale = options.scale ?? 2;
+	const warnings: RenderWarning[] = [];
 	// Each part renders alone, as index 0 of its list. The crop is its data-dp-path element
 	// (core's part-boundary contract, docs/dp-path.md); the markup selectors, then #root, serve parts without one.
 	const BLOCK = "#root > div > div > div > :first-child";
@@ -452,6 +473,7 @@ export async function renderParts(
 			format,
 			validation,
 			notes,
+			warnings,
 			parts: pieces.map(({ path, label, html }) => ({ path, label, data: html })),
 		};
 
@@ -468,7 +490,7 @@ export async function renderParts(
 		const shots = await screenshotHtmlParts(
 			piece.html,
 			piece.selectors,
-			renderOptions(options, width),
+			renderOptions(options, width, (warning) => warnings.push(warning)),
 		);
 		const png = shots.find((shot) => shot !== undefined);
 		if (!png) {
@@ -482,5 +504,5 @@ export async function renderParts(
 			size: sizeOf(png, scale),
 		});
 	}
-	return { kind: normalized.kind, format, validation, notes, parts };
+	return { kind: normalized.kind, format, validation, notes, warnings, parts };
 }

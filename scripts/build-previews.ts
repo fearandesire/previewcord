@@ -22,7 +22,7 @@ const HERO_PNG = join(REPO_ROOT, "docs/gallery/hero.png");
 const WIDTH = 680;
 const SCALE = 1.25;
 const PADDING = 16;
-/** The README floats the hero beside the intro text, so the canvas is 16:9 and each preview sits on a rounded dark panel. */
+/** The README shows the hero above the intro text, so the canvas is 16:9 and each preview sits on a rounded dark panel. */
 const HERO_WIDTH = 850;
 const HERO_HEIGHT = 478;
 const HERO_MARGIN = 8;
