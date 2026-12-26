@@ -63,12 +63,12 @@ Every message and modal fixture, Noto Sans, against Chromium with hinting and su
 | Coverage: message header, replies           | 10 of 10       | 0       | 0             |
 | Coverage: buttons and selects               | 30 of 30       | 0       | 0             |
 | Coverage: Components V2                     | 37 of 37       | 0       | 0             |
-| Coverage: polls and attachments             | 7 of 14        | 7       | 0             |
+| Coverage: polls and attachments             | 9 of 14        | 5       | 0             |
 | Corpus: whole bot messages                  | 35 of 40       | 5       | 0             |
 | `classic`, `components-v2`, `smoke`         | 69 of 73       | 4       | 0             |
-| All messages                                | 254 of 270     | 16      | 0             |
+| All messages                                | 256 of 270     | 14      | 0             |
 | Modals (21 coverage, 15 examples, 4 corpus) | 40 of 40       | 0       | 0             |
-| **All**                                     | **294 of 310** | **16**  | **0**         |
+| **All**                                     | **296 of 310** | **14**  | **0**         |
 
 Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture without saying so. After the refusal, 81 passed. Flex layout and controls brought that to 193. Gallery grids, right floats, spoilers, SVG image sizing, text baselines and ellipses brought it to 254.
 
@@ -79,7 +79,7 @@ Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture
 
 ## Known gaps
 
-- The 16 refusals are two messages containing video, two attachment cases (an unhandled image data URL and inherited border radius), one poll result with a coloured outline and eleven messages with glyphs the test fonts lack.
+- All nine attachment coverage cases pass, including the percent-encoded file icon and the blurred spoiler. The 14 refusals are two messages containing video, one poll result with a coloured outline and eleven messages with glyphs the test fonts lack.
 - Gallery support covers a fixed inline-size container, two-row grids, aspect ratios and image cropping. The blur is for clipped spoiler panels, not arbitrary CSS filters. A clamp that needs to truncate multiline text is refused.
 - Shadows require `0 <y> <blur> 0 <color>` with positive blur up to 64 px. Rotation is limited to a half-turn on SVG icons. Section subgrids require a transparent span with content only in the first of two columns.
 - `z-index` orders siblings only.

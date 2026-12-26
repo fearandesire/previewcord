@@ -370,7 +370,7 @@ fn size_images(d: [u8], mut doc: Doc) fails { Error } {
     for i in 0..doc.nodes.len() {
         if doc.nodes[i].tag != "img" { continue }
         let src = d[doc.nodes[i].src.0..doc.nodes[i].src.1]
-        let (w, h) = if starts(src, "data:image/svg+xml;base64,") { svg_size(src)? } else { png_size(src)? }
+        let (w, h) = if starts(src, "data:image/svg+xml") { svg_size(src)? } else { png_size(src)? }
         doc.nodes[i].natural = (w * UNIT, h * UNIT)
         let s = doc.nodes[i].style
         let sized = s.width != .Auto && s.height != .Auto
@@ -378,9 +378,28 @@ fn size_images(d: [u8], mut doc: Doc) fails { Error } {
     }
 }
 
-fn svg_size(src: [u8]) -> (i32, i32) fails { Error } {
+fn svg_bytes(src: [u8]) -> Vec<u8> fails { Error } {
     let header = "data:image/svg+xml;base64,"
-    let bytes = decode_base64(src[header.len()..src.len()])?
+    if starts(src, header) { return decode_base64(src[header.len()..src.len()])? }
+    let plain = "data:image/svg+xml,"
+    if !starts(src, plain) { fail .Unsupported("SVG data URL encoding") }
+    let bytes: Vec<u8> = []
+    let i = plain.len()
+    while i < src.len() {
+        if src[i] == '%' {
+            if i + 2 >= src.len() || !hex_digit(src[i + 1]) || !hex_digit(src[i + 2]) { fail .Unsupported("bad percent escape in SVG") }
+            bytes.push((hex(src[i + 1]) * 16 + hex(src[i + 2])).to_u8())
+            i += 3
+        } else {
+            bytes.push(src[i])
+            i += 1
+        }
+    }
+    bytes
+}
+
+fn svg_size(src: [u8]) -> (i32, i32) fails { Error } {
+    let bytes = svg_bytes(src)?
     let end = find(bytes, ">", 0) ?? 0
     let tag = bytes[0..end]
     if !starts(tag, "<svg ") { return (0, 0) }
@@ -527,7 +546,8 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
         let name_end = at + 1
         while d[name_end] != ' ' && d[name_end] != '>' && d[name_end] != '/' { name_end += 1 }
         let tag = str_of(d[at + 1..name_end])
-        let style = if stack.is_empty() { root_style() } else { Style.inherit(doc.nodes[stack[stack.len() - 1].to_u64()].style) }
+        let parent = if stack.is_empty() { root_style() } else { doc.nodes[stack[stack.len() - 1].to_u64()].style }
+        let style = if stack.is_empty() { parent } else { Style.inherit(parent) }
         if tag != "svg" && !listed(TAGS, tag) { doc.reject("<$tag>") }
         element_defaults(tag, mut style)
         let src = (0u64, 0u64)
@@ -553,7 +573,7 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
             }
             let name = str_of(d[i..eq])
             let end = find(d, "\"", eq + 2) ?? d.len()
-            if name == "style" { apply_styles(unescape(str_of(d[eq + 2..end])), stack.len() + 1, mut vars, mut style, mut doc)? }
+            if name == "style" { apply_styles(unescape(str_of(d[eq + 2..end])), stack.len() + 1, parent.radius, mut vars, mut style, mut doc)? }
             if name == "src" { src = (eq + 2, end) }
             if tag == "svg" || tag == "img" {
                 if name == "width" { wide = str_of(d[eq + 2..end]) }

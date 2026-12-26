@@ -339,15 +339,19 @@ fn Canvas.blur(mut canvas: Canvas, layer: Layer, radius: i32) {
     let w = at.x1 - at.x0
     let h = at.y1 - at.y0
     if w <= 0 || h <= 0 { return }
+    let stride = w + 2 * radius
+    let rows = h + 2 * radius
     for channel in 0..3u64 {
-        let bg = layer.before[((h / 2 * w + w / 2) * 4).to_u64() + channel].to_u32()
-        let data: Vec<u8> = Vec.with_capacity<u8>((w * h).to_u64())
-        for y in at.y0..at.y1 {
-            for x in at.x0..at.x1 { data.push(canvas.px[((y * canvas.w + x) * 4).to_u64() + channel]) }
-        }
-        for _ in 0..3 { data = blur_transpose(blur_transpose(data, w, h, radius, bg), h, w, radius, bg) }
+        let bg = layer.before[((h / 2 * w + w / 2) * 4).to_u64() + channel]
+        let data = Vec.filled<u8>((stride * rows).to_u64(), bg)
         for y in 0..h {
-            for x in 0..w { canvas.px[(((at.y0 + y) * canvas.w + at.x0 + x) * 4).to_u64() + channel] = data[(y * w + x).to_u64()] }
+            let row = (y + radius) * stride + radius
+            for x in 0..w { data[(row + x).to_u64()] = canvas.px[(((at.y0 + y) * canvas.w + at.x0 + x) * 4).to_u64() + channel] }
+        }
+        for _ in 0..3 { data = blur_transpose(blur_transpose(data, stride, rows, radius, bg.to_u32()), rows, stride, radius, bg.to_u32()) }
+        for y in 0..h {
+            let row = (y + radius) * stride + radius
+            for x in 0..w { canvas.px[(((at.y0 + y) * canvas.w + at.x0 + x) * 4).to_u64() + channel] = data[(row + x).to_u64()] }
         }
     }
 }
