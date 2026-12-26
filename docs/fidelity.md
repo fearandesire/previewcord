@@ -16,20 +16,32 @@ An interim, dev-only check measures previewcord against the live-client rectangl
 come from that renderer rather than Discord are excluded. The source checkout supplies the fixtures
 and rectangles at run time; neither is vendored into previewcord.
 
-At source commit `0bb9e80`, **269 rectangles were compared: 94 were within the source's 0.55 px
-bar, 175 were over it, median error was 2.02 px and worst error was 461.47 px**. Three further
-mapped rows had no element to measure. This is a geometry measurement, not a pixel-diff or a parity
-score. The largest errors are shrink-to-content collapsible labels, a shrink-to-content modal select
-placeholder, the missing text-file preview, and media and embed width calculations.
+At source commit `0bb9e80`, **280 rectangles were compared: 269 were within the source's 0.55 px
+bar, 11 were over it, median error was 0.00 px and worst error was 32 px**. The first run of this
+check measured 94 of 269 within the bar. The set grew by 11 rows as parts that were missing or not
+drawn became measurable, so the two counts are not over the same rows. Another 36 rows are excluded
+because they have no element to map to, among them message and modal chrome, reaction parts and the
+inner parts of a text preview. This is a geometry measurement, not a pixel-diff or a parity score.
+
+The 11 rows over the bar:
+
+- 8 rows in one collapsible fixture are 0.625 px off, from an uploaded image with no size in the
+  payload.
+- 2 modal upload hints are about 1.9 px narrower, because previewcord says 10 MB and the source
+  says 20 MB.
+- 1 file card's size line is 32 px narrower, because previewcord draws a download button and the
+  source draws none.
+
+[KNOWN-LIMITATIONS.md](../KNOWN-LIMITATIONS.md#geometry-rows-over-the-bar) explains each.
 
 The source measured Discord's visual refresh in Ash at a 1264 px message width, with en-GB and gg
-sans. This run matched the width, UTC clock and cached gg sans/gg mono fonts. previewcord currently
-renders Dark and en-US, not Ash and en-GB. Its modal upload hint is 10 MB rather than the source's
-20 MB, and modal rectangles are from its static mockup. The rectangles are mapped selectors, not
-our own client capture; [the mapping table](fidelity/geometry-mappings.md) documents every target
-and exclusion. [The full result](fidelity/geometry.md) has each fixture and every row over the bar.
-Reproduce with `bun run fidelity:geometry --rival /path/to/discord-ui-mcp --write-docs` after
-running `previewcord fonts`.
+sans. This run matched the theme, width, locale, UTC clock and cached gg sans/gg mono fonts, in
+Playwright's full Chromium build. The modal upload hint differs as above, and modal rectangles are
+from the source's static mockup. The rectangles are mapped selectors, not our own client capture;
+[the mapping table](fidelity/geometry-mappings.md) documents every target and exclusion.
+[The full result](fidelity/geometry.md) has each fixture and every row over the bar. Reproduce with
+`bun run fidelity:geometry --rival /path/to/discord-ui-mcp --write-docs` after running
+`previewcord fonts`.
 
 ## Nothing dropped
 
