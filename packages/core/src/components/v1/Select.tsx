@@ -31,6 +31,8 @@ interface Entity {
 
 /** The client's placeholder when a select has none: "Make a selection" for every type. */
 const DEFAULT_PLACEHOLDER = "Make a selection";
+/** The gap the client leaves for its search caret to the right of a searchable select's value. */
+const CARET_COLUMN = 8;
 /** Visible rows before the popout scrolls: 5 for searchable (auto-populated) selects, 7 otherwise. */
 const VISIBLE_ROWS = { string: 7, searchable: 5 };
 
@@ -96,15 +98,8 @@ function EntityIcon({ entity, size, ctx }: { entity: Entity; size: number; ctx: 
 		);
 	if (entity.kind === "role")
 		return (
-			<div style={box}>
-				<span
-					style={{
-						width: size * 0.5,
-						height: size * 0.5,
-						borderRadius: "50%",
-						backgroundColor: entity.color ?? ctx.t["text-muted"],
-					}}
-				/>
+			<div style={{ ...box, color: entity.color ?? ctx.t["text-muted"] }}>
+				<Icon name="RoleShield" size={size} />
 			</div>
 		);
 	return (
@@ -112,28 +107,48 @@ function EntityIcon({ entity, size, ctx }: { entity: Entity; size: number; ctx: 
 	);
 }
 
+/** A chosen entity in a multi-select, built as the client builds it so it sits on the same baseline. */
 function Pill({ entity, ctx }: { entity: Entity; ctx: RenderContext }) {
 	return (
-		<span
-			style={{
-				display: "inline-flex",
-				alignItems: "center",
-				gap: 8,
-				marginRight: 6,
-				marginTop: 4,
-				padding: "4px 8px",
-				borderRadius: 2,
-				backgroundColor: ctx.t["background-base-low"],
-				color: ctx.t["interactive-text-active"],
-				fontSize: 14,
-				lineHeight: "20px",
-				fontWeight: 500,
-			}}
-		>
-			<EntityIcon entity={entity} size={16} ctx={ctx} />
-			{entity.label}
-			<span style={{ color: ctx.t["interactive-text-default"], display: "flex" }}>
-				<Icon name="XSmall" size={16} />
+		<span style={{ display: "inline-flex", alignItems: "center", margin: "4px 6px 0 0" }}>
+			<span style={{ display: "flex", alignItems: "center", lineHeight: "18px" }}>
+				<span
+					style={{
+						display: "grid",
+						gridTemplateAreas: '"prefix content remove"',
+						gridTemplateRows: "20px",
+						alignItems: "center",
+						boxSizing: "border-box",
+						height: 30,
+						padding: "4px 8px",
+						border: `1px solid ${ctx.t["control-secondary-border-default"]}`,
+						borderRadius: 4,
+						backgroundColor: ctx.t["background-base-low"],
+						color: ctx.t["text-strong"],
+						fontSize: 14,
+						lineHeight: "20px",
+						fontWeight: 500,
+						whiteSpace: "nowrap",
+					}}
+				>
+					<span style={{ gridArea: "content" }}>{entity.label}</span>
+					<span
+						style={{
+							gridArea: "prefix",
+							display: "block",
+							width: 16,
+							height: 16,
+							marginRight: 8,
+						}}
+					>
+						<EntityIcon entity={entity} size={16} ctx={ctx} />
+					</span>
+					<Icon
+						name="XSmall"
+						size={16}
+						style={{ gridArea: "remove", marginLeft: 8, color: ctx.t["text-subtle"] }}
+					/>
+				</span>
 			</span>
 		</span>
 	);
@@ -293,99 +308,125 @@ export function Select({ select, theme = "dark", ctx: given, path }: SelectProps
 	const entities = isString ? [] : defaultEntities(select, ctx);
 	const hasValue = isString ? chosen.length > 0 : entities.length > 0;
 
+	// User, role, mentionable and channel selects are searchable, and the client lays those out differently.
+	const showPlaceholder = !hasValue || (open && !isString);
+	const pills = !showPlaceholder && !isString && multi;
+	const ellipsis: React.CSSProperties = {
+		overflow: "hidden",
+		textOverflow: "ellipsis",
+		whiteSpace: "nowrap",
+		minWidth: 0,
+	};
+	// The value's own box, without the frame's padding: margins keep it the size the client's is.
+	const area: React.CSSProperties = isString
+		? { minWidth: 0 }
+		: {
+				gridArea: "1 / 1 / 2 / 3",
+				minWidth: 0,
+				margin: pills
+					? "0 42px 6px 6px"
+					: `8px ${(hasValue && !multi ? 62 : 42) + CARET_COLUMN}px 8px 12px`,
+			};
+
 	let value: React.ReactNode;
-	if (!hasValue || (open && !isString)) {
+	if (showPlaceholder) {
 		value = (
 			<span
 				style={{
-					overflow: "hidden",
-					textOverflow: "ellipsis",
-					whiteSpace: "nowrap",
-					color: t["text-subtle"],
+					...area,
+					...ellipsis,
+					...(isString
+						? { color: t["text-subtle"] }
+						: {
+								color: t["input-placeholder-text-default"],
+								fontWeight: 400,
+								lineHeight: "normal",
+							}),
 				}}
 			>
 				{select.placeholder ?? DEFAULT_PLACEHOLDER}
 			</span>
 		);
-	} else if (isString) {
+	} else if (isString && multi) {
 		value = (
-			<span
-				style={{
-					display: "flex",
-					alignItems: "center",
-					flexWrap: "wrap",
-					gap: 4,
-					overflow: "hidden",
-				}}
-			>
-				{multi
-					? chosen.map((o) => (
-							<span
-								key={o.value}
-								style={{
-									display: "flex",
-									alignItems: "center",
-									maxWidth: 230,
-									padding: "6px 8px",
-									borderRadius: 3,
-									backgroundColor: t["background-base-low"],
-									color: t["interactive-text-active"],
-									fontSize: 14,
-									lineHeight: "20px",
-									height: 20,
-									boxSizing: "content-box",
-								}}
-							>
-								{o.emoji && (
-									<Emoji
-										emoji={o.emoji}
-										size={16}
-										cdnBase={ctx.cdnBase}
-										style={{ marginRight: 8 }}
-									/>
-								)}
-								<span
-									style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
-								>
-									{o.label}
-								</span>
-							</span>
-						))
-					: chosen.slice(0, 1).map((o) => (
-							<span key={o.value} style={{ display: "flex", alignItems: "center", minWidth: 0 }}>
-								{o.emoji && (
-									<Emoji
-										emoji={o.emoji}
-										size={16}
-										cdnBase={ctx.cdnBase}
-										style={{ marginRight: 8 }}
-									/>
-								)}
-								<span
-									style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
-								>
-									{o.label}
-								</span>
-							</span>
-						))}
+			<span style={{ ...area, display: "flex", flexWrap: "wrap", gap: 4 }}>
+				{chosen.map((o) => (
+					<span
+						key={o.value}
+						style={{
+							display: "flex",
+							alignItems: "center",
+							boxSizing: "border-box",
+							height: 32,
+							maxWidth: "100%",
+							padding: "6px 8px",
+							borderRadius: 3,
+							backgroundColor: t["background-base-low"],
+							color: t["text-strong"],
+							lineHeight: "20px",
+						}}
+					>
+						{o.emoji && (
+							<Emoji
+								emoji={o.emoji}
+								size={16}
+								cdnBase={ctx.cdnBase}
+								style={{ marginRight: 8, flexShrink: 0 }}
+							/>
+						)}
+						<span style={ellipsis}>{o.label}</span>
+					</span>
+				))}
+			</span>
+		);
+	} else if (isString) {
+		const o = chosen[0]!;
+		value = (
+			<span style={{ ...area, display: "flex", alignItems: "center", lineHeight: "20px" }}>
+				{o.emoji && (
+					<Emoji
+						emoji={o.emoji}
+						size={22}
+						cdnBase={ctx.cdnBase}
+						style={{ marginRight: 8, flexShrink: 0 }}
+					/>
+				)}
+				<span style={ellipsis}>{o.label}</span>
 			</span>
 		);
 	} else if (multi) {
 		value = (
-			<span style={{ display: "block", whiteSpace: "normal", marginTop: -4 }}>
+			<span style={{ ...area, display: "block", overflow: "hidden", lineHeight: "16px" }}>
 				{entities.map((e) => (
 					<Pill key={e.id} entity={e} ctx={ctx} />
 				))}
+				{/* The client's empty search input follows the pills and decides where the line wraps. */}
+				<input
+					aria-hidden
+					readOnly
+					tabIndex={-1}
+					style={{
+						display: "inline-block",
+						boxSizing: "border-box",
+						width: 56.0625,
+						height: 32,
+						margin: "4px 0 0 4px",
+						padding: 0,
+						border: 0,
+						fontFamily: "inherit",
+						fontSize: 16,
+						lineHeight: "normal",
+						opacity: 0,
+					}}
+				/>
 			</span>
 		);
 	} else {
 		const e = entities[0]!;
 		value = (
-			<span style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-				<EntityIcon entity={e} size={16} ctx={ctx} />
-				<span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-					{e.label}
-				</span>
+			<span style={{ ...area, display: "flex", alignItems: "center", gap: 8 }}>
+				<EntityIcon entity={e} size={24} ctx={ctx} />
+				<span style={{ ...ellipsis, fontWeight: 400, lineHeight: "normal" }}>{e.label}</span>
 			</span>
 		);
 	}
@@ -403,16 +444,16 @@ export function Select({ select, theme = "dark", ctx: given, path }: SelectProps
 					display: "grid",
 					gridTemplateColumns: "1fr auto",
 					alignItems: "center",
-					gap: 8,
+					gap: isString ? 8 : 4,
 					boxSizing: "border-box",
 					minHeight: 40,
-					padding: hasValue && multi && !open ? "0 8px 6px 6px" : "8px 8px 8px 12px",
+					padding: isString ? "8px 8px 8px 12px" : 0,
 					backgroundColor: t["input-background-default"],
 					border: `1px solid ${open ? t["input-border-active"] : t["input-border-default"]}`,
 					borderRadius: 8,
 					color: t["text-default"],
 					fontSize: 16,
-					lineHeight: "20px",
+					lineHeight: "16px",
 					fontWeight: 500,
 					cursor: disabled ? "not-allowed" : "pointer",
 					opacity: disabled ? 0.5 : 1,
@@ -424,15 +465,19 @@ export function Select({ select, theme = "dark", ctx: given, path }: SelectProps
 						display: "flex",
 						alignItems: "center",
 						gap: 4,
-						color: t["interactive-text-default"],
+						color: t["input-text-default"],
 						alignSelf: "center",
+						...(isString ? {} : { gridArea: "1 / 2", marginRight: 8 }),
 					}}
 				>
 					{hasValue && !multi && !isString && <Icon name="XSmall" size={16} />}
 					<Icon
 						name="ChevronSmallDown"
-						size={24}
-						style={open ? { transform: "rotate(180deg)" } : {}}
+						size={18}
+						style={{
+							...(isString ? {} : { position: "relative", top: -1.5 }),
+							...(open ? { transform: "rotate(180deg)" } : {}),
+						}}
 					/>
 				</span>
 			</div>
