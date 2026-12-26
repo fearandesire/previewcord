@@ -462,8 +462,7 @@ fn Layout.flex(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
         let base = resolve(ks.basis, inner) ?? (resolve(ks.width, inner) ?? l.intrinsic(k).1)
         let w = clamp_size(base, ks.min_width, ks.max_width, inner) + m.left + m.right
         if !line.is_empty() && used + s.column_gap + w > inner {
-            lines.push(line.clone())
-            line = []
+            lines.push(std.mem.take(mut line))
             used = 0
         }
         used += w + (if line.is_empty() { 0 } else { s.column_gap })

@@ -99,6 +99,8 @@ pub struct Style {
     column_gap: i32
     tracks: [Track; 4]
     track_count: u32
+    subgrid: bool = false
+    full_span: bool = false
     /// Rows share the box's height equally.
     rows_fill: bool = false
     column: (u32, u32)
@@ -317,7 +319,7 @@ pub fn parse_document(d: [u8]) -> Doc fails { Error } {
     parse_nodes(d, body, mut doc)?
     doc.refuse()?
     if doc.fonts.is_empty() { fail .Font("the document embeds no fonts") }
-    size_images(d, mut doc)
+    size_images(d, mut doc)?
     fix_boxes(mut doc)
     load_fonts(d, mut doc)?
     doc
@@ -337,10 +339,10 @@ pub fn Doc.refuse(doc: Doc) fails { Error } {
 }
 
 /// Reads the size each image has on its own.
-fn size_images(d: [u8], mut doc: Doc) {
+fn size_images(d: [u8], mut doc: Doc) fails { Error } {
     for i in 0..doc.nodes.len() {
         if doc.nodes[i].tag != "img" { continue }
-        let (w, h) = png_size(d[doc.nodes[i].src.0..doc.nodes[i].src.1])
+        let (w, h) = png_size(d[doc.nodes[i].src.0..doc.nodes[i].src.1])?
         doc.nodes[i].natural = (w * UNIT, h * UNIT)
         let s = doc.nodes[i].style
         let sized = s.width != .Auto && s.height != .Auto
@@ -355,10 +357,10 @@ fn big_endian(b: [u8], i: u64) -> i32 {
 }
 
 /// Pixel size from the header of a PNG data URL, or zeros for any other source.
-fn png_size(src: [u8]) -> (i32, i32) {
+fn png_size(src: [u8]) -> (i32, i32) fails { Error } {
     let head = "data:image/png;base64,"
     if src.len() < head.len() + 32 || str_of(src[0..head.len()]) != head { return (0, 0) }
-    let b = decode_base64(src[head.len()..head.len() + 32]) catch { _ => return (0, 0) }
+    let b = decode_base64(src[head.len()..head.len() + 32])?
     (big_endian(b, 16), big_endian(b, 20))
 }
 
@@ -374,6 +376,22 @@ fn fix_boxes(mut doc: Doc) {
         let fixed: Vec<u32> = []
         for k in kids {
             let kid = k.to_u64()
+            let ks = doc.nodes[kid].style
+            if ks.turned && doc.nodes[kid].tag != "svg" { doc.reject("transform: rotate(180deg) outside an SVG") }
+            if ks.full_span && !ks.subgrid { doc.reject("grid-column: 1 / -1 outside a subgrid") }
+            if ks.subgrid {
+                let parent = doc.nodes[i].style
+                let outer = parent.track_count == 2 && ks.column.0 == 1 && ks.column.1 == 3
+                let nested = parent.subgrid && ks.full_span
+                if display != .Grid || ks.display != .Grid || (!outer && !nested) || ks.background.a != 0 || ks.border_solid {
+                    doc.reject("grid-template-columns: subgrid outside a transparent two-column span")
+                }
+                for child in doc.nodes[kid].kids {
+                    let cs = doc.nodes[child.to_u64()].style
+                    if !cs.subgrid && (cs.column.0 != 0 || doc.nodes[kid].kids.len() != 1) { doc.reject("subgrid with content outside the first column") }
+                }
+                doc.nodes[kid].style.column = (1, 2)
+            }
             if container && doc.nodes[kid].is_text {
                 let style = Style.inherit(doc.nodes[i].style)
                 style.display = .Block
@@ -467,7 +485,7 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
             }
             let name = str_of(d[i..eq])
             let end = find(d, "\"", eq + 2) ?? d.len()
-            if name == "style" { apply_styles(unescape(str_of(d[eq + 2..end])), stack.len() + 1, mut vars, mut style, mut doc) }
+            if name == "style" { apply_styles(unescape(str_of(d[eq + 2..end])), stack.len() + 1, mut vars, mut style, mut doc)? }
             if name == "src" { src = (eq + 2, end) }
             if tag == "svg" || tag == "img" {
                 if name == "width" { wide = str_of(d[eq + 2..end]) }
@@ -476,8 +494,8 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
             i = end + 1
         }
         // Size attributes count only where the style sets nothing.
-        if style.width == .Auto && wide != "" { attribute("width", wide, mut style, mut doc) }
-        if style.height == .Auto && tall != "" { attribute("height", tall, mut style, mut doc) }
+        if style.width == .Auto && wide != "" { attribute("width", wide, mut style, mut doc)? }
+        if style.height == .Auto && tall != "" { attribute("height", tall, mut style, mut doc)? }
         if tag == "svg" {
             if style.width == .Auto || style.height == .Auto { doc.reject("<svg> without a width and height") }
             let end = (find(d, "</svg>", at) ?? d.len()) + 6
@@ -496,8 +514,8 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
     }
 }
 
-fn attribute(name: str, value: str, mut s: Style, mut doc: Doc) {
-    apply(name, "${value}px", mut s, []) catch { _ => doc.reject("$name=\"$value\"") }
+fn attribute(name: str, value: str, mut s: Style, mut doc: Doc) fails { Error } {
+    apply(name, "${value}px", mut s, []) catch { Error.Unsupported { .. } => doc.reject("$name=\"$value\""), e => fail e }
 }
 
 fn add(mut doc: Doc, stack: Vec<u32>, move node: Node) -> u32 {

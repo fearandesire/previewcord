@@ -123,7 +123,7 @@ fn Painter.draw_snapped(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, 
         let r = round_of(s, x, y, w, h)
         // Text on a see-through box shows the page behind the box, not the box, so blend them as one.
         if s.opacity < 1.0 { layer = .Some(p.canvas.keep(clip, s.opacity, [])) }
-        if s.shadow { p.canvas.drop_shadow(r, fade(s.shadow_color, see), device(s.shadow_y).round().to_i32(), device(s.shadow_blur).round().to_i32(), clip) }
+        if s.shadow { p.canvas.drop_shadow(r, fade(s.shadow_color, see), device(s.shadow_y).round().to_i32(), device(s.shadow_blur).round().to_i32(), clip)? }
         p.decorate(s, r, border_px(s), see, clip)
         if l.is_replaced(node) {
             p.picture(d, l, node, r, see, clip)?
@@ -232,8 +232,7 @@ fn Painter.picture(mut p: Painter, d: [u8], l: Layout, node: u32, r: Round, opac
         }
         cover = moved
     }
-    let icon = if s.turned { turn_180(p.images[index].pixels.clone()) } else { p.images[index].pixels.clone() }
-    p.canvas.image(icon, shown, alpha, cover, clip)
+    p.canvas.image(p.images[index].pixels, shown, alpha, cover, clip, s.turned)
 }
 
 /// Decodes an image once per source; SVG is drawn at its final size.

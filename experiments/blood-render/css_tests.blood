@@ -57,3 +57,11 @@ test "a stylesheet cannot quietly change the page reset" {
     let _ = render(std.bytes.of_str(html)) catch { e => { assert describe(e) == "unsupported: body { background: red }"; return } }
     assert false
 }
+
+test "unhandled grid and shadow values refuse before layout" {
+    assert refused("grid-area: named")
+    assert refused("grid-template-columns: repeat(5000, 1fr)")
+    assert refused("box-shadow: 0 1px -1px 0 #fff")
+    assert refused("width: x()")
+    assert refused("width: var(")
+}

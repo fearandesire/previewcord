@@ -104,8 +104,9 @@ fn parse_function(s: str, em: f32) -> Len fails { Error } {
         if v.pct == 0.0 { return .Px(units(v.px)) }
         return .Sum { px: units(v.px), pct: v.pct }
     }
+    if !s.starts_with("min(") { fail .Unsupported(s.clone()) }
     let parts = split_top(s[4..s.len() - 1], ',')
-    if !s.starts_with("min(") || parts.len() != 2 { fail .Unsupported(s.clone()) }
+    if parts.len() != 2 { fail .Unsupported(s.clone()) }
     let a = evaluate(parts[0].clone(), em)?
     let b = evaluate(parts[1].clone(), em)?
     if a.pct == 0.0 && b.px == 0.0 { return .Least { px: units(a.px), pct: b.pct } }
@@ -113,8 +114,8 @@ fn parse_function(s: str, em: f32) -> Len fails { Error } {
     fail .Unsupported(s.clone())
 }
 
-fn is_size(s: str) -> bool {
-    let _ = parse_size(s, 16.0) catch { _ => return false }
+fn is_size(s: str) -> bool fails { Error } {
+    let _ = parse_size(s, 16.0) catch { Error.Unsupported { .. } => return false, e => fail e }
     true
 }
 
@@ -220,9 +221,11 @@ fn parse_hsl(s: str) -> Color fails { Error } {
     }
     let comps = split_top(body[0..slash].clone(), ' ')
     if comps.len() != 3 { fail .Unsupported(s.clone()) }
-    let hue = if comps[0] == "none" { 0.0 } else { number(comps[0].replace("deg", ""))? }
+    let angle = comps[0].clone()
+    let hue = if angle == "none" { 0.0 } else if angle.ends_with("deg") { number(angle[0..angle.len() - 3].clone())? } else { number(angle)? }
     let sat = percent(comps[1])?
     let light = percent(comps[2])?
+    if hue < 0.0 || hue > 360.0 || sat < 0.0 || sat > 1.0 || light < 0.0 || light > 1.0 || alpha < 0.0 || alpha > 1.0 { fail .Unsupported(s.clone()) }
     let r = light
     let g = light
     let b = light
@@ -313,9 +316,11 @@ fn expand(value: str, vars: Vec<Variable>) -> str {
             if out.byte(to) == ')' { depth -= 1 }
             to += 1
         }
+        if depth != 0 { return value.clone() }
         let inside = out[from + 4..to - 1].clone()
         let comma = inside.find(",") ?? inside.len()
         let name = inside[0..comma].trim().clone()
+        if !name.starts_with("--") { return value.clone() }
         // With no fallback the name itself is left, which no property accepts.
         let found = if comma < inside.len() { inside[comma + 1..inside.len()].trim().clone() } else { name.clone() }
         for v in vars { if v.name == name { found = v.value.clone() } }
@@ -326,7 +331,7 @@ fn expand(value: str, vars: Vec<Variable>) -> str {
     out
 }
 
-fn apply_styles(css: str, depth: u64, mut vars: Vec<Variable>, mut s: Style, mut doc: Doc) {
+fn apply_styles(css: str, depth: u64, mut vars: Vec<Variable>, mut s: Style, mut doc: Doc) fails { Error } {
     let list: Vec<str> = []
     for item in split_top(css, ';') {
         if item.starts_with("--") {
@@ -345,7 +350,7 @@ fn apply_styles(css: str, depth: u64, mut vars: Vec<Variable>, mut s: Style, mut
             let name = item[0..colon].trim()
             let value = item[colon + 1..item.len()].trim()
             if (name == "font-size" || name == "color") != early { continue }
-            apply(name, value, mut s, doc.families) catch { _ => doc.reject("$name: $value") }
+            apply(name, value, mut s, doc.families) catch { Error.Unsupported { .. } => doc.reject("$name: $value"), e => fail e }
         }
     }
     for i in 0..4u64 { if !s.border_solid { s.border[i] = 0 } }
@@ -579,13 +584,18 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         "row-gap" => s.row_gap = px_of(value, em)?
         "column-gap" => s.column_gap = px_of(value, em)?
         "grid-template-columns" => {
+            if value == "subgrid" {
+                s.subgrid = true
+                return
+            }
             let v = split_top(value, ' ')
             // `repeat(3, X)` writes X three times.
             if value.starts_with("repeat(") && !value.starts_with("repeat(auto") && v.len() == 1 {
                 let parts = split_top(value[7..value.len() - 1], ',')
                 if parts.len() != 2 && parts.len() != 3 { fail .Unsupported(value.clone()) }
                 let track = value[7 + parts[0].len() + 1..value.len() - 1].trim().clone()
-                let times = number(parts[0].clone())?.to_u64()
+                let times = std.num.parse_u64(parts[0]) ?? 0
+                if times == 0 || times > 4 { fail .Unsupported(value.clone()) }
                 v = []
                 for _ in 0..times { v.push(track.clone()) }
             }
@@ -598,7 +608,19 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
             s.rows_fill = value != "auto"
         }
         "grid-auto-flow" => only(value, ["row"])?
-        "grid-column" => s.column = parse_lines(value)?
+        "grid-area" => {
+            let v = split_top(value, '/')
+            if v.len() == 2 {
+                s.row = parse_lines(v[0])?
+                s.column = parse_lines(v[1])?
+            } else if v.len() == 4 {
+                s.row = parse_lines("${v[0]} / ${v[2]}")?
+                s.column = parse_lines("${v[1]} / ${v[3]}")?
+            } else { fail .Unsupported(value.clone()) }
+        }
+        "grid-column" => {
+            if value == "1 / -1" { s.full_span = true } else { s.column = parse_lines(value)? }
+        }
         "grid-row" => s.row = parse_lines(value)?
         "vertical-align" => {
             s.vertical = match value {
@@ -654,6 +676,7 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         // Right-to-left text, the only text this changes, is refused where text is read.
         "unicode-bidi" => only(value, ["normal", "plaintext"])?
         "box-shadow" => {
+            s.shadow = false
             if value != "none" {
                 let v = split_top(value, ' ')
                 // Every shadow `core` emits is `0 <y> <blur> 0 <color>`. Anything else stays refused.
@@ -661,10 +684,12 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
                 s.shadow = true
                 s.shadow_y = px_of(v[1], em)?
                 s.shadow_blur = px_of(v[2], em)?
+                if s.shadow_blur <= 0 || s.shadow_blur > 64 * UNIT { fail .Unsupported(value.clone()) }
                 s.shadow_color = parse_color(v[4], s.color)?
             }
         }
         "transform" => {
+            s.turned = false
             if value == "rotate(180deg)" {
                 s.turned = true
             } else {
@@ -700,7 +725,7 @@ fn border_side(value: str, em: f32, side: u64, mut s: Style) fails { Error } {
     for part in split_top(value, ' ') {
         if part == "solid" {
             s.border_solid = true
-        } else if is_size(part) {
+        } else if is_size(part)? {
             s.border[side] = px_of(part, em)?
         } else {
             s.border_color[side] = parse_color(part, s.color)?
