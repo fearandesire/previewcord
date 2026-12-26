@@ -984,7 +984,7 @@ function mapModal(modal: ModalProps["modal"], selector: string, index: number): 
 		const tag = tags[index];
 		return tag
 			? mapped(
-					at(tag.entry.path, "> div > div > div > span", 0, tag.option.label),
+					at(tag.entry.path, "> div > span:first-child > span", 0, tag.option.label),
 					"modal selected string-option tag",
 				)
 			: excluded("modal selected tag does not exist");
@@ -1004,7 +1004,7 @@ function mapModal(modal: ModalProps["modal"], selector: string, index: number): 
 		const row = defaults[index];
 		return row
 			? mapped(
-					at(row.entry.path, "> div > div > div > span > span", 0, row.option.label),
+					at(row.entry.path, "> div > span:first-child > span", 0, row.option.label),
 					"modal selected option label",
 				)
 			: excluded("modal selected option label does not exist");

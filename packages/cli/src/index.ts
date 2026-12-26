@@ -272,6 +272,7 @@ function modalHtml(
 	return renderModalToHtml({
 		modal: normalized.modal,
 		...(normalized.display.application && { application: normalized.display.application }),
+		...(normalized.display.mentions && { mentions: normalized.display.mentions }),
 		...rest,
 		...(withState && state && { state }),
 	});
