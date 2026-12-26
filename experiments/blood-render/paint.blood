@@ -80,6 +80,7 @@ fn Painter.draw_snapped(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, 
     let h = l.frags[i].h
     let node = l.frags[i].node
     let s = l.style(node)
+    if s.hidden { return }
     if s.paint_containment {
         x = to_px(x) / ZOOM * UNIT
         y = to_px(y) / ZOOM * UNIT
@@ -120,6 +121,11 @@ fn Painter.draw_snapped(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, 
     // Line boxes share their container's node and draw nothing themselves.
     let is_line = l.lines.contains(frag)
     let inner_clip = clip
+    let filtered: Option<Layer> = .None
+    if !is_line && s.blur > 0 {
+        if clip.x1 - clip.x0 > 4096 || clip.y1 - clip.y0 > 4096 { fail .Unsupported("blur outside raster bounds") }
+        filtered = .Some(p.canvas.keep(clip, 1.0, []))
+    }
     let see = opacity
     let layer: Option<Layer> = .None
     let corners: Option<Layer> = .None
@@ -150,7 +156,10 @@ fn Painter.draw_snapped(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, 
     if levels.is_empty() { levels.push(0) }
     // A line is snapped once, at its top. Text keeps its offset from that top in device pixels,
     // so an emoji that shifts the line by a fraction does not round the glyphs a second time.
-    let child_snap = if is_line { to_px(y).to_f32() - device(y) } else { 0.0 }
+    let child_snap = if is_line {
+        let before_transform = y + snap.to_i32()
+        to_px(before_transform).to_f32() - device(before_transform)
+    } else if s.center_transform { (h / 2).to_f32() } else { 0.0 }
     for z in levels {
         for k in l.frags[i].kids {
             if is_line || l.style(l.frags[k.to_u64()].node).z == z {
@@ -160,6 +169,7 @@ fn Painter.draw_snapped(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, 
     }
     if corners is .Some(k) { p.canvas.settle(k) }
     if layer is .Some(k) { p.canvas.settle(k) }
+    if filtered is .Some(k) { p.canvas.blur(k, device(s.blur).round().to_i32()) }
 }
 
 fn border_px(s: Style) -> Edges {
@@ -213,9 +223,21 @@ fn Painter.picture(mut p: Painter, d: [u8], l: Layout, node: u32, r: Round, opac
     if w <= 0 || h <= 0 || src.1 <= src.0 { return }
     let cover = if r.plain() { Vec.filled<u8>(w.to_u64() * h.to_u64(), 255) } else { round_cover(r.at, r) }
     let alpha = (opacity * 255.0 + 0.5).to_u32()
-    let index = p.load(d, l, node, w, h, src)?
-    let shown = r.at
     let s = l.style(node)
+    let rw = w
+    let rh = h
+    if s.fit != .Fill && starts(d[src.0..src.1], "data:image/svg") {
+        let (nw, nh) = l.doc.nodes[n].natural
+        if nw == 0 || nh == 0 { fail .Unsupported("object-fit on SVG without intrinsic dimensions") }
+        let x = w.to_f32() / nw.to_f32()
+        let y = h.to_f32() / nh.to_f32()
+        let scale = if s.fit == .Contain { std.f32.min(x, y) } else { std.f32.max(x, y) }
+        rw = (nw.to_f32() * scale).round().to_i32()
+        rh = (nh.to_f32() * scale).round().to_i32()
+        if rw <= 0 || rh <= 0 || rw > 4096 || rh > 4096 { fail .Unsupported("SVG fit outside raster bounds") }
+    }
+    let index = p.load(d, l, node, rw, rh, src)?
+    let shown = r.at
     let iw = p.images[index].pixels.w.to_f32()
     let ih = p.images[index].pixels.h.to_f32()
     if s.fit != .Fill && (iw * h.to_f32() - ih * w.to_f32()).abs() > 1.0 {
@@ -236,7 +258,8 @@ fn Painter.picture(mut p: Painter, d: [u8], l: Layout, node: u32, r: Round, opac
         }
         cover = moved
     }
-    p.canvas.image(p.images[index].pixels, shown, alpha, cover, clip, s.turned)
+    if s.quarter && w != h { fail .Unsupported("quarter turn of a non-square icon") }
+    p.canvas.image(p.images[index].pixels, shown, alpha, cover, clip, s.turned, s.quarter)
 }
 
 /// Decodes an image once per source; SVG is drawn at its final size.
@@ -279,9 +302,51 @@ fn check_svg(d: [u8]) fails { Error } {
     }
 }
 
+fn svg_attr(tag: str, name: str) -> str fails { Error } {
+    let key = " $name=\""
+    let at = tag.find(key) ?? tag.len()
+    if at == tag.len() { fail .Unsupported("SVG pattern without $name") }
+    let start = at + key.len()
+    let stop = tag.find_from("\"", start) ?? tag.len()
+    if stop == tag.len() { fail .Unsupported("unterminated SVG pattern attribute") }
+    tag[start..stop].clone()
+}
+
+fn tiled_svg(text: str) -> Vec<u8> fails { Error } {
+    let open = text.find(">") ?? text.len()
+    if open == text.len() { fail .Unsupported("SVG pattern root") }
+    let root = text[0..open].clone()
+    let w = std.num.parse_u64(svg_attr(root, "width")?) ?? 0
+    let h = std.num.parse_u64(svg_attr(root, "height")?) ?? 0
+    let start = open + 1
+    let end = text.find_from(">", start + 6) ?? text.len()
+    if end == text.len() { fail .Unsupported("SVG pattern definition") }
+    let tag = text[start..end].clone()
+    let id = svg_attr(tag, "id")?
+    let tw = std.num.parse_u64(svg_attr(tag, "width")?) ?? 0
+    let th = std.num.parse_u64(svg_attr(tag, "height")?) ?? 0
+    if w == 0 || h == 0 || tw == 0 || th == 0 || w > 4096 || h > 4096 || w % tw != 0 || h % th != 0 || (w / tw) * (h / th) > 256 { fail .Unsupported("SVG pattern tile bounds") }
+    if tag != "<defs><pattern id=\"$id\" width=\"$tw\" height=\"$th\" patternUnits=\"userSpaceOnUse\"" { fail .Unsupported("SVG pattern with additional attributes") }
+    let close = text.find("</pattern>") ?? text.len()
+    if close == text.len() { fail .Unsupported("unclosed SVG pattern") }
+    if close < end + 1 || text[close..text.len()] != "</pattern></defs><rect width=\"$w\" height=\"$h\" fill=\"url(#$id)\"/></svg>" { fail .Unsupported("SVG pattern outside a full rectangle") }
+    let tile = text[end + 1..close].clone()
+    if tile.len() > 4096 || tile.contains("<pattern") { fail .Unsupported("complex SVG pattern tile") }
+    let out = "$root>"
+    for row in 0..h / th {
+        for col in 0..w / tw { out = "$out<g transform=\"translate(${col * tw} ${row * th})\">$tile</g>" }
+    }
+    std.bytes.of_str("$out</svg>")
+}
+
 fn draw_svg(bytes: Vec<u8>, w: i32, h: i32) -> image.Image fails { Error } {
-    check_svg(bytes)?
-    let drawn = svg.render(bytes, w.to_u64(), h.to_u64()) catch { _ => fail .Image("undrawable SVG") }
+    if find(bytes, "<pattern", 0).is_some() { return raster_svg(tiled_svg(str_of(bytes))?, w, h)? }
+    raster_svg(bytes, w, h)?
+}
+
+fn raster_svg(source: Vec<u8>, w: i32, h: i32) -> image.Image fails { Error } {
+    check_svg(source)?
+    let drawn = svg.render(source, w.to_u64(), h.to_u64()) catch { _ => fail .Image("undrawable SVG") }
     image.Image { w: drawn.width.to_u32(), h: drawn.height.to_u32(), pixels: move drawn.pixels }
 }
 

@@ -42,6 +42,7 @@ pub struct Layout {
     lines: Set<u32>
     /// The content height that percentage heights resolve against, when it is known.
     within: Option<i32>
+    query_width: Option<i32> = .None
     /// The width of the lines being filled, which inline blocks fit into.
     line: i32
     /// The fragment of `#root`.
@@ -234,8 +235,8 @@ fn Layout.intrinsic(mut l: Layout, id: u32) -> (i32, i32) {
     } else {
         for group in l.groups(id) {
             if group.inline {
-                low = std.num.max(low, l.inline(id, group.kids, 0, true).widest)
-                high = std.num.max(high, l.inline(id, group.kids, FAR, true).widest)
+                low = std.num.max(low, l.inline(id, group.kids, 0, true, Exclusion {}).widest)
+                high = std.num.max(high, l.inline(id, group.kids, FAR, true, Exclusion {}).widest)
             } else {
                 let k = group.kids[0]
                 let m = margins(l.style(k), 0)
@@ -300,11 +301,32 @@ fn bound(h: Len, base: Option<i32>) -> Len { if definite(h, base) is .Some(v) { 
 
 /// Lays out a box whose border-box width is known. `height` overrides its own height.
 fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
+    l.flow_box(id, width, height, Exclusion {})
+}
+
+@derive(Copy)
+struct Exclusion {
+    width: i32 = 0
+    bottom: i32 = 0
+}
+
+fn Exclusion.below(a: Exclusion, y: i32) -> Exclusion {
+    if y >= a.bottom { return Exclusion {} }
+    Exclusion { width: a.width, bottom: a.bottom - y }
+}
+
+fn Layout.flow_box(mut l: Layout, id: u32, width: i32, height: Option<i32>, inherited: Exclusion) -> u32 {
     let s = l.style(id)
     let e = edges(s, width)
     let inner = std.num.max(width - e.left - e.right, 0)
     let outer = l.within
+    let query = l.query_width
     let own = height
+    if own is .None && s.query_height is .Some(q) {
+        if query is .Some(w) { own = .Some(std.num.max(0, std.num.min(q.0, q.1 + (q.2 * w.to_f32()).to_i32()))) }
+        else { l.doc.reject("cqw without an inline-size container") }
+    }
+    if s.container { l.query_width = .Some(inner) }
     if own is .None { own = definite(s.height, outer) }
     if own is .None && s.aspect > 0.0 { own = .Some((width.to_f32() / s.aspect).round().to_i32()) }
     if own is .Some(h) { own = .Some(clamp_size(h, bound(s.min_height, outer), bound(s.max_height, outer), 0)) }
@@ -326,15 +348,30 @@ fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
         let y: i32 = 0
         let gap: i32 = 0
         let flowed = false
+        let beside = inherited.below(e.top)
+        let float_bottom: i32 = 0
         for group in l.groups(id) {
             let k = group.kids[0]
             if group.absolute {
                 floating.push((k, e.top + y + gap))
                 continue
             }
+            if l.style(k).float_right {
+                if !s.fresh || float_bottom != 0 || group.inline { l.doc.reject("float outside a single right-floated block") }
+                let m = margins(l.style(k), inner)
+                let w = l.fit_width(k, inner)
+                let kid = l.box(k, w, .None)
+                let top = y + gap + m.top
+                l.place(kid, e.left + inner - w - m.right, e.top + top)
+                l.frags[i].kids.push(kid)
+                float_bottom = top + l.frags[kid.to_u64()].h + m.bottom
+                beside = Exclusion { width: w + m.left + m.right, bottom: float_bottom }
+                continue
+            }
             if group.inline {
-                let r = l.inline(id, group.kids, inner, false)
+                let r = l.inline(id, group.kids, inner, false, beside.below(y + gap))
                 if !r.lines.is_empty() { flowed = true }
+                if s.clamp_lines > 0 && r.lines.len() > s.clamp_lines { l.doc.reject("-webkit-line-clamp requiring an ellipsis") }
                 if s.ellipsis && r.widest > inner { l.doc.reject("text-overflow: ellipsis on text that does not fit") }
                 y += gap
                 gap = 0
@@ -353,7 +390,8 @@ fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
             }
             let m = margins(l.style(k), inner)
             let w = l.fill_width(k, inner)
-            let kid = l.box(k, w, .None)
+            let area = beside.below(y + std.num.max(gap, m.top))
+            let kid = l.flow_box(k, w, .None, area)
             m.top = std.num.max(m.top, l.frags[kid.to_u64()].above)
             m.bottom = std.num.max(m.bottom, l.frags[kid.to_u64()].below)
             if y == 0 && gap == 0 && !flowed && e.top == 0 && !s.fresh { l.frags[i].above = m.top } else { y += std.num.max(gap, m.top) }
@@ -370,7 +408,7 @@ fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
             gap = m.bottom
         }
         if e.bottom == 0 && !s.fresh && own is .None { l.frags[i].below = gap } else { y += gap }
-        content = y
+        content = std.num.max(y, float_bottom)
     }
     l.frags[i].h = if own is .Some(h) { h } else { clamp_size(content + e.top + e.bottom, bound(s.min_height, outer), bound(s.max_height, outer), 0) }
     l.within = outer
@@ -381,6 +419,7 @@ fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
         for f in floating { if f.0 == k { still = f.1 } }
         l.absolute(k, me, s, e.left, still)
     }
+    l.query_width = query
     me
 }
 
@@ -444,6 +483,7 @@ fn Layout.absolute(mut l: Layout, id: u32, parent: u32, ps: Style, still_x: i32,
     if left is .Some(v) { x = ps.border[3] + v + m.left } else if right is .Some(v) { x = ps.border[3] + cw - v - m.right - l.frags[k].w }
     let y = still_y + m.top
     if top is .Some(v) { y = ps.border[0] + v + m.top } else if bottom is .Some(v) { y = ps.border[0] + ch - v - m.bottom - l.frags[k].h }
+    if s.center_transform { x -= l.frags[k].w / 2; y -= l.frags[k].h / 2 }
     l.place(kid, x, y)
     l.frags[p].kids.push(kid)
 }
@@ -852,7 +892,11 @@ fn Layout.grid(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
     let columns = l.grid_tracks(id, g, .Fill(inner)).at
     let rows: Vec<i32> = Vec.filled<i32>(g.rows, 0)
     let all: Vec<bool> = Vec.filled<bool>(g.rows, true)
-    let filled = false
+    let filled = s.row_size > 0
+    if filled {
+        if g.rows != 2 { l.doc.reject("fixed grid tracks outside two rows") }
+        for i in 0..g.rows { rows[i] = s.row_size }
+    }
     if cross is .Some(h) {
         if s.rows_fill && g.rows > 0 {
             filled = true
@@ -865,7 +909,13 @@ fn Layout.grid(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
         if ks.margin.left == .Auto || ks.margin.right == .Auto || ks.margin.top == .Auto || ks.margin.bottom == .Auto { l.doc.reject("margin: auto on a grid item") }
         let area = span_size(columns, c.c0, c.c1, s.column_gap)
         let w = if ks.justify_self == .Stretch || ks.justify_self == .Auto { l.fill_width(c.node, area) } else { l.fit_width(c.node, area) }
-        let h = if filled { resolve(ks.height, span_size(rows, c.r0, c.r1, s.row_gap)) } else { Option<i32>.None }
+        let h: Option<i32> = .None
+        if filled {
+            let track = span_size(rows, c.r0, c.r1, s.row_gap)
+            let align = if ks.align_self == .Auto { s.align_items } else { ks.align_self }
+            h = resolve(ks.height, track)
+            if ks.height == .Auto && align == .Stretch && !l.is_replaced(c.node) { h = .Some(track) }
+        }
         boxes.push(l.box(c.node, w, h))
     }
     let used: Vec<bool> = Vec.filled<bool>(g.rows, false)
@@ -883,6 +933,11 @@ fn Layout.grid(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
             if span > 1 && empty { for r in c.r0..c.r1 { open[r] = !used[r] } }
             raise(mut rows, c.r0, c.r1, l.frags[boxes[i].to_u64()].h + m.top + m.bottom, s.row_gap, open)
         }
+    }
+    if s.equal_rows {
+        let largest: i32 = 0
+        for h in rows { largest = std.num.max(largest, h) }
+        for i in 0..g.rows { rows[i] = largest }
     }
     // Paint in document order, not placement order.
     for k in l.flow_kids(id) {

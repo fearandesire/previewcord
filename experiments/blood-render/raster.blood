@@ -334,17 +334,35 @@ fn Round.inner(r: Round, e: Edges) -> Round {
     }
 }
 
-fn blur_transpose(src: [u8], w: i32, h: i32, radius: i32) -> Vec<u8> {
+fn Canvas.blur(mut canvas: Canvas, layer: Layer, radius: i32) {
+    let at = layer.at
+    let w = at.x1 - at.x0
+    let h = at.y1 - at.y0
+    if w <= 0 || h <= 0 { return }
+    for channel in 0..3u64 {
+        let bg = layer.before[((h / 2 * w + w / 2) * 4).to_u64() + channel].to_u32()
+        let data: Vec<u8> = Vec.with_capacity<u8>((w * h).to_u64())
+        for y in at.y0..at.y1 {
+            for x in at.x0..at.x1 { data.push(canvas.px[((y * canvas.w + x) * 4).to_u64() + channel]) }
+        }
+        for _ in 0..3 { data = blur_transpose(blur_transpose(data, w, h, radius, bg), h, w, radius, bg) }
+        for y in 0..h {
+            for x in 0..w { canvas.px[(((at.y0 + y) * canvas.w + at.x0 + x) * 4).to_u64() + channel] = data[(y * w + x).to_u64()] }
+        }
+    }
+}
+
+fn blur_transpose(src: [u8], w: i32, h: i32, radius: i32, bg: u32) -> Vec<u8> {
     let out: Vec<u8> = Vec.filled<u8>(src.len(), 0)
     let span = (radius * 2 + 1).to_u32()
     for y in 0..h {
         let offset = y * w
-        let sum: u32 = 0
+        let sum: u32 = (radius + std.num.max(0, radius - w)).to_u32() * bg
         for x in 0..std.num.min(w, radius) { sum += src[(offset + x).to_u64()].to_u32() }
         for x in 0..w {
-            if x + radius < w { sum += src[(offset + x + radius).to_u64()].to_u32() }
+            if x + radius < w { sum += src[(offset + x + radius).to_u64()].to_u32() } else { sum += bg }
             out[(x * h + y).to_u64()] = ((sum + span / 2) / span).to_u8()
-            if x >= radius { sum -= src[(offset + x - radius).to_u64()].to_u32() }
+            if x >= radius { sum -= src[(offset + x - radius).to_u64()].to_u32() } else { sum -= bg }
         }
     }
     out
@@ -370,7 +388,7 @@ fn Canvas.drop_shadow(mut canvas: Canvas, r: Round, c: Color, dy: i32, blur: i32
         }
     }
     let radius = std.num.max(blur / 2, 1)
-    for _ in 0..3 { mask = blur_transpose(blur_transpose(mask, w, h, radius), h, w, radius) }
+    for _ in 0..3 { mask = blur_transpose(blur_transpose(mask, w, h, radius, 0), h, w, radius, 0) }
     let seen = at.meet(clip)
     for y in seen.y0..seen.y1 {
         for x in seen.x0..seen.x1 {
@@ -591,7 +609,7 @@ fn halve(src: image.Image) -> image.Image {
 }
 
 /// Draws an image scaled to `at`: the smallest mip level at least that large, then bilinear.
-fn Canvas.image(mut canvas: Canvas, src: image.Image, at: Rect, alpha: u32, cover: [u8], clip: Rect, turned: bool) {
+fn Canvas.image(mut canvas: Canvas, src: image.Image, at: Rect, alpha: u32, cover: [u8], clip: Rect, turned: bool, quarter: bool) {
     let dw = at.x1 - at.x0
     let dh = at.y1 - at.y0
     if dw <= 0 || dh <= 0 || src.w == 0 || src.h == 0 { return }
@@ -621,7 +639,9 @@ fn Canvas.image(mut canvas: Canvas, src: image.Image, at: Rect, alpha: u32, cove
                 let low = level.pixels[r1 + c0 + i].to_f32() * (1.0 - tx) + level.pixels[r1 + c1 + i].to_f32() * tx
                 v[i] = (top * (1.0 - ty) + low * ty + 0.5).to_u32()
             }
-            canvas.blend(x, y, Color { r: v[0], g: v[1], b: v[2], a: v[3] * alpha / 255 }, k)
+            let dx = if quarter { at.x0 + y - at.y0 } else { x }
+            let dy = if quarter { at.y1 - 1 - (x - at.x0) } else { y }
+            canvas.blend(dx, dy, Color { r: v[0], g: v[1], b: v[2], a: v[3] * alpha / 255 }, k)
         }
     }
 }

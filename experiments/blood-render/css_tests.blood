@@ -58,6 +58,12 @@ test "a stylesheet cannot quietly change the page reset" {
     assert false
 }
 
+test "style attributes do not bypass the stylesheet check" {
+    let html = "<style media=\"screen\">body { background: red }</style><body><div id=\"root\">x</div></body>"
+    let _ = render(std.bytes.of_str(html)) catch { e => { assert describe(e) == "unsupported: <style> with attributes"; return } }
+    assert false
+}
+
 test "unhandled grid and shadow values refuse before layout" {
     assert refused("grid-area: named")
     assert refused("grid-template-columns: repeat(5000, 1fr)")
@@ -66,8 +72,17 @@ test "unhandled grid and shadow values refuse before layout" {
     assert refused("width: var(")
 }
 
-test "style attributes do not bypass the stylesheet check" {
-    let html = "<style media=\"screen\">body { background: red }</style><body><div id=\"root\">x</div></body>"
-    let _ = render(std.bytes.of_str(html)) catch { e => { assert describe(e) == "unsupported: <style> with attributes"; return } }
+test "unsupported geometry is named rather than approximated" {
+    assert refused("aspect-ratio: 10 / 0")
+    assert refused("float: left")
+    assert refused("transform: translate(0, 10px)")
+    assert refused("filter: blur(9px)")
+    assert refused("grid-template-rows: repeat(3, 2px)")
+    assert error_of("div", "aspect-ratio: 4 / 3").starts_with("font: ")
+    assert error_of("div", "height: min(280px, calc((100cqw - 4px) / 2))").starts_with("font: ")
+}
+
+test "an unknown SVG pattern cannot disappear from the image" {
+    let _ = tiled_svg("<svg width=\"30\" height=\"30\"><defs><pattern id=\"p\" width=\"0\" height=\"1\"></pattern></defs></svg>") catch { e => { assert describe(e) == "unsupported: SVG pattern tile bounds"; return } }
     assert false
 }

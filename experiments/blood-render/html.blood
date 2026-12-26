@@ -28,7 +28,7 @@ pub enum Space { Normal, Nowrap, Pre, PreWrap, PreLine, BreakSpaces }
 pub enum Align { Auto, Start, Center, End, Stretch, Baseline, Between }
 
 @derive(Copy, Eq)
-pub enum Vertical { Baseline, Top, Middle, Bottom }
+pub enum Vertical { Baseline, Top, Middle, Bottom, TextBottom }
 
 @derive(Copy, Eq)
 pub enum Fit { Fill, Contain, Cover }
@@ -104,7 +104,13 @@ pub struct Style {
     full_span: bool = false
     /// Rows share the box's height equally.
     rows_fill: bool = false
+    row_size: i32 = 0
+    equal_rows: bool = false
+    hidden: bool = false
     aspect: f32 = 0.0
+    container: bool = false
+    float_right: bool = false
+    query_height: Option<(i32, i32, f32)> = .None
     column: (u32, u32)
     row: (u32, u32)
     z: i32 = 0
@@ -128,8 +134,13 @@ pub struct Style {
     shadow_y: i32 = 0
     shadow_blur: i32 = 0
     shadow_color: Color = Color { r: 0, g: 0, b: 0, a: 0 }
-    /// `transform: rotate(180deg)` on an icon.
     turned: bool = false
+    quarter: bool = false
+    center_transform: bool = false
+    blur: i32 = 0
+    clamp_lines: u64 = 0
+    webkit_box: bool = false
+    vertical_box: bool = false
     /// `box-decoration-break: clone`.
     clone: bool = false
     marker: Marker = Marker.None
@@ -345,12 +356,44 @@ pub fn Doc.refuse(doc: Doc) fails { Error } {
 fn size_images(d: [u8], mut doc: Doc) fails { Error } {
     for i in 0..doc.nodes.len() {
         if doc.nodes[i].tag != "img" { continue }
-        let (w, h) = png_size(d[doc.nodes[i].src.0..doc.nodes[i].src.1])?
+        let src = d[doc.nodes[i].src.0..doc.nodes[i].src.1]
+        let (w, h) = if starts(src, "data:image/svg+xml;base64,") { svg_size(src)? } else { png_size(src)? }
         doc.nodes[i].natural = (w * UNIT, h * UNIT)
         let s = doc.nodes[i].style
         let sized = s.width != .Auto && s.height != .Auto
-        if !sized && (w == 0 || h == 0) { doc.reject("an image without a size that is not a PNG") }
+        if !sized && (w == 0 || h == 0) { doc.reject("image without explicit or intrinsic dimensions") }
     }
+}
+
+fn svg_size(src: [u8]) -> (i32, i32) fails { Error } {
+    let header = "data:image/svg+xml;base64,"
+    let bytes = decode_base64(src[header.len()..src.len()])?
+    let end = find(bytes, ">", 0) ?? 0
+    let tag = bytes[0..end]
+    if !starts(tag, "<svg ") { return (0, 0) }
+    if find(tag, " width=\"", 0) is .None && find(tag, " height=\"", 0) is .None {
+        let key = " viewBox=\""
+        let .Some(at) = find(tag, key, 0) else { return (0, 0) }
+        let start = at + key.len()
+        let .Some(stop) = find(tag, "\"", start) else { return (0, 0) }
+        let dims = split_top(str_of(tag[start..stop]), ' ')
+        if dims.len() != 4 { return (0, 0) }
+        let w = std.num.parse_u64(dims[2]) ?? 0
+        let h = std.num.parse_u64(dims[3]) ?? 0
+        if w > 32768 || h > 32768 { return (0, 0) }
+        return (w.to_i32(), h.to_i32())
+    }
+    let size: [i32; 2] = [0, 0]
+    let keys = [" width=\"", " height=\""]
+    for i in 0..2u64 {
+        let .Some(at) = find(tag, keys[i], 0) else { return (0, 0) }
+        let start = at + keys[i].len()
+        let .Some(stop) = find(tag, "\"", start) else { return (0, 0) }
+        let v = std.num.parse_u64(str_of(tag[start..stop])) ?? 0
+        if v == 0 || v > 32768 { return (0, 0) }
+        size[i] = v.to_i32()
+    }
+    (size[0], size[1])
 }
 
 fn big_endian(b: [u8], i: u64) -> i32 {
@@ -380,6 +423,14 @@ fn fix_boxes(mut doc: Doc) {
         for k in kids {
             let kid = k.to_u64()
             let ks = doc.nodes[kid].style
+            if ks.quarter && doc.nodes[kid].tag != "svg" {
+                let items = doc.nodes[kid].kids.clone()
+                if ks.display == .Flex && items.len() == 1 && doc.nodes[items[0].to_u64()].tag == "svg" {
+                    doc.nodes[items[0].to_u64()].style.quarter = true
+                } else { doc.reject("rotate(-90deg) outside an SVG icon") }
+            }
+            if ks.center_transform && !ks.absolute { doc.reject("translate(-50%, -50%) outside an absolute box") }
+            if ks.blur > 0 && (!doc.nodes[i].style.clip || ks.display != .Block) { doc.reject("blur without a clipped parent") }
             if ks.turned && doc.nodes[kid].tag != "svg" { doc.reject("transform: rotate(180deg) outside an SVG") }
             if ks.full_span && !ks.subgrid { doc.reject("grid-column: 1 / -1 outside a subgrid") }
             if ks.subgrid {
