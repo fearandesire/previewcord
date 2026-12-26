@@ -247,13 +247,44 @@ fn Layout.pieces_width(l: Layout, p: Paragraph, pieces: Vec<Piece>, from: u64, t
 }
 
 /// Breaks inline children into lines and places them. `measure` skips building fragments.
-fn Layout.inline(mut l: Layout, id: u32, kids: Vec<u32>, avail: i32, measure: bool) -> Lines {
+fn Layout.ellipsize(mut l: Layout, mut p: Paragraph, avail: i32) {
+    if p.items.len() != 1 || p.items[0].kind != .Text || snap(p.width(0, p.text.len())) <= avail { return }
+    let node = p.items[0].node
+    let s = l.style(node)
+    if l.doc.fonts[l.doc.nodes[node.to_u64()].font.to_u64()].face is .Some(face) {
+        let mark = face.shape([0x2026], false)[0]
+        if mark.id == 0 { l.doc.reject("a character the fonts lack: U+2026"); return }
+        let width = mark.advance.to_f32() * font_pixels(s.font_size) / face.upem + s.spacing
+        let used = width
+        let cut: u64 = 0
+        let count: u64 = 0
+        for g in p.items[0].glyphs {
+            used += p.advances[g.cluster.to_u64()]
+            if snap(used) > avail { break }
+            cut = (g.cluster + g.chars).to_u64()
+            count += 1
+        }
+        p.text.truncate(cut)
+        p.stops.truncate(cut)
+        p.advances.truncate(cut)
+        p.items[0].glyphs.truncate(count)
+        mark.cluster = cut.to_u32()
+        p.text.push(0x2026)
+        p.stops.push(false)
+        p.advances.push(width)
+        p.items[0].glyphs.push(mark)
+        p.items[0].to = cut + 1
+    }
+}
+
+fn Layout.inline(mut l: Layout, id: u32, kids: Vec<u32>, avail: i32, measure: bool, beside: Exclusion) -> Lines {
     let outer = l.line
     l.line = avail
     let p = l.prepare(kids)
     l.line = outer
     let out = Lines { lines: [], height: 0, first: 0, last: 0, widest: 0 }
     if p.items.is_empty() { return out }
+    if !measure && l.style(id).ellipsis && l.style(id).space == .Nowrap { l.ellipsize(mut p, avail) }
     let pieces = p.pieces()
     let open: Vec<u32> = []
     let at: u64 = 0
@@ -272,15 +303,16 @@ fn Layout.inline(mut l: Layout, id: u32, kids: Vec<u32>, avail: i32, measure: bo
         return out
     }
     while at < pieces.len() {
+        let room = std.num.max(0, avail - beside.below(out.height).width)
         let end = at
         let forced = false
         while end < pieces.len() {
             // A word runs to the next piece that may start a line.
             let next = end + 1
             while next < pieces.len() && !pieces[next].breaks && p.items[pieces[next - 1].item].kind != .Break { next += 1 }
-            if l.pieces_width(p, pieces, at, next, true) > avail {
+            if l.pieces_width(p, pieces, at, next, true) > room {
                 if end > at { break }
-                if !measure && l.style(p.items[pieces[end].item].node).break_word && l.split_word(p, mut pieces, end, next, avail) { next = end + 1 }
+                if !measure && wraps(l.style(p.items[pieces[end].item].node).space) && l.style(p.items[pieces[end].item].node).break_word && l.split_word(p, mut pieces, end, next, room) { next = end + 1 }
             }
             end = next
             if p.items[pieces[end - 1].item].kind == .Break {
@@ -414,6 +446,10 @@ fn Layout.line(mut l: Layout, id: u32, p: Paragraph, pieces: [Piece], mut open: 
                 let h = l.frags[f.to_u64()].h + m.top + m.bottom
                 let base = l.baseline(f, false) + m.top
                 let top: i32 = -base
+                if s.vertical == .TextBottom {
+                    let parent = if boxes.is_empty() { id } else { boxes[boxes.len() - 1].node }
+                    top = l.metrics(parent).1 * UNIT - h
+                }
                 if s.vertical == .Middle {
                     let parent = if boxes.is_empty() { id } else { boxes[boxes.len() - 1].node }
                     top = -(h / 2) - l.x_height(parent) / 2
