@@ -593,8 +593,14 @@ function mapMessage(data: RenderMessage, selector: string, index: number): Mappi
 				)
 			: excluded("entity pill does not exist");
 	}
-	if (selector === ".pills-input")
-		return excluded("previewcord draws static entity pills and has no pills input element");
+	if (selector === ".pills-input") {
+		const rows = selects(data).filter(
+			(entry) => (entry.component.max_values ?? 1) > 1 && entry.component.default_values?.length,
+		);
+		return rows[index]
+			? mapped(at(rows[index].path, "input"), "multi-select, the input after the pills")
+			: excluded("pills input does not exist");
+	}
 	if (selector === ".value-icon") {
 		const rows = selects(data).filter(
 			(entry) =>
