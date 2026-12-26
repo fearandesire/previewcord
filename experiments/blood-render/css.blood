@@ -362,7 +362,7 @@ fn apply_styles(css: str, depth: u64, parent_radius: [Len; 4], mut vars: Vec<Var
     }
     for i in 0..4u64 { if !s.border_solid { s.border[i] = 0 } }
     if (s.webkit_box || s.vertical_box || s.clamp_lines > 0) && !(s.webkit_box && s.vertical_box && s.clamp_lines > 0 && s.clip) { doc.reject("incomplete -webkit-line-clamp") }
-    if s.outline_width != -s.outline_offset { doc.reject("outline not flush with the inside edge") }
+    if s.outline_offset != 0 && s.outline_width != -s.outline_offset { doc.reject("outline offset not flush with the edge") }
     if s.content_box {
         // Layout sizes the border box, so grow every fixed size by what surrounds the content.
         let e = edges(s, 0)
@@ -427,17 +427,24 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
             s.italic = value == "italic"
         }
         "font-family" => {
+            let matched = false
+            s.fallback = .None
             for f in split_top(value, ',') {
                 let plain = f.replace("\"", "")
                 for i in 0..families.len() {
                     if families[i] == plain {
-                        s.family = i.to_u32()
-                        return
+                        if !matched {
+                            s.family = i.to_u32()
+                            matched = true
+                        } else if i.to_u32() != s.family {
+                            s.fallback = .Some(i.to_u32())
+                            return
+                        }
                     }
                 }
             }
             // A document without fonts is refused later, with its own message.
-            if !families.is_empty() { fail .Unsupported(value.clone()) }
+            if !matched && !families.is_empty() { fail .Unsupported(value.clone()) }
         }
         "line-height" => {
             if value == "normal" {

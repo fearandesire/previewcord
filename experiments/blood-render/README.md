@@ -2,7 +2,7 @@
 
 Can a WebAssembly module replace Chromium for drawing PNGs? This renderer is written in [Blood](https://github.com/anomalyco/blood). It reads the HTML that `core` already produces and draws it itself: font decoding, text shaping, layout and pixels. Nothing here is published or used by `@previewcord/png`.
 
-**Answer:** yes for the embed, button, select, Components V2 and modal coverage fixtures. Videos, polls and missing font glyphs still need Chromium. It refuses what it cannot draw instead of drawing it wrong.
+**Answer:** yes for the embed, button, select, Components V2 and modal coverage fixtures. Video elements and missing font glyphs still need Chromium. With a supplied symbol font the experiment also draws polls. It refuses what it cannot draw instead of drawing it wrong.
 
 ## Run
 
@@ -50,8 +50,8 @@ From payload to PNG on `classic-embed`, which also loads React and the fonts, Bl
 
 | Size                    | Blood WASM | Chromium                                 |
 | ----------------------- | ---------- | ---------------------------------------- |
-| Renderer                | 1.87 MB    | 13 MB playwright-core + 260 MB browser   |
-| Renderer, gzipped       | 724 KB     | not measured                             |
+| Renderer                | 1.88 MB    | 13 MB playwright-core + 260 MB browser   |
+| Renderer, gzipped       | 723 KB     | not measured                             |
 | `fixture.json`, gg sans | 202,194 B  | 202,879 B (182,250 B with host defaults) |
 
 Every message and modal fixture, Noto Sans, against Chromium with hinting and subpixel colour off. A fixture passes when both pictures have content, are the same size, differ in under 1% of pixels, and no 16 by 16 device-pixel square differs by 30 or more out of 255 on average. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them. For the 27 embed cases, 27 passed with neutral Chromium and 2 with this Linux host’s default text settings. The other 25 changed size. Of 30 button and select cases, all passed with neutral text and none passed with host settings (12 changed size). The 37 Components V2 coverage cases passed with neutral text and none passed with host settings (20 changed size). The 21 modal coverage cases passed with neutral text and none with host settings, all at the same size.
@@ -72,6 +72,17 @@ Every message and modal fixture, Noto Sans, against Chromium with hinting and su
 
 Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture without saying so. After the refusal, 81 passed. Flex layout and controls brought that to 193. Gallery grids, right floats, spoilers, SVG image sizing, text baselines and ellipses brought it to 254.
 
+### Optional symbol font
+
+The default run above used the 310 fixtures and core at `9254afa`. With the default fonts, a poll is refused by name (`U+2219`) rather than drawn with a missing separator. Set `BLOOD_SYMBOL_FONT` to a local WOFF2 file with the needed symbols to supply a second face to **both** engines. The experiment neither downloads nor includes this file. For example, with FontTools, Brotli and a local DejaVu Sans installation:
+
+```bash
+pyftsubset "$(fc-match -f '%{file}' 'DejaVu Sans')" --unicodes='U+0370-03FF,U+2190-27BF' --flavor=woff2 --output-file=dist/symbols.woff2
+BLOOD_SYMBOL_FONT=dist/symbols.woff2 bun --conditions=@previewcord/source sweep.ts dist/sweep coverage/polls
+```
+
+Retesting the 14 refusals with that file, 12 passed: all five coverage polls, two example polls and the five remaining corpus messages. Native and WASM returned identical bytes for those twelve. Both video elements were still refused. This is a different font configuration, not an improvement to the 296 default passes. Chromium's implicit fallback on this host used four different faces, and six pictures changed dimensions with explicit fallback. Symbol references use a separate cache and cannot overwrite `passing.json`. Fallback is per glyph, not complex-script shaping.
+
 ## What Blood has and lacks
 
 - Used as they are: `brotli` for WOFF2 data, `image` for decoding and writing PNG, `svg` for icons and Twemoji. They compile to WASM with no host imports.
@@ -79,7 +90,7 @@ Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture
 
 ## Known gaps
 
-- All nine attachment coverage cases pass, including the percent-encoded file icon and the blurred spoiler. The 14 refusals are two messages containing video, one poll result with a coloured outline and eleven messages with glyphs the test fonts lack.
+- The default Latin font set lacks glyphs in twelve messages, including the poll separator. Two other messages contain video. The attachment coverage fixture for video shows a placeholder, not a live `<video>` element.
 - Gallery support covers a fixed inline-size container, two-row grids, aspect ratios and image cropping. The blur is for clipped spoiler panels, not arbitrary CSS filters. A clamp that needs to truncate multiline text is refused.
 - Shadows require `0 <y> <blur> 0 <color>` with positive blur up to 64 px. Rotation is limited to a half-turn on SVG icons. Section subgrids require a transparent span with content only in the first of two columns.
 - `z-index` orders siblings only.

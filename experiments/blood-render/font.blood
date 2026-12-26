@@ -61,6 +61,7 @@ pub struct Glyph {
     pub advance: i32
     pub cluster: u32
     pub chars: u32
+    fallback: bool = false
 }
 
 fn be16(d: [u8], i: u64) -> u32 { (d[i].to_u32() << 8) | d[i + 1].to_u32() }
