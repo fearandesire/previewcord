@@ -9,7 +9,13 @@ import {
 import type { DiscordTheme } from "@previewcord/core";
 import type { PayloadKind, ValidationResult } from "@previewcord/validate";
 import type { AttachmentOptions } from "./attachments.js";
-import { render, renderParts, type PreviewOptions, type PreviewPart } from "./index.js";
+import {
+	render,
+	renderParts,
+	type PreviewOptions,
+	type PreviewPart,
+	type RenderWarning,
+} from "./index.js";
 
 export type PartStatus = "added" | "removed" | "changed" | "unchanged";
 
@@ -48,6 +54,7 @@ export interface CompareResult {
 	parts: ComparedPart[];
 	validation: { before: ValidationResult; after: ValidationResult };
 	notes: string[];
+	warnings: RenderWarning[];
 }
 
 export class KindMismatchError extends Error {
@@ -214,6 +221,7 @@ export async function compare(
 		parts,
 		validation: { before: old.validation, after: now.validation },
 		notes,
+		warnings: [...old.warnings, ...now.warnings],
 	};
 	if (layout === "isolated") return base;
 

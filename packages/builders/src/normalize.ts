@@ -25,6 +25,7 @@ const DISPLAY_KEYS = [
 	"state",
 	"application",
 	"mentions",
+	"mentioned",
 	"timestamp",
 	"now",
 	"timeZone",
@@ -33,7 +34,7 @@ const DISPLAY_KEYS = [
 /** Display keys that are also embed fields, so a bare embed keeps them. */
 const EMBED_KEYS: readonly string[] = ["author", "timestamp"];
 /** What the display `author` (the sender shown above a message) can set. */
-const SENDER_KEYS: readonly string[] = ["name", "avatar", "bot", "verified", "color"];
+const SENDER_KEYS: readonly string[] = ["name", "id", "avatar", "bot", "verified", "color"];
 
 /** Interaction state to draw, keyed by component custom_id (renderer support varies by component). */
 export interface PreviewState {

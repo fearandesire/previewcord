@@ -1,16 +1,17 @@
 # previewcord
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/fearandesire/previewcord/main/docs/gallery/hero.png">
+    <img src="https://raw.githubusercontent.com/fearandesire/previewcord/main/docs/gallery/hero.gif" width="340" alt="Eight Discord previews drawn by previewcord, one after another: an event card with buttons, a shop with three items, an order update with its menu open, release notes with sections that open and close, a bug report form, a poll, a music player and a support ticket.">
+  </picture>
+</p>
+
 **Let your AI agent see the Discord messages it builds.**
-
-A CLI and agent skill that previews and validates Discord bot messages: embeds, buttons, menus, Components V2 and modals. PNG, HTML or JSON out, from the shell or from code. No bot token.
-
-![Eight Discord previews drawn by previewcord, one after another: an event card with buttons, a shop with three items, an order update with its menu open, release notes with sections that open and close, a bug report form, a poll, a music player and a support ticket.](https://raw.githubusercontent.com/fearandesire/previewcord/main/docs/gallery/hero.gif)
 
 ## Setup
 
 Pick one. The agent and skill options need [Node.js](https://nodejs.org) 22.20 or newer; the command alone runs on 20.19 or newer.
-
-> **On npm 0.1.0:** `doctor`, `fonts`, `mcp`, the `ash` and `onyx` themes, and the `downloadFonts` and `fontCacheDir` exports need the next version.
 
 **Tell your agent** (Claude Code, Codex, Cursor or any agent that runs commands):
 
@@ -32,6 +33,10 @@ npx -y previewcord demo
 ```
 
 To keep the `previewcord` command, run `npm install -g previewcord`. Run `npx -y previewcord doctor` to check Node, the browser and Discord's font cache; it prints the exact fix command for anything missing.
+
+A CLI and agent skill that previews and validates Discord bot messages: embeds, buttons, menus, Components V2 and modals. PNG, HTML or JSON out, from the shell or from code. No bot token.
+
+> **On npm 0.1.0:** `doctor`, `fonts`, `mcp`, the `ash` and `onyx` themes, and the `downloadFonts` and `fontCacheDir` exports need the next version.
 
 The look is matched to Discord by eye, with no measured match score. The picture above was drawn with Discord's gg sans font installed; it isn't bundled, so without it yours use a fallback font. Run `previewcord fonts` once to download Discord's current faces into your user cache. See [known limitations](https://github.com/fearandesire/previewcord/blob/main/KNOWN-LIMITATIONS.md) and [every preview](https://github.com/fearandesire/previewcord/blob/main/docs/previews/README.md).
 
@@ -92,6 +97,12 @@ Parts are matched by JSON path and reported as `added`, `removed`, `changed` or 
 ### Images from other sites
 
 Only `data:` URLs and images on `cdn.discordapp.com` and `media.discordapp.net` load. Pass `--allow-remote` to load images from any host, for payloads you trust.
+
+Rendering waits up to 5 seconds for fonts and images (`--asset-timeout <ms>` changes it). If they have not settled by then, the screenshot is still written and the result carries a named `ASSET_TIMEOUT` warning: in `render()`'s `warnings`, on stderr as `warning: ASSET_TIMEOUT: ...`, and in `--json` as `warnings: [{ "code": "ASSET_TIMEOUT", "message": "..." }]`.
+
+### Mention highlight
+
+A message that mentions the viewer gets Discord's mention background and left bar. Pass `--mentioned` (or `"mentioned": true` in the payload) to draw it; it wins over the ephemeral look. Without the flag it is derived only where the payload makes it certain: an ephemeral reply that mentions the interaction user, or `@everyone`/`@here` that `allowed_mentions` does not suppress.
 
 ### Attached files
 
