@@ -1,5 +1,6 @@
 import {
 	ComponentType,
+	TextInputStyle,
 	type APIComponentInLabel,
 	type APIModalInteractionResponseCallbackData,
 } from "discord-api-types/v10";
@@ -244,8 +245,9 @@ export function Modal({ modal, theme = "dark", application, state = {}, mentions
 			case ComponentType.ActionRow: {
 				const input = row.components?.[0];
 				if (!input) return null;
+				const padded = input.style !== TextInputStyle.Paragraph;
 				return (
-					<div key={i} {...dpPath(path)}>
+					<div key={i} {...dpPath(path)} style={padded ? { paddingTop: 4 } : undefined}>
 						<Field
 							tokens={tokens}
 							label={input.label}
@@ -290,6 +292,8 @@ export function Modal({ modal, theme = "dark", application, state = {}, mentions
 					);
 				}
 				const required = "required" in child ? child.required !== false : true;
+				const padded =
+					child.type === ComponentType.TextInput && child.style !== TextInputStyle.Paragraph;
 				return (
 					<Field
 						key={i}
@@ -298,6 +302,7 @@ export function Modal({ modal, theme = "dark", application, state = {}, mentions
 						description={row.description}
 						required={required}
 						error={state.errors?.[child.custom_id]}
+						padded={padded}
 						path={path}
 					>
 						<Control
@@ -357,15 +362,17 @@ export function Modal({ modal, theme = "dark", application, state = {}, mentions
 				>
 					{modal.title}
 				</h1>
-				<div style={{ display: "flex", flexShrink: 0, margin: "-12px -12px 0 0", paddingLeft: 12 }}>
+				<div style={{ display: "flex", flexShrink: 0, margin: "-16px -16px 0 0", paddingLeft: 12 }}>
 					<span
 						aria-label="Close"
 						style={{
 							display: "flex",
 							alignItems: "center",
 							justifyContent: "center",
-							width: 32,
-							height: 32,
+							boxSizing: "border-box",
+							width: 40,
+							height: 40,
+							border: "1px solid transparent",
 							borderRadius: 8,
 							color: tokens["icon-subtle"],
 						}}
