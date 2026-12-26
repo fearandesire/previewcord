@@ -742,7 +742,7 @@ function mapMessage(data: RenderMessage, selector: string, index: number): Mappi
 			"text attachment node; previewcord draws a file card instead of a text preview",
 		);
 	if (selector.startsWith(".text-preview "))
-		return excluded("previewcord has no text-preview descendants");
+		return excluded("the text preview's inner parts have no data-dp-path target");
 	if ([".reaction", ".reaction-count", ".add-reaction"].includes(selector))
 		return excluded("reaction elements have no data-dp-path in previewcord");
 	if (selector === ".spoiler-box" || selector === ".spoiler-warning") {

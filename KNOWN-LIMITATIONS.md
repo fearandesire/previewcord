@@ -36,6 +36,14 @@ An open overflow menu (`RenderMessage.preview.openOverflow`) takes up space in t
 
 The SPOILER pill is wider than a thumbnail, so the thumbnail's edge cuts the word off. This follows the client: rectangles measured from it give the pill the same 86.8 × 31 px on a 60 px thumbnail as on a large image.
 
+## Geometry rows over the bar
+
+The [geometry check](docs/fidelity.md#geometry-against-measured-live-client-rectangles) leaves 11 rows more than 0.55 px from the client's rectangles.
+
+- **Uploaded images with no size (8 rows, 0.625 px).** The client rounds a fitted image to whole pixels. An uploaded file in a payload carries no width or height, so the browser scales it from the file and cannot round the same way. Everything below the image in that message moves with it.
+- **Upload hint (2 rows, about 1.9 px).** Modals say files are limited to 10 MB, the limit of a server without boosts. The reference mockup says 20 MB.
+- **Download button (1 row, 32 px).** A file card always draws a download button, which takes room from the size line. The reference draws none. previewcord keeps the button on purpose.
+
 ## Videos
 
 Gallery videos draw paused under the client's play button. The first frame shows only when the browser can load and decode the file in time; otherwise the tile is black.
