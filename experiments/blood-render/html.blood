@@ -290,7 +290,8 @@ fn between(d: [u8], open: str, close: str, from: u64) -> (u64, u64) fails { Erro
 
 fn check_stylesheets(d: [u8], mut doc: Doc) fails { Error } {
     let at: u64 = 0
-    while find(d, "<style>", at) is .Some(start) {
+    while find(d, "<style", at) is .Some(start) {
+        if start + 6 >= d.len() || d[start + 6] != '>' { fail .Unsupported("<style> with attributes") }
         let .Some(end) = find(d, "</style>", start + 7) else { fail .Html("unclosed style") }
         at = start + 7
         while at < end {
