@@ -19,11 +19,16 @@ const avatar = (id) =>
 
 function payload(input) {
 	const { context } = input;
+	const names = (map = {}) => Object.fromEntries(Object.entries(map).map(([k, v]) => [k, v.name]));
+	const mentions = {
+		users: names(context.users),
+		channels: names(context.channels),
+		roles: context.roles,
+	};
 	if (input.kind === "modal") {
 		const { name, id } = input.application;
-		return { body: { ...input.modal, application: { name, icon: avatar(id) } } };
+		return { body: { ...input.modal, application: { name, icon: avatar(id) }, mentions } };
 	}
-	const names = (map = {}) => Object.fromEntries(Object.entries(map).map(([k, v]) => [k, v.name]));
 	const person = ({ name, id, bot, color }) => ({
 		name,
 		id,
@@ -44,11 +49,7 @@ function payload(input) {
 			timestamp: input.timestamp,
 			now: input.now,
 			timeZone: "UTC",
-			mentions: {
-				users: names(context.users),
-				channels: names(context.channels),
-				roles: context.roles,
-			},
+			mentions,
 			...(input.edited && { edited_timestamp: input.timestamp }),
 			...(input.interaction && {
 				interaction: { name: input.interaction.name, user: person(input.interaction.user) },
