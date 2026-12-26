@@ -42,7 +42,7 @@ Input is a `.json` file, JSON on stdin (`-` or no file), or a `.js/.mjs/.ts` mod
 - a bare embed, or an array of embeds or top-level components
 - discord.js builders anywhere inside (anything with `toJSON()`)
 
-Display-only keys, ignored by validation: `author: { name, avatar, bot }`, `theme: "dark" | "light" | "ash" | "onyx"`, `appearance: "refresh"`, `width`, `files: [{ name, url }]`, `mentions`, `mentioned`, `timestamp`, `now`, `timeZone`, `preview: { openSelect, openOverflow, skus }`. At the top level, `author` is only the sender shown above the message and `timestamp` only its send time. Embed fields of the same names are content Discord receives: `embeds[n].author: { name, icon_url }` and `embeds[n].timestamp`.
+Display-only keys, ignored by validation: `author: { name, avatar, bot }`, `theme: "dark" | "light" | "ash" | "onyx"`, `appearance: "refresh"`, `width`, `files: [{ name, url }]`, `mentions`, `mentioned`, `timestamp`, `now`, `timeZone`, `locale` (`en-US` by default, or `en-GB` for 24-hour, day-first dates), `preview: { openSelect, openOverflow, skus }`. At the top level, `author` is only the sender shown above the message and `timestamp` only its send time. Embed fields of the same names are content Discord receives: `embeds[n].author: { name, icon_url }` and `embeds[n].timestamp`.
 
 The PNG is cropped to the message; pass `--width 600` for a chat-column-width capture. Select menus render closed; to see the options, pass `--open <custom_id>`.
 

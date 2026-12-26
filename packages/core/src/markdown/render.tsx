@@ -444,7 +444,7 @@ function renderNode(
 			return (
 				<span
 					key={key}
-					title={formatFull(date, ctx.time.timeZone)}
+					title={formatFull(date, ctx.time.timeZone, ctx.time.locale)}
 					style={{
 						backgroundColor: t["background-mod-normal"],
 						borderRadius: 3,

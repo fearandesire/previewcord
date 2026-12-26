@@ -47,7 +47,7 @@ The package also exports the individual components: `Embed`, `Button`, `ActionRo
 
 ## Props
 
-`data` is a `RenderMessage`: the Discord message body plus display keys (`author`, `theme`, `appearance`, `width`, `files`, `cdnBase`, `mentions`, `timestamp`, `now`, `timeZone`, `preview`). Peer dependencies: `react` and `react-dom` 18 or 19. Styles are inline; `@previewcord/core/styles` is an optional precompiled stylesheet.
+`data` is a `RenderMessage`: the Discord message body plus display keys (`author`, `theme`, `appearance`, `width`, `files`, `cdnBase`, `mentions`, `timestamp`, `now`, `timeZone`, `locale`, `preview`). Peer dependencies: `react` and `react-dom` 18 or 19. Styles are inline; `@previewcord/core/styles` is an optional precompiled stylesheet.
 
 The keys that need explaining:
 

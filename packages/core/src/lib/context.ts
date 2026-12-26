@@ -24,6 +24,7 @@ export function createContext(message: RenderMessage): RenderContext {
 		time: {
 			...(now && !Number.isNaN(now.getTime()) ? { now } : {}),
 			...(message.timeZone ? { timeZone: message.timeZone } : {}),
+			...(message.locale ? { locale: message.locale } : {}),
 		},
 		message,
 	};
