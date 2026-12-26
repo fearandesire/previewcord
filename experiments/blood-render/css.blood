@@ -681,14 +681,25 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
             s.track_count = v.len().to_u32()
             for i in 0..v.len() { s.tracks[i] = parse_track(v[i], em)? }
         }
+        "grid-template-areas" => {
+            only(value, ["\"prefix content remove\""])?
+            s.pill_grid = true
+        }
         "grid-template-rows" => {
             if value.starts_with("repeat(2, ") && value.ends_with(")") {
                 let track = value[10..value.len() - 1].trim()
                 if track == "minmax(0, 1fr)" { s.rows_fill = true } else {
+                    s.fixed_rows = 2
                     s.row_size = px_of(track, em)?
                     if s.row_size <= 0 { fail .Unsupported(value.clone()) }
                 }
             } else {
+                if value.ends_with("px") {
+                    s.fixed_rows = 1
+                    s.row_size = px_of(value, em)?
+                    if s.row_size <= 0 { fail .Unsupported(value.clone()) }
+                    return
+                }
                 only(value, ["auto", "1fr 1fr"])?
                 s.rows_fill = value != "auto"
             }
@@ -699,6 +710,13 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         }
         "grid-auto-flow" => only(value, ["row"])?
         "grid-area" => {
+            if listed(["prefix", "content", "remove"], value) {
+                let col: u32 = if value == "prefix" { 1 } else if value == "content" { 2 } else { 3 }
+                s.named_area = true
+                s.row = (1, 2)
+                s.column = (col, col + 1)
+                return
+            }
             let v = split_top(value, '/')
             if v.len() == 2 {
                 s.row = parse_lines(v[0])?
