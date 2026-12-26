@@ -3,9 +3,10 @@ import type { RenderContext } from "../../lib/context.js";
 import type { DraftFile } from "../../types.js";
 import { resolveAttachmentUri } from "../../lib/attachmentUri.js";
 import { dpPath } from "../../lib/dpPath.js";
+import { FILE_ICONS, fileIconKind } from "../../lib/fileIcons.js";
 import { formatFileSize } from "../../lib/fileSize.js";
 import { safeUrl } from "../../lib/safeUrl.js";
-import { getDiscordTokens, type DiscordTokenSet } from "../../tokens/discord.generated.js";
+import { getDiscordTokens } from "../../tokens/discord.generated.js";
 import type { DiscordTheme } from "../../lib/theme.js";
 import { Spoiler } from "./Spoiler.js";
 
@@ -15,28 +16,6 @@ interface FileProps {
 	theme?: DiscordTheme;
 	message?: RenderContext | undefined;
 	path?: string | undefined;
-}
-
-function FileIcon({ theme, tokens }: { theme: DiscordTheme; tokens: DiscordTokenSet }) {
-	const page =
-		theme === "dark" ? "#f3f3f4" : theme === "light" ? "#e3e5e8" : tokens["text-default"];
-	const fold = theme === "dark" ? "#c5c6ca" : theme === "light" ? "#b5bac1" : tokens["text-subtle"];
-	const lines = theme === "dark" ? "#a4a5ab" : theme === "light" ? "#949ba4" : tokens["text-muted"];
-	return (
-		<svg
-			aria-hidden
-			width="30"
-			height="40"
-			viewBox="0 0 30 40"
-			style={{ flexShrink: 0, marginInlineEnd: 8 }}
-		>
-			<path d="M3 0h17l10 10v27a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill={page} />
-			<path d="M20 0l10 10h-7a3 3 0 0 1-3-3V0z" fill={fold} />
-			<rect x="6" y="18" width="18" height="2" rx="1" fill={lines} />
-			<rect x="6" y="24" width="18" height="2" rx="1" fill={lines} />
-			<rect x="6" y="30" width="12" height="2" rx="1" fill={lines} />
-		</svg>
-	);
 }
 
 export function File({ component, files = [], theme = "dark", message, path }: FileProps) {
@@ -67,7 +46,11 @@ export function File({ component, files = [], theme = "dark", message, path }: F
 				boxShadow: tokens["shadow-low"],
 			}}
 		>
-			<FileIcon theme={theme} tokens={tokens} />
+			<img
+				src={FILE_ICONS[fileIconKind(filename, attachment?.content_type)]}
+				alt=""
+				style={{ width: 30, height: 40, flexShrink: 0, marginInlineEnd: 8 }}
+			/>
 			<div style={{ flex: 1, minWidth: 0, overflow: "hidden" }}>
 				<div
 					style={{
