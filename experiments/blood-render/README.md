@@ -23,7 +23,7 @@ bun --conditions=@previewcord/source sweep.ts dist/sweep                      # 
 
 ## Method
 
-- Chromium takes hinting and subpixel text colour from the host, so its output changes between machines. Unless a row says otherwise, the reference is Chromium started with `--font-render-hinting=none --disable-lcd-text`. `sweep.ts` starts it that way through `neutral-chrome.sh`; set `HOST_TEXT=1` to compare with the host's settings instead.
+- Chromium takes hinting and subpixel text colour from the host, so its output changes between machines. Unless a row says otherwise, the reference is Chromium started with `--font-render-hinting=none --disable-lcd-text`. `@previewcord/png` sets both flags by default. For comparison, `HOST_TEXT=1` strips them with `host-chrome.sh` and keeps the resulting images in a separate directory.
 - Both engines draw the same HTML. Remote images are replaced by a local file, so neither uses the network.
 - Percentages come from `diffPngs` in `packages/fidelity`, which ignores anti-aliasing differences. A stricter count is given for the main fixture.
 
@@ -54,7 +54,7 @@ From payload to PNG on `classic-embed`, which also loads React and the fonts, Bl
 | Renderer, gzipped       | 664 KB     | not measured                             |
 | `fixture.json`, gg sans | 202,194 B  | 202,879 B (182,250 B with host defaults) |
 
-Every message fixture, Noto Sans, against Chromium with hinting and subpixel colour off. A fixture passes when both pictures have content, are the same size, and differ in under 1% of pixels. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them. For the 27 embed cases, 27 passed with neutral Chromium and 27 with this Linux host’s default text settings.
+Every message fixture, Noto Sans, against Chromium with hinting and subpixel colour off. A fixture passes when both pictures have content, are the same size, and differ in under 1% of pixels. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them. For the 27 embed cases, 27 passed with neutral Chromium and 2 with this Linux host’s default text settings. The other 25 changed size.
 
 | Fixtures                            | Pass           | Refused | Wrong picture |
 | ----------------------------------- | -------------- | ------- | ------------- |
