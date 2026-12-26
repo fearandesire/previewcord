@@ -306,6 +306,7 @@ fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
     let outer = l.within
     let own = height
     if own is .None { own = definite(s.height, outer) }
+    if own is .None && s.aspect > 0.0 { own = .Some((width.to_f32() / s.aspect).round().to_i32()) }
     if own is .Some(h) { own = .Some(clamp_size(h, bound(s.min_height, outer), bound(s.max_height, outer), 0)) }
     if own is .None && l.is_replaced(id) {
         let (nw, nh) = l.doc.nodes[id.to_u64()].natural
@@ -816,12 +817,12 @@ fn Layout.grid_tracks(mut l: Layout, id: u32, g: Placed, goal: Goal) -> Sizes {
         for i in 0..g.columns { if kinds[i] == .Auto && base[i] < limit[i] { growing += 1 } }
         if growing == 0 { break }
         let before = free
+        let share = std.num.max(free / growing, 1)
         for i in 0..g.columns {
             if kinds[i] != .Auto || base[i] >= limit[i] { continue }
-            let add = std.num.min(free / growing, limit[i] - base[i])
+            let add = std.num.min(std.num.min(free, share), limit[i] - base[i])
             base[i] += add
             free -= add
-            growing -= 1
         }
         if free == before { break }
     }

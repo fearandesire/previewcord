@@ -80,6 +80,10 @@ fn Painter.draw_snapped(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, 
     let h = l.frags[i].h
     let node = l.frags[i].node
     let s = l.style(node)
+    if s.paint_containment {
+        x = to_px(x) / ZOOM * UNIT
+        y = to_px(y) / ZOOM * UNIT
+    }
     match l.frags[i].part {
         .Text(run) => {
             p.text(l, run, s, x, y, w, opacity, clip, in_line, snap)
