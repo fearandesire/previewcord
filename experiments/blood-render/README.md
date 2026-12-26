@@ -14,12 +14,22 @@ blood pkg fetch
 blood build er --target wasm32-unknown-unknown --emit cdylib -o dist/embed-render.wasm
 blood build er.main -o dist/embed-render      # native build, used by sweep.ts
 blood test
+node check-fallback.mjs
 
 bun --conditions=@previewcord/source render.ts --noto fixture.json out.png    # payload to PNG, no browser
+bun --conditions=@previewcord/source render.ts --noto --hybrid ../../fixtures/classic/attachments.json out.png
 bun --conditions=@previewcord/source sweep.ts dist/sweep                      # message and modal fixtures, against Chromium; fails if one in passing.json is lost
 ```
 
 `render.ts` without `--noto` uses the fonts that `previewcord fonts` cached. From the repository root, `scripts/blood-compare.ts bench` accepts it as `--blood-cmd "bun --conditions=@previewcord/source experiments/blood-render/render.ts"`. Add `--pad`, because the host's text settings can change Chromium's picture size.
+
+### Opt-in browser fallback
+
+`--hybrid` starts Chromium only if the WASM renderer reports `unsupported:`. It sends the same HTML to `screenshotHtml` and prints the refusal to stderr. It does not request a browser download. A missing font file, malformed document, WASM failure, or failed screenshot is still an error. Without `--hybrid`, a refusal is an error too. This is a fixture experiment with local image stand-ins, not a change to the shipping PNG API.
+
+For a batch, reuse one `loadRenderer()` and call `renderer.renderOr(html, (page) => screenshotHtml(page))`. Call `closeBrowser()` in a `finally` after the batch. The second callback argument is the named refusal. Do not pass `screenshotHtml` directly: it expects options, not a string, as its second argument.
+
+Replaying the 310 neutral documents through `renderOr` produced 296 WASM pictures identical to the native PNGs and 14 Chromium pictures identical to the references. Retesting those 14 with a local symbol font produced 12 WASM pictures and 2 browser screenshots. Both remaining refusals contained `<video>`.
 
 ## Method
 
@@ -78,7 +88,8 @@ The default run above used the 310 fixtures and core at `9254afa`. With the defa
 
 ```bash
 pyftsubset "$(fc-match -f '%{file}' 'DejaVu Sans')" --unicodes='U+0370-03FF,U+2190-27BF' --flavor=woff2 --output-file=dist/symbols.woff2
-BLOOD_SYMBOL_FONT=dist/symbols.woff2 bun --conditions=@previewcord/source sweep.ts dist/sweep coverage/polls
+BLOOD_SYMBOL_FONT=dist/symbols.woff2 bun --conditions=@previewcord/source render.ts --noto --hybrid ../../fixtures/classic/attachments.json out.png
+bun --conditions=@previewcord/source sweep.ts dist/sweep coverage/polls
 ```
 
 Retesting the 14 refusals with that file, 12 passed: all five coverage polls, two example polls and the five remaining corpus messages. Native and WASM returned identical bytes for those twelve. Both video elements were still refused. This is a different font configuration, not an improvement to the 296 default passes. Chromium's implicit fallback on this host used four different faces, and six pictures changed dimensions with explicit fallback. Symbol references use a separate cache and cannot overwrite `passing.json`. Fallback is per glyph, not complex-script shaping.
@@ -97,6 +108,14 @@ Retesting the 14 refusals with that file, 12 passed: all five coverage polls, tw
 - The modal picker supports the known swatch, spectrum and saturation gradients, not arbitrary CSS gradients. Scripts that need complex shaping, such as Arabic or Devanagari, were not tested.
 - Text contrast was fitted to Chromium's Linux output. Other platforms were not compared.
 - Blood is pre-alpha, and its packages are pinned to one commit in `package.lock`.
+
+## Size and latency probes
+
+The 1,879,232-byte module has 1,636,819 bytes of code and 236,475 bytes of data. A build with `--symbols` had identical non-custom sections. In its function bodies, 292 KB belonged to the renderer, 302 KB to the standard library, 234 KB to SVG and XML, 72 KB to Brotli and 456 KB to VP8, WebP and JPEG alone. Building with the PNG decoder instead of the general image decoder cut `gzip -9n` from 722,570 to 546,478 bytes. Four representative PNGs stayed identical, but this would drop other codecs and still exceed the remaining 75 KB. Keep the full module separate and optional. Do not raise the existing package budget.
+
+For the smaller `fixtures/smoke/classic-embed.json` with cached fonts, seven fresh processes per variant wrote the same 638 × 602 PNG. On this Linux host, the experimental Bun CLI took a median 420 ms (368–477). Loading the HTML dependencies took 285 ms in a separate instrumented run. Isolating imports put 221 ms in Playwright alone, 19 ms in React DOM and 36 ms in core. Generating HTML took 16 ms, compiling WASM 13 ms, and rendering 69 ms. A scratch build that deferred importing Playwright until browser launch took 180 ms (157–199). These are separate measurements, not a guaranteed speedup on other machines.
+
+With HTML ready and the module compiled, seven more renders in one Bun process took 48 ms median (25–57). A new native process from HTML took 31 ms median (26–51). On the larger `classic/attachments` video case, a new Chromium launch per screenshot took 400 ms median (315–525), versus 315 ms (291–360) with the hybrid callback reusing the browser. Each sample matched the same reference bytes. The ranges overlap. Tens of milliseconds is realistic for warm, small renders, not cold browser fallback.
 
 ## Recommended path
 
