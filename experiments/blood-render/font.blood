@@ -431,12 +431,13 @@ fn subtable(d: [u8], lookup: u64, i: u64, extension: u32) -> (u32, u64) {
 }
 
 /// Shapes characters into glyphs: character map, ligatures, then pair kerning.
-pub fn Face.shape(face: Face, text: [u32]) -> Vec<Glyph> {
+/// Letter spacing turns `ligatures` off.
+pub fn Face.shape(face: Face, text: [u32], ligatures: bool) -> Vec<Glyph> {
     let out: Vec<Glyph> = Vec.with_capacity<Glyph>(text.len())
     for i in 0..text.len() {
         out.push(Glyph { id: face.glyph_of(text[i]), advance: 0, cluster: i.to_u32(), chars: 1 })
     }
-    for lookup in face.gsub_lookups { out = substitute(face.gsub, lookup, out) }
+    if ligatures { for lookup in face.gsub_lookups { out = substitute(face.gsub, lookup, out) } }
     for g in mut out { g.advance = face.advances[g.id.to_u64()].to_i32() }
     for lookup in face.gpos_lookups { kern(face.gpos, lookup, mut out) }
     out

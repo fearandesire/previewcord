@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, sep } from "node:path";
 import { chromium } from "playwright-core";
+import { PNG } from "pngjs";
 import { closeBrowser, screenshotHtml } from "../../packages/png/src/index.ts";
 import { diffPngs } from "../../packages/fidelity/src/diff.ts";
 import { payloadToHtml } from "./html.ts";
@@ -10,7 +11,9 @@ import { payloadToHtml } from "./html.ts";
 /**
  * Fails on errors, empty renders, neutral mismatches or a lost passing.json entry. Usage: bun sweep.ts [--update] [OUT_DIR] [folder ...]
  *
- * A fixture passes when both pictures have content, are the same size, and differ in under 1% of pixels.
+ * A fixture passes when both pictures have content, are the same size, differ in under 1% of pixels,
+ * and no small square of them differs much. Without the last rule a missing bullet or a line of text
+ * two pixels too high still passes, because it is a tiny share of the picture.
  */
 const args = process.argv.slice(2);
 const update = args[0] === "--update";
@@ -40,14 +43,35 @@ if (host) {
 const FIXTURES = join(import.meta.dirname, "../../fixtures");
 const PASSING = join(import.meta.dirname, "passing.json");
 const LIMIT = 0.01;
+/** Side of a square, in device pixels, and the average difference allowed in it, out of 255. */
+const SQUARE = 16;
+const SQUARE_LIMIT = 30;
 
 type Result = { file: string } & (
-	| { status: "pass" | "differs"; size: string; off: string; percent: number }
+	| { status: "pass" | "differs"; size: string; off: string; percent: number; worst: string }
 	| { status: "refused" | "empty" | "error"; why: string }
 );
 
 /** Width and height from a PNG header. */
 const sizeOf = (png: Buffer) => `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+
+/** The square where two pictures of one size differ most, as its average difference and its place. */
+function worstSquare(one: Buffer, two: Buffer): { by: number; at: string } {
+	const [a, b] = [PNG.sync.read(one), PNG.sync.read(two)];
+	const across = Math.ceil(a.width / SQUARE);
+	const sums = new Float64Array(across * Math.ceil(a.height / SQUARE));
+	for (let i = 0; i < a.width * a.height; i++) {
+		const x = Math.floor((i % a.width) / SQUARE);
+		const y = Math.floor(i / a.width / SQUARE);
+		const channel = (c: number) => Math.abs(a.data[i * 4 + c]! - b.data[i * 4 + c]!);
+		sums[y * across + x]! += Math.max(channel(0), channel(1), channel(2));
+	}
+	const worst = sums.reduce((best, sum, i) => (sum > sums[best]! ? i : best), 0);
+	return {
+		by: sums[worst]! / SQUARE ** 2,
+		at: `${(worst % across) * SQUARE},${Math.floor(worst / across) * SQUARE}`,
+	};
+}
 
 const draw = (html: string, png: string) =>
 	execFileSync(join(import.meta.dirname, "dist/embed-render"), [html, png], {
@@ -73,17 +97,17 @@ async function compare(file: string, emptySize: string): Promise<Result> {
 		if (sizeOf(wanted) === emptySize)
 			return { file, status: "empty", why: "Chromium drew an empty message" };
 		draw(`${at}.html`, `${at}.blood.png`);
-		const { mismatch, width, height, sizeDelta } = diffPngs(
-			readFileSync(`${at}.blood.png`),
-			wanted,
-		);
+		const drawn = readFileSync(`${at}.blood.png`);
+		const { mismatch, width, height, sizeDelta } = diffPngs(drawn, wanted);
 		const same = sizeDelta.width === 0 && sizeDelta.height === 0;
+		const worst = same ? worstSquare(drawn, wanted) : { by: Infinity, at: "" };
 		return {
 			file,
-			status: same && mismatch < LIMIT ? "pass" : "differs",
+			status: mismatch < LIMIT && worst.by < SQUARE_LIMIT ? "pass" : "differs",
 			size: `${width}x${height}`,
 			off: `${sizeDelta.width},${sizeDelta.height}`,
 			percent: Number((mismatch * 100).toFixed(3)),
+			worst: same ? `${worst.by.toFixed(1)} at ${worst.at}` : "different size",
 		};
 	} catch (error) {
 		const { stderr, message } = error as Error & { stderr?: Buffer };

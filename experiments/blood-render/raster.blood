@@ -273,6 +273,41 @@ fn Canvas.fill_round(mut canvas: Canvas, r: Round, c: Color, clip: Rect) {
     }
 }
 
+/// The page as it was before a group of boxes was drawn, and how much of the group to let through.
+struct Layer {
+    at: Rect
+    before: Vec<u8>
+    opacity: f32
+    /// Coverage of `at`, or empty for all of it.
+    cover: Vec<u8>
+}
+
+fn Canvas.keep(canvas: Canvas, at: Rect, opacity: f32, move cover: Vec<u8>) -> Layer {
+    let before: Vec<u8> = []
+    for y in at.y0..at.y1 {
+        let from = (y * canvas.w + at.x0).to_u64() * 4
+        for i in from..from + (at.x1 - at.x0).to_u64() * 4 { before.push(canvas.px[i]) }
+    }
+    Layer { at, before, opacity, cover }
+}
+
+/// Mixes the page as it is now with the kept one.
+fn Canvas.settle(mut canvas: Canvas, k: Layer) {
+    let n: u64 = 0
+    for y in k.at.y0..k.at.y1 {
+        for x in k.at.x0..k.at.x1 {
+            let share = if k.cover.is_empty() { k.opacity } else { k.cover[n].to_f32() / 255.0 * k.opacity }
+            if share < 1.0 {
+                let i = (y * canvas.w + x).to_u64() * 4
+                for c in 0..3u64 {
+                    canvas.px[i + c] = (canvas.px[i + c].to_f32() * share + k.before[n * 4 + c].to_f32() * (1.0 - share) + 0.5).to_u8()
+                }
+            }
+            n += 1
+        }
+    }
+}
+
 /// Border colors and widths, clockwise from the top.
 @derive(Copy)
 pub struct Edges {
@@ -296,6 +331,55 @@ fn Round.inner(r: Round, e: Edges) -> Round {
         tr: shrink(r.tr, e.right, e.top)
         br: shrink(r.br, e.right, e.bottom)
         bl: shrink(r.bl, e.left, e.bottom)
+    }
+}
+
+fn blur_transpose(src: [u8], w: i32, h: i32, radius: i32) -> Vec<u8> {
+    let out: Vec<u8> = Vec.filled<u8>(src.len(), 0)
+    let span = (radius * 2 + 1).to_u32()
+    for y in 0..h {
+        let offset = y * w
+        let sum: u32 = 0
+        for x in 0..std.num.min(w, radius) { sum += src[(offset + x).to_u64()].to_u32() }
+        for x in 0..w {
+            if x + radius < w { sum += src[(offset + x + radius).to_u64()].to_u32() }
+            out[(x * h + y).to_u64()] = ((sum + span / 2) / span).to_u8()
+            if x >= radius { sum -= src[(offset + x - radius).to_u64()].to_u32() }
+        }
+    }
+    out
+}
+
+/// A drop shadow: the box's shape, shifted down and blurred. `blur` is the CSS blur in device pixels.
+fn Canvas.drop_shadow(mut canvas: Canvas, r: Round, c: Color, dy: i32, blur: i32, clip: Rect) fails { Error } {
+    if c.a == 0 || blur <= 0 { return }
+    let pad = blur
+    let shape = r.at
+    let at = Rect { x0: shape.x0 - pad, y0: shape.y0 - pad + dy, x1: shape.x1 + pad, y1: shape.y1 + pad + dy }
+    let w = at.x1 - at.x0
+    let h = at.y1 - at.y0
+    if w > 4096 || h > 4096 { fail .Unsupported("box-shadow larger than 4096 device pixels") }
+    if shape.x1 <= shape.x0 || shape.y1 <= shape.y0 { return }
+    let mask: Vec<u8> = Vec.filled<u8>(w.to_u64() * h.to_u64(), 0)
+    let cover = if r.plain() { Vec.filled<u8>((shape.x1 - shape.x0).to_u64() * (shape.y1 - shape.y0).to_u64(), 255) } else { round_cover(shape, r) }
+    let sw = shape.x1 - shape.x0
+    let sh = shape.y1 - shape.y0
+    for y in 0..sh {
+        for x in 0..sw {
+            mask[(y + pad).to_u64() * w.to_u64() + (x + pad).to_u64()] = cover[y.to_u64() * sw.to_u64() + x.to_u64()]
+        }
+    }
+    let radius = std.num.max(blur / 2, 1)
+    for _ in 0..3 { mask = blur_transpose(blur_transpose(mask, w, h, radius), h, w, radius) }
+    let seen = at.meet(clip)
+    for y in seen.y0..seen.y1 {
+        for x in seen.x0..seen.x1 {
+            let k = mask[(y - at.y0).to_u64() * w.to_u64() + (x - at.x0).to_u64()].to_u32()
+            if x >= shape.x0 && x < shape.x1 && y >= shape.y0 && y < shape.y1 {
+                k = k * (255 - cover[((y - shape.y0) * sw + x - shape.x0).to_u64()].to_u32()) / 255
+            }
+            if k > 0 { canvas.blend(x, y, c, k) }
+        }
     }
 }
 
@@ -507,7 +591,7 @@ fn halve(src: image.Image) -> image.Image {
 }
 
 /// Draws an image scaled to `at`: the smallest mip level at least that large, then bilinear.
-fn Canvas.image(mut canvas: Canvas, src: image.Image, at: Rect, alpha: u32, cover: [u8], clip: Rect) {
+fn Canvas.image(mut canvas: Canvas, src: image.Image, at: Rect, alpha: u32, cover: [u8], clip: Rect, turned: bool) {
     let dw = at.x1 - at.x0
     let dh = at.y1 - at.y0
     if dw <= 0 || dh <= 0 || src.w == 0 || src.h == 0 { return }
@@ -520,14 +604,14 @@ fn Canvas.image(mut canvas: Canvas, src: image.Image, at: Rect, alpha: u32, cove
     let ymax = level.h.to_i32() - 1
     let stride = level.w.to_u64() * 4
     for y in seen.y0..seen.y1 {
-        let fy = ((y - at.y0).to_f32() + 0.5) * sy - 0.5
+        let fy = ((if turned { at.y1 - 1 - y } else { y - at.y0 }).to_f32() + 0.5) * sy - 0.5
         let ty = fy - fy.floor()
         let r0 = std.num.clamp(fy.floor().to_i32(), 0, ymax).to_u64() * stride
         let r1 = std.num.clamp(fy.floor().to_i32() + 1, 0, ymax).to_u64() * stride
         for x in seen.x0..seen.x1 {
             let k = cover[(y - at.y0).to_u64() * dw.to_u64() + (x - at.x0).to_u64()].to_u32()
             if k == 0 { continue }
-            let fx = ((x - at.x0).to_f32() + 0.5) * sx - 0.5
+            let fx = ((if turned { at.x1 - 1 - x } else { x - at.x0 }).to_f32() + 0.5) * sx - 0.5
             let tx = fx - fx.floor()
             let c0 = std.num.clamp(fx.floor().to_i32(), 0, xmax).to_u64() * 4
             let c1 = std.num.clamp(fx.floor().to_i32() + 1, 0, xmax).to_u64() * 4

@@ -76,6 +76,7 @@ fn Layout.gather(mut l: Layout, id: u32, mut p: Paragraph, mut spaced: bool) {
                 continue
             }
             spaced = false
+            if is_rtl(c) { l.doc.reject("right-to-left text") }
             p.text.push(c)
         }
         add_text(mut p, id, from)
@@ -87,8 +88,7 @@ fn Layout.gather(mut l: Layout, id: u32, mut p: Paragraph, mut spaced: bool) {
         return
     }
     if l.is_replaced(id) || s.display == .InlineBlock || s.display == .InlineFlex {
-        // The line's width is not known yet, so a percentage falls back to the content's own width.
-        let width = if s.width is .Pct(_) { l.intrinsic(id).1 } else { l.fit_width(id, FAR) }
+        let width = l.fit_width(id, l.line)
         let frag = l.box(id, width, .None)
         p.text.push(OBJECT)
         p.items.push(Item { kind: .Atom, node: id, from: here, to: here + 1, glyphs: [], frag })
@@ -104,6 +104,23 @@ fn add_text(mut p: Paragraph, id: u32, from: u64) {
     let to = p.text.len()
     if to > from { p.items.push(Item { kind: .Text, node: id, from, to, glyphs: [], frag: 0 }) }
 }
+
+/// Characters that draw nothing even when a font has no glyph for them.
+fn is_unseen(c: u32) -> bool { c < 32 || (c >= 0x200B && c < 0x2010) || c == 0x2060 || c == 0xFEFF || (c >= 0xFE00 && c < 0xFE10) }
+
+fn char_name(c: u32) -> str {
+    let digits = "0123456789ABCDEF"
+    let out = ""
+    let left = c
+    for i in 0..6u32 {
+        let d = (left & 15).to_u64()
+        if left > 0 || i < 4 { out = "${digits[d..d + 1]}$out" }
+        left = left >> 4
+    }
+    "U+$out"
+}
+
+fn is_rtl(c: u32) -> bool { (c >= 0x590 && c < 0x900) || (c >= 0xFB1D && c < 0xFE00) || (c >= 0xFE70 && c < 0xFF00) || (c >= 0x10800 && c < 0x11000) || (c >= 0x1E800 && c < 0x1F000) }
 
 fn is_letter(c: u32) -> bool { (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= 0xC0 && c < 0x2000) }
 
@@ -143,9 +160,13 @@ fn Layout.prepare(mut l: Layout, kids: Vec<u32>) -> Paragraph {
             if s.space == .BreakSpaces && c > 0 && p.text[c - 1] == ' ' { p.stops[c] = true }
         }
         if l.doc.fonts[l.doc.nodes[p.items[i].node.to_u64()].font.to_u64()].face is .Some(face) {
-            let glyphs = face.shape(p.text[from..p.items[i].to])
+            let glyphs = face.shape(p.text[from..p.items[i].to], s.spacing == 0.0)
             let scale = font_pixels(s.font_size) / face.upem
-            for g in glyphs { p.advances[from + g.cluster.to_u64()] = g.advance.to_f32() * scale }
+            for g in glyphs {
+                let cp = p.text[from + g.cluster.to_u64()]
+                if g.id == 0 && !is_unseen(cp) { l.doc.reject("a character the fonts lack: ${char_name(cp)}") }
+            }
+            for g in glyphs { p.advances[from + g.cluster.to_u64()] = g.advance.to_f32() * scale + s.spacing }
             p.items[i].glyphs = glyphs
         }
     }
@@ -227,7 +248,10 @@ fn Layout.pieces_width(l: Layout, p: Paragraph, pieces: Vec<Piece>, from: u64, t
 
 /// Breaks inline children into lines and places them. `measure` skips building fragments.
 fn Layout.inline(mut l: Layout, id: u32, kids: Vec<u32>, avail: i32, measure: bool) -> Lines {
+    let outer = l.line
+    l.line = avail
     let p = l.prepare(kids)
+    l.line = outer
     let out = Lines { lines: [], height: 0, first: 0, last: 0, widest: 0 }
     if p.items.is_empty() { return out }
     let pieces = p.pieces()
@@ -236,6 +260,17 @@ fn Layout.inline(mut l: Layout, id: u32, kids: Vec<u32>, avail: i32, measure: bo
     let any_text = false
     for i in p.items { if i.kind != .Open && i.kind != .Close { any_text = true } }
     if !any_text { return out }
+    if measure && avail == 0 && l.style(id).anywhere {
+        // Every character may start a line, so the widest one sets the smallest width.
+        for i in 0..p.advances.len() { out.widest = std.num.max(out.widest, snap(p.advances[i])) }
+        for i in p.items {
+            if i.kind == .Atom {
+                let m = margins(l.style(i.node), 0)
+                out.widest = std.num.max(out.widest, l.frags[i.frag.to_u64()].w + m.left + m.right)
+            }
+        }
+        return out
+    }
     while at < pieces.len() {
         let end = at
         let forced = false
@@ -315,6 +350,7 @@ fn Layout.line(mut l: Layout, id: u32, p: Paragraph, pieces: [Piece], mut open: 
     let boxes: Vec<OpenBox> = []
     let edge: Vec<(u32, bool, i32)> = []
     for node in open {
+        if l.style(node).clone && !measure { l.doc.reject("box-decoration-break: clone across lines") }
         let f = l.push(Frag { node, part: .Inline { first: false, last: false }, x: 0, y: 0, w: 0, h: 0, first: 0, last: 0, kids: [] })
         l.frags[line.to_u64()].kids.push(f)
         boxes.push(OpenBox { node, frag: f, x: 0, first: false })

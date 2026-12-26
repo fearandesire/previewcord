@@ -31,7 +31,7 @@ fn radius(l: Len, w: i32, h: i32) -> (f32, f32) {
             (r, r)
         }
         .Pct(p) => (device(w) * p, device(h) * p)
-        .Auto => (0.0, 0.0)
+        _ => (0.0, 0.0)
     }
 }
 
@@ -60,7 +60,7 @@ pub fn render(d: [u8]) -> Vec<u8> fails { Error } {
     let page = l.style(l.frags[root].node).background
     let p = Painter { canvas: Canvas.new(w, h, page), images: [] }
     let clip = Rect { x0: 0, y0: 0, x1: w, y1: h }
-    p.draw(d, l, l.top, 0, 0, 1.0, clip, [])?
+    p.draw(d, l, l.top, 0, 0, 1.0, clip)?
     let img = image.Image { w: w.to_u32(), h: h.to_u32(), pixels: std.mem.take(mut p.canvas.px) }
     image.png_encode(img) catch { _ => fail .Image("PNG encoding failed") }
 }
@@ -68,7 +68,11 @@ pub fn render(d: [u8]) -> Vec<u8> fails { Error } {
 /// The screenshot page rounds `#root` up to whole CSS pixels.
 fn css_ceil(v: i32) -> i32 { ((v + UNIT - 1) >> 6) * ZOOM }
 
-fn Painter.draw(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, oy: i32, opacity: f32, clip: Rect, rounds: Vec<Round>) fails { Error } {
+fn Painter.draw(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, oy: i32, opacity: f32, clip: Rect) fails { Error } {
+    p.draw_snapped(d, l, frag, ox, oy, opacity, clip, false, 0.0)?
+}
+
+fn Painter.draw_snapped(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, oy: i32, opacity: f32, clip: Rect, in_line: bool, snap: f32) fails { Error } {
     let i = frag.to_u64()
     let x = ox + l.frags[i].x
     let y = oy + l.frags[i].y
@@ -76,9 +80,23 @@ fn Painter.draw(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, oy: i32,
     let h = l.frags[i].h
     let node = l.frags[i].node
     let s = l.style(node)
+    if s.paint_containment {
+        x = to_px(x) / ZOOM * UNIT
+        y = to_px(y) / ZOOM * UNIT
+    }
     match l.frags[i].part {
         .Text(run) => {
-            p.text(l, run, s, x, y, w, opacity, clip)
+            p.text(l, run, s, x, y, w, opacity, clip, in_line, snap)
+            return
+        }
+        .Bullet { filled } => {
+            let at = snapped(x, y, w, h)
+            // An outline is drawn half inside and half outside its circle.
+            if !filled { at = Rect { x0: at.x0 - ZOOM / 2, y0: at.y0 - ZOOM / 2, x1: at.x1 + ZOOM / 2, y1: at.y1 + ZOOM / 2 } }
+            let half = ((at.x1 - at.x0).to_f32() / 2.0, (at.y1 - at.y0).to_f32() / 2.0)
+            let r = Round { at, tl: half, tr: half, br: half, bl: half }
+            let c = fade(s.color, opacity)
+            if filled { p.canvas.fill_round(r, c, clip) } else { p.canvas.border(r, Edges { top: ZOOM, right: ZOOM, bottom: ZOOM, left: ZOOM }, [c; 4], clip) }
             return
         }
         .Inline { first, last } => {
@@ -102,20 +120,24 @@ fn Painter.draw(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, oy: i32,
     // Line boxes share their container's node and draw nothing themselves.
     let is_line = l.lines.contains(frag)
     let inner_clip = clip
-    let inner_rounds = rounds.clone()
     let see = opacity
+    let layer: Option<Layer> = .None
+    let corners: Option<Layer> = .None
     if !is_line {
-        see = opacity * s.opacity
         let r = round_of(s, x, y, w, h)
+        // Text on a see-through box shows the page behind the box, not the box, so blend them as one.
+        if s.opacity < 1.0 { layer = .Some(p.canvas.keep(clip, s.opacity, [])) }
+        if s.shadow { p.canvas.drop_shadow(r, fade(s.shadow_color, see), device(s.shadow_y).round().to_i32(), device(s.shadow_blur).round().to_i32(), clip)? }
         p.decorate(s, r, border_px(s), see, clip)
         if l.is_replaced(node) {
-            p.picture(d, l, node, r, see, clip, rounds)?
+            p.picture(d, l, node, r, see, clip)?
+            if layer is .Some(k) { p.canvas.settle(k) }
             return
         }
         if s.clip {
             let inside = r.inner(border_px(s))
             inner_clip = clip.meet(inside.at)
-            if !inside.plain() { inner_rounds.push(inside) }
+            if !inside.plain() && !l.frags[i].kids.is_empty() { corners = .Some(p.canvas.keep(inner_clip, 1.0, round_cover(inner_clip, inside))) }
         }
     }
     // Siblings only: `core` never needs a z-index to reach past its own parent.
@@ -124,16 +146,20 @@ fn Painter.draw(mut p: Painter, d: [u8], l: Layout, frag: u32, ox: i32, oy: i32,
         let z = l.style(l.frags[k.to_u64()].node).z
         if !is_line && !levels.contains(z) { levels.push(z) }
     }
-    if levels.len() < 2 {
-        for k in l.frags[i].kids { p.draw(d, l, k, x, y, see, inner_clip, inner_rounds)? }
-        return
-    }
     levels.sort()
+    if levels.is_empty() { levels.push(0) }
+    // A line is snapped once, at its top. Text keeps its offset from that top in device pixels,
+    // so an emoji that shifts the line by a fraction does not round the glyphs a second time.
+    let child_snap = if is_line { to_px(y).to_f32() - device(y) } else { 0.0 }
     for z in levels {
         for k in l.frags[i].kids {
-            if l.style(l.frags[k.to_u64()].node).z == z { p.draw(d, l, k, x, y, see, inner_clip, inner_rounds)? }
+            if is_line || l.style(l.frags[k.to_u64()].node).z == z {
+                p.draw_snapped(d, l, k, x, y, see, inner_clip, is_line, child_snap)?
+            }
         }
     }
+    if corners is .Some(k) { p.canvas.settle(k) }
+    if layer is .Some(k) { p.canvas.settle(k) }
 }
 
 fn border_px(s: Style) -> Edges {
@@ -148,25 +174,30 @@ fn Painter.decorate(mut p: Painter, s: Style, r: Round, e: Edges, opacity: f32, 
     }
 }
 
-fn Painter.text(mut p: Painter, l: Layout, run: u32, s: Style, x: i32, y: i32, w: i32, opacity: f32, clip: Rect) {
+fn Painter.text(mut p: Painter, l: Layout, run: u32, s: Style, x: i32, y: i32, w: i32, opacity: f32, clip: Rect, in_line: bool, snap: f32) {
     let r = run.to_u64()
     let node = l.runs[r].node
     let (ascent, _) = l.metrics(node)
     let color = fade(s.color, opacity)
     let table = text_table(color)
-    let base = device(y + ascent * UNIT)
+    let base = if in_line {
+        device(y) + snap + (ascent * ZOOM).to_f32()
+    } else {
+        (to_px(y) + ascent * ZOOM).to_f32()
+    }
     let pen = device(x)
     let size = font_pixels(s.font_size * ZOOM.to_f32())
     if l.doc.fonts[l.doc.nodes[node.to_u64()].font.to_u64()].face is .Some(face) {
         let scale = font_pixels(s.font_size) * ZOOM.to_f32() / face.upem
         for g in l.runs[r].glyphs {
             p.canvas.glyph(face, g.id, size, pen, base, color, table, clip)
-            pen += g.advance.to_f32() * scale
+            pen += g.advance.to_f32() * scale + s.spacing * ZOOM.to_f32()
         }
     }
     if s.underline || s.strike {
         let thick = std.num.max((size / 16.0).round().to_i32(), 1)
-        let up = if s.strike { -(size * 0.28) } else { size * 0.1 }
+        // A strike sits two thirds of the ascent below the top of the text.
+        let up = if s.strike { -(ascent * ZOOM).to_f32() / 3.0 } else { size * 0.1 }
         let top = (base + up).round().to_i32()
         let bar = Rect { x0: to_px(x), y0: top, x1: to_px(x + w), y1: top + thick }
         let square = (0.0f32, 0.0f32)
@@ -174,17 +205,13 @@ fn Painter.text(mut p: Painter, l: Layout, run: u32, s: Style, x: i32, y: i32, w
     }
 }
 
-fn Painter.picture(mut p: Painter, d: [u8], l: Layout, node: u32, r: Round, opacity: f32, clip: Rect, rounds: Vec<Round>) fails { Error } {
+fn Painter.picture(mut p: Painter, d: [u8], l: Layout, node: u32, r: Round, opacity: f32, clip: Rect) fails { Error } {
     let n = node.to_u64()
     let src = l.doc.nodes[n].src
     let w = r.at.x1 - r.at.x0
     let h = r.at.y1 - r.at.y0
     if w <= 0 || h <= 0 || src.1 <= src.0 { return }
     let cover = if r.plain() { Vec.filled<u8>(w.to_u64() * h.to_u64(), 255) } else { round_cover(r.at, r) }
-    for outer in rounds {
-        let mask = round_cover(r.at, outer)
-        for i in 0..cover.len() { cover[i] = (cover[i].to_u32() * mask[i].to_u32() / 255).to_u8() }
-    }
     let alpha = (opacity * 255.0 + 0.5).to_u32()
     let index = p.load(d, l, node, w, h, src)?
     let shown = r.at
@@ -209,7 +236,7 @@ fn Painter.picture(mut p: Painter, d: [u8], l: Layout, node: u32, r: Round, opac
         }
         cover = moved
     }
-    p.canvas.image(p.images[index].pixels, shown, alpha, cover, clip)
+    p.canvas.image(p.images[index].pixels, shown, alpha, cover, clip, s.turned)
 }
 
 /// Decodes an image once per source; SVG is drawn at its final size.
@@ -239,7 +266,21 @@ fn Painter.load(mut p: Painter, d: [u8], l: Layout, node: u32, w: i32, h: i32, s
 
 fn starts(d: [u8], s: str) -> bool { find(d[0..std.num.min(d.len(), s.len())], s, 0).is_some() }
 
+/// What `pkg/svg` draws. It leaves anything else out of the picture without failing.
+const SVG_TAGS: [str; 17] = ["svg", "g", "path", "circle", "ellipse", "rect", "line", "polyline", "polygon", "defs", "linearGradient", "radialGradient", "stop", "clipPath", "title", "desc", "use"]
+
+fn check_svg(d: [u8]) fails { Error } {
+    for i in 0..d.len() {
+        if d[i] != '<' || i + 1 >= d.len() || d[i + 1] == '/' || d[i + 1] == '!' || d[i + 1] == '?' { continue }
+        let end = i + 1
+        while end < d.len() && d[end] != ' ' && d[end] != '>' && d[end] != '/' && d[end] != '\n' && d[end] != '\t' { end += 1 }
+        let tag = str_of(d[i + 1..end])
+        if !listed(SVG_TAGS, tag) { fail .Unsupported("<$tag> in an SVG") }
+    }
+}
+
 fn draw_svg(bytes: Vec<u8>, w: i32, h: i32) -> image.Image fails { Error } {
+    check_svg(bytes)?
     let drawn = svg.render(bytes, w.to_u64(), h.to_u64()) catch { _ => fail .Image("undrawable SVG") }
     image.Image { w: drawn.width.to_u32(), h: drawn.height.to_u32(), pixels: move drawn.pixels }
 }

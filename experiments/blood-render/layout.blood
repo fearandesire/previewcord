@@ -11,6 +11,8 @@ pub struct Run {
 pub enum Part {
     Box
     Text(u32)
+    /// A list marker drawn as a shape: filled, or an outline.
+    Bullet { filled: bool }
     /// A piece of an inline box: `first` and `last` say whether it has its left and right edge.
     Inline { first: bool, last: bool }
 }
@@ -27,6 +29,9 @@ pub struct Frag {
     first: i32
     last: i32
     kids: Vec<u32>
+    /// Margins of the first and last child that reach past this box's own edges.
+    above: i32 = 0
+    below: i32 = 0
 }
 
 pub struct Layout {
@@ -35,6 +40,10 @@ pub struct Layout {
     runs: Vec<Run>
     /// Fragments that are line boxes.
     lines: Set<u32>
+    /// The content height that percentage heights resolve against, when it is known.
+    within: Option<i32>
+    /// The width of the lines being filled, which inline blocks fit into.
+    line: i32
     /// The fragment of `#root`.
     top: u32
 }
@@ -45,6 +54,8 @@ fn resolve(l: Len, base: i32) -> Option<i32> {
     match l {
         .Px(v) => .Some(v)
         .Pct(p) => .Some((base.to_f32() * p).to_i32())
+        .Sum { px, pct } => .Some(px + (base.to_f32() * pct).to_i32())
+        .Least { px, pct } => .Some(std.num.min(px, (base.to_f32() * pct).to_i32()))
         .Auto => .None
     }
 }
@@ -145,9 +156,24 @@ fn Layout.place(mut l: Layout, frag: u32, x: i32, y: i32) {
     l.frags[i].y = y + dy
 }
 
-/// Border-box width of an in-flow block in a container `avail` wide.
-fn Layout.fill_width(l: Layout, id: u32, avail: i32) -> i32 {
+/// The size of an image that has none in its style: its own, scaled down to its limits.
+fn Layout.image_size(l: Layout, id: u32, avail: i32) -> (i32, i32) {
     let s = l.style(id)
+    let (w, h) = l.doc.nodes[id.to_u64()].natural
+    if w == 0 || h == 0 { return (0, 0) }
+    let ratio = w.to_f32() / h.to_f32()
+    if definite(s.height, l.within) is .Some(tall) { return ((tall.to_f32() * ratio).to_i32(), tall) }
+    if resolve(s.width, avail) is .Some(wide) { return (wide, (wide.to_f32() / ratio).to_i32()) }
+    let scale: f32 = 1.0
+    if resolve(s.max_width, avail) is .Some(m) { scale = std.f32.min(scale, m.to_f32() / w.to_f32()) }
+    if definite(s.max_height, l.within) is .Some(m) { scale = std.f32.min(scale, m.to_f32() / h.to_f32()) }
+    ((w.to_f32() * scale).to_i32(), (h.to_f32() * scale).to_i32())
+}
+
+/// Border-box width of an in-flow block in a container `avail` wide.
+fn Layout.fill_width(mut l: Layout, id: u32, avail: i32) -> i32 {
+    let s = l.style(id)
+    if s.hug || (l.is_replaced(id) && s.width == .Auto) { return l.fit_width(id, avail) }
     let m = margins(s, avail)
     clamp_size(resolve(s.width, avail) ?? (avail - m.left - m.right), s.min_width, s.max_width, avail)
 }
@@ -156,13 +182,21 @@ fn Layout.fill_width(l: Layout, id: u32, avail: i32) -> i32 {
 fn Layout.fit_width(mut l: Layout, id: u32, avail: i32) -> i32 {
     let s = l.style(id)
     if resolve(s.width, avail) is .Some(w) { return clamp_size(w, s.min_width, s.max_width, avail) }
+    if l.is_replaced(id) { return clamp_size(l.image_size(id, avail).0, s.min_width, .Auto, avail) }
     let m = margins(s, avail)
     let (low, high) = l.intrinsic(id)
+    if s.rigid { low = high }
     clamp_size(std.num.min(high, std.num.max(low, avail - m.left - m.right)), s.min_width, s.max_width, avail)
 }
 
 /// A percentage has nothing to resolve against while a box is still being measured.
-fn fixed_only(l: Len) -> Len { if l is .Pct(_) { .Auto } else { l } }
+fn fixed_only(l: Len) -> Len {
+    match l {
+        .Px(v) => .Px(v)
+        .Least { px, .. } => .Px(px)
+        _ => .Auto
+    }
+}
 
 /// Min-content and max-content border-box widths.
 fn Layout.intrinsic(mut l: Layout, id: u32) -> (i32, i32) {
@@ -179,12 +213,12 @@ fn Layout.intrinsic(mut l: Layout, id: u32) -> (i32, i32) {
             let m = margins(ks, 0)
             let (a, b) = l.intrinsic(k)
             if ks.clip { a = 0 }
-            low += a + m.left + m.right
-            high += b + m.left + m.right
+            if s.column_flex || s.wrap { low = std.num.max(low, a + m.left + m.right) } else { low += a + m.left + m.right }
+            if s.column_flex { high = std.num.max(high, b + m.left + m.right) } else { high += b + m.left + m.right }
         }
-        if kids.len() > 1 {
+        if kids.len() > 1 && !s.column_flex {
             let gaps = (kids.len() - 1).to_i32() * s.column_gap
-            low += gaps
+            if !s.wrap { low += gaps }
             high += gaps
         }
     } else if s.display == .Grid {
@@ -192,8 +226,11 @@ fn Layout.intrinsic(mut l: Layout, id: u32) -> (i32, i32) {
         low = l.grid_tracks(id, g, .Min).total(s.column_gap)
         high = l.grid_tracks(id, g, .Max).total(s.column_gap)
     } else if l.is_replaced(id) {
-        low = l.doc.nodes[id.to_u64()].natural.0
-        high = low
+        high = l.image_size(id, FAR).0
+        if fixed_only(s.max_width) is .Px(m) { high = std.num.min(high, m) }
+        if s.width is .Pct(_) { high = l.doc.nodes[id.to_u64()].natural.0 }
+        // A fraction of the width being measured lets the image shrink to nothing.
+        low = if s.width == .Auto && fixed_only(s.max_width) == s.max_width { high } else { 0 }
     } else {
         for group in l.groups(id) {
             if group.inline {
@@ -250,24 +287,45 @@ fn Layout.groups(l: Layout, id: u32) -> Vec<Group> {
     out
 }
 
+/// A height, when it does not depend on content. A fraction of an unknown height counts as `auto`.
+fn definite(h: Len, base: Option<i32>) -> Option<i32> {
+    match h {
+        .Px(v) => .Some(v)
+        .Auto => .None
+        other => if base is .Some(b) { resolve(other, b) } else { .None }
+    }
+}
+
+fn bound(h: Len, base: Option<i32>) -> Len { if definite(h, base) is .Some(v) { .Px(v) } else { .Auto } }
+
 /// Lays out a box whose border-box width is known. `height` overrides its own height.
 fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
     let s = l.style(id)
     let e = edges(s, width)
     let inner = std.num.max(width - e.left - e.right, 0)
-    let own = if height is .Some(h) { Option<i32>.Some(h) } else { resolve(if s.height is .Pct(_) { Len.Auto } else { s.height }, 0) }
+    let outer = l.within
+    let own = height
+    if own is .None { own = definite(s.height, outer) }
+    if own is .None && s.aspect > 0.0 { own = .Some((width.to_f32() / s.aspect).round().to_i32()) }
+    if own is .Some(h) { own = .Some(clamp_size(h, bound(s.min_height, outer), bound(s.max_height, outer), 0)) }
+    if own is .None && l.is_replaced(id) {
+        let (nw, nh) = l.doc.nodes[id.to_u64()].natural
+        if nw > 0 { own = .Some((width.to_f32() * nh.to_f32() / nw.to_f32()).to_i32()) }
+    }
     let me = l.push(Frag { node: id, part: .Box, x: 0, y: 0, w: width, h: 0, first: -1, last: -1, kids: [] })
     let i = me.to_u64()
     let content: i32 = 0
     let floating: Vec<(u32, i32)> = []
-    let cross = if own is .Some(h) { Option<i32>.Some(h - e.top - e.bottom) } else { Option<i32>.None }
+    let cross = if own is .Some(h) { Option<i32>.Some(std.num.max(h - e.top - e.bottom, 0)) } else { Option<i32>.None }
+    l.within = cross
     if s.display == .Flex || s.display == .InlineFlex {
-        content = l.flex(id, me, e, inner, cross)
+        content = if s.column_flex { l.column(id, me, e, inner, cross) } else { l.flex(id, me, e, inner, cross) }
     } else if s.display == .Grid {
         content = l.grid(id, me, e, inner, cross)
     } else if !l.is_replaced(id) {
         let y: i32 = 0
         let gap: i32 = 0
+        let flowed = false
         for group in l.groups(id) {
             let k = group.kids[0]
             if group.absolute {
@@ -276,11 +334,13 @@ fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
             }
             if group.inline {
                 let r = l.inline(id, group.kids, inner, false)
+                if !r.lines.is_empty() { flowed = true }
                 if s.ellipsis && r.widest > inner { l.doc.reject("text-overflow: ellipsis on text that does not fit") }
                 y += gap
                 gap = 0
                 for line in r.lines {
-                    l.frags[line.to_u64()].x = e.left
+                    let spare = if s.centered { std.num.max(inner - l.frags[line.to_u64()].w, 0) / 2 } else { 0 }
+                    l.frags[line.to_u64()].x = e.left + spare
                     l.frags[line.to_u64()].y += e.top + y
                     l.frags[i].kids.push(line)
                 }
@@ -292,10 +352,16 @@ fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
                 continue
             }
             let m = margins(l.style(k), inner)
-            y += std.num.max(gap, m.top)
             let w = l.fill_width(k, inner)
             let kid = l.box(k, w, .None)
-            l.place(kid, e.left + m.left, e.top + y)
+            m.top = std.num.max(m.top, l.frags[kid.to_u64()].above)
+            m.bottom = std.num.max(m.bottom, l.frags[kid.to_u64()].below)
+            if y == 0 && gap == 0 && !flowed && e.top == 0 && !s.fresh { l.frags[i].above = m.top } else { y += std.num.max(gap, m.top) }
+            flowed = true
+            let ks = l.style(k)
+            let spare = std.num.max(inner - w - m.left - m.right, 0)
+            let shift = if ks.margin.left != .Auto { 0 } else if ks.margin.right == .Auto { spare / 2 } else { spare }
+            l.place(kid, e.left + m.left + shift, e.top + y)
             l.frags[i].kids.push(kid)
             let kf = kid.to_u64()
             if l.frags[kf].first >= 0 && l.frags[i].first < 0 { l.frags[i].first = e.top + y + l.frags[kf].first }
@@ -303,9 +369,12 @@ fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
             y += l.frags[kf].h
             gap = m.bottom
         }
-        content = y + gap
+        if e.bottom == 0 && !s.fresh && own is .None { l.frags[i].below = gap } else { y += gap }
+        content = y
     }
-    l.frags[i].h = if own is .Some(h) { h } else { clamp_size(content + e.top + e.bottom, s.min_height, s.max_height, 0) }
+    l.frags[i].h = if own is .Some(h) { h } else { clamp_size(content + e.top + e.bottom, bound(s.min_height, outer), bound(s.max_height, outer), 0) }
+    l.within = outer
+    if s.marker != .None && l.doc.nodes[id.to_u64()].tag == "li" { l.marker(id, me, e.left) }
     for k in l.doc.nodes[id.to_u64()].kids.clone() {
         if !l.style(k).absolute { continue }
         let still = e.top
@@ -313,6 +382,36 @@ fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
         l.absolute(k, me, s, e.left, still)
     }
     me
+}
+
+/// Hangs a list item's marker to the left of its first line, where Blink's `ListMarker` puts it.
+fn Layout.marker(mut l: Layout, id: u32, me: u32, left: i32) {
+    let s = l.style(id)
+    let (ascent, descent) = l.metrics(id)
+    let top = l.frags[me.to_u64()].first - ascent * UNIT
+    if l.frags[me.to_u64()].first < 0 { return }
+    let mark = if s.marker == .Decimal {
+        let glyphs: Vec<Glyph> = []
+        let wide: f32 = 0.0
+        if l.doc.fonts[l.doc.nodes[id.to_u64()].font.to_u64()].face is .Some(face) {
+            let text = "${l.doc.nodes[id.to_u64()].number}. "
+            let chars: Vec<u32> = []
+            for ch in text.chars() {
+                let c: u32 = ch
+                chars.push(c)
+            }
+            glyphs = face.shape(chars, true)
+            for g in glyphs { wide += g.advance.to_f32() * font_pixels(s.font_size) / face.upem }
+        }
+        l.runs.push(Run { node: id, glyphs })
+        let w = snap(wide)
+        l.push(Frag { node: id, part: .Text((l.runs.len() - 1).to_u32()), x: left - w, y: top, w, h: (ascent + descent) * UNIT, first: 0, last: 0, kids: [] })
+    } else {
+        let two_thirds = ascent * 2 / 3
+        let size = (two_thirds + 1) / 2 * UNIT
+        l.push(Frag { node: id, part: .Bullet { filled: s.marker == .Disc }, x: left - (two_thirds + (if s.marker == .Disc { 8 } else { 7 })) * UNIT, y: top + 3 * (ascent - two_thirds) / 2 * UNIT, w: size, h: size, first: 0, last: 0, kids: [] })
+    }
+    l.frags[me.to_u64()].kids.push(mark)
 }
 
 /// Places an absolute child against its parent's padding box, which is where `core` always puts one.
@@ -335,7 +434,11 @@ fn Layout.absolute(mut l: Layout, id: u32, parent: u32, ps: Style, still_x: i32,
     if s.height == .Auto && top.is_some() && bottom.is_some() {
         height = .Some(ch - (top ?? 0) - (bottom ?? 0) - m.top - m.bottom)
     }
+    if s.margin.left == .Auto || s.margin.right == .Auto || s.margin.top == .Auto || s.margin.bottom == .Auto { l.doc.reject("margin: auto on an absolute box") }
+    let outer = l.within
+    l.within = .Some(ch)
     let kid = l.box(id, std.num.max(width, 0), height)
+    l.within = outer
     let k = kid.to_u64()
     let x = still_x + m.left
     if left is .Some(v) { x = ps.border[3] + v + m.left } else if right is .Some(v) { x = ps.border[3] + cw - v - m.right - l.frags[k].w }
@@ -345,11 +448,109 @@ fn Layout.absolute(mut l: Layout, id: u32, parent: u32, ps: Style, still_x: i32,
     l.frags[p].kids.push(kid)
 }
 
-/// Single-line row flexbox. Returns the content height.
+/// Row flexbox. Returns the content height.
 fn Layout.flex(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Option<i32>) -> i32 {
     let s = l.style(id)
     let kids = l.flow_kids(id)
     if kids.is_empty() { return 0 }
+    if !s.wrap { return l.flex_line(id, me, e, inner, cross, kids, 0) }
+    let lines: Vec<Vec<u32>> = []
+    let line: Vec<u32> = []
+    let used: i32 = 0
+    for k in kids {
+        let ks = l.style(k)
+        let m = margins(ks, inner)
+        let base = resolve(ks.basis, inner) ?? (resolve(ks.width, inner) ?? l.intrinsic(k).1)
+        let w = clamp_size(base, ks.min_width, ks.max_width, inner) + m.left + m.right
+        if !line.is_empty() && used + s.column_gap + w > inner {
+            lines.push(std.mem.take(mut line))
+            used = 0
+        }
+        used += w + (if line.is_empty() { 0 } else { s.column_gap })
+        line.push(k)
+    }
+    lines.push(line)
+    if lines.len() > 1 && cross.is_some() { l.doc.reject("flex-wrap: wrap in a box of fixed height") }
+    let y: i32 = 0
+    for i in 0..lines.len() {
+        if i > 0 { y += s.row_gap }
+        y += l.flex_line(id, me, e, inner, if lines.len() == 1 { cross } else { Option<i32>.None }, lines[i], y)
+    }
+    y
+}
+
+/// Column flexbox. Returns the content height.
+fn Layout.column(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, height: Option<i32>) -> i32 {
+    let s = l.style(id)
+    let kids = l.flow_kids(id)
+    if kids.is_empty() { return 0 }
+    if s.wrap { l.doc.reject("flex-wrap: wrap in a column") }
+    let n = kids.len()
+    let boxes: Vec<u32> = []
+    let widths: Vec<i32> = []
+    let used = (n - 1).to_i32() * s.row_gap
+    let grow: f32 = 0.0
+    let autos: i32 = 0
+    for k in kids {
+        let ks = l.style(k)
+        let align = if ks.align_self == .Auto { s.align_items } else { ks.align_self }
+        let loose = ks.margin.left == .Auto || ks.margin.right == .Auto
+        let w = if align == .Stretch && !loose && !l.is_replaced(k) { l.fill_width(k, inner) } else { l.fit_width(k, inner) }
+        let b = l.box(k, w, definite(ks.basis, height))
+        let m = margins(ks, inner)
+        widths.push(w)
+        boxes.push(b)
+        used += l.frags[b.to_u64()].h + m.top + m.bottom
+        grow += ks.grow
+        if ks.margin.top == .Auto { autos += 1 }
+        if ks.margin.bottom == .Auto { autos += 1 }
+    }
+    let free = (height ?? used) - used
+    if free < 0 { l.doc.reject("a flex column taller than its fixed height") }
+    free = std.num.max(free, 0)
+    if grow > 0.0 && free > 0 {
+        for i in 0..n {
+            let ks = l.style(kids[i])
+            if ks.grow == 0.0 { continue }
+            let add = (free.to_f32() * ks.grow / std.f32.max(grow, 1.0)).to_i32()
+            boxes[i] = l.box(kids[i], widths[i], .Some(l.frags[boxes[i].to_u64()].h + add))
+        }
+        free = 0
+    }
+    let y: i32 = 0
+    let between: i32 = 0
+    if autos == 0 {
+        if s.justify_content == .Center { y = free / 2 }
+        if s.justify_content == .End { y = free }
+        if s.justify_content == .Between && n > 1 { between = free / (n - 1).to_i32() }
+    }
+    for i in 0..n {
+        let ks = l.style(kids[i])
+        let m = margins(ks, inner)
+        let b = boxes[i].to_u64()
+        let spare = inner - widths[i] - m.left - m.right
+        let align = if ks.align_self == .Auto { s.align_items } else { ks.align_self }
+        let x = m.left
+        if ks.margin.left == .Auto {
+            x = if ks.margin.right == .Auto { spare / 2 } else { spare }
+        } else if ks.margin.right != .Auto {
+            if align == .Center { x += spare / 2 }
+            if align == .End { x += spare }
+        }
+        if ks.margin.top == .Auto { y += free / autos }
+        l.place(boxes[i], e.left + x, e.top + y + m.top)
+        l.frags[me.to_u64()].kids.push(boxes[i])
+        if i == 0 { l.frags[me.to_u64()].first = e.top + y + m.top + l.baseline(boxes[i], true) }
+        l.frags[me.to_u64()].last = e.top + y + m.top + l.baseline(boxes[i], false)
+        y += m.top + l.frags[b].h + m.bottom + s.row_gap + between
+        if ks.margin.bottom == .Auto { y += free / autos }
+    }
+    height ?? used
+}
+
+/// One line of a row flexbox, `top` below the content edge. Returns the line's height.
+fn Layout.flex_line(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Option<i32>, kids: Vec<u32>, top: i32) -> i32 {
+    let s = l.style(id)
     let n = kids.len()
     let basis: Vec<i32> = []
     let low: Vec<i32> = []
@@ -414,15 +615,25 @@ fn Layout.flex(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
     let line = cross ?? tallest
     let x = e.left
     let between: i32 = 0
-    if s.justify_content == .Center { x += (inner - used) / 2 }
-    if s.justify_content == .End { x += inner - used }
-    if s.justify_content == .Between && n > 1 { between = std.num.max(inner - used, 0) / (n - 1).to_i32() }
+    let autos: i32 = 0
+    for k in kids {
+        if l.style(k).margin.left == .Auto { autos += 1 }
+        if l.style(k).margin.right == .Auto { autos += 1 }
+    }
+    // Automatic margins take the free space before `justify-content` sees it.
+    let push = if autos > 0 { std.num.max(inner - used, 0) / autos } else { 0 }
+    if autos == 0 || inner < used {
+        if s.justify_content == .Center { x += (inner - used) / 2 }
+        if s.justify_content == .End { x += inner - used }
+        if s.justify_content == .Between && n > 1 { between = std.num.max(inner - used, 0) / (n - 1).to_i32() }
+    }
     for i in 0..n {
         let ks = l.style(kids[i])
         let m = margins(ks, inner)
         let align = if ks.align_self == .Auto { s.align_items } else { ks.align_self }
-        if align == .Stretch && ks.height == .Auto && !l.is_replaced(kids[i]) {
-            boxes[i] = l.box(kids[i], sizes[i], .Some(clamp_size(line - m.top - m.bottom, ks.min_height, ks.max_height, 0)))
+        let loose = ks.margin.top == .Auto || ks.margin.bottom == .Auto
+        if align == .Stretch && ks.height == .Auto && !loose && !l.is_replaced(kids[i]) {
+            boxes[i] = l.box(kids[i], sizes[i], .Some(clamp_size(line - m.top - m.bottom, bound(ks.min_height, cross), bound(ks.max_height, cross), 0)))
         }
         let b = boxes[i]
         let h = l.frags[b.to_u64()].h
@@ -430,12 +641,19 @@ fn Layout.flex(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
         if align == .Center { y += (line - h - m.top - m.bottom) / 2 }
         if align == .End { y = line - h - m.bottom }
         if align == .Baseline { y = line_first - l.baseline(b, true) }
+        if loose {
+            let spare = std.num.max(line - h - m.top - m.bottom, 0)
+            y = m.top + (if ks.margin.top != .Auto { 0 } else if ks.margin.bottom == .Auto { spare / 2 } else { spare })
+        }
+        y += top
+        if ks.margin.left == .Auto { x += push }
         l.place(b, x + m.left, e.top + y)
         l.frags[me.to_u64()].kids.push(b)
-        if i == 0 {
+        if i == 0 && top == 0 {
             l.frags[me.to_u64()].first = e.top + y + l.baseline(b, true)
             l.frags[me.to_u64()].last = l.frags[me.to_u64()].first
         }
+        if ks.margin.right == .Auto { x += push }
         x += m.left + sizes[i] + m.right + s.column_gap + between
     }
     line
@@ -599,12 +817,12 @@ fn Layout.grid_tracks(mut l: Layout, id: u32, g: Placed, goal: Goal) -> Sizes {
         for i in 0..g.columns { if kinds[i] == .Auto && base[i] < limit[i] { growing += 1 } }
         if growing == 0 { break }
         let before = free
+        let share = std.num.max(free / growing, 1)
         for i in 0..g.columns {
             if kinds[i] != .Auto || base[i] >= limit[i] { continue }
-            let add = std.num.min(free / growing, limit[i] - base[i])
+            let add = std.num.min(std.num.min(free, share), limit[i] - base[i])
             base[i] += add
             free -= add
-            growing -= 1
         }
         if free == before { break }
     }
@@ -644,18 +862,26 @@ fn Layout.grid(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
     let boxes: Vec<u32> = []
     for c in g.cells {
         let ks = l.style(c.node)
+        if ks.margin.left == .Auto || ks.margin.right == .Auto || ks.margin.top == .Auto || ks.margin.bottom == .Auto { l.doc.reject("margin: auto on a grid item") }
         let area = span_size(columns, c.c0, c.c1, s.column_gap)
         let w = if ks.justify_self == .Stretch || ks.justify_self == .Auto { l.fill_width(c.node, area) } else { l.fit_width(c.node, area) }
         let h = if filled { resolve(ks.height, span_size(rows, c.r0, c.r1, s.row_gap)) } else { Option<i32>.None }
         boxes.push(l.box(c.node, w, h))
     }
+    let used: Vec<bool> = Vec.filled<bool>(g.rows, false)
+    for c in g.cells { if c.r1 == c.r0 + 1 { used[c.r0] = true } }
     for span in 1..=g.rows {
         if filled { break }
         for i in 0..g.cells.len() {
             let c = g.cells[i]
             if c.r1 - c.r0 != span { continue }
             let m = margins(l.style(c.node), 0)
-            raise(mut rows, c.r0, c.r1, l.frags[boxes[i].to_u64()].h + m.top + m.bottom, s.row_gap, all)
+            // Rows that already fit an item of their own do not grow while an empty one can.
+            let open = all.clone()
+            let empty = false
+            for r in c.r0..c.r1 { if !used[r] { empty = true } }
+            if span > 1 && empty { for r in c.r0..c.r1 { open[r] = !used[r] } }
+            raise(mut rows, c.r0, c.r1, l.frags[boxes[i].to_u64()].h + m.top + m.bottom, s.row_gap, open)
         }
     }
     // Paint in document order, not placement order.
@@ -669,9 +895,14 @@ fn Layout.grid(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
             let x = span_size(columns, 0, c.c0, s.column_gap) + (if c.c0 > 0 { s.column_gap } else { 0 })
             let y = span_size(rows, 0, c.r0, s.row_gap) + (if c.r0 > 0 { s.row_gap } else { 0 })
             if ks.justify_self == .End { x += span_size(columns, c.c0, c.c1, s.column_gap) - l.frags[b].w - m.left - m.right }
+            let align = if ks.align_self == .Auto { s.align_items } else { ks.align_self }
+            let spare = span_size(rows, c.r0, c.r1, s.row_gap) - l.frags[b].h - m.top - m.bottom
+            if align == .Center { y += spare / 2 }
+            if align == .End { y += spare }
+            if align == .Baseline { l.doc.reject("align-items: baseline in a grid") }
+            if ks.justify_self == .Center { x += (span_size(columns, c.c0, c.c1, s.column_gap) - l.frags[b].w - m.left - m.right) / 2 }
             l.place(boxes[i], e.left + x + m.left, e.top + y + m.top)
             l.frags[me.to_u64()].kids.push(boxes[i])
-            let align = if ks.align_self == .Auto { s.align_items } else { ks.align_self }
             if align == .Stretch && ks.height == .Auto { l.frags[b].h = span_size(rows, c.r0, c.r1, s.row_gap) - m.top - m.bottom }
         }
     }
@@ -680,7 +911,7 @@ fn Layout.grid(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
 
 /// Lays out `#root` the way the screenshot page does: shrink to fit a `viewport` in CSS pixels.
 pub fn layout_document(move doc: Doc, viewport: i32) -> Layout {
-    let l = Layout { doc, frags: [], runs: [], lines: Set.new(), top: 0 }
+    let l = Layout { doc, frags: [], runs: [], lines: Set.new(), within: .None, line: 0, top: 0 }
     let root = l.doc.root
     let width = l.fit_width(root, viewport * UNIT)
     l.top = l.box(root, width, .None)
