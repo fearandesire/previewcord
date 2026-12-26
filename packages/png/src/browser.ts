@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
-import { chromium, type Browser } from "playwright-core";
+import type { Browser } from "playwright-core";
 
 let browser: Browser | undefined;
 let launching: Promise<Browser> | undefined;
@@ -108,6 +108,7 @@ function isMissingLibrary(error: unknown): error is Error {
 const TEXT_RENDERING_ARGS = ["--font-render-hinting=none", "--disable-lcd-text"];
 
 async function launch(options: BrowserOptions): Promise<Browser> {
+	const { chromium } = await import("playwright-core");
 	const settings = {
 		args: TEXT_RENDERING_ARGS,
 		chromiumSandbox: process.env.PREVIEWCORD_SANDBOX === "1",

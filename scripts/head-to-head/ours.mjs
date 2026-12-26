@@ -26,6 +26,7 @@ function payload(input) {
 	const names = (map = {}) => Object.fromEntries(Object.entries(map).map(([k, v]) => [k, v.name]));
 	const person = ({ name, id, bot, color }) => ({
 		name,
+		id,
 		avatar: avatar(id),
 		...(bot !== undefined && { bot }),
 		...(color !== undefined && { color }),
@@ -39,6 +40,7 @@ function payload(input) {
 		body: {
 			...input.message,
 			author: person(input.author),
+			...(input.mentioned !== undefined && { mentioned: input.mentioned }),
 			timestamp: input.timestamp,
 			now: input.now,
 			timeZone: "UTC",
@@ -100,18 +102,16 @@ try {
 		for (const file of (await readdir(join(out, "inputs"))).sort()) {
 			const name = file.slice(0, -5);
 			try {
-				const started = performance.now();
 				const result = await draw(name);
-				// render() gives up on images after 5 s and screenshots anyway.
-				const gaveUp = performance.now() - started >= 5000;
 				await writeFile(join(out, "ours", `${name}.png`), result.data);
 				const all = [
 					...result.notes,
+					...result.warnings.map((w) => `${w.code}: ${w.message}`),
 					...result.validation.issues.map((i) => `${i.path} ${i.code}`),
 				];
 				if (all.length) notes[name] = all;
 				const failed = await failedImages(page, (await draw(name, "html")).data);
-				if (gaveUp) failed.push("render() took over 5 s, so an image may be missing");
+				for (const warning of result.warnings) failed.push(`${warning.code}: ${warning.message}`);
 				if (failed.length) broken[name] = failed;
 			} catch (error) {
 				console.error(`ours ${name}: ${error.message}`);

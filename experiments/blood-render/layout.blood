@@ -865,12 +865,12 @@ fn Layout.grid_tracks(mut l: Layout, id: u32, g: Placed, goal: Goal) -> Sizes {
         for i in 0..g.columns { if kinds[i] == .Auto && base[i] < limit[i] { growing += 1 } }
         if growing == 0 { break }
         let before = free
+        let share = std.num.max(free / growing, 1)
         for i in 0..g.columns {
             if kinds[i] != .Auto || base[i] >= limit[i] { continue }
-            let add = std.num.min(free / growing, limit[i] - base[i])
+            let add = std.num.min(std.num.min(free, share), limit[i] - base[i])
             base[i] += add
             free -= add
-            growing -= 1
         }
         if free == before { break }
     }
