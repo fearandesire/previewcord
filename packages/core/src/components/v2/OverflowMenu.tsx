@@ -35,7 +35,7 @@ export function OverflowMenuButton({ theme, open }: { theme: DiscordTheme; open:
 				cursor: "pointer",
 			}}
 		>
-			<MoreHorizontalIcon size={18} />
+			<MoreHorizontalIcon size={16} />
 		</button>
 	);
 }
