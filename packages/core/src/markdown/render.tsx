@@ -116,7 +116,6 @@ const SPOILER_STYLE = (t: DiscordTokenSet): React.CSSProperties => ({
 	backgroundColor: t["spoiler-hidden-background"],
 	color: "transparent",
 	borderRadius: 4,
-	padding: "0 2px",
 	WebkitBoxDecorationBreak: "clone",
 	boxDecorationBreak: "clone",
 });
