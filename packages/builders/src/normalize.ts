@@ -57,6 +57,7 @@ export interface ModalDisplay {
 	appearance?: "legacy" | "refresh";
 	state?: PreviewState;
 	application?: PreviewApplication;
+	mentions?: RenderMessage["mentions"];
 }
 
 type Json = Record<string, unknown>;
