@@ -94,7 +94,7 @@ describe("mapExpectation", () => {
 		});
 	});
 
-	test("uses the legacy modal field's label and excludes unresolved modal defaults", () => {
+	test("uses the legacy modal field's label and maps a resolved modal default", () => {
 		const modal = {
 			custom_id: "m",
 			title: "Modal",
@@ -119,7 +119,12 @@ describe("mapExpectation", () => {
 		expect(mapExpectation("modal", modal, ".m-label", 0)).toMatchObject({
 			target: { selector: "> div > div:first-child" },
 		});
-		expect(mapExpectation("modal", modal, ".value-icon", 0)).toHaveProperty("excluded");
+		expect(mapExpectation("modal", modal, ".value-icon", 0)).toMatchObject({
+			target: {
+				path: "$.components[1].component",
+				selector: "> div > span:first-child > *:first-child",
+			},
+		});
 	});
 
 	test("keeps original modal ActionRow indexes when filtering controls", () => {
