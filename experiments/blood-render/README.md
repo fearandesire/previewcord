@@ -81,7 +81,7 @@ pyftsubset "$(fc-match -f '%{file}' 'DejaVu Sans')" --unicodes='U+0370-03FF,U+21
 BLOOD_SYMBOL_FONT=dist/symbols.woff2 bun --conditions=@previewcord/source sweep.ts dist/sweep coverage/polls
 ```
 
-Retesting the 14 refusals with that file, 12 passed: all five coverage polls, two example polls and the five remaining corpus messages. Native and WASM returned identical bytes for those twelve. Both video elements were still refused. This is a different font configuration, not an improvement to the 296 default passes. Chromium's implicit fallback on this host used four different faces, and seven pictures changed dimensions with explicit fallback. Symbol references use a separate cache and cannot overwrite `passing.json`. Fallback is per glyph, not complex-script shaping.
+Retesting the 14 refusals with that file, 12 passed: all five coverage polls, two example polls and the five remaining corpus messages. Native and WASM returned identical bytes for those twelve. Both video elements were still refused. This is a different font configuration, not an improvement to the 296 default passes. Chromium's implicit fallback on this host used four different faces, and six pictures changed dimensions with explicit fallback. Symbol references use a separate cache and cannot overwrite `passing.json`. Fallback is per glyph, not complex-script shaping.
 
 ## What Blood has and lacks
 
