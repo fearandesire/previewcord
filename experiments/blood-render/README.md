@@ -2,7 +2,7 @@
 
 Can a WebAssembly module replace Chromium for drawing PNGs? This renderer is written in [Blood](https://github.com/anomalyco/blood). It reads the HTML that `core` already produces and draws it itself: font decoding, text shaping, layout and pixels. Nothing here is published or used by `@previewcord/png`.
 
-**Answer:** yes for the embed, button, select and Components V2 coverage fixtures. Videos, polls and missing font glyphs still need Chromium. It refuses what it cannot draw instead of drawing it wrong.
+**Answer:** yes for the embed, button, select, Components V2 and modal coverage fixtures. Videos, polls and missing font glyphs still need Chromium. It refuses what it cannot draw instead of drawing it wrong.
 
 ## Run
 
@@ -16,7 +16,7 @@ blood build er.main -o dist/embed-render      # native build, used by sweep.ts
 blood test
 
 bun --conditions=@previewcord/source render.ts --noto fixture.json out.png    # payload to PNG, no browser
-bun --conditions=@previewcord/source sweep.ts dist/sweep                      # every message fixture, against Chromium; fails if one in passing.json is lost
+bun --conditions=@previewcord/source sweep.ts dist/sweep                      # message and modal fixtures, against Chromium; fails if one in passing.json is lost
 ```
 
 `render.ts` without `--noto` uses the fonts that `previewcord fonts` cached. From the repository root, `scripts/blood-compare.ts bench` accepts it as `--blood-cmd "bun --conditions=@previewcord/source experiments/blood-render/render.ts"`. Add `--pad`, because the host's text settings can change Chromium's picture size.
@@ -50,23 +50,25 @@ From payload to PNG on `classic-embed`, which also loads React and the fonts, Bl
 
 | Size                    | Blood WASM | Chromium                                 |
 | ----------------------- | ---------- | ---------------------------------------- |
-| Renderer                | 1.86 MB    | 13 MB playwright-core + 260 MB browser   |
-| Renderer, gzipped       | 720 KB     | not measured                             |
+| Renderer                | 1.87 MB    | 13 MB playwright-core + 260 MB browser   |
+| Renderer, gzipped       | 724 KB     | not measured                             |
 | `fixture.json`, gg sans | 202,194 B  | 202,879 B (182,250 B with host defaults) |
 
-Every message fixture, Noto Sans, against Chromium with hinting and subpixel colour off. A fixture passes when both pictures have content, are the same size, differ in under 1% of pixels, and no 16 by 16 device-pixel square differs by 30 or more out of 255 on average. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them. For the 27 embed cases, 27 passed with neutral Chromium and 2 with this Linux host’s default text settings. The other 25 changed size. Of 30 button and select cases, all passed with neutral text and none passed with host settings (12 changed size). The 37 Components V2 coverage cases passed with neutral text and none passed with host settings (20 changed size).
+Every message and modal fixture, Noto Sans, against Chromium with hinting and subpixel colour off. A fixture passes when both pictures have content, are the same size, differ in under 1% of pixels, and no 16 by 16 device-pixel square differs by 30 or more out of 255 on average. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them. For the 27 embed cases, 27 passed with neutral Chromium and 2 with this Linux host’s default text settings. The other 25 changed size. Of 30 button and select cases, all passed with neutral text and none passed with host settings (12 changed size). The 37 Components V2 coverage cases passed with neutral text and none passed with host settings (20 changed size). The 21 modal coverage cases passed with neutral text and none with host settings, all at the same size.
 
-| Fixtures                            | Pass           | Refused | Wrong picture |
-| ----------------------------------- | -------------- | ------- | ------------- |
-| Coverage: embeds                    | 27 of 27       | 0       | 0             |
-| Coverage: markdown                  | 39 of 39       | 0       | 0             |
-| Coverage: message header, replies   | 10 of 10       | 0       | 0             |
-| Coverage: buttons and selects       | 30 of 30       | 0       | 0             |
-| Coverage: Components V2             | 37 of 37       | 0       | 0             |
-| Coverage: polls and attachments     | 7 of 14        | 7       | 0             |
-| Corpus: whole bot messages          | 35 of 40       | 5       | 0             |
-| `classic`, `components-v2`, `smoke` | 69 of 73       | 4       | 0             |
-| **All**                             | **254 of 270** | **16**  | **0**         |
+| Fixtures                                    | Pass           | Refused | Wrong picture |
+| ------------------------------------------- | -------------- | ------- | ------------- |
+| Coverage: embeds                            | 27 of 27       | 0       | 0             |
+| Coverage: markdown                          | 39 of 39       | 0       | 0             |
+| Coverage: message header, replies           | 10 of 10       | 0       | 0             |
+| Coverage: buttons and selects               | 30 of 30       | 0       | 0             |
+| Coverage: Components V2                     | 37 of 37       | 0       | 0             |
+| Coverage: polls and attachments             | 7 of 14        | 7       | 0             |
+| Corpus: whole bot messages                  | 35 of 40       | 5       | 0             |
+| `classic`, `components-v2`, `smoke`         | 69 of 73       | 4       | 0             |
+| All messages                                | 254 of 270     | 16      | 0             |
+| Modals (21 coverage, 15 examples, 4 corpus) | 40 of 40       | 0       | 0             |
+| **All**                                     | **294 of 310** | **16**  | **0**         |
 
 Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture without saying so. After the refusal, 81 passed. Flex layout and controls brought that to 193. Gallery grids, right floats, spoilers, SVG image sizing, text baselines and ellipses brought it to 254.
 
@@ -81,7 +83,7 @@ Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture
 - Gallery support covers a fixed inline-size container, two-row grids, aspect ratios and image cropping. The blur is for clipped spoiler panels, not arbitrary CSS filters. A clamp that needs to truncate multiline text is refused.
 - Shadows require `0 <y> <blur> 0 <color>` with positive blur up to 64 px. Rotation is limited to a half-turn on SVG icons. Section subgrids require a transparent span with content only in the first of two columns.
 - `z-index` orders siblings only.
-- Modals were not tried. Neither were scripts that need complex shaping, such as Arabic or Devanagari, or characters the supplied fonts lack.
+- The modal picker supports the known swatch, spectrum and saturation gradients, not arbitrary CSS gradients. Scripts that need complex shaping, such as Arabic or Devanagari, were not tested.
 - Text contrast was fitted to Chromium's Linux output. Other platforms were not compared.
 - Blood is pre-alpha, and its packages are pinned to one commit in `package.lock`.
 

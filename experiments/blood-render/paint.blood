@@ -177,10 +177,22 @@ fn border_px(s: Style) -> Edges {
 }
 
 fn Painter.decorate(mut p: Painter, s: Style, r: Round, e: Edges, opacity: f32, clip: Rect) {
-    p.canvas.fill_round(r, fade(s.background, opacity), clip)
+    if s.gradient == .None { p.canvas.fill_round(r, fade(s.background, opacity), clip) }
+    else { p.canvas.gradient(r, s.gradient, fade(s.background, opacity), clip) }
+    if s.marker_ring {
+        let outer = r.inner(Edges { top: -3, right: -3, bottom: -3, left: -3 })
+        let black = Color { r: 0, g: 0, b: 0, a: 80 }
+        p.canvas.border(outer, Edges { top: 3, right: 3, bottom: 3, left: 3 }, [Color { r: 255, g: 255, b: 255, a: 255 }; 4], clip)
+        p.canvas.border(r, Edges { top: 2, right: 2, bottom: 2, left: 2 }, [black; 4], clip)
+    }
     if e.top + e.right + e.bottom + e.left > 0 {
         let colors: [Color; 4] = [fade(s.border_color[0], opacity), fade(s.border_color[1], opacity), fade(s.border_color[2], opacity), fade(s.border_color[3], opacity)]
         p.canvas.border(r, e, colors, clip)
+    }
+    if s.inset_width > 0 || s.outline_width > 0 {
+        let width = device(std.num.max(s.inset_width, s.outline_width)).round().to_i32()
+        let color = if s.outline_width > 0 { s.outline_color } else { s.inset_color }
+        p.canvas.border(r, Edges { top: width, bottom: width, left: width, right: width }, [fade(color, opacity); 4], clip)
     }
 }
 

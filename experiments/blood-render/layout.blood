@@ -483,6 +483,8 @@ fn Layout.absolute(mut l: Layout, id: u32, parent: u32, ps: Style, still_x: i32,
     if left is .Some(v) { x = ps.border[3] + v + m.left } else if right is .Some(v) { x = ps.border[3] + cw - v - m.right - l.frags[k].w }
     let y = still_y + m.top
     if top is .Some(v) { y = ps.border[0] + v + m.top } else if bottom is .Some(v) { y = ps.border[0] + ch - v - m.bottom - l.frags[k].h }
+    x += s.translate_x
+    y += s.translate_y
     if s.center_transform { x -= l.frags[k].w / 2; y -= l.frags[k].h / 2 }
     l.place(kid, x, y)
     l.frags[p].kids.push(kid)
@@ -652,7 +654,8 @@ fn Layout.flex_line(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cros
         line_first = std.num.max(line_first, m.top + l.baseline(f, true))
         used += sizes[i]
     }
-    let line = cross ?? tallest
+    let min_line = if !s.wrap && s.min_height is .Px(minimum) { minimum - e.top - e.bottom } else { 0 }
+    let line = cross ?? std.num.max(tallest, min_line)
     let x = e.left
     let between: i32 = 0
     let autos: i32 = 0

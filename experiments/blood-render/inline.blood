@@ -160,6 +160,10 @@ fn Layout.prepare(mut l: Layout, kids: Vec<u32>) -> Paragraph {
             if s.space == .BreakSpaces && c > 0 && p.text[c - 1] == ' ' { p.stops[c] = true }
         }
         if l.doc.fonts[l.doc.nodes[p.items[i].node.to_u64()].font.to_u64()].face is .Some(face) {
+            if s.tabular {
+                let zero = face.advances[face.glyph_of(48).to_u64()]
+                for digit in 49..=57 { if face.advances[face.glyph_of(digit.to_u32()).to_u64()] != zero { l.doc.reject("tabular-nums with proportional digits") } }
+            }
             let glyphs = face.shape(p.text[from..p.items[i].to], s.spacing == 0.0)
             let scale = font_pixels(s.font_size) / face.upem
             for g in glyphs {

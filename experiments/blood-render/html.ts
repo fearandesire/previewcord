@@ -1,6 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
-import { loadCachedFontCss, renderMessageToHtml } from "../../packages/png/src/index.ts";
+import {
+	loadCachedFontCss,
+	renderMessageToHtml,
+	renderModalToHtml,
+	type RenderModal,
+} from "../../packages/png/src/index.ts";
 import type { Fixture } from "../../packages/fidelity/src/fixture.ts";
 import { fixtureToRenderInput } from "../../packages/fidelity/src/toRender.ts";
 import type { RenderMessage } from "../../packages/core/src/index.ts";
@@ -46,17 +51,16 @@ export function notoFontCss(): string {
 		.join("\n");
 }
 
-/** Reads a bare message, the first message of a group, or a wrapped coverage or corpus fixture. */
-async function readMessage(path: string): Promise<RenderMessage> {
+/** Reads a modal, a single message, the first message of a group, or a wrapped fixture. */
+async function readInput(path: string): Promise<RenderMessage | RenderModal> {
 	const text = readFileSync(path, "utf8").replace(/"asset:([^"]+)"/g, (_, name: string) =>
 		JSON.stringify(asset(name)),
 	);
-	const parsed = JSON.parse(text) as RenderMessage | RenderMessage[] | Fixture;
+	const parsed = JSON.parse(text) as RenderMessage | RenderMessage[] | RenderModal | Fixture;
 	if (Array.isArray(parsed)) return parsed[0]!;
 	if (!("payload" in parsed)) return parsed;
 	const input = await fixtureToRenderInput(parsed, { theme: "dark" });
-	if (input.kind !== "message") throw new Error("modals are not drawn by this experiment");
-	return input.message;
+	return input.kind === "modal" ? { modal: input.modal, theme: input.theme } : input.message;
 }
 
 /**
@@ -66,6 +70,10 @@ async function readMessage(path: string): Promise<RenderMessage> {
 export async function payloadToHtml(payloadPath: string, fonts: FontSet): Promise<string> {
 	const fontCss = fonts === "noto" ? notoFontCss() : await loadCachedFontCss();
 	if (!fontCss) throw new Error("no cached fonts: run `previewcord fonts` or use --fonts noto");
-	const html = await renderMessageToHtml(await readMessage(payloadPath), { fontCss });
+	const input = await readInput(payloadPath);
+	const html =
+		"modal" in input
+			? await renderModalToHtml(input, { fontCss })
+			: await renderMessageToHtml(input, { fontCss });
 	return html.replace(/src="https?:\/\/[^"]*"/g, () => `src="${asset(STAND_IN)}"`);
 }
