@@ -49,7 +49,7 @@ export const formatL = (date: Date, tz?: string) =>
 export const formatLL = (date: Date, tz?: string) =>
 	fmt(date, { month: "long", day: "numeric", year: "numeric" }, tz);
 
-/** Message header / embed footer time: "Today at 9:41 PM", "Yesterday at …" or "12/19/2026 9:41 PM". */
+/** Embed footer time: "Today at 9:41 PM", "Yesterday at …" or "12/19/2026, 9:41 PM". */
 export function formatCalendar(
 	date: Date,
 	{ now = new Date(), timeZone }: TimeOptions = {},
@@ -59,7 +59,16 @@ export function formatCalendar(
 	if (diff === 0) return `Today at ${time}`;
 	if (diff === -1) return `Yesterday at ${time}`;
 	if (diff === 1) return `Tomorrow at ${time}`;
-	return `${formatL(date, timeZone)} ${time}`;
+	return `${formatL(date, timeZone)}, ${time}`;
+}
+
+/** Message header time: "9:41 PM" today, "Yesterday at 9:41 PM", else "12/19/2026, 9:41 PM". */
+export function formatHeader(date: Date, { now = new Date(), timeZone }: TimeOptions = {}): string {
+	const diff = dayNumber(date, timeZone) - dayNumber(now, timeZone);
+	const time = formatLT(date, timeZone);
+	if (diff === 0) return time;
+	if (diff === -1) return `Yesterday at ${time}`;
+	return `${formatL(date, timeZone)}, ${time}`;
 }
 
 /** moment `fromNow()` thresholds and wording. */
@@ -102,15 +111,15 @@ export function formatMarkdownTimestamp(
 		case "D":
 			return formatLL(date, timeZone);
 		case "F":
-			return `${fmt(date, { weekday: "long" }, timeZone)}, ${formatLL(date, timeZone)} ${formatLT(date, timeZone)}`;
+			return `${fmt(date, { weekday: "long" }, timeZone)}, ${formatLL(date, timeZone)} at ${formatLT(date, timeZone)}`;
 		case "R":
 			return formatRelative(date, now);
 		default:
-			return `${formatLL(date, timeZone)} ${formatLT(date, timeZone)}`;
+			return `${formatLL(date, timeZone)} at ${formatLT(date, timeZone)}`;
 	}
 }
 
-/** Full tooltip-style date used in `title` attributes: "Sunday, December 21, 2026 9:41 PM". */
+/** Full tooltip-style date used in `title` attributes: "Sunday, December 21, 2026 at 9:41 PM". */
 export function formatFull(date: Date, timeZone?: string): string {
 	return formatMarkdownTimestamp(date, "F", { ...(timeZone ? { timeZone } : {}) });
 }

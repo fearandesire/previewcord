@@ -583,7 +583,8 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         }
         "contain" => {
             only(value, ["none", "paint"])?
-            s.clip = s.clip || value == "paint"
+            s.paint_containment = value == "paint"
+            s.clip = s.clip || s.paint_containment
         }
         "display" => {
             s.webkit_box = value == "-webkit-box"
