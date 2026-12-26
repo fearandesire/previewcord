@@ -176,7 +176,15 @@ function EphemeralNotice({ ctx }: { ctx: RenderContext }) {
 	);
 }
 
-function Accessories({ data, ctx }: { data: RenderMessage; ctx: RenderContext }) {
+function Accessories({
+	data,
+	ctx,
+	ephemeral,
+}: {
+	data: RenderMessage;
+	ctx: RenderContext;
+	ephemeral: boolean;
+}) {
 	const isV2 = Boolean((data.flags ?? 0) & IS_COMPONENTS_V2);
 	const blocks: React.ReactNode[] = [];
 	if (isV2) {
@@ -221,6 +229,7 @@ function Accessories({ data, ctx }: { data: RenderMessage; ctx: RenderContext })
 	}
 	if (data.reactions?.length)
 		blocks.push(<Reactions key="reactions" reactions={data.reactions} ctx={ctx} />);
+	if (ephemeral) blocks.push(<EphemeralNotice key="ephemeral" ctx={ctx} />);
 	if (blocks.length === 0) return null;
 	return (
 		<div
@@ -352,8 +361,7 @@ function MessageItem({
 					)}
 				</div>
 			)}
-			<Accessories data={data} ctx={ctx} />
-			{ephemeral && <EphemeralNotice ctx={ctx} />}
+			<Accessories data={data} ctx={ctx} ephemeral={ephemeral} />
 		</div>
 	);
 }
