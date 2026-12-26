@@ -50,3 +50,9 @@ test "a stylesheet cannot quietly change the page reset" {
     let _ = render(std.bytes.of_str(html)) catch { e => { assert describe(e) == "unsupported: body { background: red }"; return } }
     assert false
 }
+
+test "style attributes do not bypass the stylesheet check" {
+    let html = "<style media=\"screen\">body { background: red }</style><body><div id=\"root\">x</div></body>"
+    let _ = render(std.bytes.of_str(html)) catch { e => { assert describe(e) == "unsupported: <style> with attributes"; return } }
+    assert false
+}
