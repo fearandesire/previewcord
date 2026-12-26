@@ -230,7 +230,7 @@ fn Layout.pieces_width(l: Layout, p: Paragraph, pieces: Vec<Piece>, from: u64, t
             .Text => {
                 while i + 1 < to && pieces[i + 1].item == piece.item { i += 1 }
                 let end = pieces[i].to
-                if trim && i + 1 == last && s.space != .BreakSpaces { while end > piece.from && p.text[end - 1] == ' ' { end -= 1 } }
+                if trim && i + 1 == last && !keeps_spaces(s.space) { while end > piece.from && p.text[end - 1] == ' ' { end -= 1 } }
                 x += snap(p.width(piece.from, end))
             }
             .Atom => {
@@ -337,7 +337,7 @@ fn Layout.line(mut l: Layout, id: u32, p: Paragraph, pieces: [Piece], mut open: 
             last -= 1
             continue
         }
-        if kind == .Text && l.style(p.items[piece.item].node).space != .BreakSpaces {
+        if kind == .Text && !keeps_spaces(l.style(p.items[piece.item].node).space) {
             trim_to = piece.to
             while trim_to > piece.from && p.text[trim_to - 1] == ' ' { trim_to -= 1 }
         }
