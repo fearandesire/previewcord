@@ -9,6 +9,8 @@ interface FieldProps {
 	required?: boolean | undefined;
 	error?: string | undefined;
 	children: ReactNode;
+	/** Single-line text inputs sit in a field with 4px above them. */
+	padded?: boolean | undefined;
 	path?: string | undefined;
 }
 
@@ -17,14 +19,22 @@ interface FieldProps {
  * a 16px title with a red asterisk when required, an optional description,
  * then the control. A validation error turns the title red and appends the message.
  */
-export function Field({ tokens, label, description, required, error, children, path }: FieldProps) {
+export function Field({
+	tokens,
+	label,
+	description,
+	required,
+	error,
+	children,
+	padded,
+	path,
+}: FieldProps) {
 	return (
-		<div {...dpPath(path)}>
+		<div {...dpPath(path)} style={padded ? { paddingTop: 4 } : undefined}>
 			{label !== undefined && (
 				<div
 					style={{
 						...TEXT["body-md/medium"],
-						lineHeight: "22px",
 						color: error ? tokens["text-feedback-critical"] : tokens["text-strong"],
 						marginBottom: 8,
 						overflowWrap: "anywhere",
@@ -45,7 +55,14 @@ export function Field({ tokens, label, description, required, error, children, p
 				</div>
 			)}
 			{description && (
-				<div style={{ ...TEXT["body-sm/normal"], color: tokens["text-default"], marginBottom: 8 }}>
+				<div
+					style={{
+						...TEXT["body-sm/normal"],
+						lineHeight: "20px",
+						color: tokens["text-default"],
+						marginBottom: 8,
+					}}
+				>
 					{description}
 				</div>
 			)}
