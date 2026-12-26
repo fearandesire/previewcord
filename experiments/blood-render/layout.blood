@@ -411,6 +411,11 @@ fn Layout.flow_box(mut l: Layout, id: u32, width: i32, height: Option<i32>, inhe
         content = std.num.max(y, float_bottom)
     }
     l.frags[i].h = if own is .Some(h) { h } else { clamp_size(content + e.top + e.bottom, bound(s.min_height, outer), bound(s.max_height, outer), 0) }
+    if l.doc.nodes[id.to_u64()].tag == "input" {
+        let (above, below) = l.strut(id)
+        l.frags[i].first = above + (l.frags[i].h - above - below) / 2
+        l.frags[i].last = l.frags[i].first
+    }
     l.within = outer
     if s.marker != .None && l.doc.nodes[id.to_u64()].tag == "li" { l.marker(id, me, e.left) }
     for k in l.doc.nodes[id.to_u64()].kids.clone() {
@@ -902,7 +907,7 @@ fn Layout.grid(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
     let all: Vec<bool> = Vec.filled<bool>(g.rows, true)
     let filled = s.row_size > 0
     if filled {
-        if g.rows != 2 { l.doc.reject("fixed grid tracks outside two rows") }
+        if g.rows != s.fixed_rows.to_u64() { l.doc.reject("fixed grid track count") }
         for i in 0..g.rows { rows[i] = s.row_size }
     }
     if cross is .Some(h) {
@@ -942,6 +947,9 @@ fn Layout.grid(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
             raise(mut rows, c.r0, c.r1, l.frags[boxes[i].to_u64()].h + m.top + m.bottom, s.row_gap, open)
         }
     }
+    if !filled && g.rows == 1 && s.min_height is .Px(minimum) {
+        rows[0] = std.num.max(rows[0], minimum - e.top - e.bottom)
+    }
     if s.equal_rows {
         let largest: i32 = 0
         for h in rows { largest = std.num.max(largest, h) }
@@ -964,6 +972,7 @@ fn Layout.grid(mut l: Layout, id: u32, me: u32, e: Around, inner: i32, cross: Op
             if align == .End { y += spare }
             if align == .Baseline { l.doc.reject("align-items: baseline in a grid") }
             if ks.justify_self == .Center { x += (span_size(columns, c.c0, c.c1, s.column_gap) - l.frags[b].w - m.left - m.right) / 2 }
+            if c.r0 == 0 && c.c0 == 0 { l.frags[me.to_u64()].first = e.top + y + m.top + l.baseline(boxes[i], true) }
             l.place(boxes[i], e.left + x + m.left, e.top + y + m.top)
             l.frags[me.to_u64()].kids.push(boxes[i])
             if align == .Stretch && ks.height == .Auto { l.frags[b].h = span_size(rows, c.r0, c.r1, s.row_gap) - m.top - m.bottom }

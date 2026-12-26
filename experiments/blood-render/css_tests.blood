@@ -107,3 +107,11 @@ test "poll outlines can sit against either edge but not float away" {
     assert error_of("div", "outline:1px solid #3d9e60").starts_with("font: ")
     assert error_of("div", "outline:1px solid #3d9e60;outline-offset:3px").starts_with("unsupported: outline offset")
 }
+
+test "select grids reject unknown names and visible form controls" {
+    assert refused("grid-template-rows: plantedpx")
+    assert error_of("div", "grid-template-areas: &quot;prefix planted remove&quot;") == "unsupported: grid-template-areas: \"prefix planted remove\""
+    assert refused("grid-area: planted")
+    assert error_of("div", "grid-area: prefix").starts_with("unsupported: grid-area")
+    assert error_of("input", "display:inline-block;width:56px;height:32px") == "unsupported: <input>"
+}

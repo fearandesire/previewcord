@@ -109,6 +109,9 @@ pub struct Style {
     /// Rows share the box's height equally.
     rows_fill: bool = false
     row_size: i32 = 0
+    fixed_rows: u32 = 0
+    pill_grid: bool = false
+    named_area: bool = false
     equal_rows: bool = false
     hidden: bool = false
     aspect: f32 = 0.0
@@ -534,7 +537,7 @@ fn decode_base64(b: [u8]) -> Vec<u8> fails { Error } {
     std.enc.base64_decode_vec_with(b, .Standard, .Lenient) catch { _ => fail .Html("bad base64") }
 }
 
-fn is_void(tag: str) -> bool { tag == "img" || tag == "br" || tag == "hr" || tag == "wbr" }
+fn is_void(tag: str) -> bool { tag == "input" || tag == "img" || tag == "br" || tag == "hr" || tag == "wbr" }
 
 fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
     let stack: Vec<u32> = []
@@ -563,7 +566,7 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
         let tag = str_of(d[at + 1..name_end])
         let parent = if stack.is_empty() { root_style() } else { doc.nodes[stack[stack.len() - 1].to_u64()].style }
         let style = if stack.is_empty() { parent } else { Style.inherit(parent) }
-        if tag != "svg" && !listed(TAGS, tag) { doc.reject("<$tag>") }
+        if tag != "svg" && tag != "input" && !listed(TAGS, tag) { doc.reject("<$tag>") }
         element_defaults(tag, mut style)
         let src = (0u64, 0u64)
         let wide = ""
@@ -595,6 +598,10 @@ fn parse_nodes(d: [u8], from: u64, mut doc: Doc) fails { Error } {
                 if name == "height" { tall = str_of(d[eq + 2..end]) }
             }
             i = end + 1
+        }
+        if style.named_area && (!parent.pill_grid || parent.display != .Grid) { doc.reject("grid-area outside the named select grid") }
+        if tag == "input" && (style.opacity != 0.0 || style.display != .InlineBlock || !(style.width is .Px(_)) || !(style.height is .Px(_))) {
+            doc.reject("<input>")
         }
         // Size attributes count only where the style sets nothing.
         if style.width == .Auto && wide != "" { attribute("width", wide, mut style, mut doc)? }
