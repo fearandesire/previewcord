@@ -16,7 +16,7 @@ const args = process.argv.slice(2);
 const update = args[0] === "--update";
 const [dir = join(import.meta.dirname, "dist/sweep"), ...only] = update ? args.slice(1) : args;
 const host = process.env.HOST_TEXT === "1";
-const out = host ? join(dir, "host") : dir;
+const out = host ? join(dir, "host-default") : dir;
 if (update && (host || only.length)) throw new Error("--update needs the full neutral sweep");
 /** Playwright names only the full browser's path, but runs the headless shell beside it on Linux. */
 function headlessShell(): string {
@@ -32,9 +32,9 @@ function headlessShell(): string {
 }
 
 // The reference must not depend on this machine's text settings. HOST_TEXT=1 keeps them.
-if (!host) {
+if (host) {
 	process.env.REAL_CHROME = process.env.PREVIEWCORD_CHROME ?? headlessShell();
-	process.env.PREVIEWCORD_CHROME = join(import.meta.dirname, "neutral-chrome.sh");
+	process.env.PREVIEWCORD_CHROME = join(import.meta.dirname, "host-chrome.sh");
 }
 
 const FIXTURES = join(import.meta.dirname, "../../fixtures");
