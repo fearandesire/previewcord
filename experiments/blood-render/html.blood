@@ -31,6 +31,9 @@ pub enum Align { Auto, Start, Center, End, Stretch, Baseline, Between }
 pub enum Vertical { Baseline, Top, Middle, Bottom, TextBottom }
 
 @derive(Copy, Eq)
+enum Gradient { None, Slash, Saturation, Spectrum }
+
+@derive(Copy, Eq)
 pub enum Fit { Fill, Contain, Cover }
 
 @derive(Copy, Eq)
@@ -129,6 +132,16 @@ pub struct Style {
     /// Extra space after each character, in CSS pixels.
     spacing: f32 = 0.0
     /// A drop shadow. Offsets are layout units; the color is already parsed.
+    gradient: Gradient = .None
+    tabular: bool = false
+    translate_x: i32 = 0
+    translate_y: i32 = 0
+    marker_ring: bool = false
+    inset_width: i32 = 0
+    inset_color: Color = CLEAR
+    outline_offset: i32 = 0
+    outline_width: i32 = 0
+    outline_color: Color = CLEAR
     shadow: bool = false
     shadow_y: i32 = 0
     shadow_blur: i32 = 0
@@ -222,6 +235,7 @@ fn Style.inherit(parent: Style) -> Style {
         centered: parent.centered
         anywhere: parent.anywhere
         spacing: parent.spacing
+        tabular: parent.tabular
         marker: parent.marker
         ..root_style()
     }
@@ -421,15 +435,16 @@ fn fix_boxes(mut doc: Doc) {
         for k in kids {
             let kid = k.to_u64()
             let ks = doc.nodes[kid].style
-            if ks.quarter && doc.nodes[kid].tag != "svg" {
+            if (ks.quarter || ks.turned) && doc.nodes[kid].tag != "svg" {
                 let items = doc.nodes[kid].kids.clone()
                 if ks.display == .Flex && items.len() == 1 && doc.nodes[items[0].to_u64()].tag == "svg" {
-                    doc.nodes[items[0].to_u64()].style.quarter = true
-                } else { doc.reject("rotate(-90deg) outside an SVG icon") }
+                    doc.nodes[items[0].to_u64()].style.quarter = ks.quarter
+                    doc.nodes[items[0].to_u64()].style.turned = ks.turned
+                } else { doc.reject("transform: rotation outside an SVG icon") }
             }
             if ks.center_transform && !ks.absolute { doc.reject("translate(-50%, -50%) outside an absolute box") }
             if ks.blur > 0 && (!doc.nodes[i].style.clip || ks.display != .Block) { doc.reject("blur without a clipped parent") }
-            if ks.turned && doc.nodes[kid].tag != "svg" { doc.reject("transform: rotate(180deg) outside an SVG") }
+            if (ks.translate_x != 0 || ks.translate_y != 0) && !ks.absolute { doc.reject("translate outside an absolute box") }
             if ks.full_span && !ks.subgrid { doc.reject("grid-column: 1 / -1 outside a subgrid") }
             if ks.subgrid {
                 let parent = doc.nodes[i].style
@@ -587,11 +602,11 @@ fn unescape(s: str) -> str {
 }
 
 /// Elements whose browser defaults the engine knows.
-const TAGS: [str; 26] = ["div", "span", "article", "section", "p", "h1", "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "pre", "code", "strong", "b", "em", "i", "s", "a", "small", "time", "button", "br", "img"]
+const TAGS: [str; 28] = ["header", "footer", "div", "span", "article", "section", "p", "h1", "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "pre", "code", "strong", "b", "em", "i", "s", "a", "small", "time", "button", "br", "img"]
 
 /// Browser defaults that survive the document's `* { margin: 0; padding: 0 }` reset.
 fn element_defaults(tag: str, mut s: Style) {
-    let blocks: Vec<str> = ["div", "article", "section", "p", "h1", "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "pre", "hr"]
+    let blocks: Vec<str> = ["header", "footer", "div", "article", "section", "p", "h1", "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "pre", "hr"]
     if blocks.contains(tag) { s.display = .Block }
     if tag == "strong" || tag == "b" || tag == "h1" || tag == "h2" || tag == "h3" || tag == "h4" { s.weight = 700 }
     if tag == "em" || tag == "i" { s.italic = true }

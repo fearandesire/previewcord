@@ -117,11 +117,13 @@ async function compare(file: string, emptySize: string): Promise<Result> {
 }
 
 mkdirSync(out, { recursive: true });
-const folders = only.length ? only : ["smoke", "classic", "components-v2", "corpus", "coverage"];
+const folders = only.length
+	? only
+	: ["smoke", "classic", "components-v2", "corpus", "coverage", "modals"];
 const files = folders
 	.flatMap((folder) =>
 		readdirSync(join(FIXTURES, folder), { recursive: true, encoding: "utf8" })
-			.filter((file) => file.endsWith(".json") && !/modal/.test(file))
+			.filter((file) => file.endsWith(".json"))
 			.map((file) =>
 				join(folder, file.replace(/\.json$/, ""))
 					.split(sep)

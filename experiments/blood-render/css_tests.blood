@@ -80,3 +80,12 @@ test "an unknown SVG pattern cannot disappear from the image" {
     let _ = tiled_svg("<svg width=\"30\" height=\"30\"><defs><pattern id=\"p\" width=\"0\" height=\"1\"></pattern></defs></svg>") catch { e => { assert describe(e) == "unsupported: SVG pattern tile bounds"; return } }
     assert false
 }
+
+test "modal controls preserve unknown declarations as refusals" {
+    assert error_of("header", "padding-inline: 8px 12px").starts_with("font: ")
+    assert error_of("footer", "padding-inline-start: 4px").starts_with("font: ")
+    assert refused("padding-inline: 4px 8px 16px")
+    assert refused("font-variant-numeric: planted")
+    assert refused("background: linear-gradient(45deg, #fff, #000)")
+    assert error_of("div", "outline: 2px solid #fff;outline-offset: -2px").starts_with("font: ")
+}

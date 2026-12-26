@@ -645,3 +645,36 @@ fn Canvas.image(mut canvas: Canvas, src: image.Image, at: Rect, alpha: u32, cove
         }
     }
 }
+
+fn Canvas.gradient(mut canvas: Canvas, r: Round, kind: Gradient, base: Color, clip: Rect) {
+    let at = r.at.meet(clip)
+    let w = r.at.x1 - r.at.x0
+    let h = r.at.y1 - r.at.y0
+    if w <= 0 || h <= 0 { return }
+    let mask = round_cover(r.at, r)
+    for y in at.y0..at.y1 {
+        let v = (y - r.at.y0).to_f32() + 0.5
+        for x in at.x0..at.x1 {
+            let u = (x - r.at.x0).to_f32() + 0.5
+            let k = mask[((y - r.at.y0) * w + x - r.at.x0).to_u64()].to_u32()
+            let t = u / w.to_f32()
+            let c = base
+            if kind == .Slash {
+                if (u + v - (w + h).to_f32() * 0.5).abs() > 1.41421356 * ZOOM.to_f32() { continue }
+            } else if kind == .Saturation {
+                let bright = 1.0 - v / h.to_f32()
+                let white = (1.0 - t) * 255.0
+                c.r = ((white + base.r.to_f32() * t) * bright + 0.5).to_u32()
+                c.g = ((white + base.g.to_f32() * t) * bright + 0.5).to_u32()
+                c.b = ((white + base.b.to_f32() * t) * bright + 0.5).to_u32()
+            } else {
+                let hue = t * 6.0
+                c.r = (std.f32.min(1.0, std.f32.max(0.0, (hue - 3.0).abs() - 1.0)) * 255.0).to_u32()
+                c.g = (std.f32.min(1.0, std.f32.max(0.0, 2.0 - (hue - 2.0).abs())) * 255.0).to_u32()
+                c.b = (std.f32.min(1.0, std.f32.max(0.0, 2.0 - (hue - 4.0).abs())) * 255.0).to_u32()
+                c.a = 255
+            }
+            canvas.blend(x, y, c, k)
+        }
+    }
+}
