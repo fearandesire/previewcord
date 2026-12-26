@@ -120,13 +120,16 @@ function Img({
 				objectFit: "fill",
 				...(size
 					? { width: size.width, height: size.height }
-					: { maxWidth: max.width, maxHeight: max.height }),
+					: {
+							maxWidth: max.width > 100 ? `min(${max.width}px, 100%)` : max.width,
+							maxHeight: max.height,
+						}),
 			}}
 		/>
 	);
 }
 
-/** Two to four images in one embed: the client's mosaic layouts inside a 520px embed. */
+/** Two to four images in one embed: the client's mosaic layouts. */
 function Gallery({
 	images,
 	theme,
@@ -134,33 +137,36 @@ function Gallery({
 	images: { src: string; path: string | undefined }[];
 	theme: DiscordTheme;
 }) {
-	const cell = ({ src, path }: (typeof images)[number], i: number, style: React.CSSProperties) =>
-		src.startsWith("attachment:") ? (
-			<div key={i} {...dpPath(path)} style={style}>
+	const cell = ({ src, path }: (typeof images)[number], i: number, style: React.CSSProperties) => (
+		<div
+			key={i}
+			{...dpPath(path)}
+			style={{ position: "relative", minWidth: 0, minHeight: 0, overflow: "hidden", ...style }}
+		>
+			{src.startsWith("attachment:") ? (
 				<MissingMedia url={src} theme={theme} />
-			</div>
-		) : (
-			<img
-				key={i}
-				{...dpPath(path)}
-				src={src}
-				alt="Image"
-				style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", ...style }}
-			/>
-		);
+			) : (
+				<img
+					src={src}
+					alt="Image"
+					style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+				/>
+			)}
+		</div>
+	);
 	const n = Math.min(images.length, MAX_EMBED_IMAGES);
 	const shown = images.slice(0, n);
+	const cellStyle: React.CSSProperties =
+		n === 2 ? { aspectRatio: "1 / 1" } : n === 4 ? { aspectRatio: "273 / 173" } : {};
 	const layout: React.CSSProperties =
-		n === 2
-			? { gridTemplateColumns: "1fr 1fr", height: 241 }
-			: n === 3
-				? {
-						gridTemplateColumns: "2fr 1fr",
-						gridTemplateRows: "1fr 1fr",
-						gridTemplateAreas: '"a b" "a c"',
-						height: 321,
-					}
-				: { gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", height: 350 };
+		n === 3
+			? {
+					gridTemplateColumns: "2fr 1fr",
+					gridTemplateRows: "1fr 1fr",
+					gridTemplateAreas: '"a b" "a c"',
+					height: 350,
+				}
+			: { gridTemplateColumns: "1fr 1fr" };
 	return (
 		<div
 			style={{
@@ -172,13 +178,7 @@ function Gallery({
 				...layout,
 			}}
 		>
-			{shown.map((image, i) =>
-				cell(
-					image,
-					i,
-					n === 3 ? { gridArea: ["a", "b", "c"][i]!, minHeight: 0 } : { minHeight: 0 },
-				),
-			)}
+			{shown.map((image, i) => cell(image, i, cellStyle))}
 		</div>
 	);
 }
@@ -319,14 +319,13 @@ export function Embed({
 				MEDIA_MAX,
 			)
 		: undefined;
+	const mediaWidth = videoFit?.width ?? fitted?.width;
 	const maxWidth =
-		gallery.length > 1
-			? 520
-			: videoFit
-				? videoFit.width + 32
-				: fitted && fitted.width >= 300
-					? fitted.width + 32
-					: undefined;
+		gallery.length > 1 || (single && !fitted)
+			? MEDIA_MAX.width + 32
+			: mediaWidth && (videoFit || mediaWidth >= 300)
+				? mediaWidth + 32
+				: undefined;
 
 	const fields = embed.fields ?? [];
 	const rows = groupFields(fields);
@@ -339,7 +338,9 @@ export function Embed({
 				display: "grid",
 				boxSizing: "border-box",
 				position: "relative",
-				maxWidth: maxWidth ?? "max-content",
+				// A gallery asks for more width than an embed has, so it always fills the embed.
+				width: gallery.length > 1 ? maxWidth : undefined,
+				maxWidth: gallery.length > 1 ? "100%" : (maxWidth ?? "max-content"),
 				justifySelf: "start",
 				alignSelf: "start",
 				borderRadius: 4,

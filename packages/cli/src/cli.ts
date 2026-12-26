@@ -78,6 +78,10 @@ Render options:
                            (default <input>-parts/), plus manifest.json mapping
                            each file to its JSON path
       --allow-remote       Let images load from any host (trusted input only)
+      --mentioned          Draw the mention highlight (background and left bar) on the message
+      --asset-timeout <ms> Wait this long for fonts and images before screenshotting
+                           (default 5000). A timeout still writes the image and adds an
+                           ASSET_TIMEOUT warning to the result, stderr and --json
       --strict             Exit 1 when validation finds errors (render still writes)
 
 Compare options (plus the render options above):
@@ -208,6 +212,8 @@ async function main(argv: string[]): Promise<number> {
 				"no-highlight": { type: "boolean" },
 				layout: { type: "string" },
 				"allow-remote": { type: "boolean" },
+				mentioned: { type: "boolean" },
+				"asset-timeout": { type: "string" },
 				strict: { type: "boolean" },
 				force: { type: "boolean" },
 				json: { type: "boolean" },
@@ -373,6 +379,7 @@ async function main(argv: string[]): Promise<number> {
 		const appearance = oneOf("appearance", values.appearance, ["legacy", "refresh"] as const);
 		const width = number("width", values.width, 64, 4096);
 		const scale = number("scale", values.scale, 1, 4);
+		const assetTimeoutMs = number("asset-timeout", values["asset-timeout"], 1, 600_000);
 		const layout = oneOf("layout", values.layout, ["joined", "isolated"] as const) ?? "joined";
 		const renderOptions = {
 			...(theme && { theme }),
@@ -380,6 +387,8 @@ async function main(argv: string[]): Promise<number> {
 			...(width !== undefined && { width }),
 			...(scale !== undefined && { scale }),
 			...(values.open !== undefined && { open: values.open }),
+			...(values.mentioned === true && { mentioned: true }),
+			...(assetTimeoutMs !== undefined && { assetTimeoutMs }),
 			mobile: values.mobile === true,
 			allowRemote: values["allow-remote"] === true,
 			installBrowser: process.env.PREVIEWCORD_NO_DOWNLOAD !== "1",
@@ -450,6 +459,7 @@ async function main(argv: string[]): Promise<number> {
 						parts,
 						validation: result.validation,
 						notes: result.notes,
+						warnings: result.warnings,
 						durationMs: Math.round(performance.now() - started),
 					}),
 				);
@@ -465,6 +475,8 @@ async function main(argv: string[]): Promise<number> {
 					if (part.status !== "unchanged")
 						log(`  ${part.status.padEnd(9)} ${part.path}  (${part.label})`);
 				for (const note of result.notes) console.error(`note: ${note}`);
+				for (const warning of result.warnings)
+					console.error(`warning: ${warning.code}: ${warning.message}`);
 				if (result.validation.after.issues.length > 0)
 					console.error(`after: ${summarize(result.validation.after)}`);
 			}
@@ -506,6 +518,7 @@ async function main(argv: string[]): Promise<number> {
 						output: { format, layout, dir, manifest: resolve(dir, "manifest.json"), files },
 						validation: result.validation,
 						notes: result.notes,
+						warnings: result.warnings,
 						durationMs: Math.round(performance.now() - started),
 					}),
 				);
@@ -513,6 +526,8 @@ async function main(argv: string[]): Promise<number> {
 				console.log(`Wrote ${files.length} part(s) and manifest.json to ${dir}`);
 				for (const part of files) console.log(`  ${part.file}  ${part.path}  (${part.label})`);
 				for (const note of result.notes) console.error(`note: ${note}`);
+				for (const warning of result.warnings)
+					console.error(`warning: ${warning.code}: ${warning.message}`);
 				if (result.validation.issues.length > 0) console.error(summarize(result.validation));
 			}
 			return exitCode;
@@ -557,6 +572,7 @@ async function main(argv: string[]): Promise<number> {
 					output: { format, path: path ?? null, bytes, ...(result.size && result.size) },
 					validation: result.validation,
 					notes: result.notes,
+					warnings: result.warnings,
 					durationMs: Math.round(performance.now() - started),
 				}),
 			);
@@ -567,6 +583,8 @@ async function main(argv: string[]): Promise<number> {
 					`Wrote ${path} (${result.size ? `${result.size.width}x${result.size.height}, ` : ""}${bytes} bytes)`,
 				);
 			for (const note of result.notes) console.error(`note: ${note}`);
+			for (const warning of result.warnings)
+				console.error(`warning: ${warning.code}: ${warning.message}`);
 			if (result.validation.issues.length > 0) console.error(summarize(result.validation));
 			if (demo)
 				log("Next, draw your own: npx -y previewcord render message.json (--help lists the rest)");

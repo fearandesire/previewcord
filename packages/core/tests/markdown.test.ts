@@ -373,3 +373,29 @@ describe("parse — hostile input", () => {
 		expect(parse("> ".repeat(2000))).toHaveLength(1);
 	});
 });
+
+describe("parse — lists", () => {
+	it("keeps a bullet list followed directly by a numbered list as one list", () => {
+		const nodes = parse("- one\n- two\n  - nested\n1. Numbered\n2. Second");
+		expect(nodes).toHaveLength(1);
+		const list = nodes[0]!;
+		expect(list.type).toBe("list");
+		if (list.type !== "list") return;
+		expect(list.ordered).toBe(false);
+		expect(list.items).toHaveLength(4);
+		expect(list.items[1]).toEqual([
+			{ type: "text", content: "two" },
+			{
+				type: "list",
+				ordered: false,
+				start: 1,
+				items: [[{ type: "text", content: "nested" }]],
+			},
+		]);
+	});
+	it("takes orderedness from the first item", () => {
+		const nodes = parse("1. one\n- two");
+		expect(nodes).toHaveLength(1);
+		expect(nodes[0]).toMatchObject({ type: "list", ordered: true, start: 1 });
+	});
+});

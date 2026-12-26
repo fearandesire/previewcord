@@ -88,6 +88,7 @@ pub struct Style {
     relative: bool
     inset: Sides
     clip: bool
+    paint_containment: bool = false
     grow: f32
     shrink: f32
     basis: Len

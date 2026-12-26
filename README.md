@@ -1,23 +1,15 @@
 # previewcord
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/hero.png">
-  <img src="docs/gallery/hero.gif" width="340" align="right" alt="Eight Discord previews drawn by previewcord, one after another: an event card with buttons, a shop with three items, an order update with its menu open, release notes with sections that open and close, a bug report form, a poll, a music player and a support ticket.">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/gallery/hero.png">
+    <img src="docs/gallery/hero.gif" width="340" alt="Eight Discord previews drawn by previewcord, one after another: an event card with buttons, a shop with three items, an order update with its menu open, release notes with sections that open and close, a bug report form, a poll, a music player and a support ticket.">
+  </picture>
+</p>
 
 **Let your AI agent see the Discord messages it builds.**
 
-A CLI and agent skill that turns embeds, buttons, menus and modals into pictures, right in your project.
-
-**Fast, lightweight, easy:** a check in under a second, a picture in about one, a 1.3 MB package with one dependency, and no bot token.
-
-**[See every preview](docs/previews/README.md)** · **[Browse the image files](docs/previews/images)**
-
 ## Setup
-
-Pick one. You need [Node.js](https://nodejs.org) 22.20 or newer.
-
-> **On npm 0.1.0:** `doctor`, `fonts`, `mcp` and the `ash` and `onyx` themes need the next version. Until then the plugin's skill works and its MCP server shows as failed.
 
 **Tell your agent** (Claude Code, Codex, Cursor or any agent that runs commands):
 
@@ -32,17 +24,31 @@ then show me a preview of one of my bot's messages.
 npx -y skills add fearandesire/previewcord -y
 ```
 
+**Just the command** (no agent). This draws an example to `preview.png`:
+
+```bash
+npx -y previewcord demo
+```
+
+The setup needs [Node.js](https://nodejs.org) 22.20 or newer.
+
+![A support ticket message before and after an edit, side by side. The average first reply drops from 4 minutes to 2, and Billing goes from 3 waiting to 0.](docs/gallery/panel-compare.png)
+
+---
+
+A CLI and agent skill that turns embeds, buttons, menus and modals into pictures, right in your project.
+
+**Fast, lightweight, easy:** a check in under a second, a picture in about one, a 1.3 MB package with one dependency, and no bot token.
+
+**[See every preview](docs/previews/README.md)** · **[Browse the image files](docs/previews/images)**
+
 **Claude Code plugin** (the skill and the MCP tools, Claude Code 2.1.292 or newer):
 
 ```bash
 claude plugin install previewcord --marketplace fearandesire/previewcord
 ```
 
-**Just the command** (no agent). This draws an example to `preview.png`:
-
-```bash
-npx -y previewcord demo
-```
+> **On npm 0.1.0:** `doctor`, `fonts`, `mcp` and the `ash` and `onyx` themes need the next version. Until then the plugin's skill works and its MCP server shows as failed.
 
 To keep the `previewcord` command, run `npm install -g previewcord`.
 
@@ -65,10 +71,6 @@ Preview the ticket panel and show me.
 Make the "Open a ticket" button green, then show me before and after.
 Discord rejects our rules message with a 400. Find out why and fix it.
 ```
-
-A before and after comes back as one picture:
-
-![A support ticket message before and after an edit, side by side. The average first reply drops from 4 minutes to 2, and Billing goes from 3 waiting to 0.](docs/gallery/panel-compare.png)
 
 ## How accurate is it?
 

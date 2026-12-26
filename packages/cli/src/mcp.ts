@@ -128,6 +128,17 @@ const DRAW_PROPERTIES: Record<string, Property> = {
 		type: "boolean",
 		description: "Load images from any host, not only Discord's CDN. For payloads you trust.",
 	},
+	mentioned: {
+		type: "boolean",
+		description: "Draw the mention highlight (background and left bar) on the message.",
+	},
+	asset_timeout_ms: {
+		type: "number",
+		minimum: 1,
+		maximum: 600000,
+		description:
+			"How long to wait for fonts and images before screenshotting, default 5000. A timeout adds an ASSET_TIMEOUT warning.",
+	},
 };
 
 /** What is wrong with the arguments, or undefined. Covers only the schema keywords used here. */
@@ -241,13 +252,25 @@ function parseNested(args: Args): void {
 	}
 }
 
-const drawOptions = ({ theme, width, mobile, scale, appearance, open, allow_remote }: Args) =>
+const drawOptions = ({
+	theme,
+	width,
+	mobile,
+	scale,
+	appearance,
+	open,
+	allow_remote,
+	mentioned,
+	asset_timeout_ms,
+}: Args) =>
 	({
 		...(theme !== undefined && { theme }),
 		...(width !== undefined && { width }),
 		...(scale !== undefined && { scale }),
 		...(appearance !== undefined && { appearance }),
 		...(open !== undefined && { open }),
+		...(mentioned === true && { mentioned: true }),
+		...(asset_timeout_ms !== undefined && { assetTimeoutMs: asset_timeout_ms as number }),
 		mobile: mobile === true,
 		allowRemote: allow_remote === true,
 		installBrowser: process.env.PREVIEWCORD_NO_DOWNLOAD !== "1",
@@ -376,6 +399,8 @@ const TOOLS: Tool[] = [
 			const options = { ...drawOptions(args), ...attachments, format };
 			const result = await (isolated ? renderParts : render)(payload, options);
 			const { kind, validation, notes } = result;
+			for (const warning of result.warnings)
+				notes.push(`warning: ${warning.code}: ${warning.message}`);
 			if (args.kind !== undefined && args.kind !== kind)
 				throw new KindMismatchError(
 					`kind is ${args.kind as string}, but the payload is a ${kind}.`,
@@ -494,6 +519,8 @@ const TOOLS: Tool[] = [
 				afterAttachments: after.attachments,
 			});
 			const { kind, validation, notes } = result;
+			for (const warning of result.warnings)
+				notes.push(`warning: ${warning.code}: ${warning.message}`);
 			const content: Content[] = [];
 			let output: Record<string, unknown>;
 			if (isolated) {
