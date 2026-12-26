@@ -6,6 +6,8 @@ pub enum Error {
     Font { what: str }
     Html { what: str }
     Image { what: str }
+    /// Markup or CSS the engine cannot draw.
+    Unsupported { what: str }
 }
 
 /// Table tags a WOFF2 directory names by index.

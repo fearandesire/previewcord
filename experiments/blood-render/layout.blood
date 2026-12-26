@@ -276,6 +276,7 @@ fn Layout.box(mut l: Layout, id: u32, width: i32, height: Option<i32>) -> u32 {
             }
             if group.inline {
                 let r = l.inline(id, group.kids, inner, false)
+                if s.ellipsis && r.widest > inner { l.doc.reject("text-overflow: ellipsis on text that does not fit") }
                 y += gap
                 gap = 0
                 for line in r.lines {
@@ -564,6 +565,16 @@ fn Layout.grid_tracks(mut l: Layout, id: u32, g: Placed, goal: Goal) -> Sizes {
             let ks = l.style(c.node)
             let m = margins(ks, 0)
             let (low, high) = l.intrinsic(c.node)
+            if s.rows_fill && l.is_replaced(c.node) && ks.width is .Pct(_) && ks.height is .Pct(_) && s.height is .Px(tall) {
+                // The row sets the image's height, and its own proportions then set its width.
+                let (nw, nh) = l.doc.nodes[c.node.to_u64()].natural
+                let rows = std.num.max(g.rows.to_i32(), 1)
+                let row = (tall - (rows - 1) * s.row_gap) / rows * (c.r1 - c.r0).to_i32() + ((c.r1 - c.r0).to_i32() - 1) * s.row_gap
+                if nh > 0 {
+                    low = (row.to_f32() * nw.to_f32() / nh.to_f32()).to_i32()
+                    high = low
+                }
+            }
             let around = m.left + m.right
             let least = if ks.min_width is .Px(v) { v } else if ks.clip && !l.is_replaced(c.node) { 0 } else { low }
             if span == 1 && kinds[c.c0] == .MinContent {

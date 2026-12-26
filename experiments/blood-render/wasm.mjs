@@ -15,7 +15,10 @@ function renderOnce(module, html) {
 	const from = exports.blood_alloc(input.length, 16) >>> 0;
 	const to = exports.blood_alloc(capacity, 16) >>> 0;
 	new Uint8Array(exports.memory.buffer).set(input, from);
-	const size = exports.er_render(from, input.length, to, capacity) >>> 0;
-	if (size === 0) throw new Error("embed_render could not draw this HTML");
-	return new Uint8Array(exports.memory.buffer.slice(to, to + size));
+	const result = exports.er_render(from, input.length, to, capacity) >>> 0;
+	const failed = result >= 0x80000000;
+	const size = failed ? result - 0x80000000 : result;
+	const bytes = new Uint8Array(exports.memory.buffer.slice(to, to + size));
+	if (failed) throw new Error(new TextDecoder().decode(bytes));
+	return bytes;
 }

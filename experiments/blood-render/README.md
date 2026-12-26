@@ -2,7 +2,7 @@
 
 Can a WebAssembly module replace Chromium for drawing PNGs? This renderer is written in [Blood](https://github.com/anomalyco/blood). It reads the HTML that `core` already produces and draws it itself: font decoding, text shaping, layout and pixels. Nothing here is published or used by `@previewcord/png`.
 
-**Answer:** yes for embeds, not yet for buttons, selects, polls, media galleries and Components V2.
+**Answer:** yes for embeds, not yet for buttons, selects, polls, media galleries and Components V2. It refuses what it cannot draw instead of drawing it wrong.
 
 ## Run
 
@@ -16,14 +16,14 @@ blood build er.main -o dist/embed-render      # native build, used by sweep.ts
 blood test
 
 bun --conditions=@previewcord/source render.ts --noto fixture.json out.png    # payload to PNG, no browser
-bun --conditions=@previewcord/source sweep.ts dist/sweep                      # every message fixture, against Chromium
+bun --conditions=@previewcord/source sweep.ts dist/sweep                      # every message fixture, against Chromium; fails if one in passing.json is lost
 ```
 
 `render.ts` without `--noto` uses the fonts that `previewcord fonts` cached. From the repository root, `scripts/blood-compare.ts bench` accepts it as `--blood-cmd "bun --conditions=@previewcord/source experiments/blood-render/render.ts"`. Add `--pad`, because the host's text settings can change Chromium's picture size.
 
 ## Method
 
-- Chromium takes hinting and subpixel text colour from the host, so its output changes between machines. Unless a row says otherwise, the reference is Chromium started with `--font-render-hinting=none --disable-lcd-text`. `sweep.ts` starts it that way through `neutral-chrome.sh`; set `HOST_TEXT=1` to compare with the host's settings instead.
+- Chromium takes hinting and subpixel text colour from the host, so its output changes between machines. Unless a row says otherwise, the reference is Chromium started with `--font-render-hinting=none --disable-lcd-text`. `@previewcord/png` sets both flags by default. For comparison, `HOST_TEXT=1` strips them with `host-chrome.sh` and keeps the resulting images in a separate directory.
 - Both engines draw the same HTML. Remote images are replaced by a local file, so neither uses the network.
 - Percentages come from `diffPngs` in `packages/fidelity`, which ignores anti-aliasing differences. A stricter count is given for the main fixture.
 
@@ -54,23 +54,21 @@ From payload to PNG on `classic-embed`, which also loads React and the fonts, Bl
 | Renderer, gzipped       | 664 KB     | not measured                             |
 | `fixture.json`, gg sans | 202,194 B  | 202,879 B (182,250 B with host defaults) |
 
-Every message fixture, Noto Sans:
+Every message fixture, Noto Sans, against Chromium with hinting and subpixel colour off. A fixture passes when both pictures have content, are the same size, and differ in under 1% of pixels. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them. For the 27 embed cases, 27 passed with neutral Chromium and 2 with this Linux host’s default text settings. The other 25 changed size.
 
-| Fixtures                          | Under 0.1% | Under 1% | Median |
-| --------------------------------- | ---------- | -------- | ------ |
-| Coverage: embeds                  | 24 of 27   | 27 of 27 | 0.011% |
-| Coverage: markdown                | 31 of 39   | 37 of 39 | 0.018% |
-| Coverage: message header, replies | 8 of 10    | 9 of 10  | 0.017% |
-| Coverage: buttons and selects     | 0 of 30    | 0 of 30  | 4.0%   |
-| Coverage: Components V2           | 3 of 37    | 4 of 37  | 34%    |
-| Coverage: polls                   | 0 of 5     | 0 of 5   | 44%    |
-| Coverage: attachments             | 0 of 8     | 0 of 8   | 75%    |
-| Corpus: whole bot messages        | 5 of 40    | 6 of 40  | 37%    |
-| `classic` folder                  | 14 of 30   | 16 of 30 | 0.37%  |
-| `components-v2` folder            | 1 of 37    | 2 of 37  | 56%    |
-| `smoke` folder                    | 1 of 5     | 2 of 5   | 3.1%   |
+| Fixtures                            | Pass          | Refused | Wrong picture |
+| ----------------------------------- | ------------- | ------- | ------------- |
+| Coverage: embeds                    | 27 of 27      | 0       | 0             |
+| Coverage: markdown                  | 27 of 39      | 12      | 0             |
+| Coverage: message header, replies   | 8 of 10       | 2       | 0             |
+| Coverage: buttons and selects       | 0 of 30       | 30      | 0             |
+| Coverage: Components V2             | 0 of 37       | 37      | 0             |
+| Coverage: polls and attachments     | 0 of 14       | 14      | 0             |
+| Corpus: whole bot messages          | 2 of 40       | 38      | 0             |
+| `classic`, `components-v2`, `smoke` | 17 of 73      | 56      | 0             |
+| **All**                             | **81 of 270** | **189** | **0**         |
 
-Two of the 270 fixtures are refused because an image is not a base64 data URL.
+Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture without saying so. The size check excludes one more picture that was under 1% but two pixels too wide. Strict parsing initially left 78 passes. Handling three more layouts raised that to 81.
 
 ## What Blood has and lacks
 
@@ -79,15 +77,15 @@ Two of the 270 fixtures are refused because an image is not a base64 data URL.
 
 ## Known gaps
 
-- CSS that `core` uses and the engine does not support: `flex-direction: column` (166 of the 270 fixtures), `flex-wrap`, `float`, `aspect-ratio`, `margin: auto`, `width: fit-content`, `transform`, `filter`, `box-shadow`, `outline`, `list-style-*`, `letter-spacing`, `text-align`, line clamping, logical margins and insets, and the functions `var()`, `calc()`, `min()` and `hsl()`. Unsupported declarations are skipped without a message, so a wrong image does not fail.
+- The most common CSS still refused: `flex-direction: column` (166 fixtures), `width: fit-content`, `flex-wrap`, `min()`, `margin: auto` and `var()`.
+- `z-index` orders siblings only.
 - Modals were not tried. Neither were scripts that need complex shaping, such as Arabic or Devanagari, or characters the supplied fonts lack.
-- `fixtures/classic/embed-gallery.json` comes out 274 px too wide.
 - Text contrast was fitted to Chromium's Linux output. Other platforms were not compared.
 - Blood is pre-alpha, and its packages are pinned to one commit in `package.lock`.
 
 ## Recommended path
 
-1. Keep Chromium as the default. Add this engine as an opt-in for messages whose CSS it fully supports, and make an unknown declaration an error.
-2. Add the missing CSS, starting with `var()`, `min()`, `calc()` and `flex-wrap`, then `aspect-ratio` and `float`. Use `sweep.ts` as the gate.
+1. Keep Chromium as the default. Offer this engine as an opt-in that hands every refused message to Chromium.
+2. Add the missing CSS, starting with what unlocks the most fixtures. Use `sweep.ts` as the gate.
 3. Decide which Chromium settings define "correct", because the host's defaults move the result more than this engine does.
 4. Change the default only when every fixture passes, modals included.

@@ -144,7 +144,7 @@ fn Layout.prepare(mut l: Layout, kids: Vec<u32>) -> Paragraph {
         }
         if l.doc.fonts[l.doc.nodes[p.items[i].node.to_u64()].font.to_u64()].face is .Some(face) {
             let glyphs = face.shape(p.text[from..p.items[i].to])
-            let scale = s.font_size / face.upem
+            let scale = font_pixels(s.font_size) / face.upem
             for g in glyphs { p.advances[from + g.cluster.to_u64()] = g.advance.to_f32() * scale }
             p.items[i].glyphs = glyphs
         }
@@ -187,7 +187,13 @@ fn Paragraph.width(p: Paragraph, from: u64, to: u64) -> f32 {
 }
 
 /// Rounds a text width up to a layout unit, as Blink's `SnappedWidth` does.
-fn snap(w: f32) -> i32 { (w * UNIT.to_f32()).ceil().to_i32() }
+/// FreeType keeps a font's size in 1/64 pixel and drops the rest, which also shortens every advance.
+pub fn font_pixels(size: f32) -> f32 { (size * 64.0).floor() / 64.0 }
+
+fn snap(w: f32) -> i32 {
+    // The small allowance keeps float error in a sum of advances from adding a whole unit.
+    (w * UNIT.to_f32() - 0.01).ceil().to_i32()
+}
 
 /// Width of consecutive pieces on one line. Pieces of one text item are measured together, and
 /// `trim` leaves out a collapsible space at the end.
@@ -203,7 +209,7 @@ fn Layout.pieces_width(l: Layout, p: Paragraph, pieces: Vec<Piece>, from: u64, t
             .Text => {
                 while i + 1 < to && pieces[i + 1].item == piece.item { i += 1 }
                 let end = pieces[i].to
-                if trim && i + 1 == last && s.space != .BreakSpaces { while end > piece.from && p.text[end - 1] == ' ' { end -= 1 } }
+                if trim && i + 1 == last && !keeps_spaces(s.space) { while end > piece.from && p.text[end - 1] == ' ' { end -= 1 } }
                 x += snap(p.width(piece.from, end))
             }
             .Atom => {
@@ -296,7 +302,7 @@ fn Layout.line(mut l: Layout, id: u32, p: Paragraph, pieces: [Piece], mut open: 
             last -= 1
             continue
         }
-        if kind == .Text && l.style(p.items[piece.item].node).space != .BreakSpaces {
+        if kind == .Text && !keeps_spaces(l.style(p.items[piece.item].node).space) {
             trim_to = piece.to
             while trim_to > piece.from && p.text[trim_to - 1] == ' ' { trim_to -= 1 }
         }
