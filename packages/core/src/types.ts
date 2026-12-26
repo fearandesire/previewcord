@@ -52,8 +52,12 @@ export type RenderAttachment = Pick<APIAttachment, "filename"> &
 			| "ephemeral"
 			| "duration_secs"
 			| "waveform"
+			| "flags"
 		>
-	>;
+	> & {
+		/** Set on a create request to spoiler the file, like a `SPOILER_` filename. */
+		is_spoiler?: boolean;
+	};
 
 /** A poll as Discord returns it, or as a create request sends it (`duration` in hours, no answer IDs). */
 export type RenderPoll = Pick<APIPoll, "question"> &

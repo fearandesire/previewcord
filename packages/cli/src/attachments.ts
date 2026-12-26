@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { basename, extname, resolve } from "node:path";
 import type { Normalized } from "@previewcord/builders";
-import type { DraftFile } from "@previewcord/core";
+import { isTextFile, type DraftFile } from "@previewcord/core";
 
 /** A file the bot uploads with the message: a local path, bytes, or an already hosted URL. */
 export type AttachmentInput =
@@ -43,6 +43,9 @@ const IMAGE_TYPES: Record<string, string> = {
 	".webp": "image/webp",
 };
 
+/** The client previews the start of a text file; the rest of a large one stays out of the HTML. */
+const TEXT_PREVIEW_BYTES = 64 * 1024;
+
 type Json = Record<string, unknown>;
 const isObject = (value: unknown): value is Json =>
 	value !== null && typeof value === "object" && !Array.isArray(value);
@@ -69,11 +72,12 @@ const isPlainName = (name: string): boolean =>
 	name !== "" && name !== "." && name !== ".." && !name.includes("/") && !name.includes("\\");
 
 function draft(name: string, data: Uint8Array): UploadedFile {
-	const type = IMAGE_TYPES[extname(name).toLowerCase()];
+	const type = IMAGE_TYPES[extname(name).toLowerCase()] ?? (isTextFile(name) && "text/plain");
+	const shown = type === "text/plain" ? data.subarray(0, TEXT_PREVIEW_BYTES) : data;
 	return {
 		name,
-		// Only images are drawn; other files show as a name and size, so their bytes stay out.
-		url: type ? `data:${type};base64,${Buffer.from(data).toString("base64")}` : `${PREFIX}${name}`,
+		// Only images and text are drawn; other files show as a name and size, so their bytes stay out.
+		url: type ? `data:${type};base64,${Buffer.from(shown).toString("base64")}` : `${PREFIX}${name}`,
 		size: data.byteLength,
 	};
 }
