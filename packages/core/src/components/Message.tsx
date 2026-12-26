@@ -1,16 +1,18 @@
 import type React from "react";
 import {
+	AllowedMentionsTypes,
 	type APIActionRowComponent,
 	type APIComponentInMessageActionRow,
 	type APIMessageTopLevelComponent,
 } from "discord-api-types/v10";
 import type { RenderMessage } from "../types.js";
+import { parse } from "../markdown/parser.js";
 import { renderMarkdown } from "../markdown/render.js";
 import { getAppearanceStyles } from "../lib/appearance.js";
 import { BRAND_05A, BRAND_500, createContext, type RenderContext } from "../lib/context.js";
 import { childPath, dpPath, drawsText, isBareMedia, ROOT_PATH } from "../lib/dpPath.js";
 import { FONT_PRIMARY } from "../lib/fonts.js";
-import { formatCalendar, formatFull } from "../lib/time.js";
+import { formatFull, formatHeader } from "../lib/time.js";
 import { AppTag, Avatar, authorColor } from "./chrome/Author.js";
 import { Icon } from "./chrome/Icon.js";
 import { InteractionHeader, ReplyPreview } from "./chrome/Reply.js";
@@ -38,6 +40,47 @@ function parseTime(iso: string | null | undefined): Date | undefined {
 	if (!iso) return undefined;
 	const date = new Date(iso);
 	return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+function hasUserMention(nodes: unknown[], id: string): boolean {
+	return nodes.some((raw) => {
+		if (!raw || typeof raw !== "object") return false;
+		const node = raw as { type?: string; id?: string; children?: unknown[]; items?: unknown[][] };
+		if (node.type === "userMention" && node.id === id) return true;
+		if (Array.isArray(node.children) && hasUserMention(node.children, id)) return true;
+		return Array.isArray(node.items) && node.items.some((item) => hasUserMention(item, id));
+	});
+}
+
+function hasEveryoneMention(nodes: unknown[]): boolean {
+	return nodes.some((raw) => {
+		if (!raw || typeof raw !== "object") return false;
+		const node = raw as { type?: string; children?: unknown[]; items?: unknown[][] };
+		if (node.type === "everyoneMention") return true;
+		if (Array.isArray(node.children) && hasEveryoneMention(node.children)) return true;
+		return Array.isArray(node.items) && node.items.some((item) => hasEveryoneMention(item));
+	});
+}
+
+/**
+ * Whether the viewer is mentioned. An explicit `mentioned` wins; otherwise only what the payload
+ * makes certain: an ephemeral reply is visible only to the interaction user, so mentioning that
+ * user highlights it, and @everyone/@here highlights every member unless allowed_mentions drops it.
+ */
+export function isMentioned(data: RenderMessage): boolean {
+	if (data.mentioned !== undefined) return data.mentioned;
+	if (typeof data.content !== "string") return false;
+	const ephemeral = Boolean((data.flags ?? 0) & EPHEMERAL);
+	const viewer = data.interaction?.user?.id;
+	if (ephemeral && viewer && hasUserMention(parse(data.content), viewer)) return true;
+	if (data.mention_everyone !== undefined) return data.mention_everyone;
+	if (
+		data.allowed_mentions?.parse &&
+		!data.allowed_mentions.parse.includes(AllowedMentionsTypes.Everyone)
+	)
+		return false;
+	if (!/@(everyone|here)\b/.test(data.content)) return false;
+	return hasEveryoneMention(parse(data.content));
 }
 
 /** Whether `message` continues the group `previous` started: same author, no reply or command header, within 7 minutes. */
@@ -106,7 +149,7 @@ function Header({ data, ctx }: { data: RenderMessage; ctx: RenderContext }) {
 						color: ctx.t["chat-text-muted"],
 					}}
 				>
-					{formatCalendar(sent, ctx.time)}
+					{formatHeader(sent, ctx.time)}
 				</time>
 			)}
 		</h3>
@@ -209,6 +252,7 @@ function MessageItem({
 }) {
 	const ctx = createContext(data);
 	const ephemeral = Boolean((data.flags ?? 0) & EPHEMERAL);
+	const mentioned = isMentioned(data);
 	const hasAvatarColumn = Boolean(data.author);
 	const showHeader = groupStart && hasAvatarColumn;
 	const edited = parseTime(data.edited_timestamp);
@@ -231,11 +275,15 @@ function MessageItem({
 				minHeight: showHeader ? "2.75rem" : "1.375rem",
 				marginTop: groupStart && !first ? "1.0625rem" : 0,
 				padding: `0.125rem ${PADDING_RIGHT}px 0.125rem ${paddingLeft(data)}px`,
-				backgroundColor: ephemeral ? BRAND_05A : undefined,
+				backgroundColor: mentioned
+					? ctx.t["message-mentioned-background-default"]
+					: ephemeral
+						? BRAND_05A
+						: undefined,
 				wordWrap: "break-word",
 			}}
 		>
-			{ephemeral && (
+			{(mentioned || ephemeral) && (
 				<div
 					aria-hidden
 					style={{
@@ -244,7 +292,7 @@ function MessageItem({
 						bottom: 0,
 						left: 0,
 						width: 2,
-						backgroundColor: BRAND_500,
+						backgroundColor: mentioned ? ctx.t["text-feedback-warning"] : BRAND_500,
 					}}
 				/>
 			)}

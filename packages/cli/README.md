@@ -93,6 +93,12 @@ Parts are matched by JSON path and reported as `added`, `removed`, `changed` or 
 
 Only `data:` URLs and images on `cdn.discordapp.com` and `media.discordapp.net` load. Pass `--allow-remote` to load images from any host, for payloads you trust.
 
+Rendering waits up to 5 seconds for fonts and images (`--asset-timeout <ms>` changes it). If they have not settled by then, the screenshot is still written and the result carries a named `ASSET_TIMEOUT` warning: in `render()`'s `warnings`, on stderr as `warning: ASSET_TIMEOUT: ...`, and in `--json` as `warnings: [{ "code": "ASSET_TIMEOUT", "message": "..." }]`.
+
+### Mention highlight
+
+A message that mentions the viewer gets Discord's mention background and left bar. Pass `--mentioned` (or `"mentioned": true` in the payload) to draw it; it wins over the ephemeral look. Without the flag it is derived only where the payload makes it certain: an ephemeral reply that mentions the interaction user, or `@everyone`/`@here` that `allowed_mentions` does not suppress.
+
 ### Attached files
 
 `attachment://name` resolves to a file the bot uploads with the message: `--file path` (repeatable) or, without it, a file of that name beside the payload file. Classic messages also show uploads that no embed uses, as Discord does; Components V2 shows only referenced files. A reference with no file is drawn as missing and reported as `ATTACHMENT_NOT_PROVIDED` (a warning). Modules may also use discord.js `files: [new AttachmentBuilder(...)]`; local paths inside a JSON payload's `files` are never read.

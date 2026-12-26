@@ -49,18 +49,9 @@ function parseList(lines: string[], inline: Parse): ListNode[] {
 		}
 		return node;
 	}
-	const base = items[0]!.indent;
-	const lists: ListNode[] = [];
-	let runStart = 0;
-	for (let i = 1; i <= items.length; i++) {
-		const item = items[i];
-		const sameKind =
-			item && (item.indent > base || /\d/.test(item.marker) === /\d/.test(items[runStart]!.marker));
-		if (sameKind) continue;
-		lists.push(build(items.slice(runStart, i)));
-		runStart = i;
-	}
-	return lists;
+	// The client draws one list for the whole run: a bullet followed directly by a numbered item
+	// stays in the same list, and the first item's marker decides whether it is ordered.
+	return [build(items)];
 }
 
 /**
