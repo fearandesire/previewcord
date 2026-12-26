@@ -286,14 +286,12 @@ fn Painter.load(mut p: Painter, d: [u8], l: Layout, node: u32, w: i32, h: i32, s
     }
     let pixels = if vector {
         draw_svg(own_svg(raw, l.style(node).color), w, h)?
+    } else if starts(raw, "data:image/svg") {
+        draw_svg(svg_bytes(raw)?, w, h)?
     } else {
         let .Some(comma) = find(raw, ";base64,", 0) else { fail .Unsupported("image source without base64 data") }
         let bytes = decode_base64(raw[comma + 8..raw.len()])?
-        if starts(raw, "data:image/svg") {
-            draw_svg(bytes, w, h)?
-        } else {
-            image.decode(bytes, image.Caps {}) catch { _ => fail .Image("undecodable image") }
-        }
+        image.decode(bytes, image.Caps {}) catch { _ => fail .Image("undecodable image") }
     }
     p.images.push(Loaded { src, pixels: move pixels })
     p.images.len() - 1

@@ -157,10 +157,13 @@ fn hex(c: u8) -> u32 {
     if c >= 'a' { (c - 'a').to_u32() + 10 } else if c >= 'A' { (c - 'A').to_u32() + 10 } else { (c - '0').to_u32() }
 }
 
+fn hex_digit(c: u8) -> bool {
+    (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')
+}
+
 fn is_hex(s: str) -> bool {
     for i in 1..s.len() {
-        let c = s.byte(i)
-        if !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')) { return false }
+        if !hex_digit(s.byte(i)) { return false }
     }
     s.len() == 4 || s.len() == 7 || s.len() == 9
 }
@@ -331,7 +334,7 @@ fn expand(value: str, vars: Vec<Variable>) -> str {
     out
 }
 
-fn apply_styles(css: str, depth: u64, mut vars: Vec<Variable>, mut s: Style, mut doc: Doc) fails { Error } {
+fn apply_styles(css: str, depth: u64, parent_radius: [Len; 4], mut vars: Vec<Variable>, mut s: Style, mut doc: Doc) fails { Error } {
     let list: Vec<str> = []
     for item in split_top(css, ';') {
         if item.starts_with("--") {
@@ -350,6 +353,10 @@ fn apply_styles(css: str, depth: u64, mut vars: Vec<Variable>, mut s: Style, mut
             let name = item[0..colon].trim()
             let value = item[colon + 1..item.len()].trim()
             if (name == "font-size" || name == "color") != early { continue }
+            if name == "border-radius" && value == "inherit" {
+                s.radius = parent_radius
+                continue
+            }
             apply(name, value, mut s, doc.families) catch { Error.Unsupported { .. } => doc.reject("$name: $value"), e => fail e }
         }
     }

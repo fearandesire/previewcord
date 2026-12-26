@@ -95,3 +95,10 @@ test "modal controls preserve unknown declarations as refusals" {
     assert refused("background: linear-gradient(45deg, #fff, #000)")
     assert error_of("div", "outline: 2px solid #fff;outline-offset: -2px").starts_with("font: ")
 }
+
+test "file icon URLs decode escapes and keep literal plus signs" {
+    let bytes = svg_bytes(std.bytes.of_str("data:image/svg+xml,%3csvg%3E+%3C/svg%3e")) catch { _ => { assert false; return } }
+    assert str_of(bytes) == "<svg>+</svg>"
+    let _ = svg_bytes(std.bytes.of_str("data:image/svg+xml,%3")) catch { e => { assert describe(e) == "unsupported: bad percent escape in SVG"; return } }
+    assert false
+}
