@@ -217,6 +217,7 @@ export async function rivalMessage(
 		timestamp: SENT_AT,
 		now: MEASURED_AT,
 		timeZone: "UTC",
+		locale: "en-GB",
 		theme: "ash",
 		width: MESSAGE_WIDTH,
 		...(fixture.edit ? { edited_timestamp: SENT_AT } : {}),
