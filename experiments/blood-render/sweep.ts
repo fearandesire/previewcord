@@ -1,21 +1,23 @@
 /* eslint-disable no-console -- experiment output is printed on purpose */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { chromium } from "playwright-core";
 import { closeBrowser, screenshotHtml } from "../../packages/png/src/index.ts";
 import { diffPngs } from "../../packages/fidelity/src/diff.ts";
 import { payloadToHtml } from "./html.ts";
 
 /**
- * Draws every message fixture with both engines and fails when one listed in passing.json no longer
- * passes. Usage: bun sweep.ts [--update] [OUT_DIR] [folder ...]
+ * Fails on errors, empty renders, neutral mismatches or a lost passing.json entry. Usage: bun sweep.ts [--update] [OUT_DIR] [folder ...]
  *
  * A fixture passes when both pictures have content, are the same size, and differ in under 1% of pixels.
  */
 const args = process.argv.slice(2);
 const update = args[0] === "--update";
-const [out = join(import.meta.dirname, "dist/sweep"), ...only] = update ? args.slice(1) : args;
+const [dir = join(import.meta.dirname, "dist/sweep"), ...only] = update ? args.slice(1) : args;
+const host = process.env.HOST_TEXT === "1";
+const out = host ? join(dir, "host") : dir;
+if (update && (host || only.length)) throw new Error("--update needs the full neutral sweep");
 /** Playwright names only the full browser's path, but runs the headless shell beside it on Linux. */
 function headlessShell(): string {
 	const shell = chromium
@@ -30,7 +32,7 @@ function headlessShell(): string {
 }
 
 // The reference must not depend on this machine's text settings. HOST_TEXT=1 keeps them.
-if (process.env.HOST_TEXT !== "1") {
+if (!host) {
 	process.env.REAL_CHROME = process.env.PREVIEWCORD_CHROME ?? headlessShell();
 	process.env.PREVIEWCORD_CHROME = join(import.meta.dirname, "neutral-chrome.sh");
 }
@@ -96,7 +98,11 @@ const files = folders
 	.flatMap((folder) =>
 		readdirSync(join(FIXTURES, folder), { recursive: true, encoding: "utf8" })
 			.filter((file) => file.endsWith(".json") && !/modal/.test(file))
-			.map((file) => join(folder, file.replace(/\.json$/, ""))),
+			.map((file) =>
+				join(folder, file.replace(/\.json$/, ""))
+					.split(sep)
+					.join("/"),
+			),
 	)
 	.sort();
 
@@ -115,10 +121,18 @@ await closeBrowser();
 
 const passing = results.filter(({ status }) => status === "pass").map(({ file }) => file);
 console.error(`${passing.length} of ${results.length} pass`);
-if (update) writeFileSync(PASSING, `${JSON.stringify(passing, null, "\t")}\n`);
 const expected: string[] = existsSync(PASSING) ? JSON.parse(readFileSync(PASSING, "utf8")) : [];
-const lost = expected.filter((file) => files.includes(file) && !passing.includes(file));
-if (lost.length) {
+const lost = expected.filter(
+	(file) => (!only.length || files.includes(file)) && !passing.includes(file),
+);
+if (
+	results.some(
+		({ status }) => status === "error" || status === "empty" || (!host && status === "differs"),
+	)
+)
+	process.exitCode = 1;
+if (!host && lost.length) {
 	console.error(`no longer passing:\n${lost.join("\n")}`);
 	process.exitCode = 1;
 }
+if (update && !process.exitCode) writeFileSync(PASSING, `${JSON.stringify(passing, null, "\t")}\n`);

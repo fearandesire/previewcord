@@ -234,9 +234,29 @@ fn between(d: [u8], open: str, close: str, from: u64) -> (u64, u64) fails { Erro
     (start, b)
 }
 
+fn check_stylesheets(d: [u8], mut doc: Doc) fails { Error } {
+    let at: u64 = 0
+    while find(d, "<style>", at) is .Some(start) {
+        let .Some(end) = find(d, "</style>", start + 7) else { fail .Html("unclosed style") }
+        at = start + 7
+        while at < end {
+            let .Some(close) = find(d, "}", at) else { break }
+            if close >= end { break }
+            let rule = str_of(d[at..close + 1]).trim()
+            if !rule.starts_with("@font-face{") && rule != "* { box-sizing: border-box; margin: 0; padding: 0; }" && rule != "body { display: inline-block; max-width: 100%; }" {
+                doc.reject(rule)
+            }
+            at = close + 1
+        }
+        if !str_of(d[at..end]).trim().is_empty() { doc.reject("incomplete style rule") }
+        at = end + 8
+    }
+}
+
 pub fn parse_document(d: [u8]) -> Doc fails { Error } {
     let doc = Doc { nodes: [], fonts: [], families: [], root: 0, unsupported: [] }
     let at: u64 = 0
+    check_stylesheets(d, mut doc)?
     while find(d, "@font-face", at) is .Some(rule) {
         let family = between(d, "font-family:\"", "\"", rule)?
         let style = between(d, "font-style:", ";", rule)?

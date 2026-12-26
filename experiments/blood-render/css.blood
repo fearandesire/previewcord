@@ -128,7 +128,6 @@ fn parse_color(s: str, current: Color) -> Color fails { Error } {
 fn parse_align(s: str) -> Align fails { Error } {
     match s {
         "auto" => .Auto
-        "normal" => .Auto
         "center" => .Center
         "start" => .Start
         "flex-start" => .Start
@@ -145,9 +144,11 @@ fn parse_align(s: str) -> Align fails { Error } {
 fn parse_lines(s: str) -> (u32, u32) fails { Error } {
     let v = split_top(s, '/')
     if v.len() == 0 || v.len() > 2 { fail .Unsupported(s.clone()) }
-    let a = number(v[0])?.to_u32()
-    let b = if v.len() > 1 { number(v[1])?.to_u32() } else { a + 1 }
-    if a == 0 || b == 0 { fail .Unsupported(s.clone()) }
+    let start = std.num.parse_u64(v[0]) ?? 0
+    let end = if v.len() > 1 { std.num.parse_u64(v[1]) ?? 0 } else { start + 1 }
+    if start == 0 || end == 0 || start > 1024 || end > 1025 || end < start { fail .Unsupported(s.clone()) }
+    let a = start.to_u32()
+    let b = end.to_u32()
     if b <= a { (a, a + 1) } else { (a, b) }
 }
 
@@ -416,12 +417,11 @@ fn apply(name: str, value: str, mut s: Style, families: Vec<str>) fails { Error 
         "box-shadow" => only(value, ["none"])?
         "transform" => only(value, ["none"])?
         "filter" => only(value, ["none"])?
-        "outline" => if !value.ends_with(" transparent") { only(value, ["none", "0"])? }
-        // No effect on a still image. Text is always drawn with ligatures and kerning.
-        "text-rendering" => {}
-        "user-select" => {}
-        "cursor" => {}
-        "pointer-events" => {}
+        "outline" => only(value, ["none", "0", "1px solid transparent"])?
+        "text-rendering" => only(value, ["auto", "optimizeLegibility"])?
+        "user-select" => only(value, ["auto", "none", "text"])?
+        "cursor" => only(value, ["auto", "default", "pointer", "not-allowed"])?
+        "pointer-events" => only(value, ["auto", "none"])?
         _ => fail .Unsupported(name.clone())
     }
 }
