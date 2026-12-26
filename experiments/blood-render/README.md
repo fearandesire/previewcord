@@ -66,7 +66,7 @@ From payload to PNG on `classic-embed`, which also loads React and the fonts, Bl
 
 Every message and modal fixture, Noto Sans, against Chromium with hinting and subpixel colour off. A fixture passes when both pictures have content, are the same size, differ in under 1% of pixels, and no 16 by 16 device-pixel square differs by 30 or more out of 255 on average. The engine refuses a message when it meets an element, property, function or value it does not know, and the error names all of them.
 
-On this Linux host, with both neutral text flags removed, none of the 296 rendered cases passed the same gate. The 310 HTML inputs were byte-identical across the runs. Fourteen were still refused, 150 rendered at a different size, and 146 matched size but failed the pixel checks. Of those 146, 68 would have slipped through without the local square check. The earlier 2 of 27 host-default embed matches predated the square check and current header markup.
+On this Linux host, with both neutral text flags removed, none of the 296 rendered cases passed the same gate. The 310 HTML inputs were byte-identical across the runs. Fourteen were still refused, 148 rendered at a different size, and 148 matched size but failed the pixel checks. Of those 148, 67 would have slipped through without the local square check. The earlier 2 of 27 host-default embed matches predated the square check and current header markup.
 
 | Fixtures                                    | Pass           | Refused | Wrong picture |
 | ------------------------------------------- | -------------- | ------- | ------------- |
@@ -86,12 +86,11 @@ Before unknown CSS was refused, 102 fixtures passed and 166 gave a wrong picture
 
 ### Optional symbol font
 
-The default run above used the 310 fixtures and core at `9254afa`. With the default fonts, a poll is refused by name (`U+2219`) rather than drawn with a missing separator. Set `BLOOD_SYMBOL_FONT` to a local WOFF2 file with the needed symbols to supply a second face to **both** engines. The experiment neither downloads nor includes this file. For example, with FontTools, Brotli and a local DejaVu Sans installation:
+The default run above used the 310 fixtures and core at `f667686`. With the default fonts, a poll is refused by name (`U+2219`) rather than drawn with a missing separator. Set `BLOOD_SYMBOL_FONT` to a local WOFF2 file with the needed symbols to supply a second face to **both** engines. The experiment neither downloads nor includes this file. For example, with FontTools, Brotli and a local DejaVu Sans installation:
 
 ```bash
 pyftsubset "$(fc-match -f '%{file}' 'DejaVu Sans')" --unicodes='U+0370-03FF,U+2190-27BF' --flavor=woff2 --output-file=dist/symbols.woff2
-BLOOD_SYMBOL_FONT=dist/symbols.woff2 bun --conditions=@previewcord/source render.ts --noto --hybrid ../../fixtures/classic/attachments.json out.png
-bun --conditions=@previewcord/source sweep.ts dist/sweep coverage/polls
+BLOOD_SYMBOL_FONT=dist/symbols.woff2 bun --conditions=@previewcord/source sweep.ts dist/sweep coverage/polls
 ```
 
 Retesting the 14 refusals with that file, 12 passed: all five coverage polls, two example polls and the five remaining corpus messages. Native and WASM returned identical bytes for those twelve. Both video elements were still refused. This is a different font configuration, not an improvement to the 296 default passes. Chromium's implicit fallback on this host used four different faces, and six pictures changed dimensions with explicit fallback. Symbol references use a separate cache and cannot overwrite `passing.json`. Fallback is per glyph, not complex-script shaping.
@@ -113,9 +112,9 @@ Retesting the 14 refusals with that file, 12 passed: all five coverage polls, tw
 
 ## Size and latency probes
 
-The 1,879,232-byte module has 1,636,819 bytes of code and 236,475 bytes of data. A build with `--symbols` had identical non-custom sections. In its function bodies, 292 KB belonged to the renderer, 302 KB to the standard library, 234 KB to SVG and XML, 72 KB to Brotli and 456 KB to VP8, WebP and JPEG alone. Building with the PNG decoder instead of the general image decoder cut `gzip -9n` from 722,570 to 546,478 bytes. Four representative PNGs stayed identical, but this would drop other codecs and still exceed the remaining 75 KB. Keep the full module separate and optional. Do not raise the existing package budget.
+The module is 1,879,261 bytes (722,565 with `gzip -9n`). The 1,879,232-byte build used for the codec comparison had 1,636,819 bytes of code and 236,475 bytes of data. A build with `--symbols` had identical non-custom sections. In its function bodies, 292 KB belonged to the renderer, 302 KB to the standard library, 234 KB to SVG and XML, 72 KB to Brotli and 456 KB to VP8, WebP and JPEG alone. Building with the PNG decoder instead of the general image decoder cut `gzip -9n` from 722,570 to 546,478 bytes. Four representative PNGs stayed identical, but this would drop other codecs and still exceed the remaining 75 KB. Keep the full module separate and optional. Do not raise the existing package budget.
 
-For the smaller `fixtures/smoke/classic-embed.json` with cached fonts, seven fresh processes per variant wrote the same 638 × 602 PNG. On this Linux host, the experimental Bun CLI took a median 420 ms (368–477). Loading the HTML dependencies took 285 ms in a separate instrumented run. Isolating imports put 221 ms in Playwright alone, 19 ms in React DOM and 36 ms in core. Generating HTML took 16 ms, compiling WASM 13 ms, and rendering 69 ms. A scratch build that deferred importing Playwright until browser launch took 180 ms (157–199). These are separate measurements, not a guaranteed speedup on other machines.
+For the smaller `fixtures/smoke/classic-embed.json` with cached fonts, seven fresh processes per variant wrote the same 638 × 602 PNG. On this Linux host, the experimental Bun CLI took a median 420 ms (368–477). Loading the HTML dependencies took 285 ms in a separate instrumented run. Isolating imports put 221 ms in Playwright alone, 19 ms in React DOM and 36 ms in core. Generating HTML took 16 ms, compiling WASM 13 ms, and rendering 69 ms. Deferring the Playwright import until browser launch took 180 ms (157–199). The PNG package now defers that import. These are separate measurements, not a guaranteed speedup on other machines.
 
 With HTML ready and the module compiled, seven more renders in one Bun process took 48 ms median (25–57). A new native process from HTML took 31 ms median (26–51). On the larger `classic/attachments` video case, a new Chromium launch per screenshot took 400 ms median (315–525), versus 315 ms (291–360) with the hybrid callback reusing the browser. Each sample matched the same reference bytes. The ranges overlap. Tens of milliseconds is realistic for warm, small renders, not cold browser fallback.
 
