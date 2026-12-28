@@ -104,7 +104,8 @@ describe("previewcord fonts", () => {
 		const first = await run(["fonts"], env);
 		expect(first.code).toBe(0);
 		expect(first.stdout).toContain(`Cached 3 font face(s) (gg sans, gg mono) in ${dir}`);
-		expect(first.stdout).toContain(`To remove them: rm -rf "${dir}"`);
+		const remove = `${process.platform === "win32" ? "Remove-Item -Recurse -Force" : "rm -rf"} "${dir}"`;
+		expect(first.stdout).toContain(`To remove them: ${remove}`);
 		expect(existsSync(join(dir, "manifest.json"))).toBe(true);
 		expect(existsSync(join(dir, "gg-sans-400-normal.woff2"))).toBe(true);
 		expect(existsSync(join(dir, "gg-mono-400-normal.woff2"))).toBe(true);
@@ -123,7 +124,7 @@ describe("previewcord fonts", () => {
 			downloaded: 0,
 			cached: 3,
 			bytes: REAL_WOFF2.length * 3,
-			remove: `rm -rf "${dir}"`,
+			remove,
 		});
 		expect(body.families).toEqual(["gg sans", "gg mono"]);
 		expect(body.faces).toHaveLength(3);
