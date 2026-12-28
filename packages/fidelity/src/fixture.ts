@@ -158,7 +158,7 @@ async function loadDir(
 	const loaded: LoadedFixture[] = [];
 	for (const name of (await readdir(dir)).filter((n) => n.endsWith(".json"))) {
 		const abs = join(dir, name);
-		const path = relative(REPO_ROOT, abs);
+		const path = relative(REPO_ROOT, abs).replaceAll("\\", "/");
 		let value: unknown;
 		try {
 			value = JSON.parse(await readFile(abs, "utf8"));

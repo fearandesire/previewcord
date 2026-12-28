@@ -47,6 +47,16 @@ async function call(name: string, args: Record<string, unknown>) {
 	};
 }
 
+/**
+ * The message a request fails with. With Bun's `expect().rejects`, the server's reply never
+ * arrives on Windows and the request times out.
+ */
+const failure = (request: Promise<unknown>) =>
+	request.then(
+		() => "no error",
+		(error: Error) => error.message,
+	);
+
 const pngSize = (data: Uint8Array) => {
 	const bytes = Buffer.from(data);
 	expect(bytes.subarray(1, 4).toString()).toBe("PNG");
@@ -79,8 +89,8 @@ describe("previewcord mcp with the official SDK client", () => {
 			arguments: { request: "a ticket panel" },
 		});
 		expect((prompt.messages[0]!.content as Block).text).toContain("a ticket panel");
-		await expect(client.getPrompt({ name: "design_discord_ui" })).rejects.toThrow("-32602");
-		await expect(client.callTool({ name: "nope" })).rejects.toThrow("-32602");
+		expect(await failure(client.getPrompt({ name: "design_discord_ui" }))).toContain("-32602");
+		expect(await failure(client.callTool({ name: "nope" }))).toContain("-32602");
 	});
 
 	it("validate_payload returns the same issues as the validate command", async () => {
